@@ -98,7 +98,10 @@ function action(label, callback, attrs={}) {
 }
 const row = (...nodes) => el('div',{class:'row'},nodes)
 const card = (...nodes) => el('section',{class:'card'},nodes)
-const field = (name,control) => el('label',{},name,control)
+const accentedFields = new Set(['world-country','region','world-region','custom-cities','world-custom-cities','start','people'])
+const field = (name,control) => el('label',{
+  class:accentedFields.has(control.name) ? 'field-accent' : null
+},name,control)
 const requiredLabel = name => el('span',{},name,' ',el('span',{class:'required-mark','aria-hidden':'true'},'*'))
 const input = (name, value='', attrs={}) => el('input',{name,value,...attrs})
 const area = (name,value='',attrs={}) => el('textarea',{name,...attrs},value)
@@ -179,10 +182,8 @@ addEventListener('aurelia-installed', () => {
 
 async function render() {
   nav.replaceChildren(...(view==='home' ? [] : [
-    action(t.home,() => go('home')), ...navItems.map((key,index) => action([
-      el('span',{class:'japan-avatar','aria-hidden':'true'}),el('span',{class:'japan-nav-icon','aria-hidden':'true'}),t[key]
-    ],() => go(key),{
-      'data-theme-icon':index,'aria-current':view===key ? 'page' : null
+    action(t.home,() => go('home')), ...navItems.map(key => action(t[key],() => go(key),{
+      'aria-current':view===key ? 'page' : null
     }))
   ]))
   themes.showCountry()
@@ -228,7 +229,7 @@ function home() {
       }))))
 }
 function countryScene() {
-  return el('span',{class:'country-theme-title',hidden:true})
+  return el('div',{class:'country-scene',hidden:true})
 }
 function showDestination(country, scene) {
   const id = owner()
@@ -236,7 +237,7 @@ function showDestination(country, scene) {
     const themed = country==='日本' && profileEmail && owner()===id && themes.destinationArtwork()
     themes.showCountry(themed ? country : '')
     scene.hidden = !themed
-    if (themed && !scene.firstChild) scene.append(el('span',{class:'japan-avatar','aria-hidden':'true'}),t.japanScene)
+    if (themed && !scene.firstChild) scene.append(el('img',{src:themed,alt:t.japanScene,decoding:'async'}))
   }
   apply()
   const current = scene.dataset.request = String(Number(scene.dataset.request || 0) + 1)
@@ -350,7 +351,7 @@ function destinationFields({scope,countries,initial={},onChange,required=false})
 function world() {
   heading(t.world)
   const scene = countryScene()
-  const next = action(t.plan,() => go('plan'),{class:'primary',disabled:true})
+  const next = action(t.plan,() => go('plan'),{class:'primary winter-action',disabled:true})
   const destinationsForm = destinationFields({scope:'world',countries,onChange(selection,valid){
     showDestination(selection.country,scene)
     next.disabled=!valid
@@ -386,7 +387,7 @@ function settings() {
     el('p',{},t.ios),el('p',{},t.android),el('p',{},t.offline)), themeSettings(),
     card(el('h2',{},t.versionInfo),el('p',{},t.brand+' · '+t.version),
       'serviceWorker' in navigator ? action(t.checkUpdate,() => checkUpdate(true)) : ''),
-    card(el('h2',{},t.releaseHistory),el('p',{},t.release153),el('p',{},t.release152),el('p',{},t.release151),el('p',{},t.release15),el('p',{},t.release14),el('p',{},t.release13)))
+    card(el('h2',{},t.releaseHistory),el('p',{},t.release154),el('p',{},t.release153),el('p',{},t.release152),el('p',{},t.release151),el('p',{},t.release15),el('p',{},t.release14),el('p',{},t.release13)))
 }
 function themeSettings() {
   const choices = themes.available()
@@ -505,7 +506,7 @@ function plan() {
       field(requiredLabel(t.fields.days),days),fieldInput('people',{type:'number',min:1}),
       fieldInput('budget',{type:'number',min:0})),
     field(t.otherRequest,area('natural','',{placeholder:t.placeholder,maxlength:16000}))),extra,feedback)
-  const submit = el('button',{type:'submit',class:'primary'},t.saveRequest)
+  const submit = el('button',{type:'submit',class:'primary winter-action'},t.saveRequest)
   form.append(submit)
   form.append(el('p',{class:'meta'},t.localTravelNotice))
   form.addEventListener('invalid',event=>{

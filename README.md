@@ -1,4 +1,4 @@
-# AURELIA VOYAGE V1.5.3
+# AURELIA VOYAGE V1.5.4
 
 純 HTML、CSS、JavaScript PWA。可由 GitHub Pages 從 `main` 分支根目錄發布。
 

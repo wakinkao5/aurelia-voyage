@@ -107,9 +107,6 @@ main[data-page=plan] button[aria-pressed=true]{background:#244742;color:white;bo
 :root[data-season=winter][data-private=shinchan]{--tile-world:#ffdbdb;--tile-plan:#fff0a4;--tile-encyclopedia:#dfeebc;--tile-books:#cce9ff;--tile-shared:#eef7ff;--tile-toolbox:#d4efdd}
 :root[data-season=winter][data-private=maruko]{--tile-world:#f4d9e2;--tile-plan:#f8e9d5;--tile-encyclopedia:#ddefda;--tile-books:#fff5ee;--tile-shared:#e2ecf6;--tile-toolbox:#f2e0ed}
 
-.country-scene{margin:0 auto .9rem;max-width:42rem;border-radius:1rem;overflow:hidden;background:var(--art-background,#fff1d9) center/cover no-repeat}
-.country-scene img{display:block;width:100%;max-height:clamp(12rem,46vw,26rem);object-fit:contain}
-:root[data-private=anpanman] nav button[aria-current]{background:#8b4425;border-color:#8b4425}
 .chosen-cities{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.35rem}
 .chosen-cities:empty{display:none}
 main [hidden]{display:none}
@@ -128,23 +125,44 @@ main [hidden]{display:none}
 .identity-form p{margin:.55rem 0 0}.identity-form p:empty{display:none}
 .identity-send{font-size:1.07rem;font-weight:750;min-height:3rem}
 .identity-compact{justify-content:center}
-.japan-avatar,.japan-nav-icon{display:none}
-:root[data-private=anpanman][data-season=winter]{--workspace:#fff1e2;--panel:#fffdf7;--japan-edge:#d89f69;--japan-red:#853722;background-image:linear-gradient(#fff9efed,#fff1e2ed),var(--art-background);background-position:center,center top;background-size:cover;background-attachment:fixed}
-[data-private=anpanman][data-season=winter] main .card{border:1px solid var(--japan-edge);border-radius:1rem;box-shadow:0 3px 0 #eec5936b}
-[data-private=anpanman][data-season=winter] main .card:nth-of-type(even){background:#fff0e5}
-[data-private=anpanman][data-season=winter] main :is(input,select,textarea){border:1px solid #bc805c;border-radius:.7rem;background:#fffdf7}
-[data-private=anpanman][data-season=winter] main .primary{background:var(--japan-red);border-color:var(--japan-red)}
+/* Each navigation control keeps its label as a single, non-shrinking item. */
+nav button{flex:0 0 auto;min-height:44px;white-space:nowrap;overflow-wrap:normal;word-break:normal}
+
+/* The artwork is confined to the banner, quiet background, and small accents. */
+:root[data-private=anpanman][data-season=winter]{
+  --workspace:#fffaf1;--panel:#fffdf8;--japan-edge:#e3bb96;--japan-red:#853722;
+  background-image:linear-gradient(#fffaf1e8,#fffaf1e8),var(--art-background);
+  background-position:center,center 4rem;background-size:cover,min(90vw,50rem) auto;
+  background-repeat:no-repeat
+}
+.country-scene{width:100%;max-width:48rem;margin:0 auto 1rem;border-radius:.85rem;overflow:hidden}
+.country-scene img{display:block;width:100%;height:auto}
+[data-private=anpanman][data-season=winter] main .card{
+  position:relative;border-color:var(--japan-edge);border-radius:1rem;background:#fffdf8
+}
+[data-private=anpanman][data-season=winter] main :is(input,select,textarea){
+  border-color:#bd8b68;border-radius:.65rem;background:#fffdf8
+}
+[data-private=anpanman][data-season=winter] main .primary,
+[data-private=anpanman][data-season=winter] nav button[aria-current]{
+  background:var(--japan-red);border-color:var(--japan-red)
+}
 [data-private=anpanman][data-season=winter] main h1{color:#733b27}
-.country-theme-title{display:inline-flex;align-items:center;gap:.5rem;color:#713b28;background:#ffedcc;border:1px solid #d9a372;border-radius:999px;padding:.2rem .9rem .2rem .22rem;margin:0 0 .8rem;font-weight:700}
-[data-private=anpanman][data-season=winter] .japan-avatar{display:inline-block;flex:0 0 2.3rem;height:2.3rem;border-radius:50%;border:2px solid #fff7e7;background:var(--art-character) var(--avatar-x,35%) var(--avatar-y,23%)/480% auto no-repeat}
-[data-private=anpanman][data-season=winter] nav [data-theme-icon]{gap:.28rem;min-height:48px;border-radius:.8rem;padding:.25rem .5rem}
-[data-private=anpanman][data-season=winter] nav [data-theme-icon]:not([aria-current]){background:var(--nav-tint);border-color:var(--japan-edge);color:#472b21}
-[data-private=anpanman][data-season=winter] nav [data-theme-icon][aria-current]{border-color:var(--japan-red);background:var(--japan-red)}
-[data-theme-icon="0"]{--avatar-x:35%;--nav-tint:#ffe5bb;--nav-image:var(--art-icon-0)}
-[data-theme-icon="1"]{--avatar-x:12%;--nav-tint:#ffdad0;--nav-image:var(--art-icon-1)}
-[data-theme-icon="2"]{--avatar-x:61%;--nav-tint:#fff1c9;--nav-image:var(--art-icon-2)}
-[data-theme-icon="3"]{--avatar-x:86%;--nav-tint:#fff6ec;--nav-image:var(--art-icon-3)}
-[data-theme-icon="4"]{--avatar-x:61%;--avatar-y:30%;--nav-tint:#fbe4ee;--nav-image:var(--art-icon-4)}
-[data-theme-icon="5"]{--avatar-x:35%;--avatar-y:32%;--nav-tint:#ffeedb;--nav-image:var(--art-icon-5)}
-[data-private=anpanman][data-season=winter] .japan-nav-icon{display:inline-block;flex:0 0 1.35rem;height:1.35rem;background:var(--nav-image) center/contain no-repeat}
-@media print{.country-theme-title{display:none!important}}
+[data-private=anpanman][data-season=winter] .field-accent{position:relative}
+[data-private=anpanman][data-season=winter] .field-accent::before{
+  content:'';display:inline-block;width:.9rem;height:.9rem;margin-inline-end:.34rem;
+  vertical-align:-.1rem;background:var(--art-ornament) center/contain no-repeat;
+  pointer-events:none;opacity:.76
+}
+[data-private=anpanman][data-season=winter] .winter-action{
+  position:relative
+}
+[data-private=anpanman][data-season=winter] .winter-action::after{
+  content:'';position:absolute;inset-inline-end:.09rem;top:50%;transform:translateY(-50%);
+  width:.72rem;height:.72rem;border-radius:50%;pointer-events:none;
+  background:var(--art-character) 35% 23%/480% auto no-repeat
+}
+[data-private=anpanman][data-season=winter] [data-page=plan] .winter-action::after{
+  background-position:12% 23%
+}
+@media print{.country-scene{display:none!important}}
