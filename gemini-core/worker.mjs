@@ -53,12 +53,12 @@ const schema = {
 function testPage(ready) {
   const nonce = crypto.randomUUID()
   const html = "<!doctype html><html lang=\"zh-Hant\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>東京五日行程測試</title>\n<h1>東京五日行程測試</h1><label>PROBE_TOKEN <input id=\"token\" type=\"password\" autocomplete=\"off\"></label>\n<p><label>模型 <select id=\"model\"><option value=\"gemini-3.8-flash\">Gemini 3.8 Flash</option><option value=\"gemini-3.5-flash-lite\">Gemini 3.5 Flash-Lite</option></select></label></p>\n<button id=\"run\" type=\"button\">1. 文字測試</button>\n<button id=\"trip\" type=\"button\" disabled>2. 東京五日 JSON</button>\n<p>文字測試通過後，同一模型可執行行程測試。兩次請求至少相隔 60 秒。</p><pre id=\"result\" style=\"white-space:pre-wrap\" role=\"status\"></pre>\n<script nonce=\"NONCE\">\nconst input = document.getElementById('token')\nconst button = document.getElementById('run')\nconst result = document.getElementById('result')\nconst trip = document.getElementById('trip')\nconst model = document.getElementById('model')\nlet verifiedModel = ''\nlet retryAt = 0\nconst update = () => { trip.disabled = model.value !== verifiedModel }\nmodel.onchange = update\nbutton.onclick = () => run('text')\ntrip.onclick = () => run('trip')\nasync function run(mode) {\n  if (Date.now() < retryAt) {\n    result.textContent = '請再等 ' + Math.ceil((retryAt - Date.now()) / 1000) + ' 秒，避免超過測試頻率。'\n    return\n  }\n  const token = input.value.trim()\n  if (!/^[!-~]{32,}$/.test(token)) {\n    result.textContent = '請輸入至少 32 個可列印的英數或符號，中間不可有空白。'\n    return\n  }\n  input.value = ''\n  button.disabled = trip.disabled = model.disabled = true\n  const requestedAt = Date.now()\n  const selection = model.value\n  result.textContent = mode === 'text' ? '正在測試 Gemini 文字生成…' : '正在生成行程，請稍候…'\n  try {\n    const reply = await fetch('/probe?mode=' + mode + '&model=' + encodeURIComponent(selection), {method:'POST', headers:{Authorization:'Bearer '+token}, redirect:'error', cache:'no-store'})\n    const data = await reply.json()\n    if (reply.ok && mode === 'text') {\n      verifiedModel = data.model\n      retryAt = requestedAt + 60000\n    }\n    result.textContent = reply.ok ? JSON.stringify(data, null, 2)\n      : (data.error || '測試失敗') + '（HTTP ' + reply.status + '）' + (data.upstreamStatus ? ' Gemini HTTP ' + data.upstreamStatus : '') + (data.code ? ' [' + data.code + ']' : '') + (data.trace ? ' 診斷編號 ' + data.trace : '')\n  } catch {\n    result.textContent = '測試失敗，請檢查連線或部署狀態。'\n  } finally {\n    button.disabled = model.disabled = false\n    update()\n  }\n}\n</script></html>"
-  return new Response(html.replace('NONCE', nonce).replace('</h1>', '</h1><p>' + (ready ? 'Worker 驗證設定已載入' : 'Worker 設定尚未就緒') + '</p>'), {
+  return new Response(html.replace('NONCE', nonce).replace('</h1>', '</h1><p>連線修正版</p><p>' + (ready ? 'Worker 驗證設定已載入' : 'Worker 設定尚未就緒') + '</p>'), {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': 'no-store',
       'Referrer-Policy': 'no-referrer',
-      'X-Probe-Revision': 'gemini-diagnostics-v3',
+      'X-Probe-Revision': 'gemini-redirect-v4',
       'Content-Security-Policy': "default-src 'none'; script-src 'nonce-" + nonce + "'; connect-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"
     }
   })
@@ -101,12 +101,16 @@ export default {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': geminiKey },
         signal: controller.signal,
-        redirect: 'error',
+        // Handle redirects explicitly so the API key can never be forwarded.
+        redirect: 'manual',
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }],
           ...(mode === 'trip' ? { generationConfig: { responseMimeType: 'application/json', responseJsonSchema: schema, maxOutputTokens: 12000 } } : {})
         })
       })
+      if (response.status >= 300 && response.status < 400) {
+        return failure(502, 'GEMINI_REDIRECT', 'Gemini 回傳重新導向。Worker 已停止請求。', { upstreamStatus: response.status })
+      }
       stage = 'response-body'
       if (!response.ok) {
         const upstreamStatus = response.status
