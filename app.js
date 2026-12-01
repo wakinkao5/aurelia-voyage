@@ -3,15 +3,25 @@ import * as db from './db.js'
 import * as api from './backend.js'
 import {VERSION,parse,snapshot,spot,spotFields,requestFields,url} from './schema.js'
 
+import {decodeLink,drawQr,encodeLink,shareHash} from './share-link.js'
+import {tools} from './toolbox.js'
+import {dismissInstall,install,isInstalled,shouldOffer} from './install.js'
+
 const destinations = await fetch('./destinations.json').then(response => response.json())
 const main = document.querySelector('#main')
 const nav = document.querySelector('#nav')
 const owner = () => api.configured ? api.user()?.id : 'local-v1'
-let view = 'home'
+let pendingHash = shareHash(location.hash) ? location.hash : ''
+let view = pendingHash ? 'shared' : 'home'
+addEventListener('hashchange', () => {
+  pendingHash = shareHash(location.hash) ? location.hash : ''
+  if (pendingHash) void go('shared')
+})
 let openId
 let statusTimer
 let currentVersion = 'working'
-const navItems = ['home','plan','encyclopedia','books','shared','about']
+const navItems = ['world','plan','encyclopedia','books','shared','toolbox']
+const glyphs = ['◎','◇','⌖','▤','⇄','⊞']
 
 function status(message) {
   const target = document.querySelector('#status')
@@ -80,43 +90,101 @@ function go(next,id,mode='working') {
   return render().then(() => window.scrollTo(0,0)).catch(() => status(t.systemError))
 }
 
-document.querySelector('#brand').append(el('img',{src:'./logo.jpg',alt:''}),
-  el('div',{},el('strong',{},t.brand),el('small',{},t.tagline)))
-document.querySelector('#footer').textContent = t.brand + ' · ' + t.version
+const brand = document.querySelector('#brand')
+brand.append(action(t.brand,() => go('home'),{class:'brand-home'}),
+  el('div',{class:'brand-copy'},el('strong',{},t.brand),el('small',{},t.tagline)))
+brand.querySelector('button').replaceChildren(el('img',{src:'./logo.jpg',alt:t.brand}))
+const footer = document.querySelector('#footer')
+footer.append(action(t.about,() => go('about')), action(t.settings,() => go('settings')),
+  action(t.version,() => go('settings')))
+const installPanel = document.querySelector('#install-offer')
+
+function renderOffer() {
+  installPanel.replaceChildren()
+  if (!shouldOffer()) return
+  installPanel.append(el('p',{},t.installOffer),row(
+    action(t.installNow,async () => {
+      const result = install()
+      await go('settings')
+      await performInstall(result)
+    },{class:'primary'}),
+    action(t.installLater,() => {dismissInstall();renderOffer()})))
+}
+addEventListener('aurelia-installed', () => {
+  renderOffer()
+  if (view==='settings') void render()
+})
 
 async function render() {
-  nav.replaceChildren(...navItems.map(key => action(t[key],() => go(key),{'aria-current':view===key ? 'page' : null})),
-    api.configured ? action(api.user() ? t.account : t.login,() => go('account')) : '')
+  nav.replaceChildren(...(view==='home' ? [] : [
+    action(t.home,() => go('home')), ...navItems.map(key => action(t[key],() => go(key),{
+      'aria-current':view===key ? 'page' : null
+    }))
+  ]),api.configured ? action(api.user() ? t.account : t.login,() => go('account')) : '')
+  main.dataset.page = view
   main.replaceChildren()
+  renderOffer()
   if (['plan','encyclopedia','books','shared','book','share'].includes(view) && !owner()) {
     heading(t.signToContinue)
     main.append(action(t.login,() => go('account'),{class:'primary'}))
     return
   }
-  const page = {home,plan,encyclopedia,books,shared,about,account,book:bookPage,share:sharePage}[view]
+  const page = {home,world,plan,encyclopedia,books,shared,toolbox,about,settings,account,book:bookPage,share:sharePage}[view]
   await page()
 }
 function home() {
-  main.append(el('section',{class:'hero'},el('h1',{},t.homeTitle),el('p',{class:'lead'},t.homeIntro),
-    row(action(t.plan,() => go('plan'),{class:'primary'}),action(t.books,() => go('books')))))
-  main.append(el('div',{class:'grid'},Object.entries(destinations).map(([country,regions],index) =>
-    el('article',{class:'card tone'+((index%4)+1)},el('h2',{},country),
-      el('p',{},Object.keys(regions).join('・')),
-      action(t.plan,async () => {
-        await go('plan')
-        const select = main.querySelector('[name=country]')
-        if (select) {
+  main.append(el('h1',{class:'sr-only'},t.brand),
+    el('div',{class:'home-grid'},navItems.map((key,index) => {
+      const button = action(t[key],() => go(key),{class:'tile tile-'+key})
+      button.prepend(el('span',{'aria-hidden':'true',class:'glyph'},glyphs[index]))
+      return button
+    })))
+}
+function world() {
+  heading(t.world)
+  main.append(el('div',{class:'destination-list'},Object.entries(destinations).map(([country,regions]) =>
+    el('details',{},el('summary',{},country),Object.entries(regions).map(([region,cities]) =>
+      el('section',{class:'region'},el('h2',{},region),el('p',{},cities.join('、')),
+        action(t.plan,async () => {
+          await go('plan')
+          const countrySelect = main.querySelector('[name=country]')
+          if (!countrySelect) return
           main.querySelector('details').open = true
-          select.value = country
-          select.dispatchEvent(new Event('change'))
-        }
-      })))))
+          countrySelect.value = country
+          countrySelect.dispatchEvent(new Event('change'))
+          const regionSelect = main.querySelector('[name=region]')
+          regionSelect.value = region
+          regionSelect.dispatchEvent(new Event('change'))
+        })))))))
+}
+function toolbox() {
+  heading(t.toolbox)
+  main.append(el('div',{class:'grid'},Object.entries(tools).map(([key,services]) =>
+    el('section',{class:'card tools-card'},
+      el('h2',{},t.toolGroups[key]),
+      key==='finance' ? el('p',{class:'meta'},t.financeNote) : '',
+      row(services.map(([name,href]) => el('a',{
+        href,class:'button',target:'_blank',rel:'noopener noreferrer'
+      },name,el('span',{'aria-hidden':'true'},' ↗'))))))))
 }
 function about() {
   heading(t.about)
-  main.append(card(el('h2',{},t.company),el('p',{},t.aboutIntro)),
-    card(el('h2',{},t.install),el('p',{},t.ios),el('p',{},t.android),el('p',{},t.pc),el('p',{},t.offline)))
-  if (!api.configured) main.append(el('p',{},t.authPending))
+  main.append(card(el('h2',{},t.company),el('p',{},t.aboutIntro),el('p',{},t.thirdParty)))
+}
+function settings() {
+  heading(t.settings)
+  main.append(card(el('h2',{},t.install),
+    isInstalled() ? el('p',{},t.installDone) : row(action(t.installNow,() => performInstall(),{class:'primary'})),
+    el('p',{id:'install-guidance',role:'status'}),el('p',{},t.offline)),
+    card(el('h2',{},t.versionInfo),el('p',{},t.brand+' · '+t.version),
+      !api.configured ? el('p',{},t.authPending) : ''))
+}
+async function performInstall(pending=install()) {
+  const result = await pending
+  renderOffer()
+  const guidance = document.querySelector('#install-guidance')
+  if (guidance) guidance.textContent = ({ios:t.ios,android:t.android,pc:t.pc,
+    installed:t.installDone,accepted:t.installAccepted,dismissed:t.installCancelled})[result]
 }
 function account() {
   heading(t.account)
@@ -141,7 +209,7 @@ function account() {
     try {
       if (sentEmail) {
         await api.verifyCode(sentEmail,code.value.trim())
-        await go('books')
+        await go(pendingHash ? 'shared' : 'books')
       } else {
         const value = email.value.trim()
         await api.sendCode(value)
@@ -241,7 +309,7 @@ function metadata(item) {
     t.rev+' '+item.revision,t.updated+' '+dateText(item.updated)].filter(Boolean).join(' · ')
 }
 function shared() {
-  heading(t.shared,t.sharedIntro)
+  heading(t.import,t.sharedIntro)
   const file = input('import','',{type:'file',accept:'application/json,.json'})
   main.append(card(field(t.import,file),action(t.receive,async event => {
     if (!file.files[0]) return status(t.invalidFile)
@@ -249,27 +317,44 @@ function shared() {
     let items
     try {items = parse(JSON.parse(await file.files[0].text()))}
     catch {return status(t.invalidFile)}
-    const account = owner()
-    const existing = await db.list(account)
-    const pending = []
-    for (const item of items) {
-      const target = item.requestId && existing.find(record => record.requestId === item.requestId)
-      const conflict = existing.find(record => record.id === item.id)
-      if (target && item.original.length && item.revision > (target.received || 0)) {
-        if (!confirm(t.delivery+'\n'+item.title+' · '+t.rev+' '+item.revision)) continue
-        pending.push({...target,original:item.original,working:target.working.length ? target.working : structuredClone(item.original),
-          received:item.revision,revision:target.revision+1,updated:time()})
-      } else if (conflict || target) {
-        const old = conflict ?? target
-        if (confirm(t.collisions+'\n'+item.title+' · '+t.rev+' '+old.revision+' → '+item.revision))
-          pending.push({...item,id:uuid(),requestId:''})
-      } else pending.push(item)
-    }
-    if (!pending.length || owner() !== account) return
-    await db.restore(account,pending)
-    status(t.imported)
-    await (pending.length===1 ? go('book',pending[0].id) : go('books'))
+    await importItems(items)
   },{class:'primary'})))
+  if (pendingHash) main.prepend(card(el('p',{},t.linkReceived),
+    action(t.linkRead,async () => {
+      try {
+        const raw = await decodeLink(pendingHash)
+        if (raw.kind !== 'aurelia-trip') throw new Error('invalid share')
+        const items = parse(raw).map(item=>snapshot(item))
+        if (!confirm(items[0].title+' · '+t.rev+' '+items[0].revision+'\n'+t.linkConfirm)) return
+        await importItems(items,true)
+      } catch {status(t.linkInvalid)}
+    },{class:'primary'})))
+}
+async function importItems(items,linked=false) {
+  const account = owner()
+  const existing = await db.list(account)
+  const pending = []
+  for (const item of items) {
+    const target = item.requestId && existing.find(record => record.requestId === item.requestId)
+    const conflict = existing.find(record => record.id === item.id)
+    if (target && item.original.length && item.revision > (target.received || 0)) {
+      if (!confirm(t.delivery+'\n'+item.title+' · '+t.rev+' '+item.revision)) continue
+      pending.push({...target,original:item.original,working:target.working.length ? target.working : structuredClone(item.original),
+        received:item.revision,revision:target.revision+1,updated:time()})
+    } else if (conflict || target) {
+      const old = conflict ?? target
+      if (confirm(t.collisions+'\n'+item.title+' · '+t.rev+' '+old.revision+' → '+item.revision))
+        pending.push({...item,id:uuid(),requestId:''})
+    } else pending.push(item)
+  }
+  if (!pending.length || owner() !== account) return
+  await db.restore(account,pending)
+  if (linked) {
+    pendingHash = ''
+    history.replaceState(null,'',location.pathname+location.search)
+  }
+  status(t.imported)
+  await (pending.length===1 ? go('book',pending[0].id) : go('books'))
 }
 async function bookPage() {
   const id = openId
@@ -410,7 +495,8 @@ async function sharePage() {
   if (!item) return go('books')
   heading(t.share,item.title)
   const shared = snapshot(item)
-  const file = fileOf('aurelia-'+item.id+'.json',{kind:'aurelia-trip',schema:VERSION,book:shared})
+  const payload = {kind:'aurelia-trip',schema:VERSION,book:shared}
+  const file = fileOf('aurelia-'+item.id+'.json',payload)
   const email = 'mailto:?subject='+encodeURIComponent(t.shareSubject)+'&body='+encodeURIComponent(t.shareBody+'\n'+new URL('./',location.href).href)
   main.append(card(el('p',{},t.exportHint),row(action(t.export,() => download(file),{class:'primary'}),
     navigator.canShare?.({files:[file]}) ? action(t.native,() => navigator.share({files:[file],title:t.shareSubject})) : '',
@@ -421,6 +507,25 @@ async function sharePage() {
         status(t.attach)
       }
     }),action(t.print,() => window.print())),el('p',{class:'meta'},t.attach),el('p',{class:'meta'},t.printHint)))
+  if (shared.working.length && 'CompressionStream' in globalThis && 'DecompressionStream' in globalThis) {
+    const output = el('div')
+    const makeLink = action(t.linkMake,async () => {
+      const href = await encodeLink(payload,location.href)
+      if (!href) return output.replaceChildren(el('p',{},t.linkLarge))
+      const address = input('share-link',href,{readonly:true})
+      const qr = el('div',{class:'share-qr'})
+      const mail = 'mailto:?subject='+encodeURIComponent(t.shareSubject)+'&body='+encodeURIComponent(href)
+      output.replaceChildren(field(t.linkAddress,address),row(
+        navigator.clipboard?.writeText ? action(t.linkCopy,async () => {
+          await navigator.clipboard.writeText(href)
+          status(t.linkCopied)
+        }) : '',
+        link(t.emailShare,mail),
+        navigator.share ? action(t.native,() => navigator.share({title:t.shareSubject,url:href})) : '',
+        action(t.linkQr,async () => qr.replaceChildren(await drawQr(href,t.linkQr)))),qr)
+    },{class:'primary'})
+    main.append(card(el('p',{},t.linkPrivacy),makeLink,output))
+  }
   main.append(el('article',{id:'print'},el('h1',{},item.title),el('p',{},metadata(item)),
     shared.working.map((day,index)=>el('section',{class:'print-day'},
       el('h2',{},t.day+' '+(index+1)+' · '+day.date+' '+day.theme),
