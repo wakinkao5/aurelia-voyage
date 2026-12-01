@@ -15,6 +15,7 @@ let identity
 let current
 let prefs
 let bundle = {}
+let builtins = {}
 const bundleKey = () => preferenceKey+':bundle:'+identity
 
 function read() {
@@ -27,8 +28,8 @@ function write() {
 }
 function pack(slot) {
   if (Object.hasOwn(bundle,slot)) return bundle[slot]
-  try {return JSON.parse(localStorage.getItem(nameOf(identity,slot)))}
-  catch {return null}
+  try {return JSON.parse(localStorage.getItem(nameOf(identity,slot))) ?? builtins[slot]}
+  catch {return builtins[slot]}
 }
 export function available() {
   return {...publicThemes,...Object.fromEntries(slots.filter(slot=>pack(slot)?.character)
@@ -156,6 +157,9 @@ export function parseThemeBundle(raw) {
   const art=Object.fromEntries(decoded.map(item=>[item.slot,item.art]))
   if (!slots.every(slot=>Object.hasOwn(art,slot))) throw new Error('bundle slots')
   return art
+}
+export function registerBuiltins(raw) {
+  builtins=parseThemeBundle(raw)
 }
 export async function importThemeFile(file) {
   if (!file || file.size>packSize*slots.length+1000) throw new Error('pack size')

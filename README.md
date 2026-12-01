@@ -1,4 +1,4 @@
-# AURELIA VOYAGE V1.3
+# AURELIA VOYAGE V1.4
 
 純 HTML、CSS、JavaScript PWA。可由 GitHub Pages 從 `main` 分支根目錄發布。
 正式專案上線前需要完成下列 Email 驗證與需求接收設定。
@@ -43,3 +43,7 @@ PDF 由系統列印視窗產生，選「儲存為 PDF」。分享匯出排除原
 完整私人主題包可從設定一次匯入。JSON 格式標記為 `aurelia-private-theme`、版本 1。包含角色圖、背景、裝飾、預覽及六個功能圖示，資料限定內嵌點陣圖。本機匯入不傳送素材。
 
 支援 `aurelia-private-theme-bundle` v1，內含四個完整、各不相同的私人主題。一次驗證整包，再以單筆寫入儲存。公開儲存庫不包含任何主題素材。
+
+## 版本更新規則
+
+功能版依序升至 V1.5、V1.6、V1.7；大型介面或架構更新使用 V2.0。發布時同步更新 release.js、Service Worker 快取版本與設定頁的更新紀錄。V1.4 保留本機主題；僅限擁有者的測試版本另行內建四款角色素材。

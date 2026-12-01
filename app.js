@@ -8,6 +8,7 @@ import {tools} from './toolbox.js'
 import {dismissInstall,install,isInstalled,platform,shouldOffer} from './install.js'
 
 import * as themes from './themes.js'
+import {privateArt} from './edition.js'
 import {homeIcon} from './home-icons.js'
 
 const destinations = await fetch('./destinations.json').then(response => response.json())
@@ -18,6 +19,15 @@ const verifiedId = () => api.configured ? api.user()?.id : undefined
 const owner = () => verifiedId() ?? legacyOwner
 const guestPreference = 'aurelia-guest-mode'
 let submittedFromGuest
+let privateArtReady = false
+if (privateArt) {
+  try {
+    const response=await fetch(privateArt,{cache:'no-store',credentials:'same-origin'})
+    if (!response.ok) throw new Error('artwork access')
+    themes.registerBuiltins(await response.json())
+    privateArtReady=true
+  } catch {}
+}
 themes.begin(owner())
 const featured = ['日本','韓國']
 const queryKey = id => 'aurelia-query:' + id
@@ -175,6 +185,7 @@ function identityPanel() {
 }
 function home() {
   main.append(el('h1',{class:'sr-only'},t.brand),identityPanel(),
+    privateArt && !privateArtReady ? el('p',{class:'meta'},t.privateLoadFailed) : '',
     el('section',{class:'theme-home','aria-label':t.home},
       el('div',{class:'theme-art','aria-hidden':'true'}),
       el('div',{class:'home-grid'},navItems.map((key,index) => {
@@ -221,7 +232,8 @@ function settings() {
     el('p',{},t.offline)), themeSettings(),
     card(el('h2',{},t.versionInfo),el('p',{},t.brand+' · '+t.version),
       'serviceWorker' in navigator ? action(t.checkUpdate,() => checkUpdate(true)) : '',
-      !api.configured ? el('p',{},t.backendUnavailable) : ''))
+      !api.configured ? el('p',{},t.backendUnavailable) : ''),
+    card(el('h2',{},t.releaseHistory),el('p',{},t.release14),el('p',{},t.release13)))
 }
 function themeSettings() {
   const choices = themes.available()
@@ -250,10 +262,11 @@ function themeSettings() {
   const ornament = input('ornament','',raster)
   const icons = Array.from({length:6},(_,index)=>input('icon-'+index,'',raster))
   const packFile = input('theme-pack','',{type:'file',accept:'.json,application/json'})
-  return card(el('h2',{},t.theme),field(t.activeTheme,selected),preview,
+  return card(el('h2',{},t.theme),privateArt ? el('p',{},privateArtReady ? t.privateReady : t.privateLoadFailed) : '',
+    field(t.activeTheme,selected),preview,
     row(el('label',{class:'check'},random,t.randomTheme),el('label',{class:'check'},fixed,t.fixedTheme)),
     row(action(t.resetTheme,() => {themes.reset();return render()})),
-    el('div',{class:'pack-import'},el('h3',{},t.packImport),el('p',{},t.packHelp),
+    privateArt ? '' : el('div',{class:'pack-import'},el('h3',{},t.packImport),el('p',{},t.packHelp),
       field(t.packFile,packFile),row(action(t.packApply,async () => {
         try {
           const labels=await themes.importThemeFile(packFile.files[0])
@@ -261,7 +274,7 @@ function themeSettings() {
           status(labels.length===4 ? t.bundleImported : t.themeImported+' '+labels[0])
         } catch {status(t.packError)}
       },{class:'primary'}))),
-    el('details',{},el('summary',{},t.privateTheme),el('p',{},t.privateThemeHelp),
+    privateArt ? '' : el('details',{},el('summary',{},t.privateTheme),el('p',{},t.privateThemeHelp),
       field(t.privateSlot,slot),field(t.character,character),field(t.themeBackground,background),
       field(t.themeOrnament,ornament),el('details',{},el('summary',{},t.themeIcons),
         icons.map((file,index)=>field(t[navItems[index]],file))),

@@ -1,4 +1,11 @@
+import {release} from './release.js'
+
 export const zh = {
+  releaseHistory:'版本更新紀錄',release14:'V1.4｜主題版本管理與本機主題相容性',
+  release13:'V1.3｜雙欄首頁、安裝引導與私人主題匯入',
+  privateEdition:'僅限擁有者的私人測試版',privateReady:'四款卡通主題已內建，從「目前主題」直接選擇。',
+  privateLoadFailed:'私人素材無法載入，請確認已登入有權限的帳號並重新整理。',
+
   packImport:'匯入完整主題包',packFile:'主題包 JSON 檔',packApply:'匯入並套用',bundleImported:'已匯入四款卡通主題，可從「目前主題」選擇。',
   packHelp:'選擇四款合輯 JSON，一次加入全部卡通主題。也支援單款 JSON。角色、背景、圖示和預覽都存在這台裝置。',
   packError:'無法匯入。請確認檔案是完整的 AURELIA VOYAGE 主題 JSON，且本機仍有儲存空間。',
@@ -31,7 +38,7 @@ export const zh = {
   mustExample:'例如：賞櫻、卡丁車、銀座名店；固定預約請附日期與時間。',
   planningHint:'地點、日期和遊玩偏好越清楚，我們越能把行程排得順路、貼近你的期待。也可以先填大方向，待確認的項目會標在建議行程裡。',
   crowdLevels:{low:'預估人潮較少',medium:'預估人潮偏多',high:'預估人潮較多',unknown:'人潮待確認'},
-  brand:'AURELIA VOYAGE',tagline:'BESPOKE TRAVEL CONCIERGE',company:'金曜國際旅遊顧問',version:'V1.3',
+  brand:'AURELIA VOYAGE',tagline:'BESPOKE TRAVEL CONCIERGE',company:'金曜國際旅遊顧問',version:release.label,
   plan:'行程規劃',encyclopedia:'景點百科',books:'我的旅遊書',shared:'共享行程',about:'關於我們',
   world:'探索世界',home:'首頁',toolbox:'旅遊工具箱',settings:'設定',versionInfo:'版本資訊',
   installNow:'立即安裝',installLater:'暫不安裝',installOffer:'將旅遊書加入主畫面？',
