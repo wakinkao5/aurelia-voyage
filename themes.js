@@ -14,6 +14,8 @@ const raster = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/
 let identity
 let current
 let prefs
+let bundle = {}
+const bundleKey = () => preferenceKey+':bundle:'+identity
 
 function read() {
   try {return JSON.parse(localStorage.getItem(preferenceKey+':'+identity)) || {}}
@@ -24,6 +26,7 @@ function write() {
   sessionStorage.setItem(sessionKey,JSON.stringify({identity,id:current}))
 }
 function pack(slot) {
+  if (Object.hasOwn(bundle,slot)) return bundle[slot]
   try {return JSON.parse(localStorage.getItem(nameOf(identity,slot)))}
   catch {return null}
 }
@@ -53,6 +56,8 @@ function apply(id) {
 }
 export function begin(id, fresh=false) {
   identity = id
+  try {bundle=JSON.parse(localStorage.getItem(bundleKey())) ?? {}}
+  catch {bundle={}}
   prefs = read()
   const choices = Object.keys(available())
   let tab
@@ -107,11 +112,16 @@ export async function importPack(slot,file,images={}) {
     data.icons = await Promise.all(images.icons.map(imageReader))
   }
   if (identity!==saveIdentity) throw new Error('session')
-  localStorage.setItem(nameOf(identity,slot),JSON.stringify(data))
+  saveArt(slot,data)
   pick(slot,Boolean(prefs.fixed))
 }
 export function removePack(slot) {
   if (!slots.includes(slot)) return
+  if (Object.hasOwn(bundle,slot)) {
+    const next={...bundle}
+    delete next[slot]
+    saveBundle(next)
+  }
   localStorage.removeItem(nameOf(identity,slot))
   if (current===slot) pick(classic,Boolean(prefs.fixed))
 }
@@ -130,15 +140,38 @@ export function parseThemeFile(raw) {
   if (JSON.stringify(art).length>packSize) throw new Error('pack size')
   return {slot:raw.slot,art}
 }
+function saveBundle(next) {
+  // One storage write makes the four-theme installation all-or-nothing.
+  localStorage.setItem(bundleKey(),JSON.stringify(next))
+  bundle=next
+}
+function saveArt(slot,art) {
+  if (Object.hasOwn(bundle,slot)) saveBundle({...bundle,[slot]:art})
+  else localStorage.setItem(nameOf(identity,slot),JSON.stringify(art))
+}
+export function parseThemeBundle(raw) {
+  if (raw?.format!=='aurelia-private-theme-bundle' || raw.version!==1 ||
+      !Array.isArray(raw.themes) || raw.themes.length!==slots.length) throw new Error('bundle format')
+  const decoded=raw.themes.map(parseThemeFile)
+  const art=Object.fromEntries(decoded.map(item=>[item.slot,item.art]))
+  if (!slots.every(slot=>Object.hasOwn(art,slot))) throw new Error('bundle slots')
+  return art
+}
 export async function importThemeFile(file) {
-  if (!file || file.size>packSize) throw new Error('pack size')
+  if (!file || file.size>packSize*slots.length+1000) throw new Error('pack size')
   const saveIdentity=identity
-  const {slot,art}=parseThemeFile(JSON.parse(await file.text()))
+  const raw=JSON.parse(await file.text())
   if (identity!==saveIdentity) throw new Error('session')
-  // A pack only contains artwork for one preset; no files are sent anywhere.
-  localStorage.setItem(nameOf(identity,slot),JSON.stringify(art))
+  if (raw?.format==='aurelia-private-theme-bundle') {
+    const art=parseThemeBundle(raw)
+    saveBundle(art)
+    pick(Object.hasOwn(art,prefs.fixed) ? prefs.fixed : slots[0],Boolean(prefs.fixed))
+    return slots.map(slot=>privateThemes[slot].label)
+  }
+  const {slot,art}=parseThemeFile(raw)
+  saveArt(slot,art)
   pick(slot,Boolean(prefs.fixed))
-  return privateThemes[slot].label
+  return [privateThemes[slot].label]
 }
 export function previewImage(id) {
   const data=Object.hasOwn(privateThemes,id) ? pack(id) : null

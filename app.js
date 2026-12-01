@@ -256,9 +256,9 @@ function themeSettings() {
     el('div',{class:'pack-import'},el('h3',{},t.packImport),el('p',{},t.packHelp),
       field(t.packFile,packFile),row(action(t.packApply,async () => {
         try {
-          const label=await themes.importThemeFile(packFile.files[0])
+          const labels=await themes.importThemeFile(packFile.files[0])
           await render()
-          status(t.themeImported+' '+label)
+          status(labels.length===4 ? t.bundleImported : t.themeImported+' '+labels[0])
         } catch {status(t.packError)}
       },{class:'primary'}))),
     el('details',{},el('summary',{},t.privateTheme),el('p',{},t.privateThemeHelp),
