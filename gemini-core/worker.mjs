@@ -1,3 +1,5 @@
+const DAILY_TEST_LIMIT = 10
+const TEST_INTERVAL_MS = 60_000
 const models = ['gemini-3.8-flash', 'gemini-3.5-flash-lite']
 const stopFields = ['name', 'time', 'intro', 'duration', 'transport', 'meal', 'cost', 'caution']
 const reply = (data, status = 200) =>
@@ -13,8 +15,12 @@ export class Quota {
     const day = new Date(now - 8 * 3600000).toISOString().slice(0, 10)
     const row = this.sql.exec('SELECT day, attempts, last FROM usage WHERE id = 1').toArray()[0]
     const attempts = row?.day === day ? row.attempts : 0
-    if (attempts >= 3 || now - (row?.last ?? 0) < 60000) {
-      return reply({ error: '測試頻率或當日上限已達，請稍後再試。' }, 429)
+    if (attempts >= DAILY_TEST_LIMIT) {
+      return reply({ error: 'Worker 今日的 10 次測試已用完。', code: 'WORKER_DAILY_QUOTA' }, 429)
+    }
+    const retryAfter = Math.ceil((TEST_INTERVAL_MS - (now - (row?.last ?? 0))) / 1000)
+    if (retryAfter > 0) {
+      return reply({ error: 'Worker 測試間隔為 60 秒，請再等 ' + retryAfter + ' 秒。', code: 'WORKER_COOLDOWN' }, 429)
     }
     this.sql.exec('INSERT OR REPLACE INTO usage VALUES (1, ?, ?, ?)', day, attempts + 1, now)
     return reply({ ok: true })
@@ -53,12 +59,12 @@ const schema = {
 function testPage(ready) {
   const nonce = crypto.randomUUID()
   const html = "<!doctype html><html lang=\"zh-Hant\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>東京五日行程測試</title>\n<h1>東京五日行程測試</h1><label>PROBE_TOKEN <input id=\"token\" type=\"password\" autocomplete=\"off\"></label>\n<p><label>模型 <select id=\"model\"><option value=\"gemini-3.8-flash\">Gemini 3.8 Flash</option><option value=\"gemini-3.5-flash-lite\">Gemini 3.5 Flash-Lite</option></select></label></p>\n<button id=\"run\" type=\"button\">1. 文字測試</button>\n<button id=\"trip\" type=\"button\" disabled>2. 東京五日 JSON</button>\n<p>文字測試通過後，同一模型可執行行程測試。兩次請求至少相隔 60 秒。</p><pre id=\"result\" style=\"white-space:pre-wrap\" role=\"status\"></pre>\n<script nonce=\"NONCE\">\nconst input = document.getElementById('token')\nconst button = document.getElementById('run')\nconst result = document.getElementById('result')\nconst trip = document.getElementById('trip')\nconst model = document.getElementById('model')\nlet verifiedModel = ''\nlet retryAt = 0\nconst update = () => { trip.disabled = model.value !== verifiedModel }\nmodel.onchange = update\nbutton.onclick = () => run('text')\ntrip.onclick = () => run('trip')\nasync function run(mode) {\n  if (Date.now() < retryAt) {\n    result.textContent = '請再等 ' + Math.ceil((retryAt - Date.now()) / 1000) + ' 秒，避免超過測試頻率。'\n    return\n  }\n  const token = input.value.trim()\n  if (!/^[!-~]{32,}$/.test(token)) {\n    result.textContent = '請輸入至少 32 個可列印的英數或符號，中間不可有空白。'\n    return\n  }\n  input.value = ''\n  button.disabled = trip.disabled = model.disabled = true\n  const requestedAt = Date.now()\n  const selection = model.value\n  result.textContent = mode === 'text' ? '正在測試 Gemini 文字生成…' : '正在生成行程，請稍候…'\n  try {\n    const reply = await fetch('/probe?mode=' + mode + '&model=' + encodeURIComponent(selection), {method:'POST', headers:{Authorization:'Bearer '+token}, redirect:'error', cache:'no-store'})\n    const data = await reply.json()\n    if (reply.ok && mode === 'text') {\n      verifiedModel = data.model\n      retryAt = requestedAt + 60000\n    }\n    result.textContent = reply.ok ? JSON.stringify(data, null, 2)\n      : (data.error || '測試失敗') + '（HTTP ' + reply.status + '）' + (data.upstreamStatus ? ' Gemini HTTP ' + data.upstreamStatus : '') + (data.code ? ' [' + data.code + ']' : '') + (data.trace ? ' 診斷編號 ' + data.trace : '')\n  } catch {\n    result.textContent = '測試失敗，請檢查連線或部署狀態。'\n  } finally {\n    button.disabled = model.disabled = false\n    update()\n  }\n}\n</script></html>"
-  return new Response(html.replace('NONCE', nonce).replace('</h1>', '</h1><p>連線修正版</p><p>' + (ready ? 'Worker 驗證設定已載入' : 'Worker 設定尚未就緒') + '</p>'), {
+  return new Response(html.replace('NONCE', nonce).replace('</h1>', '</h1><p>開發測試每日最多 10 次，每次相隔至少 60 秒。</p><p>' + (ready ? 'Worker 驗證設定已載入' : 'Worker 設定尚未就緒') + '</p>'), {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': 'no-store',
       'Referrer-Policy': 'no-referrer',
-      'X-Probe-Revision': 'gemini-redirect-v4',
+      'X-Probe-Revision': 'gemini-quota-v5',
       'Content-Security-Policy': "default-src 'none'; script-src 'nonce-" + nonce + "'; connect-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"
     }
   })
