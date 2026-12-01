@@ -1,4 +1,4 @@
-# AURELIA VOYAGE V1.5.4
+# AURELIA VOYAGE V1.5.5
 
 純 HTML、CSS、JavaScript PWA。可由 GitHub Pages 從 `main` 分支根目錄發布。
 
@@ -46,4 +46,4 @@ V1.5.1 首頁固定使用日式簡約風。限制存取的測試版於日本目�
 
 V1.5.2 於首頁選擇 Email 或訪客身分後才展開旅遊功能。安裝入口在設定內。兩個目的地選單共用六國資料。
 
-完成本機 Email 確認後，只有接上受控合法素材的環境會在日本頁出現冬季主題。公開 GitHub Pages 目前使用簡約風。
+正式網址共用同一版程式。公開授權確認後，將同源日本冬季主題素材路徑填入 `edition.js` 的 `japanThemeUrl`。任何本機 Email 身分選日本均可套用。目前素材未公開，正式版使用簡約風。

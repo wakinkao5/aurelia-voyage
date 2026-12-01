@@ -1,2 +1,2 @@
-// Public deployment. The owner-only build supplies its own protected artwork URL.
-export const privateArt = ''
+// Same-origin JSON with the licensed Japan winter artwork. Enable after verifying public-use rights.
+export const japanThemeUrl = ''

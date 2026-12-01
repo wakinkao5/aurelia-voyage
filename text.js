@@ -5,6 +5,7 @@ export const zh = {
   requiredTrip:'請填寫專案名稱、國家、城市及旅遊天數。',cityRequired:'請選擇至少一個城市。',invalidTrip:'請修正標示的欄位。',
   otherRequest:'其他旅遊需求',periodExample:'例如 12 月下旬',
   simpleSearch:'簡易搜尋',detailSearch:'詳細搜尋',
+  release155:'V1.5.5｜統一正式版本與保護未儲存內容',
   release154:'V1.5.4｜手機導覽修正與日本冬季點綴',
   release153:'V1.5.3｜Email 本機身分確認、旅遊資料分開儲存與日本冬季主題',
   localEmailMode:'Email 身分確認完成（本機）',

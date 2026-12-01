@@ -8,7 +8,9 @@ self.addEventListener('install', event => event.waitUntil((async () => {
   await self.skipWaiting()
 })()))
 self.addEventListener('activate', event => event.waitUntil((async () => {
-  for (const key of await caches.keys()) if (key.startsWith(prefix) && key !== version) await caches.delete(key)
+  const cacheNames = await caches.keys()
+  const retired = cacheNames.filter(name=>name.startsWith(prefix) && name!==version)
+  await Promise.all(retired.map(name=>caches.delete(name)))
   await self.clients.claim()
 })()))
 self.addEventListener('fetch', event => {

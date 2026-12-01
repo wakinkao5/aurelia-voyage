@@ -7,7 +7,7 @@ import {tools} from './toolbox.js'
 import {install,isInstalled,platform} from './install.js'
 
 import * as themes from './themes.js'
-import {privateArt} from './edition.js'
+import {japanThemeUrl} from './edition.js'
 import {homeIcon} from './home-icons.js'
 
 const destinations = await fetch('./destinations.json').then(response => response.json())
@@ -25,8 +25,8 @@ const modeLabel = () => profileEmail ? t.localEmailMode : t.guest
 let artworkRequest
 
 function loadArtwork() {
-  if (!profileEmail || !privateArt || themes.destinationArtwork()) return Promise.resolve()
-  if (!artworkRequest) artworkRequest = fetch(privateArt,{cache:'no-store',credentials:'same-origin'})
+  if (!profileEmail || !japanThemeUrl || themes.destinationArtwork()) return Promise.resolve()
+  if (!artworkRequest) artworkRequest = fetch(japanThemeUrl,{cache:'no-store',credentials:'omit'})
     .then(response=>{
       if (!response.ok) throw new Error('artwork access')
       return response.json()
@@ -189,6 +189,7 @@ async function render() {
   themes.showCountry()
   footer.hidden = !identityConfirmed()
   main.dataset.page = view
+  removeEventListener('beforeunload',protectUnsavedContent)
   main.replaceChildren()
   const page = {home,world,plan,encyclopedia,books,shared,toolbox,about,settings,book:bookPage,share:sharePage}[view]
   await page()
@@ -241,7 +242,7 @@ function showDestination(country, scene) {
   }
   apply()
   const current = scene.dataset.request = String(Number(scene.dataset.request || 0) + 1)
-  if (country==='日本' && profileEmail && privateArt && !themes.destinationArtwork()) void loadArtwork().then(()=>{
+  if (country==='日本' && profileEmail && japanThemeUrl && !themes.destinationArtwork()) void loadArtwork().then(()=>{
     if (scene.isConnected && current===scene.dataset.request) apply()
   })
 }
@@ -387,7 +388,7 @@ function settings() {
     el('p',{},t.ios),el('p',{},t.android),el('p',{},t.offline)), themeSettings(),
     card(el('h2',{},t.versionInfo),el('p',{},t.brand+' · '+t.version),
       'serviceWorker' in navigator ? action(t.checkUpdate,() => checkUpdate(true)) : ''),
-    card(el('h2',{},t.releaseHistory),el('p',{},t.release154),el('p',{},t.release153),el('p',{},t.release152),el('p',{},t.release151),el('p',{},t.release15),el('p',{},t.release14),el('p',{},t.release13)))
+    card(el('h2',{},t.releaseHistory),el('p',{},t.release155),el('p',{},t.release154),el('p',{},t.release153),el('p',{},t.release152),el('p',{},t.release151),el('p',{},t.release15),el('p',{},t.release14),el('p',{},t.release13)))
 }
 function themeSettings() {
   const choices = themes.available()
@@ -421,7 +422,7 @@ function themeSettings() {
     field(t.activeTheme,selected),preview,
     row(el('label',{class:'check'},random,t.randomTheme),el('label',{class:'check'},fixed,t.fixedTheme)),
     row(action(t.resetTheme,() => {themes.reset();return render()})),
-    privateArt ? '' : el('div',{class:'pack-import'},el('h3',{},t.packImport),el('p',{},t.packHelp),
+    el('div',{class:'pack-import'},el('h3',{},t.packImport),el('p',{},t.packHelp),
       field(t.packFile,packFile),row(action(t.packApply,async () => {
         try {
           const labels=await themes.importThemeFile(packFile.files[0])
@@ -429,7 +430,7 @@ function themeSettings() {
           status(labels.length===4 ? t.bundleImported : t.themeImported+' '+labels[0])
         } catch {status(t.packError)}
       },{class:'primary'}))),
-    privateArt ? '' : el('details',{},el('summary',{},t.privateTheme),el('p',{},t.privateThemeHelp),
+    el('details',{},el('summary',{},t.privateTheme),el('p',{},t.privateThemeHelp),
       field(t.privateSlot,slot),field(t.character,character),field(t.themeBackground,background),
       field(t.themeOrnament,ornament),el('details',{},el('summary',{},t.themeIcons),
         icons.map((file,index)=>field(t[navItems[index]],file))),
@@ -798,12 +799,32 @@ let lastCheck = 0
 let checking
 let updateReady = false
 
+function hasUnsavedContent() {
+  return [...main.querySelectorAll('input,textarea,select')].some(field=>{
+    if (field.disabled || field.type==='hidden') return false
+    if (field.type==='file') return Boolean(field.files?.length)
+    if (field.type==='checkbox' || field.type==='radio') return field.checked!==field.defaultChecked
+    if (!field.options) return field.value!==field.defaultValue
+    const defaults=[...field.options].filter(option=>option.defaultSelected)
+    return [...field.selectedOptions].some(option=>!defaults.includes(option) &&
+      (defaults.length || option!==field.options[0]))
+  })
+}
+function protectUnsavedContent(event) {
+  if (!hasUnsavedContent()) return
+  event.preventDefault()
+  event.returnValue=''
+}
+main.addEventListener('input',()=>addEventListener('beforeunload',protectUnsavedContent))
+main.addEventListener('change',()=>addEventListener('beforeunload',protectUnsavedContent))
+
 function offerUpdate() {
   if (updateReady) return
   updateReady = true
   const notice = el('aside',{class:'update-notice','aria-label':t.updateReady},
     el('span',{},t.updateReady),action(t.reloadUpdate,() => {
-      if (main.querySelector('form') && !confirm(t.confirmReload)) return
+      if (hasUnsavedContent() && !confirm(t.confirmReload)) return
+      removeEventListener('beforeunload',protectUnsavedContent)
       location.reload()
     },{class:'primary'}))
   document.body.append(notice)
