@@ -21,12 +21,17 @@ export class Quota {
   }
 }
 
-function authorized(header, token) {
-  if (!token || token.length < 32) return false
-  const expected = 'Bearer ' + token
-  if (header.length !== expected.length) return false
+function normalizeProbeToken(value) {
+  const token = typeof value === 'string' ? value.trim() : ''
+  return /^[!-~]{32,}$/.test(token) ? token : ''
+}
+
+function authorized(header, expected) {
+  const match = /^Bearer[\t ]+(\S+)$/i.exec(header.trim())
+  const token = match?.[1] ?? ''
+  if (token.length !== expected.length) return false
   let difference = 0
-  for (let i = 0; i < expected.length; i++) difference |= header.charCodeAt(i) ^ expected.charCodeAt(i)
+  for (let i = 0; i < expected.length; i++) difference |= token.charCodeAt(i) ^ expected.charCodeAt(i)
   return difference === 0
 }
 
@@ -45,14 +50,15 @@ const schema = {
   }
 }
 
-function testPage() {
+function testPage(ready) {
   const nonce = crypto.randomUUID()
-  const html = "<!doctype html><html lang=\"zh-Hant\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>東京五日行程測試</title>\n<h1>東京五日行程測試</h1><label>PROBE_TOKEN <input id=\"token\" type=\"password\" autocomplete=\"off\"></label>\n<button id=\"run\" type=\"button\">執行測試</button><pre id=\"result\" style=\"white-space:pre-wrap\" role=\"status\"></pre>\n<script nonce=\"NONCE\">\nconst input = document.getElementById('token')\nconst button = document.getElementById('run')\nconst result = document.getElementById('result')\nbutton.onclick = async () => {\n  const token = input.value.trim()\n  if (token.length < 32) {\n    result.textContent = '請輸入至少 32 字元的 PROBE_TOKEN。'\n    return\n  }\n  input.value = ''\n  button.disabled = true\n  result.textContent = '正在生成行程，請稍候…'\n  try {\n    const reply = await fetch('/probe', {method:'POST', headers:{Authorization:'Bearer '+token}, redirect:'error', cache:'no-store'})\n    const data = await reply.json()\n    result.textContent = reply.ok ? JSON.stringify(data, null, 2)\n      : (data.error || '測試失敗') + '（HTTP ' + (data.upstreamStatus || reply.status) + '）'\n  } catch {\n    result.textContent = '測試失敗，請檢查連線或部署狀態。'\n  } finally {\n    button.disabled = false\n  }\n}\n</script></html>"
-  return new Response(html.replace('NONCE', nonce), {
+  const html = "<!doctype html><html lang=\"zh-Hant\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>東京五日行程測試</title>\n<h1>東京五日行程測試</h1><label>PROBE_TOKEN <input id=\"token\" type=\"password\" autocomplete=\"off\"></label>\n<button id=\"run\" type=\"button\">執行測試</button><pre id=\"result\" style=\"white-space:pre-wrap\" role=\"status\"></pre>\n<script nonce=\"NONCE\">\nconst input = document.getElementById('token')\nconst button = document.getElementById('run')\nconst result = document.getElementById('result')\nbutton.onclick = async () => {\n  const token = input.value.trim()\n  if (!/^[!-~]{32,}$/.test(token)) {\n    result.textContent = '請輸入至少 32 個可列印的英數或符號，中間不可有空白。'\n    return\n  }\n  input.value = ''\n  button.disabled = true\n  result.textContent = '正在生成行程，請稍候…'\n  try {\n    const reply = await fetch('/probe', {method:'POST', headers:{Authorization:'Bearer '+token}, redirect:'error', cache:'no-store'})\n    const data = await reply.json()\n    result.textContent = reply.ok ? JSON.stringify(data, null, 2)\n      : (data.error || '測試失敗') + '（HTTP ' + (data.upstreamStatus || reply.status) + '）'\n  } catch {\n    result.textContent = '測試失敗，請檢查連線或部署狀態。'\n  } finally {\n    button.disabled = false\n  }\n}\n</script></html>"
+  return new Response(html.replace('NONCE', nonce).replace('</h1>', '</h1><p>' + (ready ? 'Worker 驗證設定已載入' : 'Worker 設定尚未就緒') + '</p>'), {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': 'no-store',
       'Referrer-Policy': 'no-referrer',
+      'X-Probe-Revision': 'bearer-v2',
       'Content-Security-Policy': "default-src 'none'; script-src 'nonce-" + nonce + "'; connect-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"
     }
   })
@@ -61,10 +67,17 @@ function testPage() {
 export default {
   async fetch(request, env) {
     const path = new URL(request.url).pathname
-    if (path === '/probe-test' && request.method === 'GET') return testPage()
+    const probeToken = normalizeProbeToken(env.PROBE_TOKEN)
+    const geminiKey = typeof env.GEMINI_API_KEY === 'string' ? env.GEMINI_API_KEY.trim() : ''
+    if (path === '/probe-test' && request.method === 'GET') return testPage(Boolean(probeToken && geminiKey && env.QUOTA))
     if (path !== '/probe' || request.method !== 'POST') return reply({}, 404)
-    if (!authorized(request.headers.get('Authorization') || '', env.PROBE_TOKEN)) return reply({}, 401)
-    if (!env.GEMINI_API_KEY) return reply({ error: '尚未設定 Gemini API 金鑰。' }, 503)
+    if (!probeToken) return reply({ error: 'Worker 的測試驗證設定尚未就緒。' }, 503)
+    if (!authorized(request.headers.get('Authorization') || '', probeToken)) {
+      return reply({ error: '測試憑證不符。請使用 PROBE_TOKEN。' }, 401)
+    }
+    if (!geminiKey || /\s/.test(geminiKey) || !env.QUOTA) {
+      return reply({ error: 'Worker 的 Gemini 或 QUOTA 設定尚未就緒。' }, 503)
+    }
     const model = env.GEMINI_MODEL || models[0]
     if (!models.includes(model)) return reply({ error: '不支援此測試模型。' }, 503)
     const quota = await env.QUOTA.get(env.QUOTA.idFromName('one-probe')).fetch('https://quota.internal/')
@@ -73,7 +86,7 @@ export default {
     try {
       const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': geminiKey },
         signal: AbortSignal.timeout(75000),
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }],
