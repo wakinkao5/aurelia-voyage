@@ -42,7 +42,8 @@ export function parse(value) {
 export function snapshot(item, privateCopy=false) {
   const copy = book(item)
   if (!privateCopy) {
-    copy.request = {}
+    copy.request = Object.fromEntries(['country','region','cities','customCities']
+      .filter(key=>copy.request[key]?.length).map(key=>[key,copy.request[key]]))
     copy.requestId = ''
     copy.notes = ''
     copy.submitted = false

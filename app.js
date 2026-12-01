@@ -28,8 +28,20 @@ if (privateArt) {
     privateArtReady=true
   } catch {}
 }
-themes.begin(owner())
+themes.begin(owner(),false,false)
 const featured = ['日本','韓國']
+const otherPlace = '__other__'
+const mainRegions = ['關東','關西','北海道']
+const cityHighlights = {關東:['東京','橫濱','箱根'],關西:['大阪','京都','神戶']}
+const placeNames = value => value.split(/[、，,；;\n]/).map(part=>part.trim()).filter(Boolean)
+const readQuery = () => {
+  try {return JSON.parse(localStorage.getItem(queryKey(owner())) || '{}') ?? {}}
+  catch {return {}}
+}
+const saveQuery = selection => {
+  try {localStorage.setItem(queryKey(owner()),JSON.stringify(selection))}
+  catch {}
+}
 const queryKey = id => 'aurelia-query:' + id
 let pendingHash = shareHash(location.hash) ? location.hash : ''
 let view = pendingHash ? 'shared' : 'home'
@@ -164,6 +176,7 @@ async function render() {
       'aria-current':view===key ? 'page' : null
     }))
   ]))
+  themes.showCountry()
   main.dataset.page = view
   main.replaceChildren()
   renderOffer()
@@ -172,8 +185,8 @@ async function render() {
 }
 function identityPanel() {
   if (verifiedId() || localStorage.getItem(guestPreference)) {
-    return el('div',{class:'identity-compact'},el('span',{},verifiedId() ? t.verifiedMode : t.guest),
-      action(verifiedId() ? t.account : t.login,() => go('account')))
+    return el('div',{class:'identity-compact'},
+      action(verifiedId() ? t.account : t.login,() => go('account')),el('span',{},verifiedId() ? t.verifiedMode : t.guest))
   }
   return el('section',{class:'identity-panel','aria-label':t.chooseMode},
     el('h2',{},t.chooseMode),el('div',{class:'identity-options'},
@@ -186,45 +199,135 @@ function identityPanel() {
 }
 function home() {
   main.append(el('h1',{class:'sr-only'},t.brand),identityPanel(),
-    privateArt && !privateArtReady ? el('p',{class:'meta'},t.privateLoadFailed) : '',
     el('section',{class:'theme-home','aria-label':t.home},
-      el('div',{class:'theme-art','aria-hidden':'true'}),
       el('div',{class:'home-grid'},navItems.map((key,index) => {
         const button = action(t[key],() => go(key),{class:'tile tile-'+key,'data-icon':index})
         button.prepend(el('span',{'aria-hidden':'true',class:'tile-icon'},homeIcon(index)))
         return button
       }))))
 }
+function countryScene() {
+  return el('div',{class:'country-scene',hidden:true})
+}
+function showDestination(country, scene) {
+  const image = country==='日本' && privateArtReady ? themes.destinationArtwork() : ''
+  themes.showCountry(image ? country : '')
+  scene.hidden = !image
+  if (image && !scene.firstChild) scene.append(el('img',{src:image,alt:t.japanScene}))
+}
+function destinationFields({scope,countries,initial={},onChange,required=false}) {
+  const prefix = scope === 'world' ? 'world-' : ''
+  const country = select(prefix+'country',['',...countries],initial.country)
+  const regionWrap = el('div')
+  const cityWrap = el('div')
+  const customRegion = input(prefix+'custom-region','',{maxlength:240})
+  const customCities = area(prefix+'custom-cities','',{rows:2,maxlength:800,placeholder:t.customPlacesExample})
+  const customRegionField = field(requiredLabel(t.customRegion),customRegion)
+  const customCityField = field(requiredLabel(t.customPlaces),customCities)
+  const selectedCities = new Set(Array.isArray(initial.cities) ? initial.cities : [])
+  let region
+  let city
+  let customCityEnabled = false
+  const choice = (name,options,value='') => {
+    const control = select(prefix+name,['',...options,otherPlace],value)
+    control.lastElementChild.textContent=t.otherArea
+    return control
+  }
+  const regionValue = () => region.value===otherPlace ? customRegion.value.trim() : region.value
+  const get = () => ({
+    country:country.value,region:regionValue(),
+    cities:[...new Set([...selectedCities,...(customCityEnabled ? placeNames(customCities.value) : [])])],
+    customCities:customCityEnabled ? customCities.value.trim() : '',
+    customRegion:region.value===otherPlace,
+    customCity:customCityEnabled
+  })
+  const valid = () => Boolean(country.value && regionValue() && get().cities.length &&
+    (!customCityEnabled || placeNames(customCities.value).length))
+  const notify = () => onChange(get(),valid())
+  const clearCities = () => {
+    selectedCities.clear()
+    customCities.value=''
+    customCityEnabled=false
+  }
+  function updateCities(preferred='') {
+    const customRegionEnabled = region.value===otherPlace
+    customRegionField.hidden=!customRegionEnabled
+    customRegion.disabled=!customRegionEnabled
+    customRegion.required=required && customRegionEnabled
+    const catalog = destinations[country.value]?.[regionValue()] ?? []
+    const options = country.value==='日本' && cityHighlights[regionValue()] || catalog.slice(0,3)
+    customCityEnabled ||= Boolean(region.value && !options.length)
+    city = choice('city',options,customCityEnabled ? otherPlace : preferred)
+    city.disabled = !region.value || !regionValue()
+    const picked = el('div',{class:'chosen-cities'})
+    function refresh() {
+      customCityField.hidden=!customCityEnabled
+      customCities.disabled=!customCityEnabled
+      customCities.required=required && customCityEnabled
+      picked.replaceChildren(...[...selectedCities].map(name=>action(name+' ×',()=>{
+        selectedCities.delete(name)
+        if (city.value===name) city.value=''
+        refresh()
+      },{'aria-label':t.removeCity+' '+name})))
+      notify()
+    }
+    city.onchange = () => {
+      if (city.value===otherPlace) customCityEnabled=true
+      else if (city.value) {
+        selectedCities.add(city.value)
+        customCityEnabled=false
+      } else customCityEnabled=!options.length && Boolean(region.value)
+      refresh()
+    }
+    customCities.oninput=notify
+    cityWrap.replaceChildren(field(required ? requiredLabel(t.fields.cities) : t.fields.cities,city),customCityField,picked)
+    refresh()
+  }
+  function updateRegions(restored={}) {
+    const available = Object.keys(destinations[country.value] ?? {})
+    const options = country.value==='日本' ? mainRegions : available.slice(0,3)
+    const manuallyEntered = restored.customRegion || (restored.region && !options.includes(restored.region))
+    region = choice('region',options,manuallyEntered ? otherPlace : restored.region)
+    region.disabled=!country.value
+    region.required=required
+    customRegion.value=manuallyEntered ? restored.region : ''
+    region.onchange=()=>{clearCities();customRegion.value='';updateCities()}
+    regionWrap.replaceChildren(field(required ? requiredLabel(t.fields.region) : t.fields.region,region),customRegionField)
+    customCities.value=restored.customCities ?? ''
+    customCityEnabled=Boolean(restored.customCity || customCities.value)
+    if (customCityEnabled) for (const name of placeNames(customCities.value)) selectedCities.delete(name)
+    customRegion.oninput=()=>{
+      const oldText=customCities.value
+      const wasCustom=customCityEnabled
+      selectedCities.clear()
+      customCities.value=oldText
+      customCityEnabled=wasCustom
+      updateCities()
+    }
+    const selected = [...selectedCities].at(-1)
+    const catalog = destinations[country.value]?.[regionValue()] ?? []
+    const popular = country.value==='日本' && cityHighlights[regionValue()] || catalog.slice(0,3)
+    updateCities(popular.includes(selected) ? selected : '')
+  }
+  country.required=required
+  country.onchange=()=>{clearCities();updateRegions()}
+  updateRegions(initial)
+  return {
+    node:el('div',{class:'grid'},field(required ? requiredLabel(t.fields.country) : t.fields.country,country),regionWrap,cityWrap),
+    get,valid,
+    focusInvalid(){(!country.value ? country : !region.value ? region : !regionValue() ? customRegion : customCityEnabled ? customCities : city).focus()}
+  }
+}
 function world() {
   heading(t.world)
-  const country = select('world-country',['',...featured])
-  const regions = el('div')
-  const cities = el('div')
+  const scene = countryScene()
   const next = action(t.plan,() => go('plan'),{class:'primary',disabled:true})
-  function setRegions() {
-    const region = select('world-region',['',...Object.keys(destinations[country.value] ?? {})])
-    function setCities() {
-      const city = select('world-city',['',...(destinations[country.value]?.[region.value] ?? [])])
-      city.disabled = !region.value
-      city.onchange = () => {
-        next.disabled = !city.value
-        if (!city.value) return
-        try {localStorage.setItem(queryKey(owner()),JSON.stringify({
-          country:country.value,region:region.value,cities:[city.value],
-          recent:[country.value,...featured.filter(name=>name!==country.value)]
-        }))} catch {}
-      }
-      cities.replaceChildren(field(t.fields.cities,city))
-      next.disabled = true
-    }
-    region.disabled = !country.value
-    region.onchange = setCities
-    regions.replaceChildren(field(t.fields.region,region))
-    setCities()
-  }
-  country.onchange = setRegions
-  setRegions()
-  main.append(card(el('div',{class:'grid'},field(t.fields.country,country),regions,cities),row(next)))
+  const destinationsForm = destinationFields({scope:'world',countries:featured,onChange(selection,valid){
+    showDestination(selection.country,scene)
+    next.disabled=!valid
+    if (valid) saveQuery(selection)
+  }})
+  main.append(scene,card(destinationsForm.node,row(next)))
 }
 function toolbox() {
   heading(t.toolbox)
@@ -248,7 +351,7 @@ function settings() {
     card(el('h2',{},t.versionInfo),el('p',{},t.brand+' · '+t.version),
       'serviceWorker' in navigator ? action(t.checkUpdate,() => checkUpdate(true)) : '',
       !api.configured ? el('p',{},t.backendUnavailable) : ''),
-    card(el('h2',{},t.releaseHistory),el('p',{},t.release15),el('p',{},t.release14),el('p',{},t.release13)))
+    card(el('h2',{},t.releaseHistory),el('p',{},t.release151),el('p',{},t.release15),el('p',{},t.release14),el('p',{},t.release13)))
 }
 function themeSettings() {
   const choices = themes.available()
@@ -277,7 +380,7 @@ function themeSettings() {
   const ornament = input('ornament','',raster)
   const icons = Array.from({length:6},(_,index)=>input('icon-'+index,'',raster))
   const packFile = input('theme-pack','',{type:'file',accept:'.json,application/json'})
-  return card(el('h2',{},t.theme),privateArt ? el('p',{},privateArtReady ? t.privateReady : t.privateLoadFailed) : '',
+  return card(el('h2',{},t.theme),el('p',{class:'meta'},t.destinationThemePolicy),privateArt ? el('p',{},privateArtReady ? t.privateReady : t.privateLoadFailed) : '',
     field(t.activeTheme,selected),preview,
     row(el('label',{class:'check'},random,t.randomTheme),el('label',{class:'check'},fixed,t.fixedTheme)),
     row(action(t.resetTheme,() => {themes.reset();return render()})),
@@ -313,7 +416,7 @@ function account() {
   if (user) {
     main.append(card(el('p',{},user.email),action(t.logout,async () => {
       await api.logout()
-      themes.begin(owner(),true)
+      themes.begin(owner(),false,false)
       await go('home')
       status(t.loggedOut)
     })))
@@ -343,7 +446,7 @@ function account() {
     try {
       if (sentEmail) {
         await api.verifyCode(sentEmail,code.value.trim())
-        themes.begin(owner(),true)
+        themes.begin(owner(),false,false)
         const sourceId = submittedFromGuest
         submittedFromGuest = undefined
         if (sourceId) {
@@ -375,53 +478,22 @@ function account() {
 function plan() {
   heading(t.plan,t.planIntro)
   const id = owner()
-  let previous = {}
-  try {previous = JSON.parse(localStorage.getItem(queryKey(id)) || '{}') ?? {}} catch {}
-  const priorCountry=featured.includes(previous.country) ? previous.country : ''
-  const recent = [...new Set([priorCountry,...(Array.isArray(previous.recent) ? previous.recent : []),...featured])]
-    .filter(value=>featured.includes(value))
-  const country = select('country',['',...recent],priorCountry)
-  country.required = true
-  const regionWrap = el('div')
-  const cities = el('fieldset')
-  const validCities = Object.values(destinations[priorCountry] ?? {}).flat()
-  const selected = new Set(Array.isArray(previous.cities) ? previous.cities.filter(city=>validCities.includes(city)) : [])
-  const remember = () => {
-    if (owner()!==id) return
-    const recentCountries = [...new Set([country.value,...recent])].filter(value=>featured.includes(value))
-    try {
-      localStorage.setItem(queryKey(id),JSON.stringify({country:country.value,
-        region:regionWrap.querySelector('select').value,cities:[...selected],recent:recentCountries}))
-    } catch {}
-  }
-  function setRegion(first='') {
-    const region = select('region',['',...Object.keys(destinations[country.value] ?? {})],first)
-    function updateCities() {
-      cities.replaceChildren(el('legend',{},requiredLabel(t.fields.cities)))
-      const choices = checkGroup('cities',destinations[country.value]?.[region.value] ?? [])
-      for (const label of choices) {
-        const city = label.querySelector('input')
-        city.checked = selected.has(city.value)
-        city.onchange = () => {
-          if (city.checked) selected.add(city.value)
-          else selected.delete(city.value)
-          remember()
-        }
-      }
-      cities.append(row(choices))
-    }
-    region.onchange = () => {updateCities();remember()}
-    regionWrap.replaceChildren(field(t.fields.region,region))
-    updateCities()
-  }
-  country.onchange = () => {selected.clear();setRegion();remember()}
-  setRegion(priorCountry ? previous.region : '')
+  const scene = countryScene()
+  const countries = Object.keys(destinations)
+  const previous = readQuery()
+  const destinationsForm = destinationFields({scope:'plan',countries,required:true,
+    initial:countries.includes(previous.country) ? previous : {},onChange(selection){
+      if (owner()!==id) return
+      showDestination(selection.country,scene)
+      saveQuery(selection)
+    }})
+  main.append(scene)
   const fieldInput = (name,attrs) => field(t.fields[name],input(name,'',attrs))
   const options = name => el('fieldset',{},el('legend',{},t.fields[name]),row(checkGroup(name,t[name])))
   const title = input('title','',{required:true,maxlength:100})
   const extra = el('section',{class:'plan-extra',hidden:true},el('div',{class:'grid'},
     field(t.fields.progress,select('progress',['',...t.progress])),fieldInput('departure'),
-    fieldInput('customCities'),fieldInput('end',{type:'date'}),
+    fieldInput('end',{type:'date'}),
     el('label',{class:'check'},input('flexible','yes',{type:'checkbox'}),t.fields.flexible),
     fieldInput('nights',{type:'number',min:0}),
     fieldInput('companions'),options('includes'),fieldInput('airline'),fieldInput('lodging'),options('interests'),
@@ -439,7 +511,7 @@ function plan() {
   const feedback = el('p',{class:'form-feedback',role:'alert'})
   const form = el('form',{},row(simple,detail),card(
     field(requiredLabel(t.title),title),
-    el('div',{class:'grid'},field(requiredLabel(t.fields.country),country),regionWrap,cities,
+    destinationsForm.node,el('div',{class:'grid'},
       fieldInput('start',{type:'date'}),fieldInput('period',{placeholder:t.periodExample,maxlength:100}),
       field(requiredLabel(t.fields.days),days),fieldInput('people',{type:'number',min:1}),
       fieldInput('budget',{type:'number',min:0})),
@@ -458,14 +530,14 @@ function plan() {
     if (owner()!==id) return go('account')
     const data = new FormData(form)
     const name = title.value.trim()
+    const selection = destinationsForm.get()
     const request = Object.fromEntries(requestFields.map(key => [key,
-      key==='cities' ? [...selected] : ['includes','interests'].includes(key) ? data.getAll(key) : String(data.get(key) ?? '').trim()]))
-    if (!name || !request.country || !request.cities.length || !Number.isInteger(Number(request.days)) || Number(request.days)<1) {
-      feedback.textContent = !request.cities.length && name && request.country && Number(request.days)>=1
-        ? t.cityRequired : t.requiredTrip
-      const missingCity= cities.querySelector('input') ?? regionWrap.querySelector('select')
-      const invalidField = !name ? title : !request.country ? country : !request.cities.length ? missingCity : days
-      invalidField?.focus()
+      Object.hasOwn(selection,key) ? selection[key] : ['includes','interests'].includes(key) ? data.getAll(key) : String(data.get(key) ?? '').trim()]))
+    if (!name || !destinationsForm.valid() || !Number.isInteger(Number(request.days)) || Number(request.days)<1) {
+      feedback.textContent = name && !destinationsForm.valid() ? t.destinationRequired : t.requiredTrip
+      if (!name) title.focus()
+      else if (!destinationsForm.valid()) destinationsForm.focusInvalid()
+      else days.focus()
       return
     }
     if (request.start && request.end && request.end < request.start) {
@@ -561,6 +633,10 @@ async function bookPage() {
   if (view!=='book' || openId!==id) return
   if (!item) return go('books')
   heading(item.title,metadata(item))
+  const scene = countryScene()
+  const savedCountry = item.request.country || (item.final ?? item.working)[0]?.stops[0]?.country
+  showDestination(savedCountry,scene)
+  main.append(scene)
   const mode = currentVersion
   main.append(row(...['working','original','final'].map(key =>
     action(t[key],() => go('book',item.id,key),{'aria-current':mode===key ? 'page' : null})),
@@ -677,6 +753,9 @@ function spotCard(entry, print=false) {
 }
 async function encyclopedia() {
   heading(t.encyclopedia,t.encyclopediaIntro)
+  const scene = countryScene()
+  showDestination(readQuery().country,scene)
+  main.append(scene)
   const records = await db.list(owner())
   if (view!=='encyclopedia') return
   const spots = records.flatMap(item => (item.final ?? (item.working.length ? item.working : item.original)).flatMap(day=>day.stops))

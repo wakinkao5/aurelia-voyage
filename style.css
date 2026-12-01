@@ -106,3 +106,10 @@ main[data-page=plan] button[aria-pressed=true]{background:#244742;color:white;bo
 :root[data-season=winter][data-private=anpanman]{--tile-world:#ffe5bb;--tile-plan:#ffdad0;--tile-encyclopedia:#fff1c9;--tile-books:#fff6ec;--tile-shared:#e8f3ed;--tile-toolbox:#ece7ff}
 :root[data-season=winter][data-private=shinchan]{--tile-world:#ffdbdb;--tile-plan:#fff0a4;--tile-encyclopedia:#dfeebc;--tile-books:#cce9ff;--tile-shared:#eef7ff;--tile-toolbox:#d4efdd}
 :root[data-season=winter][data-private=maruko]{--tile-world:#f4d9e2;--tile-plan:#f8e9d5;--tile-encyclopedia:#ddefda;--tile-books:#fff5ee;--tile-shared:#e2ecf6;--tile-toolbox:#f2e0ed}
+
+.country-scene{margin:0 auto .9rem;max-width:42rem;border-radius:1rem;overflow:hidden;background:var(--art-background,#fff1d9) center/cover no-repeat}
+.country-scene img{display:block;width:100%;max-height:clamp(12rem,46vw,26rem);object-fit:contain}
+:root[data-private=anpanman] nav button[aria-current]{background:#8b4425;border-color:#8b4425}
+.chosen-cities{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.35rem}
+.chosen-cities:empty{display:none}
+main [hidden]{display:none}

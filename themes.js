@@ -1,6 +1,6 @@
 const preferenceKey = 'aurelia-theme-v1'
 const sessionKey = preferenceKey + ':session'
-const winterLabels = {snoopy:'史努比家族・冬日旅行',anpanman:'麵包超人家族・暖冬假期',shinchan:'蠟筆小新家族・冬季大冒險',maruko:'櫻桃小丸子家族・日式暖冬'}
+const winterLabels = {snoopy:'史努比家族・冬日旅行',anpanman:'麵包超人家族・冬季旅行',shinchan:'蠟筆小新家族・冬季大冒險',maruko:'櫻桃小丸子家族・日式暖冬'}
 const classic = 'classic'
 export const publicThemes = {classic:'經典品牌',sakura:'櫻花散策',coast:'海岸假期',citrus:'柑橘市集'}
 export const privateThemes = {
@@ -37,9 +37,7 @@ export function available() {
   return {...publicThemes,...Object.fromEntries(slots.filter(slot=>pack(slot)?.character)
     .map(slot=>[slot,Object.hasOwn(builtins,slot) ? winterLabels[slot] : privateThemes[slot].label+'（本機）']))}
 }
-function apply(id) {
-  current = id
-  const data = pack(id)
+function paint(id, data = pack(id)) {
   const root = document.documentElement
   root.dataset.theme = privateThemes[id]?.palette ?? id
   root.dataset.art = data ? 'private' : 'public'
@@ -58,12 +56,28 @@ function apply(id) {
     else root.style.removeProperty(key)
   }
 }
-export function begin(id, fresh=false) {
+function apply(id) {
+  current = id
+  paint(id)
+}
+export function destinationArtwork() {
+  return builtins.anpanman?.character ?? ''
+}
+export function showCountry(country) {
+  if (country==='日本' && destinationArtwork()) paint('anpanman',builtins.anpanman)
+  else paint(classic)
+}
+export function begin(id, fresh=false, automatic=true) {
   identity = id
   try {bundle=JSON.parse(localStorage.getItem(bundleKey())) ?? {}}
   catch {bundle={}}
   prefs = read()
   const choices = Object.keys(available())
+  if (!automatic) {
+    current = [prefs.fixed,prefs.last].find(key=>choices.includes(key)) ?? classic
+    showCountry()
+    return
+  }
   let tab
   try {tab = JSON.parse(sessionStorage.getItem(sessionKey))}
   catch {}
