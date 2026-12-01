@@ -53,3 +53,9 @@ export async function update(owner,id,revision,change) {
     tx.onabort = tx.onerror = () => reject(failure ?? tx.error)
   })
 }
+
+// A reserved owner keeps appearance data out of every travel-book query.
+const themeOwner = 'theme:device'
+const japanThemeKey = 'japan-winter'
+export const readJapanTheme = () => run('readonly',store=>store.get([themeOwner,japanThemeKey]))
+export const saveJapanTheme = value => save(themeOwner,{id:japanThemeKey,...value})

@@ -166,3 +166,29 @@ nav button{flex:0 0 auto;min-height:44px;white-space:nowrap;overflow-wrap:normal
   background-position:12% 23%
 }
 @media print{.country-scene{display:none!important}}
+
+/* Winter packages use native button dimensions and keep artwork outside text flow. */
+:root[data-japan-package=winter]{
+  --workspace:var(--winter-ivory,#fffaf1);--panel:var(--winter-snow,#fffdf8);
+  --japan-edge:#b4c8d0;--japan-red:#315e73;
+  background-image:var(--art-background);background-position:center 4rem;background-size:min(90vw,50rem) auto;
+}
+[data-japan-package=winter] main .card{background:var(--panel);border-color:var(--japan-edge)}
+[data-japan-package=winter] main .card:nth-of-type(even){background:var(--winter-ivory,#fffaf1)}
+[data-japan-package=winter] main :is(input,select,textarea){border-color:#819eac;background:var(--winter-snow,#fffdf8)}
+[data-japan-package=winter] main h1{color:#315265}
+[data-japan-package=winter] .field-accent::before{background-image:var(--japan-paw,var(--art-ornament))}
+[data-japan-package=winter] .winter-action::after{background:var(--japan-luggage,var(--art-icon-1)) center/contain no-repeat}
+[data-japan-package=winter] [data-page=plan] .winter-action::after{background-position:center}
+[data-winter-icon="0"]{--winter-action-icon:var(--art-icon-0);--winter-tint:var(--winter-sky)}
+[data-winter-icon="1"]{--winter-action-icon:var(--art-icon-1);--winter-tint:var(--winter-butter)}
+[data-winter-icon="2"]{--winter-action-icon:var(--art-icon-2);--winter-tint:var(--winter-mint)}
+[data-winter-icon="3"]{--winter-action-icon:var(--art-icon-3);--winter-tint:var(--winter-pink)}
+[data-winter-icon="4"]{--winter-action-icon:var(--art-icon-4);--winter-tint:var(--winter-sky)}
+[data-winter-icon="5"]{--winter-action-icon:var(--art-icon-5);--winter-tint:var(--winter-mint)}
+[data-japan-package=winter] nav [data-winter-icon]{position:relative}
+[data-japan-package=winter] nav [data-winter-icon]:not([aria-current]){background:var(--winter-tint,#fff)}
+[data-japan-package=winter] nav [data-winter-icon]::after{
+  content:'';position:absolute;inset-inline-end:.10rem;top:.12rem;width:.58rem;height:.58rem;
+  background:var(--winter-action-icon) center/contain no-repeat;pointer-events:none
+}

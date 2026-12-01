@@ -1,3 +1,5 @@
+import {readJapanTheme,saveJapanTheme} from './db.js'
+
 const preferenceKey = 'aurelia-theme-v1'
 const sessionKey = preferenceKey + ':session'
 const winterLabels = {snoopy:'史努比家族・冬日旅行',anpanman:'麵包超人家族・冬季旅行',shinchan:'蠟筆小新家族・冬季大冒險',maruko:'櫻桃小丸子家族・日式暖冬'}
@@ -17,6 +19,9 @@ let current
 let prefs
 let bundle = {}
 let builtins = {}
+let deviceJapan
+const japanDecor = ['paw','bird','snow','hat','scarf','camera','luggage','vehicle','portrait']
+const japanColors = ['sky','ivory','butter','pink','mint','snow']
 const bundleKey = () => preferenceKey+':bundle:'+identity
 
 function read() {
@@ -44,6 +49,15 @@ function paint(id, data = pack(id)) {
   root.dataset.private = data ? id : ''
   root.dataset.season = (id==='anpanman' && data) || Object.hasOwn(builtins,id) ? 'winter' : ''
   root.dataset.icons = data?.icons?.length===6 ? 'custom' : ''
+  root.dataset.japanPackage = id==='anpanman' && data?.palette ? 'winter' : ''
+  for (const key of japanDecor) {
+    if (data?.decor?.[key]) root.style.setProperty('--japan-'+key,'url("'+data.decor[key]+'")')
+    else root.style.removeProperty('--japan-'+key)
+  }
+  for (const key of japanColors) {
+    if (data?.palette?.[key]) root.style.setProperty('--winter-'+key,data.palette[key])
+    else root.style.removeProperty('--winter-'+key)
+  }
   for (const role of ['character','background','ornament','icon']) {
     const value = data?.[role]
     if (typeof value==='string' && raster.test(value)) root.style.setProperty('--art-'+role,'url("'+value+'")')
@@ -60,11 +74,32 @@ function apply(id) {
   current = id
   paint(id)
 }
+function japanArt() {
+  return deviceJapan ? (deviceJapan.enabled ? deviceJapan.art : null) : pack('anpanman')
+}
 export function destinationArtwork() {
-  return pack('anpanman')?.character ?? ''
+  return japanArt()?.character ?? ''
+}
+export async function loadJapan() {
+  deviceJapan = await readJapanTheme()
+}
+export function japanStatus() {
+  const art = deviceJapan ? deviceJapan.art : pack('anpanman')
+  return {name:art?.name,hasArt:Boolean(art?.character),enabled:Boolean(japanArt()?.character)}
+}
+async function updateJapan(art,enabled) {
+  const next = {art,enabled}
+  await saveJapanTheme(next)
+  deviceJapan=next
+}
+export function setJapanEnabled(enabled) {
+  return updateJapan(deviceJapan ? deviceJapan.art : pack('anpanman'),enabled)
+}
+export function removeJapanArtwork() {
+  return updateJapan(null,false)
 }
 export function showCountry(country) {
-  if (country==='日本' && destinationArtwork()) paint('anpanman',pack('anpanman'))
+  if (country==='日本' && destinationArtwork()) paint('anpanman',japanArt())
   else paint(classic)
 }
 export function begin(id, fresh=false, automatic=true) {
@@ -157,6 +192,11 @@ export function parseThemeFile(raw) {
   if (![character,background,ornament,preview].every(completeImage) ||
       !Array.isArray(icons) || icons.length!==6 || !icons.every(completeImage)) throw new Error('pack art')
   const art={character,background,ornament,preview,icons}
+  if (raw.slot==='anpanman' && raw.country==='JP') {
+    art.name=typeof raw.name==='string' ? raw.name.slice(0,100) : ''
+    art.decor=Object.fromEntries(japanDecor.filter(key=>completeImage(raw.art.decor?.[key])).map(key=>[key,raw.art.decor[key]]))
+    art.palette=Object.fromEntries(japanColors.filter(key=>/^#[0-9a-f]{6}$/i.test(raw.art.palette?.[key] ?? '')).map(key=>[key,raw.art.palette[key]]))
+  }
   if (JSON.stringify(art).length>packSize) throw new Error('pack size')
   return {slot:raw.slot,art}
 }
@@ -214,7 +254,7 @@ export async function importJapanArtwork(file) {
       ? raw.themes?.find(theme=>theme.slot==='anpanman') : raw
     const {slot,art} = parseThemeFile(entry)
     if (slot!=='anpanman' || identity!==account) throw new Error('Japan artwork')
-    saveArt(slot,art)
+    await updateJapan(art,true)
     return
   }
   if (!/^image\/(png|jpeg|webp)$/.test(file.type) || file.size>8*1024*1024) throw new Error('image')
@@ -233,8 +273,8 @@ export async function importJapanArtwork(file) {
   }
   const character = await imageReader(source)
   if (identity!==account) throw new Error('session')
-  const existing = pack('anpanman') ?? {}
-  saveArt('anpanman',{...existing,character,preview:character})
+  const existing = deviceJapan?.art ?? pack('anpanman') ?? {}
+  await updateJapan({...existing,character,preview:character},true)
 }
 export function previewImage(id) {
   const data=Object.hasOwn(privateThemes,id) ? pack(id) : null

@@ -48,6 +48,7 @@ function chooseProfile(email) {
   return render()
 }
 themes.begin(owner(),false,false)
+await themes.loadJapan().catch(()=>{})
 const countries = Object.keys(destinations)
 const otherPlace = '__other__'
 const mainRegions = ['關東','關西','北海道']
@@ -182,8 +183,8 @@ addEventListener('aurelia-installed', () => {
 
 async function render() {
   nav.replaceChildren(...(view==='home' ? [] : [
-    action(t.home,() => go('home')), ...navItems.map(key => action(t[key],() => go(key),{
-      'aria-current':view===key ? 'page' : null
+    action(t.home,() => go('home')), ...navItems.map((key,index) => action(t[key],() => go(key),{
+      'data-winter-icon':index,'aria-current':view===key ? 'page' : null
     }))
   ]))
   themes.showCountry()
@@ -235,36 +236,16 @@ function countryScene() {
 function showDestination(country, scene) {
   const id = owner()
   const apply = () => {
-    const eligible = country==='日本' && profileEmail && owner()===id
-    const artwork = eligible ? themes.destinationArtwork() : ''
+    const artwork = country==='日本' && profileEmail && owner()===id ? themes.destinationArtwork() : ''
     themes.showCountry(artwork ? country : '')
-    scene.hidden = !eligible
-    if (!eligible) return
-    if (artwork) {
-      if (scene.querySelector('img')?.getAttribute('src')!==artwork)
-        scene.replaceChildren(el('img',{src:artwork,alt:t.japanScene,decoding:'async'}))
-      return
-    }
-    if (scene.querySelector('input')) return
-    const file = input('japan-art','',{type:'file',accept:'.json,application/json,image/png,image/jpeg,image/webp'})
-    const feedback = el('p',{class:'meta',role:'status'})
-    scene.replaceChildren(card(el('p',{},t.japanLocalHelp),field(t.japanLocalFile,file),
-      action(t.japanLocalApply,async event=>{
-        const button = event.currentTarget
-        button.disabled=true
-        try {
-          await themes.importJapanArtwork(file.files[0])
-          if (scene.isConnected && owner()===id && scene.dataset.country==='日本') apply()
-        } catch {feedback.textContent=t.japanLocalError}
-        finally {button.disabled=false}
-      }),feedback))
+    scene.hidden = !artwork
+    if (artwork && scene.querySelector('img')?.getAttribute('src')!==artwork)
+      scene.replaceChildren(el('img',{src:artwork,alt:themes.japanStatus().name || t.japanScene,decoding:'async'}))
   }
-  const current = scene.dataset.request = String(Number(scene.dataset.request || 0) + 1)
-  if (scene.dataset.country!==country) scene.replaceChildren()
-  scene.dataset.country=country
+  const request = scene.dataset.request = String(Number(scene.dataset.request || 0) + 1)
   apply()
   if (country==='日本' && profileEmail && japanThemeUrl && !themes.destinationArtwork()) void loadArtwork().then(()=>{
-    if (scene.isConnected && current===scene.dataset.request) apply()
+    if (scene.isConnected && request===scene.dataset.request) apply()
   })
 }
 function destinationFields({scope,countries,initial={},onChange,required=false}) {
@@ -406,10 +387,32 @@ function settings() {
     })),
     card(el('h2',{},t.install),
     isInstalled() ? el('p',{},t.installDone) : row(action(t.installNow,showInstall,{class:'primary'})),
-    el('p',{},t.ios),el('p',{},t.android),el('p',{},t.offline)), themeSettings(),
+    el('p',{},t.ios),el('p',{},t.android),el('p',{},t.offline)), japanThemeSettings(), themeSettings(),
     card(el('h2',{},t.versionInfo),el('p',{},t.brand+' · '+t.version),
-      'serviceWorker' in navigator ? action(t.checkUpdate,() => checkUpdate(true)) : ''),
-    card(el('h2',{},t.releaseHistory),el('p',{},t.release156),el('p',{},t.release155),el('p',{},t.release154),el('p',{},t.release153),el('p',{},t.release152),el('p',{},t.release151),el('p',{},t.release15),el('p',{},t.release14),el('p',{},t.release13)))
+      'serviceWorker' in navigator ? action(t.checkUpdate,() => checkUpdate(true)) : ''))
+}
+function japanThemeSettings() {
+  const current = themes.japanStatus()
+  const file = input('japan-art','',{type:'file',accept:'.json,application/json,image/png,image/jpeg,image/webp'})
+  const feedback = el('p',{class:'meta',role:'status'})
+  const save = action(current.hasArt ? t.japanReplace : t.japanImport,async event=>{
+    const button = event.currentTarget
+    button.disabled=true
+    try {
+      await themes.importJapanArtwork(file.files[0])
+      await render()
+      status(t.japanApplied)
+    } catch {feedback.textContent=t.japanLocalError}
+    finally {button.disabled=false}
+  },{class:'primary'})
+  const switchTheme = async enabled=>{await themes.setJapanEnabled(enabled);await render()}
+  return card(el('h2',{},t.themeManagement),el('h3',{},t.japanWinterTheme),
+    el('p',{},t.japanCurrent+' '+(current.enabled ? current.name || t.japanScene : t.japanDefault)),
+    el('p',{class:'meta'},t.japanLocalHelp),field(t.japanLocalFile,file),row(save,
+      current.hasArt && (current.enabled
+        ? action(t.japanRestore,()=>switchTheme(false))
+        : action(t.japanLocalApply,()=>switchTheme(true))),
+      current.hasArt && action(t.japanRemove,async()=>{await themes.removeJapanArtwork();await render()})),feedback)
 }
 function themeSettings() {
   const choices = themes.available()
