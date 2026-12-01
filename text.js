@@ -1,4 +1,8 @@
 export const zh = {
+  packImport:'匯入完整主題包',packFile:'主題包 JSON 檔',packApply:'匯入並套用',
+  packHelp:'選擇一個完整主題檔，即可一起匯入角色、背景、裝飾、六個圖示和預覽。匯入後可立刻切換，素材存放在這台裝置。',
+  packError:'無法匯入。請確認檔案是完整的 AURELIA VOYAGE 主題 JSON，且本機仍有儲存空間。',
+  themePreview:'主題預覽',
   checkUpdate:'檢查網站更新',updateReady:'網站更新已就緒。儲存手上的內容後即可重新載入。',
   reloadUpdate:'重新載入',confirmReload:'重新載入可能會丟失尚未儲存的表單內容。現在重新載入嗎？',
   updateUnavailable:'目前無法檢查更新，請確認已連線後再試。',

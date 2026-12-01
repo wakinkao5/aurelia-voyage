@@ -88,3 +88,11 @@ footer button{background:transparent;border-color:transparent}
   margin-right:.4rem;border-radius:.35rem;min-width:1.5rem;height:1.5rem}
 .update-notice{position:sticky;bottom:0;z-index:4;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem;padding:.6rem 1rem max(.6rem,env(safe-area-inset-bottom));background:#f5ecd0;color:#243f36;border-top:1px solid #c8ba94;font-size:.9rem}
 @media print{.update-notice{display:none!important}}
+.pack-import{margin:.75rem 0;padding:.8rem;border:1px solid var(--border);border-radius:.7rem;background:var(--workspace)}
+.pack-import h3,.pack-import p{margin:0 0 .4rem}
+.private-preview:empty{display:none}
+.private-preview img{display:block;max-width:min(100%,30rem);height:auto;margin:.7rem auto;border:1px solid var(--border);border-radius:.7rem}
+:root[data-private=snoopy]{--tile-world:#e2f3fc;--tile-plan:#fff0b9;--tile-encyclopedia:#f8dae7;--tile-books:#d8eef5;--tile-shared:#e6efcf;--tile-toolbox:#eedff6}
+:root[data-private=anpanman]{--tile-world:#ffe5bb;--tile-plan:#ffccc0;--tile-encyclopedia:#fff0b9;--tile-books:#fce2cb;--tile-shared:#e2efcc;--tile-toolbox:#f8d8d1}
+:root[data-private=shinchan]{--tile-world:#ffcaca;--tile-plan:#fff0a4;--tile-encyclopedia:#dfeebc;--tile-books:#cce9ff;--tile-shared:#ffe2c5;--tile-toolbox:#d4efdd}
+:root[data-private=maruko]{--tile-world:#f4ccdc;--tile-plan:#f8e5bb;--tile-encyclopedia:#ddefca;--tile-books:#ffefc4;--tile-shared:#e2e8f3;--tile-toolbox:#f2d6df}

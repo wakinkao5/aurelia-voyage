@@ -115,3 +115,33 @@ export function removePack(slot) {
   localStorage.removeItem(nameOf(identity,slot))
   if (current===slot) pick(classic,Boolean(prefs.fixed))
 }
+
+const packSize = 1300000
+function completeImage(value) {
+  return typeof value==='string' && value.length<=600040 && raster.test(value)
+}
+export function parseThemeFile(raw) {
+  if (raw?.format!=='aurelia-private-theme' || raw.version!==1 ||
+      !Object.hasOwn(privateThemes,raw.slot)) throw new Error('pack format')
+  const {character,background,ornament,preview,icons}=raw.art ?? {}
+  if (![character,background,ornament,preview].every(completeImage) ||
+      !Array.isArray(icons) || icons.length!==6 || !icons.every(completeImage)) throw new Error('pack art')
+  const art={character,background,ornament,preview,icons}
+  if (JSON.stringify(art).length>packSize) throw new Error('pack size')
+  return {slot:raw.slot,art}
+}
+export async function importThemeFile(file) {
+  if (!file || file.size>packSize) throw new Error('pack size')
+  const saveIdentity=identity
+  const {slot,art}=parseThemeFile(JSON.parse(await file.text()))
+  if (identity!==saveIdentity) throw new Error('session')
+  // A pack only contains artwork for one preset; no files are sent anywhere.
+  localStorage.setItem(nameOf(identity,slot),JSON.stringify(art))
+  pick(slot,Boolean(prefs.fixed))
+  return privateThemes[slot].label
+}
+export function previewImage(id) {
+  const data=Object.hasOwn(privateThemes,id) ? pack(id) : null
+  const source=data?.preview ?? data?.character
+  return completeImage(source) ? source : ''
+}

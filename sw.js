@@ -1,5 +1,5 @@
 const prefix = 'aurelia-voyage-'
-const version = prefix + '1.3.0-2'
+const version = prefix + '1.3.0-3'
 const assets = ['./','./index.html','./style.css','./app.js','./text.js','./install.js','./themes.js','./home-icons.js','./toolbox.js','./share-link.js','./qr.js','./db.js','./schema.js','./backend.js','./config.js','./destinations.json','./manifest.webmanifest','./logo.jpg','./icon-192.png','./icon-512.png']
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(version)

@@ -228,7 +228,16 @@ function themeSettings() {
   const prefs = themes.preference()
   const selected = select('theme',Object.keys(choices),themes.selectedTheme())
   for (const option of selected.options) option.textContent = choices[option.value]
-  selected.onchange = () => themes.pick(selected.value,Boolean(themes.preference().fixed))
+  const preview = el('div',{class:'private-preview'})
+  function updatePreview() {
+    const image=themes.previewImage(selected.value)
+    preview.replaceChildren(image ? el('img',{src:image,alt:choices[selected.value]+' '+t.themePreview}) : '')
+  }
+  updatePreview()
+  selected.onchange = () => {
+    themes.pick(selected.value,Boolean(themes.preference().fixed))
+    updatePreview()
+  }
   const random = input('random','yes',{type:'checkbox',checked:prefs.random})
   random.onchange = () => {themes.randomize(random.checked); void render()}
   const fixed = input('fixed','yes',{type:'checkbox',checked:Boolean(prefs.fixed)})
@@ -240,9 +249,18 @@ function themeSettings() {
   const background = input('background','',raster)
   const ornament = input('ornament','',raster)
   const icons = Array.from({length:6},(_,index)=>input('icon-'+index,'',raster))
-  return card(el('h2',{},t.theme),field(t.activeTheme,selected),
+  const packFile = input('theme-pack','',{type:'file',accept:'.json,application/json'})
+  return card(el('h2',{},t.theme),field(t.activeTheme,selected),preview,
     row(el('label',{class:'check'},random,t.randomTheme),el('label',{class:'check'},fixed,t.fixedTheme)),
     row(action(t.resetTheme,() => {themes.reset();return render()})),
+    el('div',{class:'pack-import'},el('h3',{},t.packImport),el('p',{},t.packHelp),
+      field(t.packFile,packFile),row(action(t.packApply,async () => {
+        try {
+          const label=await themes.importThemeFile(packFile.files[0])
+          await render()
+          status(t.themeImported+' '+label)
+        } catch {status(t.packError)}
+      },{class:'primary'}))),
     el('details',{},el('summary',{},t.privateTheme),el('p',{},t.privateThemeHelp),
       field(t.privateSlot,slot),field(t.character,character),field(t.themeBackground,background),
       field(t.themeOrnament,ornament),el('details',{},el('summary',{},t.themeIcons),
