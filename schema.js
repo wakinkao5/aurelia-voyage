@@ -1,11 +1,15 @@
 export const VERSION = 1
-export const spotFields = ['name','country','region','city','intro','history','culture','story','highlights','duration','hours','price','source','photo','photoCredit','note']
+export const spotFields = ['name','country','region','city','intro','history','culture','story','highlights','duration','hours','price','source','photo','photoCredit','note','crowd','crowdNote']
 export const requestFields = ['natural','progress','departure','country','region','cities','customCities','start','end','flexible','days','nights','people','companions','budget','includes','airline','lodging','interests','must','avoid','pace','special']
 const str = value => typeof value === 'string' ? value.slice(0,16000) : ''
 export const url = value => {
   try {const link = new URL(value); return link.protocol === 'https:' ? link.href : ''} catch {return ''}
 }
-export const spot = data => Object.fromEntries(spotFields.map(key => [key,str(data?.[key])]))
+export const spot = data => {
+  const result = Object.fromEntries(spotFields.map(key => [key,str(data?.[key])]))
+  if (!['low','medium','high','unknown'].includes(result.crowd)) result.crowd = 'unknown'
+  return result
+}
 function days(value) {
   if (!Array.isArray(value) || value.length > 366) throw new Error('invalid days')
   return value.map(day => {

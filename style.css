@@ -32,3 +32,5 @@ footer button{background:transparent;border-color:transparent}
 @media(min-width:760px){.home-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media print{#install-offer{display:none!important}}
 .share-qr canvas{display:block;width:min(100%,32rem);height:auto;image-rendering:pixelated;margin:.6rem auto}
+
+.crowd{display:inline-block;border-radius:.4rem;padding:.14rem .42rem;font-size:.82rem;color:#243f36;background:#f1f1ed;vertical-align:middle}.crowd-low{background:#e2efcf}.crowd-medium{background:#ffe0b2}.crowd-high{background:#f8cdd5}

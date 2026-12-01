@@ -1,7 +1,11 @@
 const prefix = 'aurelia-voyage-'
-const version = prefix + '1.1.0-1'
+const version = prefix + '1.2.0-1'
 const assets = ['./','./index.html','./style.css','./app.js','./text.js','./install.js','./toolbox.js','./share-link.js','./qr.js','./db.js','./schema.js','./backend.js','./config.js','./destinations.json','./manifest.webmanifest','./logo.jpg','./icon-192.png','./icon-512.png']
-self.addEventListener('install', event => event.waitUntil(caches.open(version).then(cache => cache.addAll(assets))))
+self.addEventListener('install', event => event.waitUntil((async () => {
+  const cache = await caches.open(version)
+  await cache.addAll(assets.map(path => new Request(new URL(path,self.registration.scope),{cache:'reload'})))
+  await self.skipWaiting()
+})()))
 self.addEventListener('activate', event => event.waitUntil((async () => {
   for (const key of await caches.keys()) if (key.startsWith(prefix) && key !== version) await caches.delete(key)
   await self.clients.claim()

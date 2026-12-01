@@ -5,12 +5,16 @@ import {VERSION,parse,snapshot,spot,spotFields,requestFields,url} from './schema
 
 import {decodeLink,drawQr,encodeLink,shareHash} from './share-link.js'
 import {tools} from './toolbox.js'
-import {dismissInstall,install,isInstalled,shouldOffer} from './install.js'
+import {dismissInstall,install,isInstalled,platform,shouldOffer} from './install.js'
 
 const destinations = await fetch('./destinations.json').then(response => response.json())
 const main = document.querySelector('#main')
 const nav = document.querySelector('#nav')
-const owner = () => api.configured ? api.user()?.id : 'local-v1'
+const owner = () => api.configured ? api.user()?.id : undefined
+const legacyOwner = 'local-v1'
+const featured = ['日本','韓國']
+const privateViews = new Set(['plan','encyclopedia','books','shared','book','share'])
+const queryKey = id => 'aurelia-query:' + id
 let pendingHash = shareHash(location.hash) ? location.hash : ''
 let view = pendingHash ? 'shared' : 'home'
 addEventListener('hashchange', () => {
@@ -101,11 +105,11 @@ const installPanel = document.querySelector('#install-offer')
 
 function renderOffer() {
   installPanel.replaceChildren()
-  if (!shouldOffer()) return
+  if (view==='settings' || !shouldOffer()) return
   installPanel.append(el('p',{},t.installOffer),row(
     action(t.installNow,async () => {
       const result = install()
-      await go('settings')
+      void go('settings')
       await performInstall(result)
     },{class:'primary'}),
     action(t.installLater,() => {dismissInstall();renderOffer()})))
@@ -120,12 +124,13 @@ async function render() {
     action(t.home,() => go('home')), ...navItems.map(key => action(t[key],() => go(key),{
       'aria-current':view===key ? 'page' : null
     }))
-  ]),api.configured ? action(api.user() ? t.account : t.login,() => go('account')) : '')
+  ]),action(owner() ? t.account : t.login,() => go('account')))
   main.dataset.page = view
   main.replaceChildren()
   renderOffer()
-  if (['plan','encyclopedia','books','shared','book','share'].includes(view) && !owner()) {
-    heading(t.signToContinue)
+  if (privateViews.has(view) && !owner()) {
+    heading(t.guest,t.guestNotice)
+    if (!api.configured) main.append(el('p',{},t.authPending))
     main.append(action(t.login,() => go('account'),{class:'primary'}))
     return
   }
@@ -141,11 +146,11 @@ function home() {
     })))
 }
 function world() {
-  heading(t.world)
-  main.append(el('div',{class:'destination-list'},Object.entries(destinations).map(([country,regions]) =>
+  heading(t.world,owner() ? '' : t.guestNotice)
+  main.append(el('div',{class:'destination-list'},featured.map(country => [country,destinations[country]]).map(([country,regions]) =>
     el('details',{},el('summary',{},country),Object.entries(regions).map(([region,cities]) =>
       el('section',{class:'region'},el('h2',{},region),el('p',{},cities.join('、')),
-        action(t.plan,async () => {
+        owner() ? action(t.plan,async () => {
           await go('plan')
           const countrySelect = main.querySelector('[name=country]')
           if (!countrySelect) return
@@ -155,7 +160,7 @@ function world() {
           const regionSelect = main.querySelector('[name=region]')
           regionSelect.value = region
           regionSelect.dispatchEvent(new Event('change'))
-        })))))))
+        }) : ''))))))
 }
 function toolbox() {
   heading(t.toolbox)
@@ -171,23 +176,37 @@ function about() {
   heading(t.about)
   main.append(card(el('h2',{},t.company),el('p',{},t.aboutIntro),el('p',{},t.thirdParty)))
 }
-function settings() {
+async function settings() {
   heading(t.settings)
   main.append(card(el('h2',{},t.install),
     isInstalled() ? el('p',{},t.installDone) : row(action(t.installNow,() => performInstall(),{class:'primary'})),
-    el('p',{id:'install-guidance',role:'status'}),el('p',{},t.offline)),
+    el('p',{id:'install-guidance',role:'status'},platform()==='ios' && !isInstalled() ? t.ios : ''),el('p',{},t.offline)),
     card(el('h2',{},t.versionInfo),el('p',{},t.brand+' · '+t.version),
       !api.configured ? el('p',{},t.authPending) : ''))
+  const records = await db.list(legacyOwner).catch(() => [])
+  if (view!=='settings' || !records.length) return
+  main.append(card(el('h2',{},t.legacy),el('p',{},t.legacyNotice),
+    row(action(t.backup,() => download(fileOf('aurelia-local-backup.json',{
+      kind:'aurelia-backup',schema:VERSION,books:records.map(item=>snapshot(item,true))
+    })))) , ...records.map(item => el('details',{},el('summary',{},item.title),
+      (item.final ?? (item.working.length ? item.working : item.original)).map((day,index) =>
+        renderDay(item,day,index,false))))))
 }
 async function performInstall(pending=install()) {
   const result = await pending
   renderOffer()
   const guidance = document.querySelector('#install-guidance')
-  if (guidance) guidance.textContent = ({ios:t.ios,android:t.android,pc:t.pc,
+  if (!guidance) return
+  guidance.textContent = ({ios:t.ios,android:t.android,pc:t.pc,
     installed:t.installDone,accepted:t.installAccepted,dismissed:t.installCancelled})[result]
+  guidance.scrollIntoView({block:'nearest'})
 }
 function account() {
   heading(t.account)
+  if (!api.configured) {
+    main.append(card(el('p',{},t.authPending),action(t.world,() => go('world'))))
+    return
+  }
   const user = api.user()
   if (user) {
     main.append(card(el('p',{},user.email),action(t.logout,async () => {
@@ -209,7 +228,7 @@ function account() {
     try {
       if (sentEmail) {
         await api.verifyCode(sentEmail,code.value.trim())
-        await go(pendingHash ? 'shared' : 'books')
+        await go(pendingHash ? 'shared' : localStorage.getItem(queryKey(owner())) ? 'plan' : 'books')
       } else {
         const value = email.value.trim()
         await api.sendCode(value)
@@ -228,10 +247,18 @@ function account() {
 }
 function plan() {
   heading(t.plan,t.planIntro)
-  const country = select('country',['',...Object.keys(destinations)])
+  const id = owner()
+  let previous = {}
+  try {previous = JSON.parse(localStorage.getItem(queryKey(id)) || '{}')} catch {}
+  const country = select('country',['',...Object.keys(destinations)],previous.country)
+  const remember = () => {
+    if (owner()!==id) return
+    localStorage.setItem(queryKey(id),JSON.stringify({country:country.value,
+      region:regionWrap.querySelector('select').value,cities:[...selected]}))
+  }
   const regionWrap = el('div')
   const cities = el('fieldset')
-  const selected = new Set()
+  const selected = new Set(previous.cities ?? [])
   function setRegion(first='') {
     const region = select('region',['',...Object.keys(destinations[country.value] ?? {})],first)
     function updateCities() {
@@ -240,35 +267,42 @@ function plan() {
       for (const label of choices) {
         const city = label.querySelector('input')
         city.checked = selected.has(city.value)
-        city.onchange = () => city.checked ? selected.add(city.value) : selected.delete(city.value)
+        city.onchange = () => {
+          if (city.checked) selected.add(city.value)
+          else selected.delete(city.value)
+          remember()
+        }
       }
       cities.append(row(choices))
     }
-    region.onchange = updateCities
+    region.onchange = () => {updateCities();remember()}
     regionWrap.replaceChildren(field(t.fields.region,region))
     updateCities()
   }
-  country.onchange = () => {selected.clear();setRegion()}
-  setRegion()
+  country.onchange = () => {selected.clear();setRegion();remember()}
+  setRegion(previous.region)
   const fieldInput = (name,attrs) => field(t.fields[name],input(name,'',attrs))
   const options = name => el('fieldset',{},el('legend',{},t.fields[name]),row(checkGroup(name,t[name])))
   const title = input('title','',{required:true,maxlength:100})
   const form = el('form',{},card(field(t.title,title),
     field(t.quick,area('natural','',{placeholder:t.placeholder,maxlength:16000}))),
-    el('details',{},el('summary',{},t.advanced),el('div',{class:'grid'},
+    el('details',{open:Boolean(previous.country)},el('summary',{},t.advanced),el('div',{class:'grid'},
       field(t.fields.progress,select('progress',['',...t.progress])),fieldInput('departure'),
       field(t.fields.country,country),regionWrap,cities,fieldInput('customCities'),
       fieldInput('start',{type:'date'}),fieldInput('end',{type:'date'}),
       el('label',{class:'check'},input('flexible','yes',{type:'checkbox'}),t.fields.flexible),
       ...['days','nights','people','budget'].map(name => fieldInput(name,{type:'number',min:['days','people'].includes(name) ? 1 : 0})),
       fieldInput('companions'),options('includes'),fieldInput('airline'),fieldInput('lodging'),options('interests'),
-      fieldInput('must'),fieldInput('avoid'),field(t.fields.pace,select('pace',['',...t.pace])),
+      field(t.fields.must,area('must','',{placeholder:t.mustExample,maxlength:16000})),
+      field(t.fields.avoid,area('avoid','',{maxlength:16000})),
+      el('p',{class:'meta'},t.planningHint),field(t.fields.pace,select('pace',['',...t.pace])),
       field(t.fields.special,area('special')))))
   const submit = el('button',{type:'submit',class:'primary'},t.saveRequest)
   form.append(submit)
   if (!api.configured) form.append(el('p',{class:'meta'},t.authPending))
   form.onsubmit = async event => {
     event.preventDefault()
+    if (owner()!==id) return go('account')
     const data = new FormData(form)
     const name = title.value.trim()
     const request = Object.fromEntries(requestFields.map(key => [key,
@@ -332,6 +366,7 @@ function shared() {
 }
 async function importItems(items,linked=false) {
   const account = owner()
+  if (!account) return go('account')
   const existing = await db.list(account)
   const pending = []
   for (const item of items) {
@@ -443,7 +478,7 @@ function renderDay(item,day,index,editable) {
 function editSpot(parent,entry,save) {
   parent.querySelector(':scope > form')?.remove()
   const form = el('form',{class:'card'},el('div',{class:'grid'},spotFields.map(key =>
-    field(t.spots[key],['intro','history','culture','story','highlights','note'].includes(key)
+    field(t.spots[key],key==='crowd' ? select(key,['',...Object.keys(t.crowdLevels)],entry[key]) : ['intro','history','culture','story','highlights','note','crowdNote'].includes(key)
       ? area(key,entry[key]) : input(key,entry[key],{required:key==='name'})))))
   const button = el('button',{type:'submit',class:'primary'},t.save)
   form.append(row(button,action(t.cancel,() => form.remove())))
@@ -461,9 +496,10 @@ function editSpot(parent,entry,save) {
 }
 function spotCard(entry, print=false) {
   const image = !print && entry.photoCredit && url(entry.photo)
-  const desc = el('div',{},el('h3',{},entry.name),
+  const crowd = Object.hasOwn(t.crowdLevels,entry.crowd) ? entry.crowd : 'unknown'
+  const desc = el('div',{},el('h3',{},entry.name,' ',el('span',{class:'crowd crowd-'+crowd},t.crowdLevels[crowd])),
     el('p',{class:'meta'},[entry.country,entry.region,entry.city].filter(Boolean).join('・')),
-    spotFields.filter(key=>!['name','country','region','city','source','photo','photoCredit'].includes(key) && entry[key])
+    spotFields.filter(key=>!['name','country','region','city','source','photo','photoCredit','crowd'].includes(key) && entry[key])
       .map(key=>el('p',{},el('strong',{},t.spots[key]),'　',entry[key])),
     url(entry.source) ? el('a',{href:url(entry.source),target:'_blank',rel:'noopener noreferrer',referrerpolicy:'no-referrer'},t.sources) : '',
     entry.photoCredit ? el('p',{class:'meta'},t.photoSource+'　'+entry.photoCredit) : '')
@@ -532,4 +568,4 @@ async function sharePage() {
       day.stops.map(entry=>el('div',{class:'print-stop'},spotCard(entry,true)))))))
 }
 await render()
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{})
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{})
