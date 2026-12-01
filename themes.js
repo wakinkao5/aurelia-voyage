@@ -42,7 +42,7 @@ function paint(id, data = pack(id)) {
   root.dataset.theme = privateThemes[id]?.palette ?? id
   root.dataset.art = data ? 'private' : 'public'
   root.dataset.private = data ? id : ''
-  root.dataset.season = Object.hasOwn(builtins,id) ? 'winter' : ''
+  root.dataset.season = (id==='anpanman' && data) || Object.hasOwn(builtins,id) ? 'winter' : ''
   root.dataset.icons = data?.icons?.length===6 ? 'custom' : ''
   for (const role of ['character','background','ornament','icon']) {
     const value = data?.[role]
@@ -61,10 +61,10 @@ function apply(id) {
   paint(id)
 }
 export function destinationArtwork() {
-  return builtins.anpanman?.character ?? ''
+  return pack('anpanman')?.character ?? ''
 }
 export function showCountry(country) {
-  if (country==='日本' && destinationArtwork()) paint('anpanman',builtins.anpanman)
+  if (country==='日本' && destinationArtwork()) paint('anpanman',pack('anpanman'))
   else paint(classic)
 }
 export function begin(id, fresh=false, automatic=true) {
@@ -203,6 +203,38 @@ export async function importThemeFile(file) {
   saveArt(slot,art)
   pick(slot,Boolean(prefs.fixed))
   return [privateThemes[slot].label]
+}
+export async function importJapanArtwork(file) {
+  const account = identity
+  if (!file) throw new Error('file')
+  if (/\.json$/i.test(file.name) || file.type==='application/json') {
+    if (file.size>packSize*slots.length+1000) throw new Error('pack size')
+    const raw = JSON.parse(await file.text())
+    const entry = raw?.format==='aurelia-private-theme-bundle' && raw.version===1
+      ? raw.themes?.find(theme=>theme.slot==='anpanman') : raw
+    const {slot,art} = parseThemeFile(entry)
+    if (slot!=='anpanman' || identity!==account) throw new Error('Japan artwork')
+    saveArt(slot,art)
+    return
+  }
+  if (!/^image\/(png|jpeg|webp)$/.test(file.type) || file.size>8*1024*1024) throw new Error('image')
+  let source = file
+  if (file.size>450000) {
+    const bitmap = await createImageBitmap(file)
+    try {
+      const maxEdge = Math.max(bitmap.width,bitmap.height)
+      const scale = Math.min(1,960/maxEdge)
+      const canvas = document.createElement('canvas')
+      canvas.width = Math.max(1,Math.round(bitmap.width*scale))
+      canvas.height = Math.max(1,Math.round(bitmap.height*scale))
+      canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height)
+      source = await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.82))
+    } finally {bitmap.close()}
+  }
+  const character = await imageReader(source)
+  if (identity!==account) throw new Error('session')
+  const existing = pack('anpanman') ?? {}
+  saveArt('anpanman',{...existing,character,preview:character})
 }
 export function previewImage(id) {
   const data=Object.hasOwn(privateThemes,id) ? pack(id) : null

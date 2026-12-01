@@ -235,13 +235,34 @@ function countryScene() {
 function showDestination(country, scene) {
   const id = owner()
   const apply = () => {
-    const themed = country==='日本' && profileEmail && owner()===id && themes.destinationArtwork()
-    themes.showCountry(themed ? country : '')
-    scene.hidden = !themed
-    if (themed && !scene.firstChild) scene.append(el('img',{src:themed,alt:t.japanScene,decoding:'async'}))
+    const eligible = country==='日本' && profileEmail && owner()===id
+    const artwork = eligible ? themes.destinationArtwork() : ''
+    themes.showCountry(artwork ? country : '')
+    scene.hidden = !eligible
+    if (!eligible) return
+    if (artwork) {
+      if (scene.querySelector('img')?.getAttribute('src')!==artwork)
+        scene.replaceChildren(el('img',{src:artwork,alt:t.japanScene,decoding:'async'}))
+      return
+    }
+    if (scene.querySelector('input')) return
+    const file = input('japan-art','',{type:'file',accept:'.json,application/json,image/png,image/jpeg,image/webp'})
+    const feedback = el('p',{class:'meta',role:'status'})
+    scene.replaceChildren(card(el('p',{},t.japanLocalHelp),field(t.japanLocalFile,file),
+      action(t.japanLocalApply,async event=>{
+        const button = event.currentTarget
+        button.disabled=true
+        try {
+          await themes.importJapanArtwork(file.files[0])
+          if (scene.isConnected && owner()===id && scene.dataset.country==='日本') apply()
+        } catch {feedback.textContent=t.japanLocalError}
+        finally {button.disabled=false}
+      }),feedback))
   }
-  apply()
   const current = scene.dataset.request = String(Number(scene.dataset.request || 0) + 1)
+  if (scene.dataset.country!==country) scene.replaceChildren()
+  scene.dataset.country=country
+  apply()
   if (country==='日本' && profileEmail && japanThemeUrl && !themes.destinationArtwork()) void loadArtwork().then(()=>{
     if (scene.isConnected && current===scene.dataset.request) apply()
   })
@@ -388,7 +409,7 @@ function settings() {
     el('p',{},t.ios),el('p',{},t.android),el('p',{},t.offline)), themeSettings(),
     card(el('h2',{},t.versionInfo),el('p',{},t.brand+' · '+t.version),
       'serviceWorker' in navigator ? action(t.checkUpdate,() => checkUpdate(true)) : ''),
-    card(el('h2',{},t.releaseHistory),el('p',{},t.release155),el('p',{},t.release154),el('p',{},t.release153),el('p',{},t.release152),el('p',{},t.release151),el('p',{},t.release15),el('p',{},t.release14),el('p',{},t.release13)))
+    card(el('h2',{},t.releaseHistory),el('p',{},t.release156),el('p',{},t.release155),el('p',{},t.release154),el('p',{},t.release153),el('p',{},t.release152),el('p',{},t.release151),el('p',{},t.release15),el('p',{},t.release14),el('p',{},t.release13)))
 }
 function themeSettings() {
   const choices = themes.available()
