@@ -96,3 +96,7 @@ footer button{background:transparent;border-color:transparent}
 :root[data-private=anpanman]{--tile-world:#ffe5bb;--tile-plan:#ffccc0;--tile-encyclopedia:#fff0b9;--tile-books:#fce2cb;--tile-shared:#e2efcc;--tile-toolbox:#f8d8d1}
 :root[data-private=shinchan]{--tile-world:#ffcaca;--tile-plan:#fff0a4;--tile-encyclopedia:#dfeebc;--tile-books:#cce9ff;--tile-shared:#ffe2c5;--tile-toolbox:#d4efdd}
 :root[data-private=maruko]{--tile-world:#f4ccdc;--tile-plan:#f8e5bb;--tile-encyclopedia:#ddefca;--tile-books:#ffefc4;--tile-shared:#e2e8f3;--tile-toolbox:#f2d6df}
+.required-mark{color:#b12630;font-size:.8em;vertical-align:.1em}
+.plan-extra{padding:1rem;border:1px solid var(--border);border-radius:.8rem;background:var(--panel);margin-bottom:.7rem}
+.plan-extra[hidden]{display:none}
+main[data-page=plan] button[aria-pressed=true]{background:#244742;color:white;border-color:#244742}

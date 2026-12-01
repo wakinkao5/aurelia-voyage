@@ -1,6 +1,8 @@
 import {release} from './release.js'
 
 export const zh = {
+  simpleSearch:'簡易搜尋',detailSearch:'詳細搜尋',
+  release15:'V1.5｜簡易與詳細搜尋、日本及韓國、必填欄位標示',
   releaseHistory:'版本更新紀錄',release14:'V1.4｜主題版本管理與本機主題相容性',
   release13:'V1.3｜雙欄首頁、安裝引導與私人主題匯入',
   privateEdition:'僅限擁有者的私人測試版',privateReady:'四款卡通主題已內建，從「目前主題」直接選擇。',

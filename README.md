@@ -1,4 +1,4 @@
-# AURELIA VOYAGE V1.4
+# AURELIA VOYAGE V1.5
 
 純 HTML、CSS、JavaScript PWA。可由 GitHub Pages 從 `main` 分支根目錄發布。
 正式專案上線前需要完成下列 Email 驗證與需求接收設定。

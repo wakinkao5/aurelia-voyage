@@ -203,7 +203,6 @@ function world() {
           await go('plan')
           const countrySelect = main.querySelector('[name=country]')
           if (!countrySelect) return
-          main.querySelector('details').open = true
           countrySelect.value = country
           countrySelect.dispatchEvent(new Event('change'))
           const regionSelect = main.querySelector('[name=region]')
@@ -233,7 +232,7 @@ function settings() {
     card(el('h2',{},t.versionInfo),el('p',{},t.brand+' · '+t.version),
       'serviceWorker' in navigator ? action(t.checkUpdate,() => checkUpdate(true)) : '',
       !api.configured ? el('p',{},t.backendUnavailable) : ''),
-    card(el('h2',{},t.releaseHistory),el('p',{},t.release14),el('p',{},t.release13)))
+    card(el('h2',{},t.releaseHistory),el('p',{},t.release15),el('p',{},t.release14),el('p',{},t.release13)))
 }
 function themeSettings() {
   const choices = themes.available()
@@ -356,16 +355,23 @@ function plan() {
   heading(t.plan,t.planIntro)
   const id = owner()
   let previous = {}
-  try {previous = JSON.parse(localStorage.getItem(queryKey(id)) || '{}')} catch {}
-  const country = select('country',['',...Object.keys(destinations)],previous.country)
-  const remember = () => {
-    if (owner()!==id) return
-    localStorage.setItem(queryKey(id),JSON.stringify({country:country.value,
-      region:regionWrap.querySelector('select').value,cities:[...selected]}))
-  }
+  try {previous = JSON.parse(localStorage.getItem(queryKey(id)) || '{}') ?? {}} catch {}
+  const priorCountry=featured.includes(previous.country) ? previous.country : ''
+  const recent = [...new Set([priorCountry,...(Array.isArray(previous.recent) ? previous.recent : []),...featured])]
+    .filter(value=>featured.includes(value))
+  const country = select('country',['',...recent],priorCountry)
   const regionWrap = el('div')
   const cities = el('fieldset')
-  const selected = new Set(previous.cities ?? [])
+  const validCities = Object.values(destinations[priorCountry] ?? {}).flat()
+  const selected = new Set(Array.isArray(previous.cities) ? previous.cities.filter(city=>validCities.includes(city)) : [])
+  const remember = () => {
+    if (owner()!==id) return
+    const recentCountries = [...new Set([country.value,...recent])].filter(value=>featured.includes(value))
+    try {
+      localStorage.setItem(queryKey(id),JSON.stringify({country:country.value,
+        region:regionWrap.querySelector('select').value,cities:[...selected],recent:recentCountries}))
+    } catch {}
+  }
   function setRegion(first='') {
     const region = select('region',['',...Object.keys(destinations[country.value] ?? {})],first)
     function updateCities() {
@@ -387,26 +393,34 @@ function plan() {
     updateCities()
   }
   country.onchange = () => {selected.clear();setRegion();remember()}
-  setRegion(previous.region)
+  setRegion(priorCountry ? previous.region : '')
   const fieldInput = (name,attrs) => field(t.fields[name],input(name,'',attrs))
   const options = name => el('fieldset',{},el('legend',{},t.fields[name]),row(checkGroup(name,t[name])))
   const title = input('title','',{required:true,maxlength:100})
-  const form = el('form',{},card(field(t.title,title),
-    field(t.quick,area('natural','',{placeholder:t.placeholder,maxlength:16000}))),
-    el('details',{open:Boolean(previous.country)},el('summary',{},t.advanced),el('div',{class:'grid'},
-      field(t.fields.progress,select('progress',['',...t.progress])),fieldInput('departure'),
-      field(t.fields.country,country),regionWrap,cities,fieldInput('customCities'),
-      fieldInput('start',{type:'date'}),fieldInput('end',{type:'date'}),
-      el('label',{class:'check'},input('flexible','yes',{type:'checkbox'}),t.fields.flexible),
-      ...['days','nights','people','budget'].map(name => fieldInput(name,{type:'number',min:['days','people'].includes(name) ? 1 : 0})),
-      fieldInput('companions'),options('includes'),fieldInput('airline'),fieldInput('lodging'),options('interests'),
-      field(t.fields.must,area('must','',{placeholder:t.mustExample,maxlength:16000})),
-      field(t.fields.avoid,area('avoid','',{maxlength:16000})),
-      el('p',{class:'meta'},t.planningHint),field(t.fields.pace,select('pace',['',...t.pace])),
-      field(t.fields.special,area('special')))))
+  const extra = el('section',{class:'plan-extra',hidden:true},el('div',{class:'grid'},
+    field(t.fields.progress,select('progress',['',...t.progress])),fieldInput('departure'),
+    fieldInput('customCities'),fieldInput('start',{type:'date'}),fieldInput('end',{type:'date'}),
+    el('label',{class:'check'},input('flexible','yes',{type:'checkbox'}),t.fields.flexible),
+    ...['nights','people','budget'].map(name=>fieldInput(name,{type:'number',min:name==='people' ? 1 : 0})),
+    fieldInput('companions'),options('includes'),fieldInput('airline'),fieldInput('lodging'),options('interests'),
+    field(t.fields.must,area('must','',{placeholder:t.mustExample,maxlength:16000})),
+    field(t.fields.avoid,area('avoid','',{maxlength:16000})),el('p',{class:'meta'},t.planningHint),
+    field(t.fields.pace,select('pace',['',...t.pace])),field(t.fields.special,area('special'))))
+  const simple = action(t.simpleSearch,()=>setMode(false),{'aria-pressed':'true'})
+  const detail = action(t.detailSearch,()=>setMode(true),{'aria-pressed':'false'})
+  function setMode(detailed) {
+    extra.hidden = !detailed
+    simple.setAttribute('aria-pressed',String(!detailed))
+    detail.setAttribute('aria-pressed',String(detailed))
+  }
+  const form = el('form',{},row(simple,detail),card(
+    field(el('span',{},t.title,' ',el('span',{class:'required-mark','aria-hidden':'true'},'*')),title),
+    el('div',{class:'grid'},field(t.fields.country,country),regionWrap,cities,fieldInput('days',{type:'number',min:1})),
+    field(t.quick,area('natural','',{placeholder:t.placeholder,maxlength:16000}))),extra)
   const submit = el('button',{type:'submit',class:'primary'},t.saveRequest)
   form.append(submit)
   if (!verifiedId()) form.append(el('p',{class:'meta'},t.guestLocal))
+  form.addEventListener('invalid',event=>{if (extra.contains(event.target)) setMode(true)},true)
   form.onsubmit = async event => {
     event.preventDefault()
     if (owner()!==id) return go('account')
