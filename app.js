@@ -7,13 +7,19 @@ import {decodeLink,drawQr,encodeLink,shareHash} from './share-link.js'
 import {tools} from './toolbox.js'
 import {dismissInstall,install,isInstalled,platform,shouldOffer} from './install.js'
 
+import * as themes from './themes.js'
+import {homeIcon} from './home-icons.js'
+
 const destinations = await fetch('./destinations.json').then(response => response.json())
 const main = document.querySelector('#main')
 const nav = document.querySelector('#nav')
-const owner = () => api.configured ? api.user()?.id : undefined
 const legacyOwner = 'local-v1'
+const verifiedId = () => api.configured ? api.user()?.id : undefined
+const owner = () => verifiedId() ?? legacyOwner
+const guestPreference = 'aurelia-guest-mode'
+let submittedFromGuest
+themes.begin(owner())
 const featured = ['日本','韓國']
-const privateViews = new Set(['plan','encyclopedia','books','shared','book','share'])
 const queryKey = id => 'aurelia-query:' + id
 let pendingHash = shareHash(location.hash) ? location.hash : ''
 let view = pendingHash ? 'shared' : 'home'
@@ -25,7 +31,6 @@ let openId
 let statusTimer
 let currentVersion = 'working'
 const navItems = ['world','plan','encyclopedia','books','shared','toolbox']
-const glyphs = ['◎','◇','⌖','▤','⇄','⊞']
 
 function status(message) {
   const target = document.querySelector('#status')
@@ -107,12 +112,35 @@ function renderOffer() {
   installPanel.replaceChildren()
   if (view==='settings' || !shouldOffer()) return
   installPanel.append(el('p',{},t.installOffer),row(
-    action(t.installNow,async () => {
-      const result = install()
-      void go('settings')
-      await performInstall(result)
-    },{class:'primary'}),
+    action(t.installNow,showInstall,{class:'primary'}),
     action(t.installLater,() => {dismissInstall();renderOffer()})))
+}
+async function showInstall() {
+  const device = platform()
+  const result = install()
+  const dialog = el('dialog',{class:'install-dialog','aria-label':t.install},
+    el('h2',{},t.install))
+  if (device==='ios') {
+    dialog.append(el('p',{},t.safariNeeded),el('ol',{class:'install-steps'},
+      el('li',{},el('span',{'aria-hidden':'true',class:'install-symbol'},'◎'),t.safariStep),
+      el('li',{},el('span',{'aria-hidden':'true',class:'install-symbol'},'↑'),t.shareStep),
+      el('li',{},el('span',{'aria-hidden':'true',class:'install-symbol'},'＋'),t.addStep)))
+  } else {
+    dialog.append(el('p',{},device==='android' ? t.android : t.pc))
+  }
+  dialog.append(row(action(t.closeGuide,() => dialog.close(),{class:'primary'})))
+  dialog.addEventListener('close',() => dialog.remove(),{once:true})
+  if (device==='ios') {
+    document.body.append(dialog)
+    dialog.showModal()
+    renderOffer()
+    return
+  }
+  const outcome = await result
+  renderOffer()
+  if (outcome==='dismissed' || outcome==='accepted' || outcome==='installed') return
+  document.body.append(dialog)
+  dialog.showModal()
 }
 addEventListener('aurelia-installed', () => {
   renderOffer()
@@ -124,33 +152,43 @@ async function render() {
     action(t.home,() => go('home')), ...navItems.map(key => action(t[key],() => go(key),{
       'aria-current':view===key ? 'page' : null
     }))
-  ]),action(owner() ? t.account : t.login,() => go('account')))
+  ]))
   main.dataset.page = view
   main.replaceChildren()
   renderOffer()
-  if (privateViews.has(view) && !owner()) {
-    heading(t.guest,t.guestNotice)
-    if (!api.configured) main.append(el('p',{},t.authPending))
-    main.append(action(t.login,() => go('account'),{class:'primary'}))
-    return
-  }
   const page = {home,world,plan,encyclopedia,books,shared,toolbox,about,settings,account,book:bookPage,share:sharePage}[view]
   await page()
 }
+function identityPanel() {
+  if (verifiedId() || localStorage.getItem(guestPreference)) {
+    return el('div',{class:'identity-compact'},el('span',{},verifiedId() ? t.verifiedMode : t.guest),
+      action(verifiedId() ? t.account : t.login,() => go('account')))
+  }
+  return el('section',{class:'identity-panel','aria-label':t.chooseMode},
+    el('h2',{},t.chooseMode),el('div',{class:'identity-options'},
+      el('div',{},action(t.login,() => go('account')),el('p',{},t.emailIntro),
+        !api.configured ? el('p',{class:'meta'},t.backendUnavailable) : ''),
+      el('div',{},action(t.guest,() => {
+        localStorage.setItem(guestPreference,'yes')
+        return go('home')
+      },{class:'primary'}),el('p',{},t.guestIntro))))
+}
 function home() {
-  main.append(el('h1',{class:'sr-only'},t.brand),
-    el('div',{class:'home-grid'},navItems.map((key,index) => {
-      const button = action(t[key],() => go(key),{class:'tile tile-'+key})
-      button.prepend(el('span',{'aria-hidden':'true',class:'glyph'},glyphs[index]))
-      return button
-    })))
+  main.append(el('h1',{class:'sr-only'},t.brand),identityPanel(),
+    el('section',{class:'theme-home','aria-label':t.home},
+      el('div',{class:'theme-art','aria-hidden':'true'}),
+      el('div',{class:'home-grid'},navItems.map((key,index) => {
+        const button = action(t[key],() => go(key),{class:'tile tile-'+key,'data-icon':index})
+        button.prepend(el('span',{'aria-hidden':'true',class:'tile-icon'},homeIcon(index)))
+        return button
+      }))))
 }
 function world() {
-  heading(t.world,owner() ? '' : t.guestNotice)
+  heading(t.world)
   main.append(el('div',{class:'destination-list'},featured.map(country => [country,destinations[country]]).map(([country,regions]) =>
     el('details',{},el('summary',{},country),Object.entries(regions).map(([region,cities]) =>
       el('section',{class:'region'},el('h2',{},region),el('p',{},cities.join('、')),
-        owner() ? action(t.plan,async () => {
+        action(t.plan,async () => {
           await go('plan')
           const countrySelect = main.querySelector('[name=country]')
           if (!countrySelect) return
@@ -160,7 +198,7 @@ function world() {
           const regionSelect = main.querySelector('[name=region]')
           regionSelect.value = region
           regionSelect.dispatchEvent(new Event('change'))
-        }) : ''))))))
+        })))))))
 }
 function toolbox() {
   heading(t.toolbox)
@@ -176,41 +214,66 @@ function about() {
   heading(t.about)
   main.append(card(el('h2',{},t.company),el('p',{},t.aboutIntro),el('p',{},t.thirdParty)))
 }
-async function settings() {
+function settings() {
   heading(t.settings)
   main.append(card(el('h2',{},t.install),
-    isInstalled() ? el('p',{},t.installDone) : row(action(t.installNow,() => performInstall(),{class:'primary'})),
-    el('p',{id:'install-guidance',role:'status'},platform()==='ios' && !isInstalled() ? t.ios : ''),el('p',{},t.offline)),
+    isInstalled() ? el('p',{},t.installDone) : row(action(t.installNow,showInstall,{class:'primary'})),
+    el('p',{},t.offline)), themeSettings(),
     card(el('h2',{},t.versionInfo),el('p',{},t.brand+' · '+t.version),
-      !api.configured ? el('p',{},t.authPending) : ''))
-  const records = await db.list(legacyOwner).catch(() => [])
-  if (view!=='settings' || !records.length) return
-  main.append(card(el('h2',{},t.legacy),el('p',{},t.legacyNotice),
-    row(action(t.backup,() => download(fileOf('aurelia-local-backup.json',{
-      kind:'aurelia-backup',schema:VERSION,books:records.map(item=>snapshot(item,true))
-    })))) , ...records.map(item => el('details',{},el('summary',{},item.title),
-      (item.final ?? (item.working.length ? item.working : item.original)).map((day,index) =>
-        renderDay(item,day,index,false))))))
+      !api.configured ? el('p',{},t.backendUnavailable) : ''))
 }
-async function performInstall(pending=install()) {
-  const result = await pending
-  renderOffer()
-  const guidance = document.querySelector('#install-guidance')
-  if (!guidance) return
-  guidance.textContent = ({ios:t.ios,android:t.android,pc:t.pc,
-    installed:t.installDone,accepted:t.installAccepted,dismissed:t.installCancelled})[result]
-  guidance.scrollIntoView({block:'nearest'})
+function themeSettings() {
+  const choices = themes.available()
+  const prefs = themes.preference()
+  const selected = select('theme',Object.keys(choices),themes.selectedTheme())
+  for (const option of selected.options) option.textContent = choices[option.value]
+  selected.onchange = () => themes.pick(selected.value,Boolean(themes.preference().fixed))
+  const random = input('random','yes',{type:'checkbox',checked:prefs.random})
+  random.onchange = () => {themes.randomize(random.checked); void render()}
+  const fixed = input('fixed','yes',{type:'checkbox',checked:Boolean(prefs.fixed)})
+  fixed.onchange = () => {themes.pick(selected.value,fixed.checked); void render()}
+  const slot = select('private-theme',Object.keys(themes.privateThemes))
+  for (const option of slot.options) option.textContent = themes.privateThemes[option.value].label
+  const raster = {type:'file',accept:'image/png,image/jpeg,image/webp'}
+  const character = input('character','',raster)
+  const background = input('background','',raster)
+  const ornament = input('ornament','',raster)
+  const icons = Array.from({length:6},(_,index)=>input('icon-'+index,'',raster))
+  return card(el('h2',{},t.theme),field(t.activeTheme,selected),
+    row(el('label',{class:'check'},random,t.randomTheme),el('label',{class:'check'},fixed,t.fixedTheme)),
+    row(action(t.resetTheme,() => {themes.reset();return render()})),
+    el('details',{},el('summary',{},t.privateTheme),el('p',{},t.privateThemeHelp),
+      field(t.privateSlot,slot),field(t.character,character),field(t.themeBackground,background),
+      field(t.themeOrnament,ornament),el('details',{},el('summary',{},t.themeIcons),
+        icons.map((file,index)=>field(t[navItems[index]],file))),
+      row(action(t.importTheme,async () => {
+        try {
+          await themes.importPack(slot.value,character.files[0],{
+            background:background.files[0],ornament:ornament.files[0],
+            icons:icons.map(file=>file.files[0]).filter(Boolean)
+          })
+          await render()
+          status(t.themeImported)
+        } catch {status(t.themeImportError)}
+      },{class:'primary'}),action(t.removeTheme,() => {
+        themes.removePack(slot.value)
+        return render()
+      }))))
 }
 function account() {
-  heading(t.account)
+  heading(t.login,t.emailIntro)
   if (!api.configured) {
-    main.append(card(el('p',{},t.authPending),action(t.world,() => go('world'))))
+    main.append(card(el('p',{},t.backendUnavailable),action(t.guest,() => {
+      localStorage.setItem(guestPreference,'yes')
+      return go(submittedFromGuest ? 'book' : 'home',submittedFromGuest)
+    })))
     return
   }
   const user = api.user()
   if (user) {
     main.append(card(el('p',{},user.email),action(t.logout,async () => {
       await api.logout()
+      themes.begin(owner(),true)
       await go('home')
       status(t.loggedOut)
     })))
@@ -228,6 +291,18 @@ function account() {
     try {
       if (sentEmail) {
         await api.verifyCode(sentEmail,code.value.trim())
+        themes.begin(owner(),true)
+        const sourceId = submittedFromGuest
+        submittedFromGuest = undefined
+        if (sourceId) {
+          const guestBook = (await db.list(legacyOwner)).find(item=>item.id===sourceId)
+          if (guestBook) {
+            const existing = (await db.list(owner())).find(item=>item.requestId===guestBook.requestId)
+            const copy = existing ?? {...guestBook,id:uuid()}
+            if (!existing) await db.save(owner(),copy)
+            return go('book',copy.id)
+          }
+        }
         await go(pendingHash ? 'shared' : localStorage.getItem(queryKey(owner())) ? 'plan' : 'books')
       } else {
         const value = email.value.trim()
@@ -299,7 +374,7 @@ function plan() {
       field(t.fields.special,area('special')))))
   const submit = el('button',{type:'submit',class:'primary'},t.saveRequest)
   form.append(submit)
-  if (!api.configured) form.append(el('p',{class:'meta'},t.authPending))
+  if (!verifiedId()) form.append(el('p',{class:'meta'},t.guestLocal))
   form.onsubmit = async event => {
     event.preventDefault()
     if (owner()!==id) return go('account')
@@ -406,7 +481,7 @@ async function bookPage() {
       el('p',{class:'meta'},t.requestId+' '+item.requestId),
       Object.entries(item.request).filter(([,value])=>value?.length).map(([key,value]) =>
         el('p',{},el('strong',{},t.fields[key]),'　',Array.isArray(value) ? value.join('、') : value)))
-    if (api.configured) request.append(item.submitted ? el('p',{},t.submitted) :
+    if (verifiedId()) request.append(item.submitted ? el('p',{},t.submitted) :
       row(el('span',{},t.draft),action(t.submit,async event => {
         const button = event.currentTarget
         button.disabled = true
@@ -416,6 +491,10 @@ async function bookPage() {
           status(t.submitted)
         } finally {button.disabled=false}
       },{class:'primary'})))
+    else request.append(el('p',{class:'meta'},t.guestLocal),action(t.submitWithEmail,() => {
+      submittedFromGuest = item.id
+      return go('account')
+    }))
     main.append(request)
   }
   const days = item[mode] ?? []

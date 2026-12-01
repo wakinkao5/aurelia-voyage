@@ -34,3 +34,55 @@ footer button{background:transparent;border-color:transparent}
 .share-qr canvas{display:block;width:min(100%,32rem);height:auto;image-rendering:pixelated;margin:.6rem auto}
 
 .crowd{display:inline-block;border-radius:.4rem;padding:.14rem .42rem;font-size:.82rem;color:#243f36;background:#f1f1ed;vertical-align:middle}.crowd-low{background:#e2efcf}.crowd-medium{background:#ffe0b2}.crowd-high{background:#f8cdd5}
+/* Public themes style only the workspace. The AV header keeps its brand colors. */
+:root{--workspace:#fffaf1;--panel:#fffdf8;--theme-accent:#386456;--icon-back:#ffffffa6;--decor1:#fcdfd8;--decor2:#dfead5;--theme-shape:28px;--island-inset:0}
+:root[data-theme=sakura]{--workspace:#fff4f5;--panel:#fffafb;--theme-accent:#823b5b;--icon-back:#fff8fb;--decor1:#f6b9cb;--decor2:#fde5ec;--theme-shape:36px;--tile-world:#f5cddd;--tile-plan:#e2defb;--tile-encyclopedia:#daeacc;--tile-books:#ffebbe;--tile-shared:#d7efee;--tile-toolbox:#eedaf2}
+:root[data-theme=coast]{--workspace:#eef8fb;--panel:#f9feff;--theme-accent:#216171;--icon-back:#f1fbff;--decor1:#addce6;--decor2:#d5eef7;--theme-shape:19px;--tile-world:#f7dae2;--tile-plan:#c5e5f6;--tile-encyclopedia:#d9ecd5;--tile-books:#fff1c8;--tile-shared:#ccebe6;--tile-toolbox:#e1def8}
+:root[data-theme=citrus]{--workspace:#fff7e7;--panel:#fffdf4;--theme-accent:#854515;--icon-back:#fff9eb;--decor1:#f8c586;--decor2:#fbe6ad;--theme-shape:23px;--tile-world:#fed9bc;--tile-plan:#d3eafb;--tile-encyclopedia:#e0efc2;--tile-books:#ffe5a0;--tile-shared:#cceee4;--tile-toolbox:#ecdaf6}
+:root[data-private=snoopy]{--theme-shape:24px;--decor1:#b6e1f3;--decor2:#f8e9ae}
+:root[data-private=anpanman]{--theme-shape:38px;--decor1:#ffc087;--decor2:#fce0b1}
+:root[data-private=shinchan]{--theme-shape:16px;--decor1:#fac9bf;--decor2:#e4ed91}
+:root[data-private=maruko]{--theme-shape:30px;--decor1:#f4c1d0;--decor2:#dce9c4}
+:root{background:var(--workspace)}
+.card,.day,details,#install-offer{background:var(--panel)}
+.tile-world{background:var(--tile-world,#f9dde6)}.tile-plan{background:var(--tile-plan,#dbeafb)}
+.tile-encyclopedia{background:var(--tile-encyclopedia,#e2efcf)}.tile-books{background:var(--tile-books,#f9edc1)}
+.tile-shared{background:var(--tile-shared,#d5efe5)}.tile-toolbox{background:var(--tile-toolbox,#ebdff7)}
+.identity-panel,.identity-compact{max-width:34rem;margin:0 auto .8rem;padding:.65rem .75rem;background:var(--panel);border:1px solid var(--border);border-radius:1rem}
+.identity-panel h2{margin-bottom:.35rem;font-size:1rem}.identity-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.identity-options p{font-size:.84rem;margin:.35rem 0 0}.identity-options button,.identity-compact button{font-size:.92rem}
+.identity-compact{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.24rem .65rem;font-size:.92rem}
+.theme-home{position:relative;isolation:isolate;max-width:34rem;margin:auto;padding:.48rem .5rem .7rem;border-radius:1.2rem;overflow:hidden;
+  background-image:var(--art-background,none),radial-gradient(ellipse at 4% 3%,var(--decor2) 0 14%,transparent 15%),radial-gradient(ellipse at 98% 93%,var(--decor1) 0 16%,transparent 17%);background-size:cover}
+.theme-home:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:var(--art-ornament,none) right bottom/52px auto no-repeat}
+[data-theme=sakura] .theme-home{background-image:var(--art-background,none),radial-gradient(ellipse at 12% 15%,var(--decor1) 0 5%,transparent 6%),radial-gradient(ellipse at 90% 85%,var(--decor2) 0 14%,transparent 15%)}
+[data-theme=coast] .theme-home{background-image:var(--art-background,none),repeating-radial-gradient(ellipse at 50% 120%,var(--decor2) 0 6%,transparent 7% 12%)}
+[data-theme=citrus] .theme-home{background-image:var(--art-background,none),radial-gradient(circle at 12% 12%,var(--decor1) 0 9%,transparent 10%),radial-gradient(circle at 95% 75%,var(--decor2) 0 15%,transparent 16%)}
+.theme-art{display:none}
+[data-art=private] .theme-art{display:block;height:clamp(4.4rem,19vw,6rem);margin:0 0 .45rem;background:var(--art-character) center/contain no-repeat}
+.home-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:clamp(15rem,76vw,22rem);margin:auto;gap:clamp(.6rem,3vw,1rem)}
+.tile{aspect-ratio:1.18;min-height:0;align-items:center;justify-content:center;gap:.37rem;padding:.55rem .2rem;
+  border:1px solid #243f3622;border-radius:var(--theme-shape);box-shadow:0 .14rem #243f3617;text-align:center;
+  font-size:clamp(.99rem,4.7vw,1.32rem);line-height:1.15}
+.tile-icon{display:grid;place-items:center;width:clamp(3rem,14.2vw,4.2rem);aspect-ratio:1;background-color:var(--icon-back);
+  border-radius:37%;color:var(--theme-accent);background-repeat:no-repeat;background-position:center;background-size:contain}
+.tile-icon svg{width:80%;height:auto}
+[data-theme=sakura] .tile-icon{border-radius:49% 41% 47% 42%;border:1px dashed #a64f7859}
+[data-theme=coast] .tile-icon{border-radius:50%;box-shadow:inset 0 -.3rem #9bd9e849}
+[data-theme=citrus] .tile-icon{border-radius:28%;border:2px solid #e9a04757}
+.tile[data-icon="0"]{--custom-icon:var(--art-icon-0)}.tile[data-icon="1"]{--custom-icon:var(--art-icon-1)}
+.tile[data-icon="2"]{--custom-icon:var(--art-icon-2)}.tile[data-icon="3"]{--custom-icon:var(--art-icon-3)}
+.tile[data-icon="4"]{--custom-icon:var(--art-icon-4)}.tile[data-icon="5"]{--custom-icon:var(--art-icon-5)}
+:root[data-icons=custom] .tile-icon{background-image:var(--custom-icon)}
+:root[data-icons=custom] .tile-icon svg{visibility:hidden}
+.install-dialog{width:min(29rem,calc(100vw - 1.5rem));max-height:calc(100dvh - 2rem);border:1px solid var(--border);
+  border-radius:1rem;background:var(--panel);color:var(--ink);padding:1rem}
+.install-dialog::backdrop{background:#17272e80}
+.install-steps{padding-left:1.65rem}
+.install-steps li{padding:.3rem 0}
+.install-steps li::marker{font-weight:800;color:#0e4436}
+@media (max-width:350px){.identity-options{grid-template-columns:1fr}.home-grid{max-width:100%}}
+@media print{.install-dialog,.theme-art,.identity-panel,.identity-compact{display:none!important}}
+.install-symbol{display:inline-grid;place-items:center;background:#deece4;color:#0e4436;font-weight:800;
+  margin-right:.4rem;border-radius:.35rem;min-width:1.5rem;height:1.5rem}
