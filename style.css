@@ -86,3 +86,5 @@ footer button{background:transparent;border-color:transparent}
 @media print{.install-dialog,.theme-art,.identity-panel,.identity-compact{display:none!important}}
 .install-symbol{display:inline-grid;place-items:center;background:#deece4;color:#0e4436;font-weight:800;
   margin-right:.4rem;border-radius:.35rem;min-width:1.5rem;height:1.5rem}
+.update-notice{position:sticky;bottom:0;z-index:4;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem;padding:.6rem 1rem max(.6rem,env(safe-area-inset-bottom));background:#f5ecd0;color:#243f36;border-top:1px solid #c8ba94;font-size:.9rem}
+@media print{.update-notice{display:none!important}}

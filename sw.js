@@ -1,5 +1,5 @@
 const prefix = 'aurelia-voyage-'
-const version = prefix + '1.3.0-1'
+const version = prefix + '1.3.0-2'
 const assets = ['./','./index.html','./style.css','./app.js','./text.js','./install.js','./themes.js','./home-icons.js','./toolbox.js','./share-link.js','./qr.js','./db.js','./schema.js','./backend.js','./config.js','./destinations.json','./manifest.webmanifest','./logo.jpg','./icon-192.png','./icon-512.png']
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(version)
@@ -14,6 +14,10 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url)
   if (event.request.method !== 'GET' || !url.href.startsWith(self.registration.scope)) return
   if (!assets.some(asset => new URL(asset,self.registration.scope).href === url.href) && event.request.mode !== 'navigate') return
+  if (event.request.mode === 'navigate') {
+    // Revalidate independently of serving the complete, offline-capable cache.
+    event.waitUntil(self.registration.update().catch(() => {}))
+  }
   event.respondWith(caches.open(version).then(async cache => {
     const key = event.request.mode === 'navigate' ? './' : event.request
     return (await cache.match(key)) || fetch(event.request)

@@ -1,4 +1,10 @@
 export const zh = {
+  checkUpdate:'檢查網站更新',updateReady:'網站更新已就緒。儲存手上的內容後即可重新載入。',
+  reloadUpdate:'重新載入',confirmReload:'重新載入可能會丟失尚未儲存的表單內容。現在重新載入嗎？',
+  updateUnavailable:'目前無法檢查更新，請確認已連線後再試。',
+  updateDownloading:'正在下載網站更新。完成後會顯示重新載入提示。',
+  updateCurrent:'更新檢查完成，目前沒有待安裝的更新。',
+
   chooseMode:'選擇使用方式',verifiedMode:'Email 已驗證',
   emailIntro:'建立個人旅遊紀錄、提交客製化行程需求及接收專屬旅遊企劃。',
   guestIntro:'不需提供個人資料，即可自由探索景點、閱讀旅遊資訊及使用旅遊工具箱。',

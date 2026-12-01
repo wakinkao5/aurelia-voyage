@@ -220,6 +220,7 @@ function settings() {
     isInstalled() ? el('p',{},t.installDone) : row(action(t.installNow,showInstall,{class:'primary'})),
     el('p',{},t.offline)), themeSettings(),
     card(el('h2',{},t.versionInfo),el('p',{},t.brand+' · '+t.version),
+      'serviceWorker' in navigator ? action(t.checkUpdate,() => checkUpdate(true)) : '',
       !api.configured ? el('p',{},t.backendUnavailable) : ''))
 }
 function themeSettings() {
@@ -646,5 +647,51 @@ async function sharePage() {
       el('h2',{},t.day+' '+(index+1)+' · '+day.date+' '+day.theme),
       day.stops.map(entry=>el('div',{class:'print-stop'},spotCard(entry,true)))))))
 }
+let registration
+let lastCheck = 0
+let checking
+let updateReady = false
+
+function offerUpdate() {
+  if (updateReady) return
+  updateReady = true
+  const notice = el('aside',{class:'update-notice','aria-label':t.updateReady},
+    el('span',{},t.updateReady),action(t.reloadUpdate,() => {
+      if (main.querySelector('form') && !confirm(t.confirmReload)) return
+      location.reload()
+    },{class:'primary'}))
+  document.body.append(notice)
+}
+function checkUpdate(manual=false) {
+  if (updateReady) return status(t.updateReady)
+  if (!registration || !navigator.onLine) {
+    if (manual) status(t.updateUnavailable)
+    return
+  }
+  if (checking) return checking
+  if (!manual && Date.now()-lastCheck<60000) return
+  lastCheck = Date.now()
+  checking = registration.update().then(() => {
+    if (manual && !updateReady) status(registration.installing || registration.waiting
+      ? t.updateDownloading : t.updateCurrent)
+  }).catch(() => {if (manual) status(t.updateUnavailable)})
+    .finally(() => {checking = null})
+  return checking
+}
+
+if ('serviceWorker' in navigator) {
+  let controlled = Boolean(navigator.serviceWorker.controller)
+  navigator.serviceWorker.addEventListener('controllerchange',() => {
+    if (controlled && navigator.serviceWorker.controller) offerUpdate()
+    controlled = Boolean(navigator.serviceWorker.controller)
+  })
+  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(result => {
+    registration = result
+    return checkUpdate()
+  }).catch(()=>{})
+  document.addEventListener('visibilitychange',() => {
+    if (document.visibilityState==='visible') void checkUpdate()
+  })
+  addEventListener('online',() => {lastCheck=0;void checkUpdate()})
+}
 await render()
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{})
