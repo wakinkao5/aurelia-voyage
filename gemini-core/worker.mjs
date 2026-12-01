@@ -45,9 +45,24 @@ const schema = {
   }
 }
 
+function testPage() {
+  const nonce = crypto.randomUUID()
+  const html = "<!doctype html><html lang=\"zh-Hant\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>東京五日行程測試</title>\n<h1>東京五日行程測試</h1><label>PROBE_TOKEN <input id=\"token\" type=\"password\" autocomplete=\"off\"></label>\n<button id=\"run\" type=\"button\">執行測試</button><pre id=\"result\" style=\"white-space:pre-wrap\" role=\"status\"></pre>\n<script nonce=\"NONCE\">\nconst input = document.getElementById('token')\nconst button = document.getElementById('run')\nconst result = document.getElementById('result')\nbutton.onclick = async () => {\n  const token = input.value.trim()\n  if (token.length < 32) {\n    result.textContent = '請輸入至少 32 字元的 PROBE_TOKEN。'\n    return\n  }\n  input.value = ''\n  button.disabled = true\n  result.textContent = '正在生成行程，請稍候…'\n  try {\n    const reply = await fetch('/probe', {method:'POST', headers:{Authorization:'Bearer '+token}, redirect:'error', cache:'no-store'})\n    const data = await reply.json()\n    result.textContent = reply.ok ? JSON.stringify(data, null, 2)\n      : (data.error || '測試失敗') + '（HTTP ' + (data.upstreamStatus || reply.status) + '）'\n  } catch {\n    result.textContent = '測試失敗，請檢查連線或部署狀態。'\n  } finally {\n    button.disabled = false\n  }\n}\n</script></html>"
+  return new Response(html.replace('NONCE', nonce), {
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'Referrer-Policy': 'no-referrer',
+      'Content-Security-Policy': "default-src 'none'; script-src 'nonce-" + nonce + "'; connect-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"
+    }
+  })
+}
+
 export default {
   async fetch(request, env) {
-    if (new URL(request.url).pathname !== '/probe' || request.method !== 'POST') return reply({}, 404)
+    const path = new URL(request.url).pathname
+    if (path === '/probe-test' && request.method === 'GET') return testPage()
+    if (path !== '/probe' || request.method !== 'POST') return reply({}, 404)
     if (!authorized(request.headers.get('Authorization') || '', env.PROBE_TOKEN)) return reply({}, 401)
     if (!env.GEMINI_API_KEY) return reply({ error: '尚未設定 Gemini API 金鑰。' }, 503)
     const model = env.GEMINI_MODEL || models[0]
