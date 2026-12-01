@@ -5,7 +5,7 @@ import {VERSION,parse,snapshot,spot,spotFields,requestFields,url} from './schema
 
 import {decodeLink,drawQr,encodeLink,shareHash} from './share-link.js'
 import {tools} from './toolbox.js'
-import {dismissInstall,install,isInstalled,platform,shouldOffer} from './install.js'
+import {install,isInstalled,platform} from './install.js'
 
 import * as themes from './themes.js'
 import {privateArt} from './edition.js'
@@ -19,17 +19,34 @@ const verifiedId = () => api.configured ? api.user()?.id : undefined
 const owner = () => verifiedId() ?? legacyOwner
 const guestPreference = 'aurelia-guest-mode'
 let submittedFromGuest
-let privateArtReady = false
-if (privateArt) {
-  try {
-    const response=await fetch(privateArt,{cache:'no-store',credentials:'same-origin'})
-    if (!response.ok) throw new Error('artwork access')
-    themes.registerBuiltins(await response.json())
-    privateArtReady=true
-  } catch {}
+let choosingIdentity = false
+let emailExpanded = false
+const identityConfirmed = () => Boolean(verifiedId() || (!choosingIdentity && localStorage.getItem(guestPreference)))
+let artworkAccount
+let artworkRequest
+async function loadArtwork() {
+  const id = verifiedId()
+  const source = privateArt || api.artworkEndpoint
+  if (!id || !source || artworkAccount === id) return
+  if (artworkRequest?.id === id) return artworkRequest.promise
+  const promise = (async () => {
+    try {
+      const raw = privateArt ? await fetch(privateArt,{cache:'no-store',credentials:'same-origin'}).then(response=>{
+        if (!response.ok) throw new Error('artwork access')
+        return response.json()
+      }) : await api.japanArtwork()
+      if (verifiedId() !== id) return
+      themes.registerJapan(raw)
+      artworkAccount = id
+    } catch {}
+  })()
+  artworkRequest = {id,promise}
+  void promise.then(()=>{if (artworkRequest?.promise===promise) artworkRequest=undefined})
+  return promise
 }
 themes.begin(owner(),false,false)
-const featured = ['日本','韓國']
+if (verifiedId()) void loadArtwork()
+const countries = Object.keys(destinations)
 const otherPlace = '__other__'
 const mainRegions = ['關東','關西','北海道']
 const cityHighlights = {關東:['東京','橫濱','箱根'],關西:['大阪','京都','神戶']}
@@ -44,10 +61,10 @@ const saveQuery = selection => {
 }
 const queryKey = id => 'aurelia-query:' + id
 let pendingHash = shareHash(location.hash) ? location.hash : ''
-let view = pendingHash ? 'shared' : 'home'
+let view = pendingHash && identityConfirmed() ? 'shared' : 'home'
 addEventListener('hashchange', () => {
   pendingHash = shareHash(location.hash) ? location.hash : ''
-  if (pendingHash) void go('shared')
+  if (pendingHash && identityConfirmed()) void go('shared')
 })
 let openId
 let statusTimer
@@ -116,7 +133,7 @@ function heading(title,desc) {
   main.append(el('h1',{},title),desc ? el('p',{class:'lead'},desc) : '')
 }
 function go(next,id,mode='working') {
-  view = next
+  view = identityConfirmed() ? next : 'home'
   openId = id
   currentVersion = mode
   return render().then(() => window.scrollTo(0,0)).catch(() => status(t.systemError))
@@ -129,15 +146,6 @@ brand.querySelector('button').replaceChildren(el('img',{src:'./logo.jpg',alt:t.b
 const footer = document.querySelector('#footer')
 footer.append(action(t.about,() => go('about')), action(t.settings,() => go('settings')),
   action(t.version,() => go('settings')))
-const installPanel = document.querySelector('#install-offer')
-
-function renderOffer() {
-  installPanel.replaceChildren()
-  if (view==='settings' || !shouldOffer()) return
-  installPanel.append(el('p',{},t.installOffer),row(
-    action(t.installNow,showInstall,{class:'primary'}),
-    action(t.installLater,() => {dismissInstall();renderOffer()})))
-}
 async function showInstall() {
   const device = platform()
   const result = install()
@@ -156,49 +164,67 @@ async function showInstall() {
   if (device==='ios') {
     document.body.append(dialog)
     dialog.showModal()
-    renderOffer()
     return
   }
   const outcome = await result
-  renderOffer()
   if (outcome==='dismissed' || outcome==='accepted' || outcome==='installed') return
   document.body.append(dialog)
   dialog.showModal()
 }
 addEventListener('aurelia-installed', () => {
-  renderOffer()
   if (view==='settings') void render()
 })
 
 async function render() {
   nav.replaceChildren(...(view==='home' ? [] : [
-    action(t.home,() => go('home')), ...navItems.map(key => action(t[key],() => go(key),{
-      'aria-current':view===key ? 'page' : null
+    action(t.home,() => go('home')), ...navItems.map((key,index) => action([
+      el('span',{class:'japan-avatar','aria-hidden':'true'}),el('span',{class:'japan-nav-icon','aria-hidden':'true'}),t[key]
+    ],() => go(key),{
+      'data-theme-icon':index,'aria-current':view===key ? 'page' : null
     }))
   ]))
   themes.showCountry()
+  footer.hidden = !identityConfirmed()
   main.dataset.page = view
   main.replaceChildren()
-  renderOffer()
   const page = {home,world,plan,encyclopedia,books,shared,toolbox,about,settings,account,book:bookPage,share:sharePage}[view]
   await page()
 }
-function identityPanel() {
-  if (verifiedId() || localStorage.getItem(guestPreference)) {
-    return el('div',{class:'identity-compact'},
-      action(verifiedId() ? t.account : t.login,() => go('account')),el('span',{},verifiedId() ? t.verifiedMode : t.guest))
-  }
-  return el('section',{class:'identity-panel','aria-label':t.chooseMode},
-    el('h2',{},t.chooseMode),el('div',{class:'identity-options'},
-      el('div',{},action(t.login,() => go('account')),el('p',{},t.emailIntro),
-        !api.configured ? el('p',{class:'meta'},t.backendUnavailable) : ''),
-      el('div',{},action(t.guest,() => {
-        localStorage.setItem(guestPreference,'yes')
-        return go('home')
-      },{class:'primary'}),el('p',{},t.guestIntro))))
+function identityIcon(email) {
+  const paths = email ? '<rect x="3" y="5" width="26" height="22" rx="4"/><path d="m4 8 12 10L28 8"/>' :
+    '<circle cx="16" cy="10" r="5"/><path d="M5 28v-3a9 9 0 0 1 9-9h4a9 9 0 0 1 9 9v3"/>'
+  const icon = el('span',{class:'identity-icon','aria-hidden':'true'})
+  icon.innerHTML = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg>'
+  return icon
+}
+function identityChoice(title,description,isEmail,callback,attrs={}) {
+  return action([identityIcon(isEmail),el('span',{},el('strong',{},title),el('span',{class:'identity-description'},description))],
+    callback,{class:'identity-choice '+(isEmail ? 'identity-email' : 'identity-guest'),'aria-label':title,...attrs})
 }
 function home() {
-  main.append(el('h1',{class:'sr-only'},t.brand),identityPanel(),
+  main.append(el('h1',{class:'sr-only'},t.brand))
+  if (!identityConfirmed()) {
+    const guest = identityChoice(t.guest,t.guestIntro,false,()=>{
+      localStorage.setItem(guestPreference,'yes')
+      choosingIdentity = emailExpanded = false
+      void render()
+    })
+    const form = emailForm({onBusy:busy=>{guest.disabled=busy},onVerified:async()=>{
+      choosingIdentity = emailExpanded = false
+      await render()
+    }})
+    form.id = 'home-email'
+    form.hidden = !emailExpanded
+    const email = identityChoice(t.login,t.emailIntro,true,()=>{
+      emailExpanded = !emailExpanded
+      form.hidden = !emailExpanded
+      email.setAttribute('aria-expanded',String(emailExpanded))
+      if (emailExpanded) form.querySelector('input').focus()
+    },{'aria-controls':form.id,'aria-expanded':String(emailExpanded)})
+    main.append(el('section',{class:'identity-panel','aria-label':t.chooseMode},email,form,guest))
+    return
+  }
+  main.append(el('div',{class:'identity-compact'},el('span',{},verifiedId() ? t.verifiedMode : t.guest)),
     el('section',{class:'theme-home','aria-label':t.home},
       el('div',{class:'home-grid'},navItems.map((key,index) => {
         const button = action(t[key],() => go(key),{class:'tile tile-'+key,'data-icon':index})
@@ -207,13 +233,21 @@ function home() {
       }))))
 }
 function countryScene() {
-  return el('div',{class:'country-scene',hidden:true})
+  return el('span',{class:'country-theme-title',hidden:true})
 }
 function showDestination(country, scene) {
-  const image = country==='日本' && privateArtReady ? themes.destinationArtwork() : ''
-  themes.showCountry(image ? country : '')
-  scene.hidden = !image
-  if (image && !scene.firstChild) scene.append(el('img',{src:image,alt:t.japanScene}))
+  const id = verifiedId()
+  const apply = () => {
+    const themed = country==='日本' && id && verifiedId()===id && artworkAccount===id && themes.destinationArtwork()
+    themes.showCountry(themed ? country : '')
+    scene.hidden = !themed
+    if (themed && !scene.firstChild) scene.append(el('span',{class:'japan-avatar','aria-hidden':'true'}),t.japanScene)
+  }
+  apply()
+  const current = scene.dataset.request = String(Number(scene.dataset.request || 0) + 1)
+  if (country==='日本' && id && artworkAccount!==id) void loadArtwork().then(()=>{
+    if (scene.isConnected && current===scene.dataset.request) apply()
+  })
 }
 function destinationFields({scope,countries,initial={},onChange,required=false}) {
   const prefix = scope === 'world' ? 'world-' : ''
@@ -322,7 +356,7 @@ function world() {
   heading(t.world)
   const scene = countryScene()
   const next = action(t.plan,() => go('plan'),{class:'primary',disabled:true})
-  const destinationsForm = destinationFields({scope:'world',countries:featured,onChange(selection,valid){
+  const destinationsForm = destinationFields({scope:'world',countries,onChange(selection,valid){
     showDestination(selection.country,scene)
     next.disabled=!valid
     if (valid) saveQuery(selection)
@@ -345,13 +379,19 @@ function about() {
 }
 function settings() {
   heading(t.settings)
-  main.append(card(el('h2',{},t.install),
+  main.append(card(el('h2',{},t.chooseMode),el('p',{},verifiedId() ? t.verifiedMode : t.guest),
+    verifiedId() ? action(t.account,()=>go('account')) : action(t.changeIdentity,()=>{
+      choosingIdentity=true
+      emailExpanded=false
+      return go('home')
+    })),
+    card(el('h2',{},t.install),
     isInstalled() ? el('p',{},t.installDone) : row(action(t.installNow,showInstall,{class:'primary'})),
-    el('p',{},t.offline)), themeSettings(),
+    el('p',{},t.ios),el('p',{},t.android),el('p',{},t.offline)), themeSettings(),
     card(el('h2',{},t.versionInfo),el('p',{},t.brand+' · '+t.version),
       'serviceWorker' in navigator ? action(t.checkUpdate,() => checkUpdate(true)) : '',
       !api.configured ? el('p',{},t.backendUnavailable) : ''),
-    card(el('h2',{},t.releaseHistory),el('p',{},t.release151),el('p',{},t.release15),el('p',{},t.release14),el('p',{},t.release13)))
+    card(el('h2',{},t.releaseHistory),el('p',{},t.release152),el('p',{},t.release151),el('p',{},t.release15),el('p',{},t.release14),el('p',{},t.release13)))
 }
 function themeSettings() {
   const choices = themes.available()
@@ -360,12 +400,13 @@ function themeSettings() {
   for (const option of selected.options) option.textContent = choices[option.value]
   const preview = el('div',{class:'private-preview'})
   function updatePreview() {
-    const image=themes.previewImage(selected.value)
+    const image=verifiedId() ? themes.previewImage(selected.value) : ''
     preview.replaceChildren(image ? el('img',{src:image,alt:choices[selected.value]+' '+t.themePreview}) : '')
   }
   updatePreview()
   selected.onchange = () => {
     themes.pick(selected.value,Boolean(themes.preference().fixed))
+    themes.showCountry()
     updatePreview()
   }
   const random = input('random','yes',{type:'checkbox',checked:prefs.random})
@@ -380,7 +421,7 @@ function themeSettings() {
   const ornament = input('ornament','',raster)
   const icons = Array.from({length:6},(_,index)=>input('icon-'+index,'',raster))
   const packFile = input('theme-pack','',{type:'file',accept:'.json,application/json'})
-  return card(el('h2',{},t.theme),el('p',{class:'meta'},t.destinationThemePolicy),privateArt ? el('p',{},privateArtReady ? t.privateReady : t.privateLoadFailed) : '',
+  return card(el('h2',{},t.theme),el('p',{class:'meta'},t.destinationThemePolicy),
     field(t.activeTheme,selected),preview,
     row(el('label',{class:'check'},random,t.randomTheme),el('label',{class:'check'},fixed,t.fixedTheme)),
     row(action(t.resetTheme,() => {themes.reset();return render()})),
@@ -410,76 +451,106 @@ function themeSettings() {
         return render()
       }))))
 }
+function emailForm({onBusy=()=>{},onVerified}) {
+  const email = input('email','',{type:'email',autocomplete:'email',required:true})
+  const code = input('code','',{inputmode:'numeric',autocomplete:'one-time-code',required:true})
+  const send = el('button',{type:'submit',class:'primary identity-send'},t.confirmSend)
+  const progress = el('p',{class:'meta',role:'status'})
+  const feedback = el('p',{class:'form-feedback',role:'alert'})
+  const change = action(t.changeEmail,()=>{
+    sentEmail = ''
+    code.value = ''
+    codeField.remove()
+    change.remove()
+    email.readOnly = false
+    send.textContent = t.confirmSend
+    feedback.textContent = progress.textContent = ''
+    email.focus()
+  })
+  const codeField = field(requiredLabel(t.code),code)
+  const form = el('form',{class:'card identity-form'},field(requiredLabel(t.email),email),
+    !api.configured ? el('p',{class:'meta'},t.backendUnavailable) : '',feedback,progress,row(send))
+  let sentEmail = ''
+  email.addEventListener('invalid',()=>{feedback.textContent=t.invalidEmail})
+  code.addEventListener('invalid',()=>{feedback.textContent=t.authCodeMissing})
+  form.addEventListener('input',()=>{feedback.textContent=''})
+  form.onsubmit = async event => {
+    event.preventDefault()
+    if (send.disabled) return
+    feedback.textContent = progress.textContent = ''
+    if (!api.configured) {
+      feedback.textContent=t.authUnavailable
+      return
+    }
+    send.disabled=true
+    change.disabled=true
+    onBusy(true)
+    progress.textContent=sentEmail ? t.authVerifying : t.authSending
+    try {
+      if (sentEmail) {
+        await api.verifyCode(sentEmail,code.value.trim())
+        themes.begin(owner(),false,false)
+        void loadArtwork()
+        progress.textContent=''
+        await onVerified()
+      } else {
+        const value=email.value.trim()
+        await api.sendCode(value)
+        sentEmail=value
+        email.readOnly=true
+        send.textContent=t.verify
+        form.insertBefore(codeField,feedback)
+        send.after(change)
+        progress.textContent=t.sentCode
+        code.focus()
+      }
+    } catch(error) {
+      progress.textContent=''
+      feedback.textContent=error.status===429 ? t.authRate :
+        error.code==='email_address_not_authorized' ? t.authDelivery :
+        !error.status ? t.authNetwork :
+        sentEmail && [400,401,403,422].includes(error.status) ? t.authCodeInvalid : t.authService
+    } finally {
+      send.disabled=change.disabled=false
+      onBusy(false)
+    }
+  }
+  return form
+}
 function account() {
   heading(t.login,t.emailIntro)
   const user = api.user()
   if (user) {
-    main.append(card(el('p',{},user.email),action(t.logout,async () => {
+    main.append(card(el('p',{},user.email),action(t.logout,async()=>{
       await api.logout()
+      artworkAccount=undefined
+      themes.clearBuiltins()
       themes.begin(owner(),false,false)
+      choosingIdentity=true
       await go('home')
       status(t.loggedOut)
     })))
     return
   }
-  const email = input('email','',{type:'email',autocomplete:'email',required:true})
-  const code = input('code','',{inputmode:'numeric',autocomplete:'one-time-code',required:true})
-  const form = el('form',{class:'card'},field(requiredLabel(t.email),email))
-  if (!api.configured) {
-    const format = el('p',{class:'meta',role:'status'})
-    email.onblur = () => {format.textContent=email.value && !email.validity.valid ? t.invalidEmail : ''}
-    email.oninput = () => {format.textContent=''}
-    form.onsubmit = event => event.preventDefault()
-    form.append(format,el('p',{class:'meta'},t.backendUnavailable),action(t.guest,() => {
-      localStorage.setItem(guestPreference,'yes')
-      return go(submittedFromGuest ? 'book' : 'home',submittedFromGuest)
-    }))
-    main.append(form)
-    return
-  }
-  const send = el('button',{type:'submit',class:'primary'},t.sendCode)
-  form.append(row(send))
-  let sentEmail
-  form.onsubmit = async event => {
-    event.preventDefault()
-    send.disabled = true
-    try {
-      if (sentEmail) {
-        await api.verifyCode(sentEmail,code.value.trim())
-        themes.begin(owner(),false,false)
-        const sourceId = submittedFromGuest
-        submittedFromGuest = undefined
-        if (sourceId) {
-          const guestBook = (await db.list(legacyOwner)).find(item=>item.id===sourceId)
-          if (guestBook) {
-            const existing = (await db.list(owner())).find(item=>item.requestId===guestBook.requestId)
-            const copy = existing ?? {...guestBook,id:uuid()}
-            if (!existing) await db.save(owner(),copy)
-            return go('book',copy.id)
-          }
-        }
-        await go(pendingHash ? 'shared' : localStorage.getItem(queryKey(owner())) ? 'plan' : 'books')
-      } else {
-        const value = email.value.trim()
-        await api.sendCode(value)
-        sentEmail = value
-        email.readOnly = true
-        send.textContent = t.verify
-        form.insertBefore(field(t.code,code),send.parentNode)
-        send.after(action(t.cancel,() => go('account')))
-        code.focus()
-        status(t.sentCode)
+  main.append(emailForm({onVerified:async()=>{
+    const sourceId = submittedFromGuest
+    submittedFromGuest = undefined
+    if (sourceId) {
+      const guestBook = (await db.list(legacyOwner)).find(item=>item.id===sourceId)
+      if (guestBook) {
+        const existing = (await db.list(owner())).find(item=>item.requestId===guestBook.requestId)
+        const copy = existing ?? {...guestBook,id:uuid()}
+        if (!existing) await db.save(owner(),copy)
+        return go('book',copy.id)
       }
-    } catch {status(t.systemError)}
-    finally {send.disabled = false}
-  }
-  main.append(form)
+    }
+    await go('home')
+  }}))
 }
 function plan() {
   heading(t.plan,t.planIntro)
   const id = owner()
   const scene = countryScene()
-  const countries = Object.keys(destinations)
   const previous = readQuery()
   const destinationsForm = destinationFields({scope:'plan',countries,required:true,
     initial:countries.includes(previous.country) ? previous : {},onChange(selection){

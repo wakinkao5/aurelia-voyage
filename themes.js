@@ -177,8 +177,16 @@ export function parseThemeBundle(raw) {
   if (!slots.every(slot=>Object.hasOwn(art,slot))) throw new Error('bundle slots')
   return art
 }
-export function registerBuiltins(raw) {
-  builtins=parseThemeBundle(raw)
+export function registerJapan(raw) {
+  const entry=raw?.format==='aurelia-private-theme-bundle' && raw.version===1
+    ? raw.themes?.find(theme=>theme.slot==='anpanman') : raw
+  const {slot,art}=parseThemeFile(entry)
+  if (slot!=='anpanman') throw new Error('Japan artwork')
+  builtins={anpanman:art}
+}
+export function clearBuiltins() {
+  builtins={}
+  showCountry()
 }
 export async function importThemeFile(file) {
   if (!file || file.size>packSize*slots.length+1000) throw new Error('pack size')
