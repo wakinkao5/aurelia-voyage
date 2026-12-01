@@ -89,7 +89,8 @@ export function japanStatus() {
 }
 async function updateJapan(art,enabled) {
   const next = {art,enabled}
-  await saveJapanTheme(next)
+  if (deviceJapan?.enabled===enabled && JSON.stringify(deviceJapan.art)===JSON.stringify(art)) return
+  try {await saveJapanTheme(next)} catch (cause) {throw new Error('japan storage',{cause})}
   deviceJapan=next
 }
 export function setJapanEnabled(enabled) {
@@ -249,7 +250,10 @@ export async function importJapanArtwork(file) {
   if (!file) throw new Error('file')
   if (/\.json$/i.test(file.name) || file.type==='application/json') {
     if (file.size>packSize*slots.length+1000) throw new Error('pack size')
-    const raw = JSON.parse(await file.text())
+    let contents
+    try {contents=await file.text()} catch (cause) {throw new Error('japan read',{cause})}
+    let raw
+    try {raw=JSON.parse(contents.replace(/^\uFEFF/,''))} catch (cause) {throw new Error('japan json',{cause})}
     const entry = raw?.format==='aurelia-private-theme-bundle' && raw.version===1
       ? raw.themes?.find(theme=>theme.slot==='anpanman') : raw
     const {slot,art} = parseThemeFile(entry)

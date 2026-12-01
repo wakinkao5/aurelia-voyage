@@ -402,7 +402,10 @@ function japanThemeSettings() {
       await themes.importJapanArtwork(file.files[0])
       await render()
       status(t.japanApplied)
-    } catch {feedback.textContent=t.japanLocalError}
+    } catch (error) {
+      feedback.textContent = {'japan storage':t.japanStorageError,'japan read':t.japanReadError,
+        'japan json':t.japanJsonError}[error.message] ?? t.japanLocalError
+    }
     finally {button.disabled=false}
   },{class:'primary'})
   const switchTheme = async enabled=>{await themes.setJapanEnabled(enabled);await render()}
