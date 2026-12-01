@@ -1,0 +1,17 @@
+const prefix = 'aurelia-voyage-'
+const version = prefix + '1.0.0-1'
+const assets = ['./','./index.html','./style.css','./app.js','./text.js','./db.js','./schema.js','./backend.js','./config.js','./destinations.json','./manifest.webmanifest','./logo.jpg','./icon-192.png','./icon-512.png']
+self.addEventListener('install', event => event.waitUntil(caches.open(version).then(cache => cache.addAll(assets))))
+self.addEventListener('activate', event => event.waitUntil((async () => {
+  for (const key of await caches.keys()) if (key.startsWith(prefix) && key !== version) await caches.delete(key)
+  await self.clients.claim()
+})()))
+self.addEventListener('fetch', event => {
+  const url = new URL(event.request.url)
+  if (event.request.method !== 'GET' || !url.href.startsWith(self.registration.scope)) return
+  if (!assets.some(asset => new URL(asset,self.registration.scope).href === url.href) && event.request.mode !== 'navigate') return
+  event.respondWith(caches.open(version).then(async cache => {
+    const key = event.request.mode === 'navigate' ? './' : event.request
+    return (await cache.match(key)) || fetch(event.request)
+  }))
+})

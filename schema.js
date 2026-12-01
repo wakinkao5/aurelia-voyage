@@ -1,0 +1,52 @@
+export const VERSION = 1
+export const spotFields = ['name','country','region','city','intro','history','culture','story','highlights','duration','hours','price','source','photo','photoCredit','note']
+export const requestFields = ['natural','progress','departure','country','region','cities','customCities','start','end','flexible','days','nights','people','companions','budget','includes','airline','lodging','interests','must','avoid','pace','special']
+const str = value => typeof value === 'string' ? value.slice(0,16000) : ''
+export const url = value => {
+  try {const link = new URL(value); return link.protocol === 'https:' ? link.href : ''} catch {return ''}
+}
+export const spot = data => Object.fromEntries(spotFields.map(key => [key,str(data?.[key])]))
+function days(value) {
+  if (!Array.isArray(value) || value.length > 366) throw new Error('invalid days')
+  return value.map(day => {
+    if (!day || !Array.isArray(day.stops) || day.stops.length > 100) throw new Error('invalid stops')
+    return {date:str(day.date), theme:str(day.theme), stops:day.stops.map(spot)}
+  })
+}
+export function book(data) {
+  if (!data || typeof data.id !== 'string' || !/^[a-zA-Z0-9_-]{1,80}$/.test(data.id) ||
+    !str(data.title).trim() || !Number.isSafeInteger(data.revision) || data.revision < 1 ||
+    data.revision >= Number.MAX_SAFE_INTEGER) throw new Error('invalid book')
+  return {id:data.id,title:str(data.title),revision:data.revision,updated:str(data.updated),
+    requestId:str(data.requestId),original:days(data.original),working:days(data.working),
+    final:data.final == null ? null : days(data.final),notes:str(data.notes),
+    request:Object.fromEntries(requestFields.map(key => [key,
+      Array.isArray(data.request?.[key]) ? data.request[key].slice(0,50).map(str) : str(data.request?.[key])])),
+    received:Number.isSafeInteger(data.received) ? data.received : 0,
+    submitted:data.submitted === true}
+}
+export function parse(value) {
+  if (value?.schema !== VERSION) throw new Error('invalid schema')
+  if (value.kind === 'aurelia-trip') return [book(value.book)]
+  if (value.kind === 'aurelia-backup' && Array.isArray(value.books) && value.books.length <= 1000) {
+    const books = value.books.map(book)
+    if (new Set(books.map(item=>item.id)).size !== books.length) throw new Error('duplicate id')
+    return books
+  }
+  throw new Error('invalid format')
+}
+export function snapshot(item, privateCopy=false) {
+  const copy = book(item)
+  if (!privateCopy) {
+    copy.request = {}
+    copy.requestId = ''
+    copy.notes = ''
+    copy.submitted = false
+    copy.original = []
+    copy.working = (copy.final ?? copy.working).map(day => ({
+      ...day,stops:day.stops.map(({note,...rest}) => ({...rest,note:''}))
+    }))
+    copy.final = null
+  }
+  return copy
+}
