@@ -1,6 +1,6 @@
 export const VERSION = 1
 export const spotFields = ['name','country','region','city','intro','history','culture','story','highlights','duration','hours','price','source','photo','photoCredit','note','crowd','crowdNote']
-export const requestFields = ['natural','progress','departure','country','region','cities','customCities','start','end','flexible','days','nights','people','companions','budget','includes','airline','lodging','interests','must','avoid','pace','special']
+export const requestFields = ['natural','progress','departure','country','region','cities','customCities','period','start','end','flexible','days','nights','people','companions','budget','includes','airline','lodging','interests','must','avoid','pace','special']
 const str = value => typeof value === 'string' ? value.slice(0,16000) : ''
 export const url = value => {
   try {const link = new URL(value); return link.protocol === 'https:' ? link.href : ''} catch {return ''}

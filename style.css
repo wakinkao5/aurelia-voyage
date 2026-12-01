@@ -100,3 +100,9 @@ footer button{background:transparent;border-color:transparent}
 .plan-extra{padding:1rem;border:1px solid var(--border);border-radius:.8rem;background:var(--panel);margin-bottom:.7rem}
 .plan-extra[hidden]{display:none}
 main[data-page=plan] button[aria-pressed=true]{background:#244742;color:white;border-color:#244742}
+.form-feedback{color:#a1262e;font-weight:650;margin:.35rem 0}
+.form-feedback:empty{display:none}
+:root[data-season=winter][data-private=snoopy]{--tile-world:#e2f2ff;--tile-plan:#fff1c4;--tile-encyclopedia:#edf4ff;--tile-books:#e3edf7;--tile-shared:#e4f4ee;--tile-toolbox:#ede9fb}
+:root[data-season=winter][data-private=anpanman]{--tile-world:#ffe5bb;--tile-plan:#ffdad0;--tile-encyclopedia:#fff1c9;--tile-books:#fff6ec;--tile-shared:#e8f3ed;--tile-toolbox:#ece7ff}
+:root[data-season=winter][data-private=shinchan]{--tile-world:#ffdbdb;--tile-plan:#fff0a4;--tile-encyclopedia:#dfeebc;--tile-books:#cce9ff;--tile-shared:#eef7ff;--tile-toolbox:#d4efdd}
+:root[data-season=winter][data-private=maruko]{--tile-world:#f4d9e2;--tile-plan:#f8e9d5;--tile-encyclopedia:#ddefda;--tile-books:#fff5ee;--tile-shared:#e2ecf6;--tile-toolbox:#f2e0ed}

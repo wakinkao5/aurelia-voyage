@@ -1,5 +1,6 @@
 const preferenceKey = 'aurelia-theme-v1'
 const sessionKey = preferenceKey + ':session'
+const winterLabels = {snoopy:'史努比家族・冬日旅行',anpanman:'麵包超人家族・暖冬假期',shinchan:'蠟筆小新家族・冬季大冒險',maruko:'櫻桃小丸子家族・日式暖冬'}
 const classic = 'classic'
 export const publicThemes = {classic:'經典品牌',sakura:'櫻花散策',coast:'海岸假期',citrus:'柑橘市集'}
 export const privateThemes = {
@@ -24,16 +25,17 @@ function read() {
 }
 function write() {
   localStorage.setItem(preferenceKey+':'+identity,JSON.stringify(prefs))
-  sessionStorage.setItem(sessionKey,JSON.stringify({identity,id:current}))
+  sessionStorage.setItem(sessionKey,JSON.stringify({identity,id:current,winter:Object.keys(builtins).length>0}))
 }
 function pack(slot) {
+  if (Object.hasOwn(builtins,slot)) return builtins[slot]
   if (Object.hasOwn(bundle,slot)) return bundle[slot]
   try {return JSON.parse(localStorage.getItem(nameOf(identity,slot))) ?? builtins[slot]}
   catch {return builtins[slot]}
 }
 export function available() {
   return {...publicThemes,...Object.fromEntries(slots.filter(slot=>pack(slot)?.character)
-    .map(slot=>[slot,privateThemes[slot].label+'（本機）']))}
+    .map(slot=>[slot,Object.hasOwn(builtins,slot) ? winterLabels[slot] : privateThemes[slot].label+'（本機）']))}
 }
 function apply(id) {
   current = id
@@ -42,6 +44,7 @@ function apply(id) {
   root.dataset.theme = privateThemes[id]?.palette ?? id
   root.dataset.art = data ? 'private' : 'public'
   root.dataset.private = data ? id : ''
+  root.dataset.season = Object.hasOwn(builtins,id) ? 'winter' : ''
   root.dataset.icons = data?.icons?.length===6 ? 'custom' : ''
   for (const role of ['character','background','ornament','icon']) {
     const value = data?.[role]
@@ -66,11 +69,13 @@ export function begin(id, fresh=false) {
   catch {}
   let next
   if (choices.includes(prefs.fixed)) next = prefs.fixed
-  else if (!fresh && tab?.identity===id && choices.includes(tab.id)) next = tab.id
+  else if (!fresh && tab?.identity===id && Boolean(tab.winter)===(Object.keys(builtins).length>0) && choices.includes(tab.id)) next = tab.id
   else if (prefs.random===false) next = choices.includes(prefs.last) ? prefs.last : classic
   else {
-    const options = choices.filter(key=>key!==prefs.last)
-    next = options[Math.floor(Math.random()*options.length)] ?? classic
+    const seasonal = Object.keys(builtins)
+    const pool = seasonal.length ? seasonal : choices
+    const options = pool.filter(key=>key!==prefs.last)
+    next = options[Math.floor(Math.random()*options.length)] ?? pool[0] ?? classic
   }
   apply(next)
   prefs.last = next

@@ -1,8 +1,11 @@
 import {release} from './release.js'
 
 export const zh = {
+  invalidEmail:'請輸入有效的 Email，例如 name@example.com。',
+  requiredTrip:'請填寫專案名稱、國家、城市及旅遊天數。',cityRequired:'請選擇至少一個城市。',invalidTrip:'請修正標示的欄位。',
+  otherRequest:'其他旅遊需求',periodExample:'例如 12 月下旬',
   simpleSearch:'簡易搜尋',detailSearch:'詳細搜尋',
-  release15:'V1.5｜簡易與詳細搜尋、日本及韓國、必填欄位標示',
+  release15:'V1.5.0｜冬季私人主題、目的地精簡、旅遊需求驗證',
   releaseHistory:'版本更新紀錄',release14:'V1.4｜主題版本管理與本機主題相容性',
   release13:'V1.3｜雙欄首頁、安裝引導與私人主題匯入',
   privateEdition:'僅限擁有者的私人測試版',privateReady:'四款卡通主題已內建，從「目前主題」直接選擇。',
@@ -85,7 +88,7 @@ export const zh = {
   shareSubject:'AURELIA VOYAGE 旅遊書',shareBody:'旅遊書 JSON 隨信附上。請開啟 AURELIA VOYAGE，於「共享行程」匯入。',
   sources:'資料來源',photoSource:'照片來源',accountLocal:'本機使用',requestId:'需求編號',rev:'版本',updated:'更新',day:'Day',
   noOfficial:'尚未儲存正式版。',noOriginal:'尚未收到原始建議。',noSpots:'這一天尚未加入景點。',lookup:'搜尋景點',
-  fields:{natural:'自然語言旅遊需求',progress:'目前行程規劃進度',departure:'出發地點',country:'旅遊國家或地區',
+  fields:{period:'預計期間',natural:'自然語言旅遊需求',progress:'目前行程規劃進度',departure:'出發地點',country:'旅遊國家或地區',
     region:'旅遊區域',cities:'主要旅遊城市',customCities:'自訂城市',start:'預計出發日期',end:'預計返回日期',
     flexible:'日期尚未確定',days:'旅遊天數',nights:'住宿晚數',people:'旅遊人數',companions:'同行成員及年齡需求',
     budget:'每人預算（NT$）',includes:'預算包含項目',airline:'航空公司偏好',lodging:'住宿偏好',interests:'旅遊興趣',

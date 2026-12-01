@@ -68,6 +68,7 @@ function action(label, callback, attrs={}) {
 const row = (...nodes) => el('div',{class:'row'},nodes)
 const card = (...nodes) => el('section',{class:'card'},nodes)
 const field = (name,control) => el('label',{},name,control)
+const requiredLabel = name => el('span',{},name,' ',el('span',{class:'required-mark','aria-hidden':'true'},'*'))
 const input = (name, value='', attrs={}) => el('input',{name,value,...attrs})
 const area = (name,value='',attrs={}) => el('textarea',{name,...attrs},value)
 function select(name,options,value='') {
@@ -196,19 +197,34 @@ function home() {
 }
 function world() {
   heading(t.world)
-  main.append(el('div',{class:'destination-list'},featured.map(country => [country,destinations[country]]).map(([country,regions]) =>
-    el('details',{},el('summary',{},country),Object.entries(regions).map(([region,cities]) =>
-      el('section',{class:'region'},el('h2',{},region),el('p',{},cities.join('、')),
-        action(t.plan,async () => {
-          await go('plan')
-          const countrySelect = main.querySelector('[name=country]')
-          if (!countrySelect) return
-          countrySelect.value = country
-          countrySelect.dispatchEvent(new Event('change'))
-          const regionSelect = main.querySelector('[name=region]')
-          regionSelect.value = region
-          regionSelect.dispatchEvent(new Event('change'))
-        })))))))
+  const country = select('world-country',['',...featured])
+  const regions = el('div')
+  const cities = el('div')
+  const next = action(t.plan,() => go('plan'),{class:'primary',disabled:true})
+  function setRegions() {
+    const region = select('world-region',['',...Object.keys(destinations[country.value] ?? {})])
+    function setCities() {
+      const city = select('world-city',['',...(destinations[country.value]?.[region.value] ?? [])])
+      city.disabled = !region.value
+      city.onchange = () => {
+        next.disabled = !city.value
+        if (!city.value) return
+        try {localStorage.setItem(queryKey(owner()),JSON.stringify({
+          country:country.value,region:region.value,cities:[city.value],
+          recent:[country.value,...featured.filter(name=>name!==country.value)]
+        }))} catch {}
+      }
+      cities.replaceChildren(field(t.fields.cities,city))
+      next.disabled = true
+    }
+    region.disabled = !country.value
+    region.onchange = setCities
+    regions.replaceChildren(field(t.fields.region,region))
+    setCities()
+  }
+  country.onchange = setRegions
+  setRegions()
+  main.append(card(el('div',{class:'grid'},field(t.fields.country,country),regions,cities),row(next)))
 }
 function toolbox() {
   heading(t.toolbox)
@@ -293,13 +309,6 @@ function themeSettings() {
 }
 function account() {
   heading(t.login,t.emailIntro)
-  if (!api.configured) {
-    main.append(card(el('p',{},t.backendUnavailable),action(t.guest,() => {
-      localStorage.setItem(guestPreference,'yes')
-      return go(submittedFromGuest ? 'book' : 'home',submittedFromGuest)
-    })))
-    return
-  }
   const user = api.user()
   if (user) {
     main.append(card(el('p',{},user.email),action(t.logout,async () => {
@@ -312,7 +321,19 @@ function account() {
   }
   const email = input('email','',{type:'email',autocomplete:'email',required:true})
   const code = input('code','',{inputmode:'numeric',autocomplete:'one-time-code',required:true})
-  const form = el('form',{class:'card'},field(t.email,email))
+  const form = el('form',{class:'card'},field(requiredLabel(t.email),email))
+  if (!api.configured) {
+    const format = el('p',{class:'meta',role:'status'})
+    email.onblur = () => {format.textContent=email.value && !email.validity.valid ? t.invalidEmail : ''}
+    email.oninput = () => {format.textContent=''}
+    form.onsubmit = event => event.preventDefault()
+    form.append(format,el('p',{class:'meta'},t.backendUnavailable),action(t.guest,() => {
+      localStorage.setItem(guestPreference,'yes')
+      return go(submittedFromGuest ? 'book' : 'home',submittedFromGuest)
+    }))
+    main.append(form)
+    return
+  }
   const send = el('button',{type:'submit',class:'primary'},t.sendCode)
   form.append(row(send))
   let sentEmail
@@ -360,6 +381,7 @@ function plan() {
   const recent = [...new Set([priorCountry,...(Array.isArray(previous.recent) ? previous.recent : []),...featured])]
     .filter(value=>featured.includes(value))
   const country = select('country',['',...recent],priorCountry)
+  country.required = true
   const regionWrap = el('div')
   const cities = el('fieldset')
   const validCities = Object.values(destinations[priorCountry] ?? {}).flat()
@@ -375,7 +397,7 @@ function plan() {
   function setRegion(first='') {
     const region = select('region',['',...Object.keys(destinations[country.value] ?? {})],first)
     function updateCities() {
-      cities.replaceChildren(el('legend',{},t.fields.cities))
+      cities.replaceChildren(el('legend',{},requiredLabel(t.fields.cities)))
       const choices = checkGroup('cities',destinations[country.value]?.[region.value] ?? [])
       for (const label of choices) {
         const city = label.querySelector('input')
@@ -399,9 +421,9 @@ function plan() {
   const title = input('title','',{required:true,maxlength:100})
   const extra = el('section',{class:'plan-extra',hidden:true},el('div',{class:'grid'},
     field(t.fields.progress,select('progress',['',...t.progress])),fieldInput('departure'),
-    fieldInput('customCities'),fieldInput('start',{type:'date'}),fieldInput('end',{type:'date'}),
+    fieldInput('customCities'),fieldInput('end',{type:'date'}),
     el('label',{class:'check'},input('flexible','yes',{type:'checkbox'}),t.fields.flexible),
-    ...['nights','people','budget'].map(name=>fieldInput(name,{type:'number',min:name==='people' ? 1 : 0})),
+    fieldInput('nights',{type:'number',min:0}),
     fieldInput('companions'),options('includes'),fieldInput('airline'),fieldInput('lodging'),options('interests'),
     field(t.fields.must,area('must','',{placeholder:t.mustExample,maxlength:16000})),
     field(t.fields.avoid,area('avoid','',{maxlength:16000})),el('p',{class:'meta'},t.planningHint),
@@ -413,14 +435,24 @@ function plan() {
     simple.setAttribute('aria-pressed',String(!detailed))
     detail.setAttribute('aria-pressed',String(detailed))
   }
+  const days = input('days','',{type:'number',min:1,required:true})
+  const feedback = el('p',{class:'form-feedback',role:'alert'})
   const form = el('form',{},row(simple,detail),card(
-    field(el('span',{},t.title,' ',el('span',{class:'required-mark','aria-hidden':'true'},'*')),title),
-    el('div',{class:'grid'},field(t.fields.country,country),regionWrap,cities,fieldInput('days',{type:'number',min:1})),
-    field(t.quick,area('natural','',{placeholder:t.placeholder,maxlength:16000}))),extra)
+    field(requiredLabel(t.title),title),
+    el('div',{class:'grid'},field(requiredLabel(t.fields.country),country),regionWrap,cities,
+      fieldInput('start',{type:'date'}),fieldInput('period',{placeholder:t.periodExample,maxlength:100}),
+      field(requiredLabel(t.fields.days),days),fieldInput('people',{type:'number',min:1}),
+      fieldInput('budget',{type:'number',min:0})),
+    field(t.otherRequest,area('natural','',{placeholder:t.placeholder,maxlength:16000}))),extra,feedback)
   const submit = el('button',{type:'submit',class:'primary'},t.saveRequest)
   form.append(submit)
   if (!verifiedId()) form.append(el('p',{class:'meta'},t.guestLocal))
-  form.addEventListener('invalid',event=>{if (extra.contains(event.target)) setMode(true)},true)
+  form.addEventListener('invalid',event=>{
+    if (extra.contains(event.target)) setMode(true)
+    feedback.textContent=event.target.validity.valueMissing ? t.requiredTrip : t.invalidTrip
+  },true)
+  form.addEventListener('input',()=>{feedback.textContent=''})
+  form.addEventListener('change',()=>{feedback.textContent=''})
   form.onsubmit = async event => {
     event.preventDefault()
     if (owner()!==id) return go('account')
@@ -428,8 +460,19 @@ function plan() {
     const name = title.value.trim()
     const request = Object.fromEntries(requestFields.map(key => [key,
       key==='cities' ? [...selected] : ['includes','interests'].includes(key) ? data.getAll(key) : String(data.get(key) ?? '').trim()]))
-    if (!name || !Object.values(request).some(value => value.length)) return status(t.emptyRequest)
-    if (request.start && request.end && request.end < request.start) return status(t.badDates)
+    if (!name || !request.country || !request.cities.length || !Number.isInteger(Number(request.days)) || Number(request.days)<1) {
+      feedback.textContent = !request.cities.length && name && request.country && Number(request.days)>=1
+        ? t.cityRequired : t.requiredTrip
+      const missingCity= cities.querySelector('input') ?? regionWrap.querySelector('select')
+      const invalidField = !name ? title : !request.country ? country : !request.cities.length ? missingCity : days
+      invalidField?.focus()
+      return
+    }
+    if (request.start && request.end && request.end < request.start) {
+      setMode(true)
+      feedback.textContent=t.badDates
+      return
+    }
     const item = {id:uuid(),requestId:uuid(),title:name,revision:1,updated:time(),
       request,original:[],working:[],final:null,notes:''}
     submit.disabled = true
