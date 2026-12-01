@@ -1,7 +1,7 @@
 export const VERSION = 1
-export const spotFields = ['name','country','region','city','intro','history','culture','story','highlights','duration','hours','price','source','photo','photoCredit','note','crowd','crowdNote']
-export const requestFields = ['natural','progress','departure','country','region','cities','customCities','period','start','end','flexible','days','nights','people','companions','budget','includes','airline','lodging','interests','must','avoid','pace','special']
-const str = value => typeof value === 'string' ? value.slice(0,16000) : ''
+export const spotFields = ['name','country','region','city','intro','history','culture','story','highlights','duration','time','transport','meal','cost','caution','hours','price','source','photo','photoCredit','note','crowd','crowdNote']
+export const requestFields = ['natural','progress','departure','country','region','cities','customCities','customRegion','customCity','period','start','end','flexible','days','nights','people','companions','budget','includes','airline','lodging','interests','must','avoid','pace','special']
+const str = value => typeof value === 'string' ? value.slice(0,16000) : value===true ? 'yes' : ''
 export const url = value => {
   try {const link = new URL(value); return link.protocol === 'https:' ? link.href : ''} catch {return ''}
 }
@@ -27,6 +27,7 @@ export function book(data) {
     request:Object.fromEntries(requestFields.map(key => [key,
       Array.isArray(data.request?.[key]) ? data.request[key].slice(0,50).map(str) : str(data.request?.[key])])),
     received:Number.isSafeInteger(data.received) ? data.received : 0,
+    ...(data.suggestion ? {suggestion:days(data.suggestion)} : {}),
     submitted:data.submitted === true}
 }
 export function parse(value) {
@@ -48,10 +49,31 @@ export function snapshot(item, privateCopy=false) {
     copy.notes = ''
     copy.submitted = false
     copy.original = []
+    delete copy.suggestion
     copy.working = (copy.final ?? copy.working).map(day => ({
       ...day,stops:day.stops.map(({note,...rest}) => ({...rest,note:''}))
     }))
     copy.final = null
   }
   return copy
+}
+
+export function parseSuggestion(source, project) {
+  let raw
+  try {raw=JSON.parse(source.trim().replace(/^```(?:json)?\s*([\s\S]*?)\s*```$/i,'$1'))}
+  catch {throw new Error('json')}
+  if (raw?.schema!==VERSION) throw new Error('schema')
+  let entries
+  if (raw.kind==='aurelia-suggestion') {
+    if (raw.requestId!==project.requestId) throw new Error('project')
+    entries=raw.days
+  } else if (raw.kind==='aurelia-trip') {
+    if (!project.requestId || raw.book?.requestId!==project.requestId) throw new Error('project')
+    entries=raw.book.original
+  } else throw new Error('schema')
+  if (!Array.isArray(entries) || !entries.length || entries.length>366) throw new Error('days')
+  if (entries.some(day=>!Array.isArray(day?.stops) || !day.stops.length ||
+    day.stops.length>100 || day.stops.some(entry=>typeof entry?.name!=='string' || !entry.name.trim())))
+    throw new Error('stops')
+  return days(entries)
 }

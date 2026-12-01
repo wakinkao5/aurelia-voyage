@@ -1,6 +1,6 @@
 import {zh as t} from './text.js'
 import * as db from './db.js'
-import {VERSION,parse,snapshot,spot,spotFields,requestFields,url} from './schema.js'
+import {VERSION,parse,parseSuggestion,snapshot,spot,spotFields,requestFields,url} from './schema.js'
 
 import {decodeLink,drawQr,encodeLink,shareHash} from './share-link.js'
 import {tools} from './toolbox.js'
@@ -494,11 +494,17 @@ function emailForm() {
   }
   return form
 }
-function plan() {
+async function plan() {
+  const editingId = openId
+  const account = owner()
+  const existing = editingId ? await currentBook(editingId) : null
+  if (view!=='plan' || openId!==editingId || owner()!==account) return
+  if (editingId && !existing) return go('books')
   heading(t.plan,t.planIntro)
   const id = owner()
   const scene = countryScene()
-  const previous = readQuery()
+  const requestData = existing?.request ?? {}
+  const previous = existing ? requestData : readQuery()
   const destinationsForm = destinationFields({scope:'plan',countries,required:true,
     initial:countries.includes(previous.country) ? previous : {},onChange(selection){
       if (owner()!==id) return
@@ -506,18 +512,18 @@ function plan() {
       saveQuery(selection)
     }})
   main.append(scene)
-  const fieldInput = (name,attrs) => field(t.fields[name],input(name,'',attrs))
-  const options = name => el('fieldset',{},el('legend',{},t.fields[name]),row(checkGroup(name,t[name])))
-  const title = input('title','',{required:true,maxlength:100})
+  const fieldInput = (name,attrs) => field(t.fields[name],input(name,requestData[name] ?? '',attrs))
+  const options = name => el('fieldset',{},el('legend',{},t.fields[name]),row(t[name].map(value=>el('label',{class:'check'},input(name,value,{type:'checkbox',checked:requestData[name]?.includes(value)}),value))))
+  const title = input('title',existing?.title ?? '',{required:true,maxlength:100})
   const extra = el('section',{class:'plan-extra',hidden:true},el('div',{class:'grid'},
-    field(t.fields.progress,select('progress',['',...t.progress])),fieldInput('departure'),
+    field(t.fields.progress,select('progress',['',...t.progress],requestData.progress)),fieldInput('departure'),
     fieldInput('end',{type:'date'}),
-    el('label',{class:'check'},input('flexible','yes',{type:'checkbox'}),t.fields.flexible),
+    el('label',{class:'check'},input('flexible','yes',{type:'checkbox',checked:Boolean(requestData.flexible)}),t.fields.flexible),
     fieldInput('nights',{type:'number',min:0}),
     fieldInput('companions'),options('includes'),fieldInput('airline'),fieldInput('lodging'),options('interests'),
-    field(t.fields.must,area('must','',{placeholder:t.mustExample,maxlength:16000})),
-    field(t.fields.avoid,area('avoid','',{maxlength:16000})),el('p',{class:'meta'},t.planningHint),
-    field(t.fields.pace,select('pace',['',...t.pace])),field(t.fields.special,area('special'))))
+    field(t.fields.must,area('must',requestData.must ?? '',{placeholder:t.mustExample,maxlength:16000})),
+    field(t.fields.avoid,area('avoid',requestData.avoid ?? '',{maxlength:16000})),el('p',{class:'meta'},t.planningHint),
+    field(t.fields.pace,select('pace',['',...t.pace],requestData.pace)),field(t.fields.special,area('special',requestData.special))))
   const simple = action(t.simpleSearch,()=>setMode(false),{'aria-pressed':'true'})
   const detail = action(t.detailSearch,()=>setMode(true),{'aria-pressed':'false'})
   function setMode(detailed) {
@@ -525,7 +531,8 @@ function plan() {
     simple.setAttribute('aria-pressed',String(!detailed))
     detail.setAttribute('aria-pressed',String(detailed))
   }
-  const days = input('days','',{type:'number',min:1,required:true})
+  if (existing && ['progress','departure','end','flexible','nights','companions','includes','airline','lodging','interests','must','avoid','pace','special'].some(key=>requestData[key]?.length)) setMode(true)
+  const days = input('days',requestData.days ?? '',{type:'number',min:1,required:true})
   const feedback = el('p',{class:'form-feedback',role:'alert'})
   const form = el('form',{},row(simple,detail),card(
     field(requiredLabel(t.title),title),
@@ -533,9 +540,10 @@ function plan() {
       fieldInput('start',{type:'date'}),fieldInput('period',{placeholder:t.periodExample,maxlength:100}),
       field(requiredLabel(t.fields.days),days),fieldInput('people',{type:'number',min:1}),
       fieldInput('budget',{type:'number',min:0})),
-    field(t.otherRequest,area('natural','',{placeholder:t.placeholder,maxlength:16000}))),extra,feedback)
-  const submit = el('button',{type:'submit',class:'primary winter-action'},t.saveRequest)
+    field(t.otherRequest,area('natural',requestData.natural ?? '',{placeholder:t.placeholder,maxlength:16000}))),extra,feedback)
+  const submit = el('button',{type:'submit',class:'primary winter-action'},existing ? t.updateRequest : t.saveRequest)
   form.append(submit)
+  if (existing) form.append(action(t.previous,()=>go('book',existing.id,'summary')))
   form.append(el('p',{class:'meta'},t.localTravelNotice))
   form.addEventListener('invalid',event=>{
     if (extra.contains(event.target)) setMode(true)
@@ -567,9 +575,19 @@ function plan() {
       request,original:[],working:[],final:null,notes:''}
     submit.disabled = true
     try {
-      await db.save(owner(),item)
-      status(t.saved)
-      await go('book',item.id)
+      if (existing) {
+        const saved = await db.update(account,existing.id,existing.revision,draft=>{
+          draft.title=name
+          draft.request=request
+        })
+        if (!saved) return status(t.saveFailed)
+        await go('book',existing.id,'summary')
+        status(existing.original.length ? t.replanHint : t.saved)
+      } else {
+        await db.save(account,item)
+        await go('book',item.id,'summary')
+        status(t.saved)
+      }
     } catch {status(t.saveFailed)}
     finally {submit.disabled = false}
   }
@@ -589,7 +607,7 @@ async function books() {
       download(fileOf('aurelia-backup.json',{kind:'aurelia-backup',schema:VERSION,books:records.map(item=>snapshot(item,true))}))) : ''))
   if (!records.length) main.append(el('p',{},t.noBooks))
   main.append(el('div',{class:'grid'},records.sort((a,b)=>b.updated.localeCompare(a.updated)).map(item =>
-    card(el('h2',{},item.title),el('p',{class:'meta'},metadata(item)),action(t.open,() => go('book',item.id))))))
+    card(el('h2',{},item.title),el('p',{class:'meta'},metadata(item)),action(t.open,() => go('book',item.id,'summary'))))))
 }
 function metadata(item) {
   const range = [item.request.start,item.request.end].filter(Boolean).join(' ～ ')
@@ -628,7 +646,8 @@ async function importItems(items,linked=false) {
     const conflict = existing.find(record => record.id === item.id)
     if (target && item.original.length && item.revision > (target.received || 0)) {
       if (!confirm(t.delivery+'\n'+item.title+' · '+t.rev+' '+item.revision)) continue
-      pending.push({...target,original:item.original,working:target.working.length ? target.working : structuredClone(item.original),
+      pending.push({...target,original:target.original.length ? target.original : item.original,
+        ...(target.original.length ? {suggestion:item.original} : {}),working:target.working.length ? target.working : structuredClone(item.original),
         received:item.revision,revision:target.revision+1,updated:time()})
     } else if (conflict || target) {
       const old = conflict ?? target
@@ -643,7 +662,73 @@ async function importItems(items,linked=false) {
     history.replaceState(null,'',location.pathname+location.search)
   }
   status(t.imported)
-  await (pending.length===1 ? go('book',pending[0].id) : go('books'))
+  await (pending.length===1 ? go('book',pending[0].id,'summary') : go('books'))
+}
+function requestEntries(item) {
+  return Object.entries(item.request ?? {}).filter(([key,value])=>t.fields[key] && value?.length)
+    .map(([key,value])=>[t.fields[key],Array.isArray(value) ? value.join('、') : value])
+}
+function requestSummary(item) {
+  return el('details',{open:true},el('summary',{},t.requirements),
+    el('p',{},el('strong',{},t.title),'　',item.title),
+    requestEntries(item).map(([label,value])=>el('p',{},el('strong',{},label),'　',value)))
+}
+function planningPrompt(item) {
+  const noEmail = value => String(value).replace(/[\w.!#$%&'*+/=?^`{|}~-]+@[\w.-]+\.[a-z]{2,}/gi,'[Email 已省略]')
+  const sample = {kind:'aurelia-suggestion',schema:VERSION,requestId:item.requestId,days:[
+    {date:'YYYY-MM-DD',theme:'當日主題',stops:[{name:'景點名稱',time:'建議時間',transport:'交通方式',meal:'餐飲建議',
+      cost:'預估費用及幣別',caution:'注意事項',city:'城市',intro:'景點簡介',source:'HTTPS 官方來源，未查證時留空',note:''}]}
+  ]}
+  return [
+    '請以繁體中文規劃以下旅程。依旅遊人數、預算及偏好安排每日行程，註明資訊未查證之處。不要捏造營業時間或確定費用。',
+    '旅遊專案：'+noEmail(item.title),...requestEntries(item).map(([label,value])=>label+'：'+noEmail(value)),
+    '只回傳可解析的 JSON。保留 kind、schema、requestId，每天一個 days 項目，景點名稱放在 stops 的 name。請將以下示例換成完整行程：',
+    JSON.stringify(sample,null,2)
+  ].join('\n')
+}
+function projectActions(item) {
+  const output = el('div')
+  const controls = row(action(t.copyPlanning,async()=>{
+    const prompt = planningPrompt(item)
+    try {await navigator.clipboard.writeText(prompt);status(t.promptCopied)}
+    catch {
+      const manual = area('planning-prompt',prompt,{readonly:true,rows:10})
+      output.replaceChildren(field(t.manualCopy,manual))
+      manual.select()
+    }
+  },{class:'primary'}), action(t.importSuggestion,()=>{
+    const paste = area('suggestion-json','',{rows:8})
+    const file = input('suggestion-file','',{type:'file',accept:'.json,application/json'})
+    const hint = el('p',{class:'form-feedback',role:'alert'})
+    const save = action(t.receive,async event=>{
+      if (file.files[0]?.size>20*1024*1024 || paste.value.length>20*1024*1024) return hint.textContent=t.fileTooLarge
+      let source
+      try {source=paste.value.trim() || await file.files[0]?.text()}
+      catch {return hint.textContent=t.suggestionRead}
+      if (!source) return hint.textContent=t.suggestionRead
+      let days
+      try {days=parseSuggestion(source,item)}
+      catch(error) {return hint.textContent=t.suggestionErrors[error.message] ?? t.invalidFile}
+      if (item.original.length && !confirm(t.reimportPrompt)) return
+      const button = event.currentTarget
+      button.disabled=true
+      try {
+        const account=owner()
+        const saved=await db.update(account,item.id,item.revision,draft=>{
+          if (draft.original.length) draft.suggestion=days
+          else draft.original=days
+          if (!draft.working.length) draft.working=structuredClone(days)
+        })
+        if (!saved || account!==owner()) return hint.textContent=t.saveFailed
+        await go('book',item.id,'working')
+        status(t.imported)
+      } catch {hint.textContent=t.saveFailed}
+      finally {button.disabled=false}
+    },{class:'primary'})
+    output.replaceChildren(card(field(t.pasteSuggestion,paste),field(t.suggestionFile,file),hint,row(save)))
+    paste.focus()
+  },{class:'primary'}))
+  return card(el('p',{},t.manualPlanning),controls,output)
 }
 async function bookPage() {
   const id = openId
@@ -653,35 +738,42 @@ async function bookPage() {
   if (!item) return go('books')
   heading(item.title,metadata(item))
   const scene = countryScene()
-  const savedCountry = item.request.country || (item.final ?? item.working)[0]?.stops[0]?.country
-  showDestination(savedCountry,scene)
+  showDestination(item.request.country || (item.final ?? item.working)[0]?.stops[0]?.country,scene)
   main.append(scene)
   const mode = currentVersion
-  main.append(row(...['working','original','final'].map(key =>
-    action(t[key],() => go('book',item.id,key),{'aria-current':mode===key ? 'page' : null})),
-    action(t.share,() => go('share',item.id))))
-  if (item.requestId) {
-    const request = el('details',{},el('summary',{},t.requirements),
-      el('p',{class:'meta'},t.requestId+' '+item.requestId),
-      Object.entries(item.request).filter(([,value])=>value?.length).map(([key,value]) =>
-        el('p',{},el('strong',{},t.fields[key]),'　',Array.isArray(value) ? value.join('、') : value)))
-    request.append(el('p',{class:'meta'},t.localTravelNotice))
-    main.append(request)
-  }
+  main.append(row(action(t.previous,()=>mode==='summary'
+    ? item.requestId ? go('plan',item.id) : go('books')
+    : go('book',item.id,'summary')),
+    ...['summary','working','original','final'].map(key=>
+      action(t[key],()=>go('book',item.id,key),{'aria-current':mode===key ? 'page' : null})),
+    action(t.share,()=>go('share',item.id,mode))))
+  main.append(requestSummary(item))
   const days = item[mode] ?? []
-  if (!days.length) main.append(el('p',{class:'meta'},mode==='working' ? t.noPlan : mode==='original' ? t.noOriginal : t.noOfficial))
+  if (item.requestId && (mode==='summary' || (!days.length && ['original','working'].includes(mode)))) main.append(projectActions(item))
+  if (mode==='final' && !days.length) main.append(card(el('p',{},t.finalGuide),
+    action(t.edit,()=>go('book',item.id,'working'),{class:'primary'})))
+  if (mode==='original' && item.suggestion?.length) main.append(el('details',{},el('summary',{},t.latestSuggestion),
+    item.suggestion.map((day,index)=>renderDay(item,day,index,false)),
+    action(t.useLatest,()=>{
+      if (confirm(t.replaceWorking)) return persist(item,draft=>{
+        draft.working=structuredClone(draft.suggestion)
+      },'working')
+    })))
   main.append(...days.map((day,index)=>renderDay(item,day,index,mode==='working')))
   if (mode==='working') {
     const note = area('notes',item.notes)
-    main.append(row(action(t.addDay,() => persist(item,draft => draft.working.push({date:'',theme:'',stops:[]}))),
-      days.length ? action(t.saveFinal,() => {
-        if (confirm(t.finalConfirm)) return persist(item,draft => {draft.final=structuredClone(draft.working)},'final')
+    main.append(row(action(t.addDay,()=>persist(item,draft=>draft.working.push({date:'',theme:'',stops:[]}))),
+      days.some(day=>day.stops.length) ? action(t.saveFinal,()=>{
+        if (confirm(t.finalConfirm)) return persist(item,draft=>{
+          draft.notes=note.value
+          draft.final=structuredClone(draft.working)
+        },'final')
       },{class:'primary'}) : ''),
-      card(field(t.notes,note),row(action(t.save,() => persist(item,draft=>{draft.notes=note.value})))))
-  }
-  main.append(row(action(t.delete,async () => {
+      card(field(t.notes,note),row(action(t.save,()=>persist(item,draft=>{draft.notes=note.value})))))
+  } else if (mode==='final' && item.notes) main.append(card(el('h2',{},t.notes),el('p',{},item.notes)))
+  if (mode==='summary') main.append(row(action(t.delete,async()=>{
     if (!confirm(t.deleteFirst+'\n'+item.title) || !confirm(t.deleteSecond)) return
-    await db.remove(owner(),item.id)
+    await db.remove(account,item.id)
     status(t.deleted)
     await go('books')
   },{class:'danger'})))
@@ -784,6 +876,16 @@ async function sharePage() {
   if (view!=='share' || openId!==id || owner()!==account) return
   if (!item) return go('books')
   heading(t.share,item.title)
+  main.append(row(action(t.previous,()=>go('book',item.id,currentVersion))))
+  const hasStops = itinerary => itinerary?.some(day=>day.stops.length)
+  main.append(el('p',{class:'meta'},hasStops(item.final) ? t.final :
+    hasStops(item.working) ? t.shareDraft : t.shareRequest))
+  if (!hasStops(item.final) && !hasStops(item.working)) {
+    main.append(requestSummary(item),action(t.exportRequest,()=>download(fileOf('aurelia-request.json',{
+      kind:'aurelia-trip',schema:VERSION,book:snapshot(item,true)
+    })),{class:'primary'}))
+    return
+  }
   const shared = snapshot(item)
   const payload = {kind:'aurelia-trip',schema:VERSION,book:shared}
   const file = fileOf('aurelia-'+item.id+'.json',payload)

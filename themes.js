@@ -49,7 +49,7 @@ function paint(id, data = pack(id)) {
   root.dataset.private = data ? id : ''
   root.dataset.season = (id==='anpanman' && data) || Object.hasOwn(builtins,id) ? 'winter' : ''
   root.dataset.icons = data?.icons?.length===6 ? 'custom' : ''
-  root.dataset.japanPackage = id==='anpanman' && data?.palette ? 'winter' : ''
+  root.dataset.japanPackage = ['anpanman','snoopy'].includes(id) && data?.palette ? 'winter' : ''
   for (const key of japanDecor) {
     if (data?.decor?.[key]) root.style.setProperty('--japan-'+key,'url("'+data.decor[key]+'")')
     else root.style.removeProperty('--japan-'+key)
@@ -100,7 +100,7 @@ export function removeJapanArtwork() {
   return updateJapan(null,false)
 }
 export function showCountry(country) {
-  if (country==='日本' && destinationArtwork()) paint('anpanman',japanArt())
+  if (country==='日本' && destinationArtwork()) paint(japanArt().slot ?? 'anpanman',japanArt())
   else paint(classic)
 }
 export function begin(id, fresh=false, automatic=true) {
@@ -193,7 +193,8 @@ export function parseThemeFile(raw) {
   if (![character,background,ornament,preview].every(completeImage) ||
       !Array.isArray(icons) || icons.length!==6 || !icons.every(completeImage)) throw new Error('pack art')
   const art={character,background,ornament,preview,icons}
-  if (raw.slot==='anpanman' && raw.country==='JP') {
+  if (['anpanman','snoopy'].includes(raw.slot) && raw.country==='JP') {
+    art.slot=raw.slot
     art.name=typeof raw.name==='string' ? raw.name.slice(0,100) : ''
     art.decor=Object.fromEntries(japanDecor.filter(key=>completeImage(raw.art.decor?.[key])).map(key=>[key,raw.art.decor[key]]))
     art.palette=Object.fromEntries(japanColors.filter(key=>/^#[0-9a-f]{6}$/i.test(raw.art.palette?.[key] ?? '')).map(key=>[key,raw.art.palette[key]]))
@@ -255,9 +256,10 @@ export async function importJapanArtwork(file) {
     let raw
     try {raw=JSON.parse(contents.replace(/^\uFEFF/,''))} catch (cause) {throw new Error('japan json',{cause})}
     const entry = raw?.format==='aurelia-private-theme-bundle' && raw.version===1
-      ? raw.themes?.find(theme=>theme.slot==='anpanman') : raw
+      ? raw.themes?.find(theme=>theme.slot==='snoopy' && theme.country==='JP') ?? raw.themes?.find(theme=>theme.slot==='anpanman') : raw
     const {slot,art} = parseThemeFile(entry)
-    if (slot!=='anpanman' || identity!==account) throw new Error('Japan artwork')
+    if ((slot!=='anpanman' && !(slot==='snoopy' && art.slot==='snoopy')) || identity!==account)
+      throw new Error('Japan artwork')
     await updateJapan(art,true)
     return
   }

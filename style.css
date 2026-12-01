@@ -192,3 +192,20 @@ nav button{flex:0 0 auto;min-height:44px;white-space:nowrap;overflow-wrap:normal
   content:'';position:absolute;inset-inline-end:.10rem;top:.12rem;width:.58rem;height:.58rem;
   background:var(--winter-action-icon) center/contain no-repeat;pointer-events:none
 }
+
+[data-japan-package=winter] nav button[aria-current],[data-japan-package=winter] main .primary{
+  background:var(--japan-red);border-color:var(--japan-red)
+}
+[data-japan-package=winter] main h1::after{
+  content:'';display:inline-block;width:1.35rem;height:1.35rem;margin-inline-start:.4rem;vertical-align:middle;
+  background:var(--japan-bird,none) center/contain no-repeat;pointer-events:none
+}
+[data-japan-package=winter] .field-accent::before{
+  content:'';display:inline-block;width:.9rem;height:.9rem;margin-inline-end:.34rem;vertical-align:-.1rem;
+  background:var(--japan-paw,var(--art-ornament)) center/contain no-repeat;pointer-events:none;opacity:.76
+}
+[data-japan-package=winter] .winter-action{position:relative}
+[data-japan-package=winter] .winter-action::after{
+  content:'';position:absolute;inset-inline-end:.09rem;top:50%;transform:translateY(-50%);
+  width:.72rem;height:.72rem;pointer-events:none
+}
