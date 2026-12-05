@@ -21,3 +21,6 @@ invocation_logs = false
 
 [ai]
 binding = "AI"
+
+[assets]
+directory = "./ui-assets"

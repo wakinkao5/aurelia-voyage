@@ -1,3 +1,4 @@
+import { flow } from "./flow.mjs"
 import legacy from './worker.mjs'
 export { Quota } from './worker.mjs'
 const model='@cf/google/gemma-4-26b-a4b-it'
@@ -37,6 +38,7 @@ function check(result,mode) {
 export default {
   async fetch(request,env,ctx){
     const url=new URL(request.url)
+    if(url.pathname==="/flow/generate")return flow(request,env)
     if(url.pathname!=='/cf-probe')return legacy.fetch(request,env,ctx)
     if(request.method==='GET')return reply({service:'workers-ai-fixed-fixture',ready:!!env.AI&&!!env.QUOTA})
     if(request.method!=='POST')return reply({},405)
