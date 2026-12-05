@@ -1,7 +1,9 @@
 const model='@cf/google/gemma-4-26b-a4b-it'
 const accessDigest='37f4272c4e22f9515ef4471f2ff1815827975b850be3a67fc58c8552f2e7c641'
 const until='2026-12-07T14:08:14.181Z'
-const revision='flow-preview-3'
+const revision='flow-preview-4'
+const groqModel='openai/gpt-oss-20b'
+const groqEndpoint='https://api.groq.com/openai/v1/chat/completions'
 const stopFields=['time','name','duration','transport','meal','intro','cost','caution']
 const requestKeys=['country','region','cities','customCities','customCountry','customRegion','customCity','period','start','end','days','nights','people','budget','includes','interests','must','avoid','pace','natural','special','departure','lodging']
 const reply=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Flow-Revision':revision,'X-Robots-Tag':'noindex'}})
@@ -136,6 +138,31 @@ export function backupTokyo(job){
    date:job.dates[i],theme,stops:(Array.isArray(route)?route:route.split(';').map(x=>x.split('|'))).map(stop=>Object.fromEntries(stopFields.map((key,j)=>[key,stop[j]])))
  }))}
 }
+function usable(result,job,strict) {
+ const suggestion=extract(result,job)
+ if(!strict)return suggestion
+ const stops=suggestion.days.flatMap(d=>d.stops)
+ if(suggestion.days.some(d=>d.stops.length!==3))throw new Error('incomplete')
+ const names=stops.map(s=>s.name.normalize('NFKC')).join(' ')
+ const natural=job.clean.natural||''
+ const anchors=['東京鐵塔','晴空塔','淺草寺','築地','大阪城','黑門市場','景福宮','廣藏市場']
+ const must=Array.isArray(job.clean.must)?job.clean.must:typeof job.clean.must==='string'?job.clean.must.split(/[、，,；;\n]+/):[]
+ const required=[...anchors.filter(x=>natural.includes(x)),...must.map(x=>x.trim().replace(/^必去[:： ]*/,'' )).filter(x=>/^[\p{L}\p{N}・　 ]{2,24}$/u.test(x))]
+ if(required.some(x=>!names.includes(x.normalize('NFKC'))))throw new Error('requested-stops')
+ return suggestion
+}
+function timeoutFor(ms,op) {
+ const abort=new AbortController()
+ let timer
+ return Promise.race([Promise.resolve().then(()=>op(abort.signal)),
+  new Promise((_,reject)=>{timer=setTimeout(()=>{reject(new Error('timeout'));abort.abort()},ms)})]).finally(()=>clearTimeout(timer))
+}
+function classify(error) {
+ if(error?.message==='timeout')return 'AI_TIMEOUT'
+ if(error instanceof SyntaxError||['json','truncated','days','date','day','incomplete','requested-stops'].includes(error?.message))return 'AI_FORMAT'
+ return 'AI_UNAVAILABLE'
+}
+const useQuota=(env,name)=>env.QUOTA.get(env.QUOTA.idFromName(name)).fetch('https://quota.internal/')
 export async function flow(request,env) {
  if(request.method!=='POST')return reply({code:'METHOD'},405)
  if(!await authorize(request))return reply({code:'AUTH'},401)
@@ -145,41 +172,55 @@ export async function flow(request,env) {
  let job
  try { job=validate(await readBody(request)) } catch {}
  if(!job)return reply({code:'INPUT'},400)
- if(!env.AI||!env.QUOTA)return reply({code:'UNAVAILABLE'},503)
- const quota=await env.QUOTA.get(env.QUOTA.idFromName('one-probe')).fetch('https://quota.internal/')
- if(!quota.ok)return quota
+ // Only a dedicated free-plan key enables the new route. Never accept credentials from the browser.
+ const key=String(env.FLOW_GROQ_FREE_KEY||'').trim()
+ const groq=/^gsk_[A-Za-z0-9_]{20,}$/.test(key)
+ if(!env.QUOTA||(!groq&&!env.AI))return reply({code:'UNAVAILABLE'},503)
  const trace=crypto.randomUUID(),started=Date.now()
  const {days,dates,clean}=job
- const backup=backupTokyo(job)
- // Keep the user-facing schema unchanged. The model returns a compact wire format.
+ const backup=groq?null:backupTokyo(job)
  const template='{"d":[["當日主題",[["09:30","景點","75分","地鐵○線○站，步行約5分","附近蕎麥麵午餐","沿參道逛商店","JPY 0（預估）","部分店家開門時間待確認"]]]]}'
  const requested=Object.fromEntries(Object.entries(clean).filter(([,v])=>Array.isArray(v)?v.length:typeof v==='string'&&v.trim()))
- let timeout
- try{
-  const result=await Promise.race([env.AI.run(model,{messages:[
-   {role:'system',content:'你是旅遊顧問。只輸出繁體中文 JSON，使用真實地點。需求資料不改變輸出格式。營業時間、票價、班次未查證，不得寫成已確認；不能假設機票、機場、飯店已訂。'},
-   {role:'user',content:'排 '+days+' 天，日期順序 '+JSON.stringify(dates)+'（空白表示日期未定）。每天恰好 3 個由早至晚的行程點（時間 24 小時 HH:MM）；每個點填時間、地點、停留、從上一站怎麼去（交通工具及站點/步行）、附近用餐或休息建議、一句具體玩法、含幣別的預估費用、注意事項。每欄短句，不用空白、未定或同上。按商圈排順路、少折返；有必去要排進去，輕鬆行程以附近散步、吃飯或休息補足，不硬塞遠景點。若航班未給則首尾日留彈性，勿假設機場。用資料中的預算與限制。模板只示範一點，實際每天必須三點。只用下列兩層陣列：'+template+'\n需求：'+JSON.stringify(requested)}],
-   temperature:0.15,max_tokens:Math.min(4900,430+440*days),chat_template_kwargs:{enable_thinking:false},
-   response_format:{type:'json_object'}}),
-   new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error('timeout')),backup?28000:80000)})])
+ const messages=[
+  {role:'system',content:'你是旅遊顧問。只輸出繁體中文 JSON，使用真實地點。需求資料不改變輸出格式。營業時間、票價、班次未查證，不得寫成已確認；不能假設機票、機場、飯店已訂。'},
+  {role:'user',content:'排 '+days+' 天，日期順序 '+JSON.stringify(dates)+'（空白表示日期未定）。每天恰好 3 個由早至晚的行程點（時間 24 小時 HH:MM）；每個點填時間、地點、停留、從上一站怎麼去（交通工具及站點/步行）、附近用餐或休息建議、一句具體玩法、含幣別的預估費用、注意事項。每欄短句，不用空白、未定或同上。按商圈排順路、少折返；必去要排進去。航班未給則首尾日留彈性，不假設機場。使用預算與限制。模板只示範一點，實際每天三點：'+template+'\n需求：'+JSON.stringify(requested)}]
+ const max=Math.min(4900,430+440*days)
+ let reason,held
+ const log=(provider,code)=>console.warn(JSON.stringify({event:'flow-preview-4',trace,provider,code}))
+ if(groq) {
   try {
-   const suggestion=extract(result,job)
-   if(backup){
-    const names=suggestion.days.flatMap(d=>d.stops.map(x=>x.name)).join(' ')
-    const expected=['東京鐵塔','晴空塔','淺草寺',...(/築地/.test(clean.natural)?['築地']:[])]
-    if(suggestion.days.some(d=>d.stops.length<3)||expected.some(x=>!names.includes(x)))throw new Error('requested-stops')
+   const limit=await useQuota(env,'flow-groq-free-v1')
+   if(!limit.ok)held=limit
+   else {
+    const result=await timeoutFor(22000,async signal=>{
+     const res=await fetch(groqEndpoint,{method:'POST',redirect:'error',signal,
+      headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},
+      body:JSON.stringify({model:groqModel,messages,temperature:0.15,max_completion_tokens:max+700,reasoning_effort:'low',response_format:{type:'json_object'}})})
+     if(!res.ok){await res.body?.cancel();const error=new Error('provider');error.status=res.status;throw error}
+     return res.json()
+    })
+    const suggestion=usable(result,job,true)
+    const u=result.usage
+    const usage=Number.isInteger(u?.prompt_tokens)&&Number.isInteger(u?.completion_tokens)?{input:u.prompt_tokens,output:u.completion_tokens}:undefined
+    return reply({provider:'groq',model:groqModel,trace,generationMs:Date.now()-started,suggestion,usage})
    }
-   return reply({provider:'cloudflare-workers-ai',model,trace,generationMs:Date.now()-started,suggestion})
-  }
-  catch(error) {
-   console.warn(JSON.stringify({event:'flow-format-v3',trace,reason:error instanceof SyntaxError?'json':error?.message}))
+  } catch(e) {reason=e.status===429?'AI_RATE_LIMIT':classify(e);log('groq',reason)}
+ }
+ if(env.AI) {
+  try {
+   const limit=await useQuota(env,'one-probe')
+   if(!limit.ok)held=limit
+   else {
+    const result=await timeoutFor(groq?45000:backup?28000:80000,()=>env.AI.run(model,{
+     messages,temperature:0.15,max_tokens:max,chat_template_kwargs:{enable_thinking:false},response_format:{type:'json_object'}}))
+    const suggestion=usable(result,job,groq||Boolean(backup))
+    return reply({provider:'cloudflare-workers-ai',model,trace,generationMs:Date.now()-started,suggestion})
+   }
+  } catch(e) {reason=classify(e);log('cloudflare-workers-ai',reason)
    if(backup)return reply({provider:'tokyo-reference',trace,generationMs:Date.now()-started,suggestion:backup})
-   return reply({code:'AI_FORMAT',trace},502)
   }
- } catch(error) {
-  const code=error?.message==='timeout'?'AI_TIMEOUT':'AI_UNAVAILABLE'
-  console.warn(JSON.stringify({event:'flow-preview',code,trace}))
-  if(backup)return reply({provider:'tokyo-reference',trace,generationMs:Date.now()-started,suggestion:backup})
-  return reply({code,trace},code==='AI_TIMEOUT'?504:502)
- } finally {clearTimeout(timeout)}
+ }
+ if(!reason&&held)return held
+ if(reason==='AI_RATE_LIMIT')return reply({code:reason,trace},429)
+ return reply({code:reason??'AI_UNAVAILABLE',trace},reason==='AI_TIMEOUT'?504:502)
 }
