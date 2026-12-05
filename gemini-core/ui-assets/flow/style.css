@@ -263,3 +263,23 @@ nav button{flex:0 0 auto;min-height:44px;white-space:nowrap;overflow-wrap:normal
  .flow-logistics{grid-column:2}
  .flow-itinerary-list,.flow-day-head{padding-inline:.65rem}
 }
+
+/* iOS date inputs have a native intrinsic minimum; dates never share a narrow column. */
+.flow-request .flow-request-meta>*,
+.flow-request .flow-request-top>*,
+.flow-request .flow-request-top>.grid>*,
+.flow-request .flow-request-meta input,
+.flow-request input[type=date],
+.flow-results input[type=date]{min-inline-size:0;max-inline-size:100%;box-sizing:border-box}
+.flow-request input[type=date],.flow-results input[type=date]{display:block;width:100%}
+.flow-request input[type=date]::-webkit-date-and-time-value,.flow-results input[type=date]::-webkit-date-and-time-value{min-width:0;text-align:left}
+@media(max-width:699px){
+  .flow-request .flow-request-meta>label:has(input[type=date]),
+  .flow-request .flow-request-meta>label:has(input[name=period]),
+  .flow-request .flow-request-meta>label:has(input[name=budget]){grid-column:1/-1}
+  .flow-request .flow-request-meta{column-gap:.75rem;row-gap:.6rem}
+}
+@media(max-width:350px){.flow-request .flow-request-meta{grid-template-columns:minmax(0,1fr)}}
+.flow-backup-note{border-left:3px solid #ae853e;padding:.4rem .65rem;background:#faf1d9;font-size:.88rem;color:#583e17;border-radius:.3rem}
+
+@media(max-width:699px){.flow-request .flow-request-meta>.flow-phone-wide{grid-column:1/-1}}

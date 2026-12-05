@@ -159,7 +159,7 @@ brand.append(action(t.brand,() => go('home'),{class:'brand-home'}),
 brand.querySelector('button').replaceChildren(el('img',{src:'./logo.jpg',alt:t.brand}))
 const footer = document.querySelector('#footer')
 footer.append(action(t.about,() => go('about')), action(t.settings,() => go('settings')),
-  action('V1.6.1｜顧問行程測試',() => go('settings')))
+  action('V1.6.2｜手機修正測試',() => go('settings')))
 async function showInstall() {
   const device = platform()
   const result = install()
@@ -543,12 +543,13 @@ async function plan() {
   if (existing && ['progress','departure','end','flexible','nights','companions','includes','airline','lodging','interests','must','avoid','pace','special'].some(key=>requestData[key]?.length)) setMode(true)
   const days = input('days',requestData.days ?? '',{type:'number',min:1,max:10,required:true})
   const feedback = el('p',{class:'form-feedback',role:'alert'})
+  const wideField=control=>{control.classList.add('flow-phone-wide');return control}
   const form = el('form',{class:'flow-request'},row(simple,detail),card(
     el('div',{class:'flow-request-top'},field(requiredLabel(t.title),title),destinationsForm.node),
     el('div',{class:'grid flow-request-meta'},
-      fieldInput('start',{type:'date'}),fieldInput('period',{placeholder:t.periodExample,maxlength:100}),
+      wideField(fieldInput('start',{type:'date'})),wideField(fieldInput('period',{placeholder:t.periodExample,maxlength:100})),
       field(requiredLabel(t.fields.days),days),fieldInput('people',{type:'number',min:1}),
-      fieldInput('budget',{type:'number',min:0})),
+      wideField(fieldInput('budget',{type:'number',min:0}))),
     field(t.otherRequest,area('natural',requestData.natural ?? '',{rows:2,placeholder:t.placeholder,maxlength:16000}))),extra,feedback)
   const submit = el('button',{type:'submit',class:'primary winter-action'},'產生建議行程')
   const elapsed=el('small',{class:'flow-elapsed','aria-hidden':'true'})
@@ -605,7 +606,7 @@ async function plan() {
       if(!response.ok) throw new Error(payload?.code??'UNKNOWN')
       const generated=parseSuggestion(JSON.stringify(payload.suggestion),item)
       if(generated.length!==Number(request.days))throw new Error('FORMAT')
-      const next={...item,title:name,request,working:structuredClone(generated),updated:time(),
+      const next={...item,title:name,request,working:structuredClone(generated),updated:time(),flowSource:payload.provider==='tokyo-reference'?'tokyo-reference':'ai',
         original:item.original.length?item.original:structuredClone(generated)}
       if(currentItem) {
         const changed=await db.update(account,currentItem.id,currentItem.revision,draft=>Object.assign(draft,next))
@@ -876,6 +877,7 @@ function showFlowEditor(target,item,account,onSaved=()=>{}) {
   },{class:'primary'})
   const addShare=()=>{controls.replaceChildren(save,...(savedFinal?[action(t.share,()=>go('share',item.id,'final'))]:[]))}
   target.replaceChildren(el('h2',{tabindex:'-1'},'建議行程'),el('p',{class:'meta'},'景點、交通和餐飲已先排好，直接看行程就好。需要調整時，再按「修改這天」。'),
+    item.flowSource==='tokyo-reference'?el('p',{class:'flow-backup-note'},'這次先顯示東京經典備用路線，未即時核對票價、班次及營業時間。'):null,
     el('div',{class:'flow-day-jump','aria-label':'跳到某天'},...draft.map((_,i)=>action('第 '+(i+1)+' 天',()=>body.querySelector('#flow-day-'+(i+1))?.scrollIntoView({block:'start'})))),
     body,controls,output,originals,el('details',{class:'flow-edit-details'},el('summary',{},'我的備註（選填）'),field('備註',notes)))
   addShare()

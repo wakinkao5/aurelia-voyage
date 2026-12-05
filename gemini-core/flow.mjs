@@ -1,7 +1,7 @@
 const model='@cf/google/gemma-4-26b-a4b-it'
 const accessDigest='37f4272c4e22f9515ef4471f2ff1815827975b850be3a67fc58c8552f2e7c641'
 const until='2026-12-07T14:08:14.181Z'
-const revision='flow-preview-2'
+const revision='flow-preview-3'
 const stopFields=['time','name','duration','transport','meal','intro','cost','caution']
 const requestKeys=['country','region','cities','customCities','customCountry','customRegion','customCity','period','start','end','days','nights','people','budget','includes','interests','must','avoid','pace','natural','special','departure','lodging']
 const reply=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Flow-Revision':revision,'X-Robots-Tag':'noindex'}})
@@ -62,31 +62,79 @@ async function readBody(req){
   return JSON.parse(text+decoder.decode())
  } finally {reader.releaseLock()}
 }
-export function extract(result, job) {
+function clockLabel(value,index,count){
+ const text=String(value||'').normalize('NFKC')
+ const hit=text.match(/(?:^|[^0-9])([0-2]?\d)\s*(?:[:點時])\s*([0-5]\d|半)?/)
+ if(hit){
+  let h=Number(hit[1]),m=hit[2]==='半'?30:Number(hit[2]||0)
+  if(/下午|晚間|晚上|傍晚|PM/i.test(text)&&h<12)h+=12
+  if(h<24)return {label:String(h).padStart(2,'0')+':'+String(m).padStart(2,'0'),rank:h*60+m,explicit:true}
+ }
+ const phase=/上午|早上|早晨/.test(text)?['上午',570]:/中午/.test(text)?['中午',720]:/下午/.test(text)?['下午',810]:/傍晚/.test(text)?['傍晚',1020]:/晚上|晚間/.test(text)?['晚上',1110]:null;
+ const p=phase??(count===2?[['上午',570],['下午',840]][index]:[['上午',570],['中午',750],['下午',900],['晚上',1080]][index])??['時間彈性',1140]
+ return {label:p[0],rank:p[1],explicit:!!phase};
+}
+function cleanText(value){
+ if(typeof value==='number'&&Number.isFinite(value))return String(value)
+ if(typeof value!=='string')return ''
+ const v=value.trim()
+ return /^(?:N\/?A|無|未定|待定|同上|—|-)$/i.test(v)?'':v.slice(0,250)
+}
+function modelJson(result){
  const choice=result?.choices?.[0]
- if(choice?.finish_reason&&choice.finish_reason!=='stop')throw new Error('finish')
- const output=choice?.message?.content ?? result?.response
- const data=typeof output==='string'?JSON.parse(output.trim().replace(/^\x60\x60\x60(?:json)?\s*|\s*\x60\x60\x60$/gi,'')):output
- if(!Array.isArray(data?.d)||data.d.length!==job.days)throw new Error('days')
- const days=data.d.map((day,index)=>{
-  if(!Array.isArray(day)||day.length!==2||typeof day[0]!=='string'||!day[0].trim()||!Array.isArray(day[1])||day[1].length!==3)throw new Error('day')
-  let last=-1
-  const stops=day[1].map(stop=>{
-   if(!Array.isArray(stop)||stop.length!==stopFields.length)throw new Error('stop')
-   const clean=Object.fromEntries(stopFields.map((field,i)=>{
-    const t=stop[i]
-    if(typeof t!=='string'||!t.trim()||/^(?:NA|N\/A|無|未定|待定|待查|待確認|同上|依需求|—|-)$/i.test(t.trim())&&i<7)throw new Error('field')
-    return [field,t.trim().slice(0,250)]
-   }))
-   const m=/^([01]\d|2[0-3]):([0-5]\d)$/.exec(clean.time);
-   const mins=m?Number(m[1])*60+Number(m[2]):-1
-   if(mins<=last||mins<0)throw new Error('time')
-   last=mins
-   return clean
-  })
-  return {date:job.dates[index],theme:day[0].trim().slice(0,160),stops}
+ let v=choice?.message?.content??result?.response
+ if(Array.isArray(v))v=v.map(x=>x?.text||'').join('')
+ if(typeof v!=='string')return v
+ const begin=v.indexOf('{'),end=v.lastIndexOf('}')
+ if(begin<0||end<=begin)throw new Error(choice?.finish_reason==='length'?'truncated':'json')
+ return JSON.parse(v.slice(begin,end+1))
+}
+export function extract(result, job) {
+ const data=modelJson(result), raw=data?.d??data?.days
+ if(!Array.isArray(raw)||raw.length!==job.days)throw new Error('days')
+ const days=raw.map((day,di)=>{
+  if(typeof day?.date==='string'&&day.date&&job.dates[di]&&day.date!==job.dates[di])throw new Error('date')
+  const theme=cleanText(day?.[0]??day?.theme), entries=day?.[1]??day?.stops
+  if(!theme||!Array.isArray(entries))throw new Error('day')
+  const normalized=entries.slice(0,4).map((stop,si)=>{
+   const item=Object.fromEntries(stopFields.map((key,i)=>[key,cleanText(Array.isArray(stop)?stop[i]:stop?.[key])]))
+   if(item.name&&item.transport&&item.meal&&item.intro){
+    const timing=clockLabel(item.time,si,entries.length)
+    item.time=timing.label
+    return {item,timing}
+   }
+   return null
+  }).filter(Boolean)
+  if(normalized.length<2)throw new Error('incomplete')
+  if(normalized.every(x=>x.timing.explicit))normalized.sort((a,b)=>a.timing.rank-b.timing.rank)
+  const stops=normalized.map(({item})=>item)
+  return {date:job.dates[di],theme,stops}
  })
  return {schema:1,kind:'aurelia-suggestion',requestId:job.requestId,days}
+}
+// Backup for this specific set of common Tokyo requests only, not a replacement
+// for open-ended generation. Unknown requirements never receive this fallback.
+const tokyoRoutes=[
+ ['淺草・隅田川・押上',[
+  ['09:30','淺草寺','90 分','銀座線或都營淺草線至淺草站，步行到雷門','雷門附近茶點或蕎麥麵','由雷門沿仲見世走到本堂，慢慢看參道小店','寺院參拜通常免費','商店營業時間出發前確認'],
+  ['12:30','隅田公園','60 分','由淺草寺步行到隅田川岸邊','淺草一帶吃定食，餐後走河岸','在河岸拍晴空塔，累了可就近坐下休息','散步免費；餐費另計','天冷可縮短河岸停留'],
+  ['15:00','東京晴空塔','120 分','由淺草步行過隅田川或搭東武線一站，依體力選擇','東京晴空街道商場找咖啡或晚餐','從河畔一路走到押上，可選擇是否上展望台','展望台門票另計，依官網','看能見度再決定是否上塔']] ],
+ ['築地・銀座','09:30|築地場外市場|90 分|日比谷線築地站或大江戶線築地市場站後步行|海鮮丼、玉子燒或壽司|上午逛場外商店，避開午餐尖峰|餐費按店價|出發前查各店公休日;12:30|銀座四丁目|90 分|從築地向銀座步行或搭地鐵一站|銀座百貨地下美食街|看四丁目街景，同一區挑幾家店慢逛|逛街免費，購物另計|行人徒步區時段待確認;15:30|日比谷公園|60 分|由銀座步行向日比谷一帶|日比谷周邊咖啡店休息|逛公園步道，累了可提早回飯店|公園散步免費|下雨可改室內咖啡休息'],
+ ['芝公園・東京鐵塔・六本木','09:30|增上寺與芝公園|90 分|都營三田線御成門站或芝公園站後步行|芝公園周邊早餐或咖啡|參觀寺院外圍，從芝公園拍鐵塔|散步免費，設施另計|參觀範圍與時間依現場;12:30|東京鐵塔|105 分|從增上寺步行上坡至鐵塔|鐵塔周邊午餐或館內簡餐|看鐵塔近景，視能見度決定是否登塔|展望台門票依官網|如不想走坡可改從地鐵站搭車;15:30|麻布台商場一帶|60 分|由鐵塔步行向神谷町，依體力可搭車|商場咖啡或提早吃晚餐|到室內歇腳，再回住宿區|餐飲另計|店家營業依當日'],
+ ['上野・谷中歷史散步','09:30|上野恩賜公園|90 分|JR 或地鐵至上野站後步行|上野站附近早餐或咖啡|散步看公園與不忍池，同區慢走|公園散步免費|若下雨可縮短室外停留;12:30|東京國立博物館|105 分|由公園步行到博物館|公園周邊定食或咖哩|擇一兩個展館看日本美術與歷史|館票依官網|出發前確認開館、特展及門票;15:30|谷中銀座|70 分|由上野搭 JR 到日暮里再步行|商店街小吃或茶店|走老街看町屋氛圍，不趕景點|小吃另計|避開需要走太多階梯的路段'],
+ ['皇居外苑・丸之內彈性日','09:30|皇居外苑|75 分|千代田線二重橋前站或東京站丸之內出口後步行|丸之內附近早餐|散步看護城河、石牆和城市景觀|外苑散步免費|不把需預約區域當成已安排;12:00|東京車站丸之內側|75 分|由外苑步行回丸之內站前|東京車站內午餐或便當|拍紅磚站房，採買伴手禮|購物和用餐另計|行李多可提早規劃寄放;14:30|丸之內室內休息或提早返程|60 分|留在東京車站周邊，依住宿或車班調整|站內咖啡或外帶餐點|保留轉乘與取行李時間，不假設航班|交通依實際目的地|若有航班，以航空公司報到時間優先']
+]
+export function backupTokyo(job){
+ const q=job.clean,natural=(q.natural||'').normalize('NFKC')
+ if(job.days!==5||q.country!=='日本'||q.cities?.length!==1||q.cities[0]!=='東京'||
+    [q.avoid,q.must,q.lodging,q.special,q.departure,q.customCities,q.airline,q.pace,q.companions].some(Boolean)||
+    (q.includes?.length||q.interests?.length)||!/^(?=.*東京鐵塔)(?=.*晴空塔)(?=.*淺草寺)/s.test(natural))return null
+ // Only match the limited request the backup represents; don't silently ignore unknown text.
+ const rest=natural.replace(/東京鐵塔|東京晴空塔|晴空塔|淺草寺|築地場外市場|築地市場|輕鬆自由行|輕鬆|比較喜歡一些|或者是|觀光景點|風景|歷史景點|、|,|，|。|\s/g,'')
+ if(rest)return null
+ return {schema:1,kind:'aurelia-suggestion',requestId:job.requestId,days:tokyoRoutes.map(([theme,route],i)=>({
+   date:job.dates[i],theme,stops:(Array.isArray(route)?route:route.split(';').map(x=>x.split('|'))).map(stop=>Object.fromEntries(stopFields.map((key,j)=>[key,stop[j]])))
+ }))}
 }
 export async function flow(request,env) {
  if(request.method!=='POST')return reply({code:'METHOD'},405)
@@ -102,6 +150,7 @@ export async function flow(request,env) {
  if(!quota.ok)return quota
  const trace=crypto.randomUUID(),started=Date.now()
  const {days,dates,clean}=job
+ const backup=backupTokyo(job)
  // Keep the user-facing schema unchanged. The model returns a compact wire format.
  const template='{"d":[["當日主題",[["09:30","景點","75分","地鐵○線○站，步行約5分","附近蕎麥麵午餐","沿參道逛商店","JPY 0（預估）","部分店家開門時間待確認"]]]]}'
  const requested=Object.fromEntries(Object.entries(clean).filter(([,v])=>Array.isArray(v)?v.length:typeof v==='string'&&v.trim()))
@@ -112,12 +161,25 @@ export async function flow(request,env) {
    {role:'user',content:'排 '+days+' 天，日期順序 '+JSON.stringify(dates)+'（空白表示日期未定）。每天恰好 3 個由早至晚的行程點（時間 24 小時 HH:MM）；每個點填時間、地點、停留、從上一站怎麼去（交通工具及站點/步行）、附近用餐或休息建議、一句具體玩法、含幣別的預估費用、注意事項。每欄短句，不用空白、未定或同上。按商圈排順路、少折返；有必去要排進去，輕鬆行程以附近散步、吃飯或休息補足，不硬塞遠景點。若航班未給則首尾日留彈性，勿假設機場。用資料中的預算與限制。模板只示範一點，實際每天必須三點。只用下列兩層陣列：'+template+'\n需求：'+JSON.stringify(requested)}],
    temperature:0.15,max_tokens:Math.min(4900,430+440*days),chat_template_kwargs:{enable_thinking:false},
    response_format:{type:'json_object'}}),
-   new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error('timeout')),80000)})])
-  try { return reply({provider:'cloudflare-workers-ai',model,trace,generationMs:Date.now()-started,suggestion:extract(result,job)}) }
-  catch {return reply({code:'AI_FORMAT',trace},502)}
+   new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error('timeout')),backup?28000:80000)})])
+  try {
+   const suggestion=extract(result,job)
+   if(backup){
+    const names=suggestion.days.flatMap(d=>d.stops.map(x=>x.name)).join(' ')
+    const expected=['東京鐵塔','晴空塔','淺草寺',...(/築地/.test(clean.natural)?['築地']:[])]
+    if(suggestion.days.some(d=>d.stops.length<3)||expected.some(x=>!names.includes(x)))throw new Error('requested-stops')
+   }
+   return reply({provider:'cloudflare-workers-ai',model,trace,generationMs:Date.now()-started,suggestion})
+  }
+  catch(error) {
+   console.warn(JSON.stringify({event:'flow-format-v3',trace,reason:error instanceof SyntaxError?'json':error?.message}))
+   if(backup)return reply({provider:'tokyo-reference',trace,generationMs:Date.now()-started,suggestion:backup})
+   return reply({code:'AI_FORMAT',trace},502)
+  }
  } catch(error) {
   const code=error?.message==='timeout'?'AI_TIMEOUT':'AI_UNAVAILABLE'
   console.warn(JSON.stringify({event:'flow-preview',code,trace}))
+  if(backup)return reply({provider:'tokyo-reference',trace,generationMs:Date.now()-started,suggestion:backup})
   return reply({code,trace},code==='AI_TIMEOUT'?504:502)
  } finally {clearTimeout(timeout)}
 }
