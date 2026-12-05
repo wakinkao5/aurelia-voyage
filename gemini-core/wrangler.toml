@@ -1,6 +1,6 @@
 # Cloudflare runs this configuration from the gemini-core build root.
 name = "aurelia-voyage-api"
-main = "worker.mjs"
+main = "entry.mjs"
 compatibility_date = "2026-12-01"
 workers_dev = true
 keep_vars = true
@@ -17,3 +17,7 @@ new_sqlite_classes = ["Quota"]
 [observability.logs]
 enabled = true
 invocation_logs = false
+
+
+[ai]
+binding = "AI"
