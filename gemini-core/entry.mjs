@@ -1,8 +1,6 @@
 import legacy from './worker.mjs'
 export { Quota } from './worker.mjs'
 const model='@cf/google/gemma-4-26b-a4b-it'
-const proofHash='e4104465fbd80feaae5682dcbe27fa7576bc197f3fb7d6db4049c122032c767d'
-const proofExpires='2026-12-05T14:33:31.848Z'
 const fields=['name','time','intro','duration','transport','meal','cost','caution']
 const reply=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Probe-Revision':'workers-ai-v1'}})
 const requestId='TOKYO-CORE-TEST'
@@ -18,10 +16,7 @@ async function authorized(header,env) {
   const supplied=/^Bearer[\t ]+([!-~]{32,512})$/i.exec(header.trim())?.[1]
   if(!supplied)return false
   const owner=typeof env.PROBE_TOKEN==='string'?env.PROBE_TOKEN.trim():''
-  if(owner && equal(supplied,owner))return true
-  if(!/^[a-f0-9]{64}$/.test(supplied) || Date.now()>=Date.parse(proofExpires))return false
-  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(supplied)))
-  return equal(Array.from(digest, n=>n.toString(16).padStart(2,'0')).join(''),proofHash)
+  return Boolean(owner && equal(supplied,owner))
 }
 function check(result,mode) {
   const choice=result?.choices?.[0]
