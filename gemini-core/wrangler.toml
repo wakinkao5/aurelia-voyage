@@ -24,3 +24,4 @@ binding = "AI"
 
 [assets]
 directory = "./ui-assets"
+run_worker_first = ["/flow/generate"]
