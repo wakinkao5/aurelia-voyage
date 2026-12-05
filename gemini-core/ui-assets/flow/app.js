@@ -159,7 +159,7 @@ brand.append(action(t.brand,() => go('home'),{class:'brand-home'}),
 brand.querySelector('button').replaceChildren(el('img',{src:'./logo.jpg',alt:t.brand}))
 const footer = document.querySelector('#footer')
 footer.append(action(t.about,() => go('about')), action(t.settings,() => go('settings')),
-  action('V1.6.0｜一鍵行程測試',() => go('settings')))
+  action('V1.6.1｜顧問行程測試',() => go('settings')))
 async function showInstall() {
   const device = platform()
   const result = install()
@@ -490,7 +490,7 @@ function emailForm() {
   const form = el('form',{class:'card identity-form'},field(requiredLabel(t.email),email),
     el('p',{class:'meta'},t.emailLocalNotice),feedback,row(send))
   email.addEventListener('invalid',()=>{feedback.textContent=t.invalidEmail})
-  form.addEventListener('input',()=>{feedback.textContent=''})
+  form.addEventListener('input',()=>{if(!planning)feedback.textContent=''})
   form.onsubmit = async event => {
     event.preventDefault()
     try {
@@ -543,15 +543,17 @@ async function plan() {
   if (existing && ['progress','departure','end','flexible','nights','companions','includes','airline','lodging','interests','must','avoid','pace','special'].some(key=>requestData[key]?.length)) setMode(true)
   const days = input('days',requestData.days ?? '',{type:'number',min:1,max:10,required:true})
   const feedback = el('p',{class:'form-feedback',role:'alert'})
-  const form = el('form',{},row(simple,detail),card(
-    field(requiredLabel(t.title),title),
-    destinationsForm.node,el('div',{class:'grid'},
+  const form = el('form',{class:'flow-request'},row(simple,detail),card(
+    el('div',{class:'flow-request-top'},field(requiredLabel(t.title),title),destinationsForm.node),
+    el('div',{class:'grid flow-request-meta'},
       fieldInput('start',{type:'date'}),fieldInput('period',{placeholder:t.periodExample,maxlength:100}),
       field(requiredLabel(t.fields.days),days),fieldInput('people',{type:'number',min:1}),
       fieldInput('budget',{type:'number',min:0})),
-    field(t.otherRequest,area('natural',requestData.natural ?? '',{placeholder:t.placeholder,maxlength:16000}))),extra,feedback)
+    field(t.otherRequest,area('natural',requestData.natural ?? '',{rows:2,placeholder:t.placeholder,maxlength:16000}))),extra,feedback)
   const submit = el('button',{type:'submit',class:'primary winter-action'},'產生建議行程')
-  form.append(submit)
+  const elapsed=el('small',{class:'flow-elapsed','aria-hidden':'true'})
+  form.append(el('div',{class:'flow-submit'},submit,elapsed))
+  let planningTimer,planning=false
   if (existing) form.append(action(t.previous,()=>go('book',existing.id,'summary')))
   form.append(el('p',{class:'meta'},'只會傳送規劃所需的需求內容，行程保存在本裝置。'))
   const results=el('section',{class:'flow-results',id:'flow-results','aria-live':'polite'})
@@ -560,11 +562,12 @@ async function plan() {
     if (extra.contains(event.target)) setMode(true)
     feedback.textContent=event.target.validity.valueMissing ? t.requiredTrip : t.invalidTrip
   },true)
-  form.addEventListener('input',()=>{feedback.textContent=''})
-  form.addEventListener('change',()=>{feedback.textContent=''})
+  form.addEventListener('input',()=>{if(!planning)feedback.textContent=''})
+  form.addEventListener('change',()=>{if(!planning)feedback.textContent=''})
   form.onsubmit = async event => {
     event.preventDefault()
     if (owner()!==id) return go('account')
+    if(planning)return
     const data = new FormData(form)
     const name = title.value.trim()
     const selection = destinationsForm.get()
@@ -585,9 +588,15 @@ async function plan() {
     if (currentItem?.working?.length && !confirm('要依目前的需求重新產生行程嗎？會換掉這頁的編輯草稿，原始建議及已儲存的旅遊書不會變。')) return
     const item=currentItem??{id:uuid(),requestId:uuid(),title:name,revision:1,updated:time(),request,original:[],working:[],final:null,notes:''}
     if (!previewAccess) {feedback.textContent='請從原本的測試邀請連結打開這個頁面。';return}
-    submit.disabled=true
-    submit.textContent='正在產生建議行程…'
-    feedback.textContent='AI 正在排你指定的日期和景點，表單會留在這一頁。'
+    submit.disabled=true;planning=true
+    submit.textContent='正在規劃行程…'
+    feedback.textContent='正在安排順路景點、交通和餐飲。你填的需求會留在這一頁。'
+    const started=performance.now()
+    planningTimer=setInterval(()=>{
+      const sec=Math.floor((performance.now()-started)/1000)
+      elapsed.textContent=sec+' 秒'
+      if(sec===18)feedback.textContent='仍在整理行程與交通細節，請稍等。不需要重按。'
+    },1000)
     try {
       const response=await fetch('./generate',{method:'POST',headers:{
         'Content-Type':'application/json','Authorization':'Bearer '+previewAccess
@@ -620,7 +629,7 @@ async function plan() {
         AI_FORMAT:'AI 沒有回傳完整行程。你填的內容還在這頁，請稍後再試。',
         LOCAL_SAVE:'行程產生了，但這個瀏覽器未能儲存，請檢查儲存空間或匯入另一個測試瀏覽器。'}
       feedback.textContent=message[error.message]??'這次沒有完成行程。你填的內容還在原處，可以稍後再試。'
-    } finally {submit.disabled=false;submit.textContent='產生建議行程'}
+    } finally {clearInterval(planningTimer);elapsed.textContent='';planning=false;submit.disabled=false;submit.textContent='產生建議行程'}
   }
   main.append(form,results)
   if(existing?.working?.length)showFlowEditor(results,existing,account,updated=>{currentItem=updated})
@@ -794,34 +803,52 @@ function showFlowEditor(target,item,account,onSaved=()=>{}) {
   let revision=item.revision
   let savedFinal=Boolean(item.final?.length)
   const labelKeys=['name','time','transport','duration','meal','cost','intro','caution']
+  const expanded=new Set()
+  const visiblePair=(label,text)=>text?el('div',{class:'flow-advice'},el('span',{},label),el('span',{},text)):null
+  function editorForDay(day,di){
+    if(!expanded.has(di))return null
+    const theme=input('flow-theme-'+di,day.theme,{maxlength:160})
+    const date=input('flow-date-'+di,day.date,{type:'date'})
+    theme.oninput=()=>day.theme=theme.value
+    date.oninput=()=>day.date=date.value
+    const editors=day.stops.map((stop,si)=>{
+      const editable=key=>{
+        const control=['intro','caution'].includes(key)
+          ?area('flow-'+key+'-'+di+'-'+si,stop[key]??'',{rows:2,maxlength:900})
+          :input('flow-'+key+'-'+di+'-'+si,stop[key]??'',{maxlength:300})
+        control.oninput=()=>stop[key]=control.value
+        return field(key==='name'?'景點或安排 '+(si+1):t.spots[key]??key,control)
+      }
+      return el('article',{class:'flow-edit-stop'},
+        el('div',{class:'flow-edit-grid'},...labelKeys.map(editable)),
+        row(action('上移',()=>{[day.stops[si-1],day.stops[si]]=[day.stops[si],day.stops[si-1]];render()},{disabled:si===0}),
+          action('下移',()=>{[day.stops[si+1],day.stops[si]]=[day.stops[si],day.stops[si+1]];render()},{disabled:si===day.stops.length-1}),
+          action('刪除這項',()=>{day.stops.splice(si,1);render()},{class:'danger'})))
+    })
+    return el('div',{class:'flow-day-editor'},el('div',{class:'flow-summary'},field('日期',date),field('當日主題',theme)),
+      ...editors,action('加一個行程點',()=>{day.stops.push(spot({}));render()},{disabled:day.stops.length>=20}),
+      action('完成這天的編輯',()=>toggleDay(di),{class:'flow-finish-edit'}))
+  }
+  function toggleDay(di){
+    if(expanded.has(di))expanded.delete(di);else expanded.add(di)
+    render()
+    body.querySelector('[data-edit-day="'+di+'"]')?.focus({preventScroll:true})
+  }
   const render=()=>{
     const daySections=draft.map((day,di)=>{
-      const theme=input('flow-theme-'+di,day.theme,{maxlength:160})
-      const date=input('flow-date-'+di,day.date,{type:'date'})
-      theme.oninput=()=>day.theme=theme.value
-      date.oninput=()=>day.date=date.value
-      const stopCards=day.stops.map((stop,si)=>{
-        const editable=key=>{
-          const control=['intro','caution'].includes(key)
-            ?area('flow-'+key+'-'+di+'-'+si,stop[key]??'',{rows:2,maxlength:900})
-            :input('flow-'+key+'-'+di+'-'+si,stop[key]??'',{maxlength:300})
-          control.oninput=()=>stop[key]=control.value
-          return field(t.spots[key]??key,control)
-        }
-        return el('article',{class:'stop'},field('景點或安排 '+(si+1),(()=>{
-          const name=input('flow-name-'+di+'-'+si,stop.name??'',{maxlength:300})
-          name.oninput=()=>stop.name=name.value
-          return name
-        })()),el('details',{class:'flow-edit-details'},el('summary',{},'編輯時間、交通、餐飲與其他細節'),
-          el('div',{class:'grid'},...labelKeys.filter(k=>k!=='name').map(editable))),
-          row(action('上移',()=>{[day.stops[si-1],day.stops[si]]=[day.stops[si],day.stops[si-1]];render()},{disabled:si===0}),
-            action('下移',()=>{[day.stops[si+1],day.stops[si]]=[day.stops[si],day.stops[si+1]];render()},{disabled:si===day.stops.length-1}),
-            action('刪除這項',()=>{day.stops.splice(si,1);render()},{class:'danger'})))
-      })
-      return el('section',{class:'day'},el('h3',{},'第 '+(di+1)+' 天'+(day.date?' · '+day.date:'')),
-        el('div',{class:'flow-summary'},field('日期',date),field('當日主題',theme)),
-        el('div',{class:'flow-stops'},...stopCards),
-        action('＋ 加一個行程點',()=>{day.stops.push(spot({}));render()},{disabled:day.stops.length>=20}))
+      const stops=day.stops.map(stop=>el('li',{class:'flow-itinerary-row'},
+        el('div',{class:'flow-time'},stop.time||'時間彈性',stop.duration?el('small',{},stop.duration):null),
+        el('div',{class:'flow-place'},el('h4',{},stop.name||'待補行程名稱'),stop.intro?el('p',{},stop.intro):null),
+        el('div',{class:'flow-logistics'},visiblePair('交通',stop.transport),visiblePair('餐飲／休息',stop.meal))))
+      const useful=day.stops.filter(stop=>stop.cost||stop.caution)
+      const extras=useful.length?el('details',{class:'flow-day-cost'},el('summary',{},'費用與提醒'),
+        ...useful.map(stop=>el('p',{},el('strong',{},stop.name||'行程'),stop.cost?'｜'+stop.cost:'',stop.caution?'｜'+stop.caution:''))):null
+      return el('section',{class:'day flow-itinerary-day',id:'flow-day-'+(di+1)},
+        el('div',{class:'flow-day-head'},
+          el('div',{},el('p',{class:'flow-day-num'},'第 '+(di+1)+' 天'+(day.date?' · '+day.date:'')),el('h3',{},day.theme||'今日行程')),
+          action(expanded.has(di)?'收起編輯':'修改這天',()=>toggleDay(di),{'data-edit-day':String(di),'aria-label':(expanded.has(di)?'收起':'修改')+'第 '+(di+1)+' 天','aria-expanded':String(expanded.has(di))})),
+        expanded.has(di)?editorForDay(day,di):el('ol',{class:'flow-itinerary-list'},...stops),
+        expanded.has(di)?null:extras)
     })
     body.replaceChildren(...daySections)
   }
@@ -848,8 +875,9 @@ function showFlowEditor(target,item,account,onSaved=()=>{}) {
     finally{btn.disabled=false}
   },{class:'primary'})
   const addShare=()=>{controls.replaceChildren(save,...(savedFinal?[action(t.share,()=>go('share',item.id,'final'))]:[]))}
-  target.replaceChildren(el('h2',{tabindex:'-1'},'建議行程'),el('p',{class:'meta'},'直接改文字即可，開放時間、交通與費用請出發前再查證。'),
-    originals,body,card(field('我的備註',notes)),controls,output)
+  target.replaceChildren(el('h2',{tabindex:'-1'},'建議行程'),el('p',{class:'meta'},'景點、交通和餐飲已先排好，直接看行程就好。需要調整時，再按「修改這天」。'),
+    el('div',{class:'flow-day-jump','aria-label':'跳到某天'},...draft.map((_,i)=>action('第 '+(i+1)+' 天',()=>body.querySelector('#flow-day-'+(i+1))?.scrollIntoView({block:'start'})))),
+    body,controls,output,originals,el('details',{class:'flow-edit-details'},el('summary',{},'我的備註（選填）'),field('備註',notes)))
   addShare()
   render()
 }
