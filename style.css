@@ -686,12 +686,13 @@ body #nav:not(:empty)>button[aria-current=page]{
 .guide-controls label{gap:.33rem}
 .guide-controls select{padding:.48rem .58rem;width:100%}
 .guide-tags{gap:.55rem;margin-top:1rem;align-items:flex-start}
-.guide-more-categories{align-self:stretch;max-width:100%;flex:1 1 8rem}
-.guide-more-categories summary{display:inline-flex;align-items:center;min-height:42px;border:1px solid #bdcdb8;border-radius:1.25rem;padding:.33rem .75rem;color:#365238;font-size:.9rem;cursor:pointer}
-.guide-more-categories summary::after{content:"⌄";margin-inline-start:.42rem}
-.guide-more-categories[open]{flex-basis:100%}
-.guide-more-categories[open] summary::after{content:"⌃"}
+/* Use the same chip proportions for folding and for category selection. */
+.guide-tags .guide-category-toggle{background:#eff5ea;border-color:#b4c8ad;color:#31553b;gap:.45rem;display:inline-flex;align-items:center}
+.guide-tags .guide-category-toggle:hover{background:#e5efdf}
+.guide-toggle-chevron{width:.43rem;height:.43rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-.12rem) rotate(45deg)}
+.guide-category-toggle[aria-expanded=true] .guide-toggle-chevron{transform:translateY(.1rem) rotate(225deg)}
 .guide-extra-tags{margin-top:.55rem}
+.guide-current-category{align-self:center;color:#365238;font-size:.82rem}
 .single-trip-import{padding:.9rem 1rem;margin:.8rem 0}
 .single-trip-import summary{font-weight:700;cursor:pointer}
 .single-trip-form{max-width:38rem}

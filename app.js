@@ -934,10 +934,21 @@ function encyclopedia() {
     category=tag
     update()
   },{'aria-pressed':String(!tag)})]))
-  const moreLabel=el('summary',{},'更多類別')
-  const moreCategories=el('details',{class:'guide-more-categories'},moreLabel,
-    el('div',{class:'guide-tags guide-extra-tags','aria-label':'更多景點類別',role:'group'},tags.filter(tag=>!quick.includes(tag)).map(tag=>byTag.get(tag))))
-  facets.append(...quick.map(tag=>byTag.get(tag)).filter(Boolean),moreCategories)
+  const extraTags=el('div',{id:'guide-extra-tags',class:'guide-tags guide-extra-tags','aria-label':'其他景點類別',role:'group',hidden:true},
+    tags.filter(tag=>!quick.includes(tag)).map(tag=>byTag.get(tag)))
+  const toggleLabel=el('span',{},'全部展開')
+  const selectedExtra=el('span',{class:'guide-current-category',hidden:true})
+  const toggle=action([toggleLabel,el('span',{class:'guide-toggle-chevron','aria-hidden':'true'})],()=>{
+    extraTags.hidden=!extraTags.hidden
+    toggle.setAttribute('aria-expanded',String(!extraTags.hidden))
+    toggleLabel.textContent=extraTags.hidden?'全部展開':'收起類別'
+    updateExtraBadge()
+  },{class:'guide-category-toggle','aria-controls':'guide-extra-tags','aria-expanded':'false'})
+  function updateExtraBadge(){
+    selectedExtra.hidden=!extraTags.hidden||!category||quick.includes(category)
+    selectedExtra.textContent='已選：'+category
+  }
+  facets.append(...quick.map(tag=>byTag.get(tag)).filter(Boolean),toggle,selectedExtra)
   const extraCities=(code)=>[...new Set(guideData?.basics.filter(x=>x.prefCode===code&&x.city).map(x=>x.city))]
   function cities(reset=false){
     const current=reset?'':city.value
@@ -988,7 +999,7 @@ function encyclopedia() {
     }
     const visible=matching.slice(0,featured ? 6 : limit)
     for(const [tag,button] of byTag)button.setAttribute('aria-pressed',String(tag===category))
-    moreLabel.textContent=category&&!quick.includes(category)?'更多類別：'+category:'更多類別'
+    updateExtraBadge()
     clear.hidden=featured
     more.hidden=!featured&&visible.length>=matching.length
     more.textContent=featured?'瀏覽全部景點':'顯示更多景點（還有 '+(matching.length-visible.length).toLocaleString('zh-TW')+' 個）'
@@ -1016,7 +1027,7 @@ function encyclopedia() {
   }
   const form=el('form',{class:'guide-controls',onsubmit:event=>{event.preventDefault();clearTimeout(timer);update()}},
     el('div',{class:'guide-search'},field('搜尋景點',search),el('button',{type:'submit',class:'primary'},'搜尋')),
-    filters,facets)
+    filters,facets,extraTags)
   main.append(form,el('div',{class:'guide-result-head'},summary,clear,retry),results,row(more),
     el('p',{class:'guide-footnote'},'精選介紹和日本景點索引持續擴充。索引資料來自 Wikidata。'+officialReference))
   const onLoaded=()=>{
