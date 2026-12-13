@@ -58,5 +58,9 @@ export const popularJapan = [
 ["SHOE PLAZA 上野店", "東京", "13", "商店,購物,鞋店", "シュープラザ,靴店,鞋店,Chiyoda", "上野的鞋類門市，與同一集團的東京靴流通中心是不同門市；找店時請核對官方店名。", "可由上野一帶依官方門市地圖步行。", "https://stores.chiyodagrp.co.jp/store/36172.html"]
 ].map(([name,city,prefCode,kinds,aliases,intro,transport,source])=>({
   name,city,prefCode,pref:japanIndex[prefCode][0],region:japanIndex[prefCode][1],destination:'日本',
-  tags:kinds.split(','),aliases:aliases.split(','),intro,transport,source
+  tags:kinds.split(','),aliases:aliases.split(','),intro,transport,source,
+  photo:name==='道頓堀'?{src:'./spot-dotonbori.webp',alt:'夜晚的道頓堀運河與河岸霓虹',
+    credit:'Sakai Yayoi／Wikimedia Commons（縮放及轉檔）',
+    creditUrl:'https://commons.wikimedia.org/wiki/File:Osaka_Dotonbori_yoru_00.jpg',
+    license:'CC0 1.0',licenseUrl:'https://creativecommons.org/publicdomain/zero/1.0/'}:undefined
 }))

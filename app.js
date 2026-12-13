@@ -986,6 +986,21 @@ async function addGuidePlace(place){
   document.body.append(modal)
   modal.showModal()
 }
+function guideImage(place){
+  const fallback=()=>el('figure',{class:'guide-illustration'},guideIllustration(place.tags),el('figcaption',{},'類別示意圖'))
+  if(!place.photo)return fallback()
+  const {src,alt,credit,creditUrl,license,licenseUrl}=place.photo
+  return el('figure',{class:'guide-figure'},
+    el('img',{class:'guide-photo',src,alt,loading:'lazy',decoding:'async',onerror:event=>{
+      const figure=event.currentTarget.closest('figure')
+      const card=figure?.closest('.guide-spot')
+      if(!card)return
+      card.classList.replace('guide-spot-with-photo','guide-spot-with-illustration')
+      figure.replaceWith(fallback())
+    }}),
+    credit ? el('figcaption',{},el('a',{href:creditUrl,target:'_blank',rel:'noopener noreferrer'},credit),
+      license?[' · ',el('a',{href:licenseUrl,target:'_blank',rel:'noopener noreferrer'},license)]:null):null)
+}
 let guideListener
 let guideData
 let guideLoad
@@ -1131,10 +1146,7 @@ function encyclopedia() {
           el('div',{},el('a',{href:spot.source,target:'_blank',rel:'noopener noreferrer','aria-label':spot.name+(spot.basic?' Wikidata 資料來源':'官方資訊')+'（另開分頁）'},spot.basic?'資料來源 ↗':'官方資訊 ↗'),
           spot.map ? ['　',el('a',{href:spot.map,target:'_blank',rel:'noopener noreferrer'},'地圖 ↗')] : null)),
         row(action('加入行程',()=>addGuidePlace(spot),{class:'guide-add-place-button','aria-label':'加入行程：'+spot.name}))),
-      spot.photo ? el('figure',{class:'guide-figure'},
-        el('img',{class:'guide-photo',src:spot.photo.src,alt:spot.photo.alt,loading:'lazy',decoding:'async'}),
-        spot.photo.credit ? el('figcaption',{},el('a',{href:spot.photo.creditUrl,target:'_blank',rel:'noopener noreferrer'},spot.photo.credit),
-          spot.photo.license ? [' · ',el('a',{href:spot.photo.licenseUrl,target:'_blank',rel:'noopener noreferrer'},spot.photo.license)] : null) : null) : el('figure',{class:'guide-illustration'},guideIllustration(spot.tags),el('figcaption',{},'類別示意圖')))))
+      guideImage(spot))))
   }
   const form=el('form',{class:'guide-controls',onsubmit:event=>{event.preventDefault();clearTimeout(timer);update()}},
     el('div',{class:'guide-search'},field('搜尋景點',search),el('button',{type:'submit',class:'primary'},'搜尋')),

@@ -110,7 +110,9 @@ export const spotGuide = [
   '從京都市營地下鐵四條站或阪急烏丸站步行。','https://www.japan.travel/en/spot/1174/'],
  ['黑門市場','日本','大阪',['市場','購物','美食'],['黒門市場','Kuromon Market'],
   '大阪日本橋附近的市場，拱廊下有海鮮、水果與熟食店，也有販售食材的攤位。',
-  '從大阪地鐵日本橋站步行。','https://www.japan.travel/en/spot/1103/'],
+  '從大阪地鐵日本橋站步行。','https://www.japan.travel/en/spot/1103/',
+  {src:'./spot-kuromon.webp',alt:'大阪黑門市場的拱廊和攤商',credit:'ほっきー／Wikimedia Commons（縮放及轉檔）',
+  creditUrl:'https://commons.wikimedia.org/wiki/File:黒門市場_2024(2).jpg',license:'CC0 1.0',licenseUrl:'https://creativecommons.org/publicdomain/zero/1.0/'}],
  ['二條市場','日本','札幌',['市場','購物','美食'],['二条市場','Nijo Market'],
   '札幌市中心的市場，以海鮮、季節食材與海鮮丼為特色，可和大通公園一起走訪。',
   '可從札幌地鐵大通站或巴士中心前站步行。','https://www.visit-hokkaido.jp/en/spot/detail_10002.html'],
@@ -123,7 +125,9 @@ export const spotGuide = [
 
  ['唐吉訶德 道頓堀店','日本','大阪',['商店','購物','唐吉訶德'],['唐吉軻德','ドン・キホーテ道頓堀店','Don Quijote Dotonbori'],
   '位於道頓堀河畔的綜合折扣商店，販售零食、伴手禮及日用品。道頓堀一帶有多間分店，找路時請核對分店名稱。',
-  '可由大阪地鐵日本橋站步行。','https://www.donki.com/store/shop_detail.php?shop_id=110']
+  '可由大阪地鐵日本橋站步行。','https://www.donki.com/store/shop_detail.php?shop_id=110',
+  {src:'./spot-donki-dotonbori.webp',alt:'唐吉訶德道頓堀店外牆及橢圓形惠比壽塔',credit:'Wiki.cullin／Wikimedia Commons（縮放及轉檔）',
+  creditUrl:'https://commons.wikimedia.org/wiki/File:Ebisu_Tower_Ferris_wheel_and_Don_Quijote_Dōtonbori_store_in_Osaka,_Japan.jpg',license:'CC0 1.0',licenseUrl:'https://creativecommons.org/publicdomain/zero/1.0/'}]
 ].map(([name,destination,city,tags,aliases,intro,transport,source,photo]) =>
   ({name,destination,city,tags,aliases,intro,transport,source,
     prefCode:destination==='日本' ? prefectureByCity[city] : undefined,
