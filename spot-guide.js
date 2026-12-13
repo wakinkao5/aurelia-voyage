@@ -114,13 +114,8 @@ export const spotGuide = [
  ['阿美橫丁','日本','東京',['商店街','購物','美食'],['アメヤ横丁','阿美橫町','Ameyoko'],
   '上野與御徒町之間的商店街，沿路有乾貨、服飾、零食和小吃店，適合從一端走到另一端。',
   '可從 JR 上野站或御徒町站步行。','https://www.japan.travel/en/itineraries/a-downtown-shopping-adventure-in-tokyo/'],
- ['無印良品 銀座','日本','東京',['商店','購物'],['無印','MUJI Ginza','MUJI GINZA'],
-  '銀座的無印良品旗艦店，集合服飾、生活用品和食品，也可在同棟逛品牌展覽空間。',
-  '可由東京地鐵銀座站或銀座一丁目站步行。','https://www.muji.com/flagship/ginza/ja/'],
- ['UNIQLO 銀座店','日本','東京',['商店','購物'],['優衣庫','ユニクロ銀座店','Uniqlo Ginza'],
-  '位於銀座商業區的 UNIQLO 店鋪，主要販售日常服飾，可和銀座其他品牌店一起逛。',
-  '由東京地鐵銀座站步行。','https://mitsui-shopping-park.com/en/urban/komatsu/store/600266.html'],
- ['唐吉訶德 道頓堀店','日本','大阪',['商店','購物'],['唐吉軻德','ドン・キホーテ道頓堀店','Don Quijote Dotonbori'],
+
+ ['唐吉訶德 道頓堀店','日本','大阪',['商店','購物','唐吉訶德'],['唐吉軻德','ドン・キホーテ道頓堀店','Don Quijote Dotonbori'],
   '位於道頓堀河畔的綜合折扣商店，販售零食、伴手禮及日用品。道頓堀一帶有多間分店，找路時請核對分店名稱。',
   '可由大阪地鐵日本橋站步行。','https://www.donki.com/store/shop_detail.php?shop_id=110']
 ].map(([name,destination,city,tags,aliases,intro,transport,source,photo]) =>

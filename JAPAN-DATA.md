@@ -9,4 +9,4 @@
 景點百科使用同一批日本地理索引。精選景點與索引分開標示：索引僅顯示已收錄的名稱、分類、行政區及位置，並連至 Wikidata，不視為官方景點介紹。搜尋可使用常見日文／繁中異體；同名不同地點不合併。
 二年坂照片：Paul Synnott（Commons 版本由 トトト 遮蔽人臉），[Ninenzaka.jpg](https://commons.wikimedia.org/wiki/File:Ninenzaka.jpg)，[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)，已縮放轉檔。
 
-商店、商店街、購物中心、百貨、超市及市場可查。商業類資料取自官方精選和 Wikidata CC0 索引；只收錄已匹配市町村的允許類型，排除成人場所與有明確歇業標記的資料。商家尚未全面覆蓋，不保證個別店家仍營業。沒有實景照片時，顯示明確標示的類別示意圖。
+日本商家按景點百科收錄規則維護，不使用廣泛零售資料。未收錄不代表店家不存在；個別營業情況以官方門市公告為準。請見 JAPAN-GUIDE-COVERAGE.md。

@@ -1,6 +1,5 @@
 import {japanIndex,japanRegions} from './japan-index.js'
 import {loadRegion} from './japan-planner.js'
-import {japanShopping} from './japan-shopping.js'
 
 export const prefectures=Object.entries(japanIndex).map(([code,[name,region,cities]])=>({code,name,region,cities}))
 const variants={'稲':'稻','厳':'嚴','満':'滿','浅':'淺','寧':'寧','広':'廣','横':'橫','浜':'濱','沢':'澤','覇':'霸','関':'關','縄':'繩','児':'兒','徳':'德','戸':'戶','観':'觀','鉄':'鐵','国':'國','気':'氣','鎌':'鐮','楽':'樂','県':'縣','園':'園','静':'靜','台':'臺','辺':'邊','渓':'溪','竜':'龍','龍':'龍','稻':'稻','区':'區','図':'圖'}
@@ -26,7 +25,7 @@ export async function loadGuide(curated){
  const dedup=new Set(curated.filter(x=>x.prefCode).flatMap(x=>[x.name,...x.aliases].map(n=>keyOf(x.prefCode,x.city,n))))
  const basics=[]
  const blocked=/風俗|成人|アダルト|ラブホテル|ソープランド|キャバクラ|ストリップ|ピンクサロン|デリヘル|性風俗|性用品|sex.shop|adult|brothel|host.club/iu
- for(const result of [...regions,{status:'fulfilled',value:japanShopping}]){
+ for(const result of regions){
    if(result.status!=='fulfilled')continue
    for(const [code,items] of Object.entries(result.value)){
      if(!Object.hasOwn(japanIndex,code))continue
@@ -41,6 +40,15 @@ export async function loadGuide(curated){
    }
  }
  return {basics,complete:regions.every(r=>r.status==='fulfilled')}
+}
+
+const retailAllowed=['電器店','唐吉訶德','小吃','美食','藥妝','鞋店']
+export function guideVisible(place){
+ const name=guideKey(place.name)
+ if(place.destination!=='日本'||!place.tags.includes('商店'))return true
+ if(/^(gu|uniqlo|優衣庫|無印良品|muji)/.test(name))return false
+ if(name.startsWith('globalwork'))return true
+ return place.tags.some(tag=>retailAllowed.includes(tag)) && (!place.internationalChain||place.japanExclusive===true||place.tags.includes('唐吉訶德'))
 }
 
 export function guideIllustration(tags){

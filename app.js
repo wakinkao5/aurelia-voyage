@@ -11,7 +11,8 @@ import {install,isInstalled,platform} from './install.js'
 import * as themes from './themes.js'
 import {homeIcon} from './home-icons.js'
 import {spotGuide} from './spot-guide.js'
-import {guideKey,guideIllustration,indexGuide,loadGuide,prefectures} from './japan-guide.js'
+import {popularJapan} from './guide-popular-japan.js'
+import {guideKey,guideIllustration,guideVisible,indexGuide,loadGuide,prefectures} from './japan-guide.js'
 
 const destinations = await fetch('./destinations.json').then(response => response.json())
 const main = document.querySelector('#main')
@@ -816,13 +817,13 @@ function spotCard(entry, print=false, showSource=true) {
 let guideListener
 let guideData
 let guideLoad
-const curatedGuide=spotGuide.map(indexGuide)
+const curatedGuide=[...spotGuide,...popularJapan].filter(guideVisible).map(indexGuide)
 function encyclopedia() {
   main.append(el('div',{class:'guide-intro'},
     el('p',{class:'guide-kicker',lang:'en'},'Attraction Guide'),
     el('h1',{},t.encyclopedia),el('p',{class:'lead'},'依關鍵字、地區或類別找景點，不用先建立行程。')))
   const places=[...new Set(spotGuide.map(x=>x.destination))]
-  const tags=[...new Set([...spotGuide.flatMap(x=>x.tags),'寺院','神社','商店','市場','博物館','美術館'])]
+  const tags=[...new Set([...curatedGuide.flatMap(x=>x.tags),'寺院','神社','商店','市場','博物館','美術館'])]
   const destination=select('guide-destination',['',...places])
   const pref=select('guide-pref',['',...prefectures.map(p=>p.code)])
   pref.firstElementChild.textContent='全部都道府縣'
