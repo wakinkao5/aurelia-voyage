@@ -36,6 +36,21 @@ function pdfFromJpegs(images){
  return new Blob(fragments,{type:'application/pdf'})
 }
 
+// Preserve stop-specific content, and lift fields shared by every stop into one note.
+export function commonItineraryNotes(days){
+ const stops=days.flatMap(day=>Array.isArray(day?.stops)?day.stops:[])
+ const shared=new Map()
+ if(stops.length<2)return shared
+ for(const [key,label] of fields){
+  if(!['source','cost','caution','duration'].includes(key))continue
+  const value=clean(stops[0]?.[key])
+  if(value&&stops.every(stop=>clean(stop?.[key])===value))
+   shared.set(key,{label,value})
+ }
+ return shared
+}
+const stopPlace=stop=>['country','region','city'].map(key=>clean(stop?.[key])).filter(Boolean).join('・')
+
 export async function makeItineraryPdf(book,days){
  if(!Array.isArray(days)||!days.length)throw new Error('沒有可下載的行程')
  await document.fonts?.ready
@@ -44,6 +59,7 @@ export async function makeItineraryPdf(book,days){
  if(!ctx)throw new Error('此裝置無法產生 PDF')
  ctx.scale(SCALE,SCALE);ctx.textBaseline='top'
  const title=clean(book?.title)||'旅遊行程'
+ const shared=commonItineraryNotes(days)
  let y=0,bodyStart=0,page=0,chapter=''
  const images=[]
  const font=(size,bold=false)=>{ctx.font=(bold?'700 ':'400 ')+size+'px '+FONT}
@@ -101,26 +117,31 @@ export async function makeItineraryPdf(book,days){
    print(txt,LEFT+indent,y,size,colour,bold);y+=step
   }
  }
- function makeStop(stop,j){
+ function makeStop(stop,j,theme,commonPlace){
   const heading=[String(j+1).padStart(2,'0')+'　'+clean(stop?.name),clean(stop?.time)].filter(Boolean).join('　')
   const titleLines=wrap(heading,RIGHT-LEFT-16,13,true)
-  const place=['country','region','city'].map(k=>clean(stop?.[k])).filter(Boolean).join('・')
+  const place=commonPlace?'':stopPlace(stop)
   const placeLines=place?wrap(place,RIGHT-LEFT-24,10):[]
   const detailLines=fields.flatMap(([key,label])=>{
    const value=clean(stop?.[key])
+   if(shared.has(key)||(key==='intro'&&theme&&['建議區域：'+theme,'建議區域: '+theme].includes(value)))return []
    return value?wrap(label+'：'+value,RIGHT-LEFT-24,11):[]
   })
   return {titleLines,placeLines,detailLines,height:titleLines.length*19+placeLines.length*16+detailLines.length*17+18}
  }
  startPage()
  for(const [i,day] of days.entries()){
-  const label=['第 '+(i+1)+' 天',clean(day?.date),clean(day?.theme)].filter(Boolean).join('　')
-  const stops=(Array.isArray(day?.stops)?day.stops:[]).map(makeStop)
+  const rawStops=Array.isArray(day?.stops)?day.stops:[]
+  const theme=clean(day?.theme),firstPlace=stopPlace(rawStops[0])
+  const commonPlace=rawStops.length>1&&firstPlace&&rawStops.every(stop=>stopPlace(stop)===firstPlace)?firstPlace:''
+  const label=['第 '+(i+1)+' 天',clean(day?.date),theme].filter(Boolean).join('　')
+  const stops=rawStops.map((stop,j)=>makeStop(stop,j,theme,commonPlace))
   const headerHeight=Math.min(wrap(label,RIGHT-LEFT-20,13,true).length,3)*18+22
   const estimated=headerHeight+stops.reduce((sum,s)=>sum+s.height,0)+17
   // Keep whole days together when they fit on a fresh sheet.
   if(y>bodyStart&&(y+112>BOTTOM||(estimated<=BOTTOM-bodyStart&&y+estimated>BOTTOM)))await pageBreak()
   chapter=label;dayHeader(chapter)
+  if(commonPlace){await draw(wrap(commonPlace,RIGHT-LEFT-24,10),{indent:8,size:10,colour:C.muted});y+=5}
   if(!stops.length){await draw(['尚未安排景點'],{indent:8,colour:C.muted});y+=10}
   for(const [j,stop] of stops.entries()){
    // Longer-than-page stops stream across pages, normal stops stay intact.
@@ -133,6 +154,13 @@ export async function makeItineraryPdf(book,days){
    if(j<stops.length-1&&y+8<BOTTOM){line(LEFT+8,RIGHT-8,y);y+=9}
   }
   y+=17
+ }
+ if(shared.size){
+  const labels=[...shared.values()].flatMap(({label,value})=>wrap(label+'：'+value,RIGHT-LEFT-24,11))
+  if(y+60+labels.length*17>BOTTOM)await pageBreak()
+  chapter='全程共用資訊'
+  dayHeader(chapter)
+  await draw(labels,{indent:8})
  }
  await endPage()
  return pdfFromJpegs(images)
