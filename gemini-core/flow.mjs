@@ -1,7 +1,7 @@
 const model='@cf/google/gemma-4-26b-a4b-it'
-const accessDigest='37f4272c4e22f9515ef4471f2ff1815827975b850be3a67fc58c8552f2e7c641'
-const until='2026-12-07T14:08:14.181Z'
-const revision='flow-preview-3'
+const accessDigest='9477050de7ed010e4f9c3595b633add2a2b1ac9df7d08c4734c6e8f5fb7342bf'
+const until='2026-12-15T12:00:00.000Z'
+const revision='flow-preview-3r1'
 const stopFields=['time','name','duration','transport','meal','intro','cost','caution']
 const requestKeys=['country','region','cities','customCities','customCountry','customRegion','customCity','period','start','end','days','nights','people','budget','includes','interests','must','avoid','pace','natural','special','departure','lodging']
 const reply=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Flow-Revision':revision,'X-Robots-Tag':'noindex'}})
