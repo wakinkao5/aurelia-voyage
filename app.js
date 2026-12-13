@@ -16,14 +16,9 @@ const destinations = await fetch('./destinations.json').then(response => respons
 const main = document.querySelector('#main')
 const nav = document.querySelector('#nav')
 const legacyOwner = 'local-v1'
-const guestPreference = 'aurelia-guest-mode'
-const emailPreference = 'aurelia-local-email'
-let profileEmail = localStorage.getItem(emailPreference) || ''
-let choosingIdentity = false
-let emailExpanded = false
+// Keep the locally selected storage key so this update won't hide existing books.
+const profileEmail = localStorage.getItem('aurelia-local-email') || ''
 const owner = () => profileEmail ? 'email:'+profileEmail.toLowerCase() : legacyOwner
-const identityConfirmed = () => !choosingIdentity && Boolean(profileEmail || localStorage.getItem(guestPreference))
-const modeLabel = () => profileEmail ? t.localEmailMode : t.guest
 let artworkRequest
 
 function loadArtwork() {
@@ -37,17 +32,6 @@ function loadArtwork() {
     .catch(()=>{})
     .finally(()=>{artworkRequest=undefined})
   return artworkRequest
-}
-function chooseProfile(email) {
-  if (email) localStorage.setItem(emailPreference,email)
-  else {
-    localStorage.setItem(guestPreference,'yes')
-    localStorage.removeItem(emailPreference)
-  }
-  profileEmail = email
-  choosingIdentity = emailExpanded = false
-  themes.begin(owner(),false,false)
-  return render()
 }
 themes.begin(owner(),false,false)
 await themes.loadJapan().catch(()=>{})
@@ -66,10 +50,10 @@ const saveQuery = selection => {
 }
 const queryKey = id => 'aurelia-query:' + id
 let pendingHash = shareHash(location.hash) ? location.hash : ''
-let view = pendingHash && identityConfirmed() ? 'shared' : 'home'
+let view = pendingHash ? 'shared' : 'home'
 addEventListener('hashchange', () => {
   pendingHash = shareHash(location.hash) ? location.hash : ''
-  if (pendingHash && identityConfirmed()) void go('shared')
+  if (pendingHash) void go('shared')
 })
 let openId
 let statusTimer
@@ -145,7 +129,7 @@ function heading(title,desc) {
   main.append(el('h1',{},title),desc ? el('p',{class:'lead'},desc) : '')
 }
 function go(next,id,mode='working') {
-  view = identityConfirmed() ? next : 'home'
+  view = next
   openId = id
   currentVersion = mode
   return render().then(() => window.scrollTo(0,0)).catch(() => status(t.systemError))
@@ -194,9 +178,8 @@ async function render() {
     }))
   ]))
   themes.showCountry()
-  footer.hidden = !identityConfirmed()
   main.dataset.page = view
-  const illustratedHome=view==='home'&&identityConfirmed()
+  const illustratedHome=view==='home'
   document.body.classList.toggle('av-home-spring',illustratedHome)
   brand.querySelector('.brand-copy small').textContent=illustratedHome?'AV 旅遊管家 · Travel Concierge':t.tagline
   removeEventListener('beforeunload',protectUnsavedContent)
@@ -204,33 +187,8 @@ async function render() {
   const page = {home,world,plan,encyclopedia,books,shared,toolbox,about,settings,book:bookPage,share:sharePage}[view]
   await page()
 }
-function identityIcon(email) {
-  const paths = email ? '<rect x="3" y="5" width="26" height="22" rx="4"/><path d="m4 8 12 10L28 8"/>' :
-    '<circle cx="16" cy="10" r="5"/><path d="M5 28v-3a9 9 0 0 1 9-9h4a9 9 0 0 1 9 9v3"/>'
-  const icon = el('span',{class:'identity-icon','aria-hidden':'true'})
-  icon.innerHTML = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg>'
-  return icon
-}
-function identityChoice(title,description,isEmail,callback,attrs={}) {
-  return action([identityIcon(isEmail),el('span',{},el('strong',{},title),el('span',{class:'identity-description'},description))],
-    callback,{class:'identity-choice '+(isEmail ? 'identity-email' : 'identity-guest'),'aria-label':title,...attrs})
-}
 function home() {
   main.append(el('h1',{class:'sr-only'},t.brand))
-  if (!identityConfirmed()) {
-    const guest = identityChoice(t.guest,t.guestIntro,false,()=>chooseProfile(''))
-    const form = emailForm()
-    form.id = 'home-email'
-    form.hidden = !emailExpanded
-    const email = identityChoice(t.login,t.emailIntro,true,()=>{
-      emailExpanded = !emailExpanded
-      form.hidden = !emailExpanded
-      email.setAttribute('aria-expanded',String(emailExpanded))
-      if (emailExpanded) form.querySelector('input').focus()
-    },{'aria-controls':form.id,'aria-expanded':String(emailExpanded)})
-    main.append(el('section',{class:'identity-panel','aria-label':t.chooseMode},email,form,guest))
-    return
-  }
   const descriptions={
     world:'熱門目的地・旅遊靈感',
     plan:'一鍵排程・自訂行程',
@@ -395,14 +353,7 @@ function about() {
 }
 function settings() {
   heading(t.settings)
-  main.append(card(el('h2',{},t.chooseMode),el('p',{},modeLabel()),
-    profileEmail ? el('p',{},profileEmail) : '',
-    el('p',{class:'meta'},t.emailLocalNotice),action(t.changeIdentity,()=>{
-      choosingIdentity=true
-      emailExpanded=false
-      return go('home')
-    })),
-    card(el('h2',{},t.install),
+  main.append(card(el('h2',{},t.install),
     isInstalled() ? el('p',{},t.installDone) : row(action(t.installNow,showInstall,{class:'primary'})),
     el('p',{},t.ios),el('p',{},t.android),el('p',{},t.offline)), japanThemeSettings(), themeSettings(),
     backupSettings(),card(el('h2',{},t.versionInfo),el('p',{},t.brand+' · '+t.version),
@@ -503,25 +454,6 @@ function themeSettings() {
         return render()
       }))))
 }
-function emailForm() {
-  const email = input('email','',{type:'email',autocomplete:'email',required:true})
-  const send = el('button',{type:'submit',class:'primary identity-send'},t.confirmSend)
-  const feedback = el('p',{class:'form-feedback',role:'alert'})
-  const form = el('form',{class:'card identity-form'},field(requiredLabel(t.email),email),
-    el('p',{class:'meta'},t.emailLocalNotice),feedback,row(send))
-  email.addEventListener('invalid',()=>{feedback.textContent=t.invalidEmail})
-  form.addEventListener('input',()=>{feedback.textContent=''})
-  form.onsubmit = async event => {
-    event.preventDefault()
-    try {
-      await chooseProfile(email.value.trim())
-      status(t.localEmailMode)
-    } catch {
-      feedback.textContent=t.localSaveError
-    }
-  }
-  return form
-}
 async function plan() {
   const editingId = openId
   const account = owner()
@@ -581,7 +513,7 @@ async function plan() {
   form.addEventListener('change',()=>{feedback.textContent=''})
   form.onsubmit = async event => {
     event.preventDefault()
-    if (owner()!==id) return go('account')
+    if (owner()!==id) return go('home')
     const data = new FormData(form)
     const name = title.value.trim()
     const selection = destinationsForm.get()
@@ -693,7 +625,7 @@ function shared() {
 }
 async function importItems(items,linked=false) {
   const account = owner()
-  if (!account) return go('account')
+  if (!account) return go('home')
   const existing = await db.list(account)
   const pending = []
   for (const item of items) {
@@ -917,9 +849,21 @@ async function sharePage() {
   }
   const shared = snapshot({...item,final:hasStops(item.final)?item.final:null})
   const payload = {kind:'aurelia-trip',schema:VERSION,book:shared}
-  const file = fileOf('aurelia-'+item.id+'.json',payload)
   const exportStatus=el('p',{class:'av-export-status',role:'status'})
   const emailPanel=el('div',{class:'av-share-output'})
+  const output=el('div',{class:'av-share-output'})
+  const shareButtons=[]
+  let shareSelection=0
+  const chooseShare=button=>{
+    shareSelection++
+    for(const choice of shareButtons){
+      choice.classList.toggle('primary',choice===button)
+      choice.setAttribute('aria-pressed',String(choice===button))
+    }
+    exportStatus.textContent=''
+    emailPanel.replaceChildren()
+    output.replaceChildren()
+  }
   let pdfPromise
   const getPdf=()=>pdfPromise??=(async()=>{
     const blob=await makeItineraryPdf(shared,shared.working)
@@ -928,21 +872,25 @@ async function sharePage() {
   })().catch(error=>{pdfPromise=undefined;throw error})
   const pdfDownload=async event=>{
     const button=event.currentTarget
+    const selection=shareSelection
     button.disabled=true
     exportStatus.textContent='正在準備 PDF…'
     try{
       const pdf=await getPdf()
+      if(selection!==shareSelection)return
       download(pdf)
       exportStatus.textContent='若瀏覽器詢問是否允許下載，請選「允許」，再到下載項目查看 PDF。'
-    }catch{exportStatus.textContent='PDF 產生失敗，請再試一次。你的行程仍保留。'}
+    }catch{if(selection===shareSelection)exportStatus.textContent='PDF 產生失敗，請再試一次。你的行程仍保留。'}
     finally{button.disabled=false}
   }
   const emailPdf=async event=>{
     const button=event.currentTarget
+    const selection=shareSelection
     button.disabled=true
     exportStatus.textContent='正在準備 PDF…'
     try{
       const pdf=await getPdf()
+      if(selection!==shareSelection)return
       const draft='mailto:?subject='+encodeURIComponent(item.title+'｜旅遊行程')+
         '&body='+encodeURIComponent('分享這次的旅遊行程。')
       const manual=el('div',{},el('p',{},'先下載 PDF，再開啟郵件草稿，把下載的 PDF 加為附件。網站不會代寄。'),
@@ -952,47 +900,54 @@ async function sharePage() {
       if(!canShare){emailPanel.replaceChildren(manual);exportStatus.textContent='';return}
       const open=action('開啟分享選單',async()=>{
         try{await navigator.share({files:[pdf],title:item.title})}
-        catch(error){if(error.name!=='AbortError')emailPanel.replaceChildren(manual)}
+        catch(error){if(error.name!=='AbortError'&&selection===shareSelection)emailPanel.replaceChildren(manual)}
       },{class:'primary'})
       emailPanel.replaceChildren(el('p',{},'開啟分享選單後，選 Mail 或你的郵件 App。'),
         row(open,action('手動附加 PDF',()=>emailPanel.replaceChildren(manual))))
       exportStatus.textContent=''
-    }catch{exportStatus.textContent='PDF 產生失敗，未開啟郵件。請再試一次。'}
+    }catch{if(selection===shareSelection)exportStatus.textContent='PDF 產生失敗，未開啟郵件。請再試一次。'}
     finally{button.disabled=false}
   }
-  const output=el('div',{class:'av-share-output'})
   const supportsLink=shared.working.length&&'CompressionStream' in globalThis&&'DecompressionStream' in globalThis
-  const makeLink=action('分享行程連結',async()=>{
+  const makeLink=action('分享行程連結',event=>{
+    chooseShare(event.currentTarget)
+    const selection=shareSelection
     const warning='任何拿到連結的人都可查看這份行程副本；送出後無法撤回。連結不含私人備註。'
     const confirmLink=action('建立可分享連結',async event=>{
       const button=event.currentTarget
       button.disabled=true
       let href=''
       try{href=await encodeLink(payload,location.href)}catch{}
+      if(selection!==shareSelection)return
       if(!href){
-        output.replaceChildren(el('p',{role:'status'},'這份行程無法放進連結。可以下載 PDF 傳給旅伴；原行程仍已儲存。'),row(action('下載 PDF',pdfDownload)))
+        output.replaceChildren(el('p',{role:'status'},'這份行程無法放進連結。可以下載 PDF 傳給旅伴；原行程仍已儲存。'),row(action('改下載 PDF',()=>pdfOption.click())))
         return
       }
       const address=input('share-link',href,{readonly:true})
+      const manual=el('div',{hidden:true,class:'av-copy-fallback'},field('行程連結',address))
       const qr=el('div',{class:'share-qr'})
       const qrOk=href.length<=1800
-      output.replaceChildren(el('p',{class:'meta'},warning),field('行程連結',address),row(action('複製連結',async()=>{
-        try{await navigator.clipboard.writeText(href);status(t.linkCopied)}
-        catch{address.focus();address.select();status('請手動複製已選取的行程連結。')}
+      const copyHint=el('p',{class:'av-export-status',role:'status'})
+      output.replaceChildren(el('p',{class:'meta'},'行程連結已準備好，只傳給想分享的旅伴。'),row(action('複製連結',async()=>{
+        try{await navigator.clipboard.writeText(href);copyHint.textContent='已複製，可以貼到 LINE 或 Email。'}
+        catch{manual.hidden=false;address.focus();address.select();copyHint.textContent='請手動複製已選取的行程連結。'}
       }),navigator.share?action('開啟分享選單',()=>navigator.share({title:item.title,url:href})):'',
-      qrOk&&action('顯示 QR Code',async()=>{
+      qrOk&&action('顯示 QR Code',async event=>{
+        const target=event.currentTarget
         try{qr.replaceChildren(await drawQr(href,t.linkQr))}
-        catch{qr.replaceChildren(el('p',{},'此行程無法轉成 QR Code，請複製連結。'))}
-      })),qr,!qrOk&&el('p',{class:'meta'},'連結可分享，但內容太長，不能另外做成 QR Code。'))
+        catch{target.hidden=true}
+      })),copyHint,manual,qr)
     },{class:'primary'})
     output.replaceChildren(el('p',{},warning),row(confirmLink,action('取消',()=>output.replaceChildren())))
-  })
+  },{'aria-pressed':'false'})
+  const pdfOption=action('下載 PDF',event=>{chooseShare(event.currentTarget);return pdfDownload(event)},
+    {class:'primary','aria-pressed':'true'})
+  const emailOption=action('用 Email 分享 PDF',event=>{chooseShare(event.currentTarget);return emailPdf(event)},
+    {'aria-pressed':'false'})
+  shareButtons.push(pdfOption,emailOption,makeLink)
   main.append(card(el('p',{},'PDF 和分享連結只包含行程副本，不含原始需求或私人備註。'),
     el('p',{class:'meta'},'第一次下載時，Safari 等瀏覽器可能會先詢問是否允許下載。這是下載許可，不會上傳或寄出行程。'),
-    row(action('下載 PDF',pdfDownload,{class:'primary'}),action('用 Email 分享 PDF',emailPdf),supportsLink&&makeLink),
-    exportStatus,emailPanel,output,
-    el('details',{class:'av-alternatives'},el('summary',{},'更多分享方式'),
-      el('p',{},'行程檔是給旅伴匯入 AV 使用；只想讓對方看行程，請用 PDF。'),row(action(t.export,()=>download(file))))))
+    row(pdfOption,emailOption,supportsLink&&makeLink),exportStatus,emailPanel,output))
   main.append(el('article',{id:'print'},el('h1',{},item.title),el('p',{},metadata(item)),
     shared.working.map((day,index)=>el('section',{class:'print-day'},
       el('h2',{},t.day+' '+(index+1)+' · '+day.date+' '+day.theme),

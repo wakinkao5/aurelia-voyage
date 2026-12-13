@@ -1,1 +1,1 @@
-self.aureliaCacheVersion = "1.5.12"
+self.aureliaCacheVersion = "1.5.13"

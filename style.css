@@ -304,3 +304,6 @@ nav button{flex:0 0 auto;min-height:44px;white-space:nowrap;overflow-wrap:normal
 @media(min-width:681px){.av-travel-card.tile-toolbox .av-tile-art{max-width:6.8rem}}
 
 .av-export-status{margin:.5rem 0;color:#33554d}.av-export-status:empty{display:none}
+
+
+.av-copy-fallback{width:min(100%,29rem);margin-top:.5rem}
