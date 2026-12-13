@@ -1,4 +1,5 @@
 import {zh as t} from './text.js'
+import {makeTokyoPlan,supportsTokyoPlan} from './tokyo-plan.js'
 import * as db from './db.js'
 import {VERSION,parse,parseSuggestion,snapshot,spot,spotFields,requestFields,url} from './schema.js'
 
@@ -728,7 +729,28 @@ function projectActions(item) {
     output.replaceChildren(card(field(t.pasteSuggestion,paste),field(t.suggestionFile,file),hint,row(save)))
     paste.focus()
   },{class:'primary'}))
-  return card(el('p',{},t.manualPlanning),controls,output)
+  const canBuild=!item.original.length&&!item.working.length&&!item.final?.length&&supportsTokyoPlan(item.request)
+  const quickHint=el('p',{class:'form-feedback',role:'status'})
+  const quickBuild=canBuild?action('一鍵排東京 5 日草稿',async event=>{
+    const button=event.currentTarget
+    const account=owner()
+    button.disabled=true
+    try {
+      const result=makeTokyoPlan(item.request)
+      if(result.error){quickHint.textContent=result.error;return}
+      const days=parseSuggestion(JSON.stringify({schema:VERSION,kind:'aurelia-suggestion',requestId:item.requestId,days:result.days}),item)
+      const saved=await db.update(account,item.id,item.revision,draft=>{
+        if(draft.original.length||draft.working.length||draft.final?.length)throw new Error('existing itinerary')
+        draft.original=days
+        draft.working=structuredClone(days)
+      })
+      if(!saved||account!==owner()){quickHint.textContent=t.saveFailed;return}
+      await go('book',item.id,'working')
+      status('已儲存東京 5 日草稿，可直接修改。')
+    }catch{quickHint.textContent=t.saveFailed}
+    finally{button.disabled=false}
+  },{class:'primary'}):null
+  return card(canBuild&&el('p',{},'由東京景點資料排出五天，可自行修改。這是本機草稿，不會查詢即時營業或票價，也不會上傳資料。'),canBuild&&row(quickBuild),canBuild&&quickHint,el('p',{},t.manualPlanning),controls,output)
 }
 async function bookPage() {
   const id = openId
