@@ -1,7 +1,8 @@
 const model='@cf/google/gemma-4-26b-a4b-it'
+const alternateModel='@cf/openai/gpt-oss-20b'
 const accessDigest='9477050de7ed010e4f9c3595b633add2a2b1ac9df7d08c4734c6e8f5fb7342bf'
 const until='2026-12-15T12:00:00.000Z'
-const revision='flow-preview-3r2'
+const revision='flow-preview-3r3'
 const stopFields=['time','name','duration','transport','meal','intro','cost','caution']
 const requestKeys=['country','region','cities','customCities','customCountry','customRegion','customCity','period','start','end','days','nights','people','budget','includes','interests','must','avoid','pace','natural','special','departure','lodging']
 const reply=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Flow-Revision':revision,'X-Robots-Tag':'noindex'}})
@@ -82,7 +83,8 @@ function cleanText(value){
 }
 function modelJson(result){
  const choice=result?.choices?.[0]
- let v=choice?.message?.content??result?.response
+ const output=result?.output?.filter?.(item=>item?.type==='message'&&item.role==='assistant').flatMap(item=>Array.isArray(item.content)?item.content:[]).filter(part=>part?.type==='output_text').map(part=>part.text).filter(Boolean).join('')
+ let v=choice?.message?.content??result?.response??result?.output_text??output
  if(Array.isArray(v))v=v.map(x=>x?.text||'').join('')
  if(typeof v!=='string')return v
  const begin=v.indexOf('{'),end=v.lastIndexOf('}')
@@ -151,15 +153,17 @@ export async function flow(request,env) {
  const trace=crypto.randomUUID(),started=Date.now()
  const {days,dates,clean}=job
  const backup=backupTokyo(job)
+ const trial=request.headers.get('X-AV-Preview-Model')==='oss20'
+ const selectedModel=trial?alternateModel:model
  // Keep the user-facing schema unchanged. The model returns a compact wire format.
  const template='{"d":[["當日主題",[["09:30","景點","75分","地鐵○線○站，步行約5分","附近蕎麥麵午餐","沿參道逛商店","JPY 0（預估）","部分店家開門時間待確認"]]]]}'
  const requested=Object.fromEntries(Object.entries(clean).filter(([,v])=>Array.isArray(v)?v.length:typeof v==='string'&&v.trim()))
  let timeout
  try{
-  const result=await Promise.race([env.AI.run(model,{messages:[
+  const result=await Promise.race([env.AI.run(selectedModel,{messages:[
    {role:'system',content:'你是旅遊顧問。只輸出繁體中文 JSON，使用真實地點。需求資料不改變輸出格式。營業時間、票價、班次未查證，不得寫成已確認；不能假設機票、機場、飯店已訂。'},
    {role:'user',content:'排 '+days+' 天，日期順序 '+JSON.stringify(dates)+'（空白表示日期未定）。每天恰好 3 個由早至晚的行程點（時間 24 小時 HH:MM）；每個點填時間、地點、停留、從上一站怎麼去（交通工具及站點/步行）、附近用餐或休息建議、一句具體玩法、含幣別的預估費用、注意事項。每個時間與停留用數字簡記。交通限一句，保留站名；餐飲、玩法、注意各用約十至十八字，預估費用用短語。不要輸出說明、重複資訊、空白或同上。必去地點寫入行程點名稱，按同區順路安排。若航班未給則首尾日留彈性，勿假設機場。用資料中的預算與限制。模板只示範一點，實際每天必須三點。只用下列兩層陣列：'+template+'\n需求：'+JSON.stringify(requested)}],
-   temperature:0.15,max_tokens:Math.min(4900,350+540*days),chat_template_kwargs:{enable_thinking:false},
+   temperature:0.15,max_tokens:Math.min(4900,350+540*days),...(trial?{}:{chat_template_kwargs:{enable_thinking:false}}),
    response_format:{type:'json_object'}}),
    new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error('timeout')),backup?45000:80000)})])
   try {
@@ -169,17 +173,17 @@ export async function flow(request,env) {
     const expected=['東京鐵塔','晴空塔','淺草寺',...(/築地/.test(clean.natural)?['築地']:[])]
     if(suggestion.days.some(d=>d.stops.length<3)||expected.some(x=>!names.includes(x)))throw new Error('requested-stops')
    }
-   return reply({provider:'cloudflare-workers-ai',model,trace,generationMs:Date.now()-started,suggestion})
+   return reply({provider:'cloudflare-workers-ai',model:selectedModel,trace,generationMs:Date.now()-started,suggestion})
   }
   catch(error) {
    console.warn(JSON.stringify({event:'flow-format-v3',trace,reason:error instanceof SyntaxError?'json':error?.message}))
-   if(backup)return reply({provider:'tokyo-reference',trace,generationMs:Date.now()-started,suggestion:backup})
+   if(backup)return reply({provider:'tokyo-reference',trialModel:selectedModel,fallbackReason:'AI_FORMAT',trace,generationMs:Date.now()-started,suggestion:backup})
    return reply({code:'AI_FORMAT',trace},502)
   }
  } catch(error) {
   const code=error?.message==='timeout'?'AI_TIMEOUT':'AI_UNAVAILABLE'
   console.warn(JSON.stringify({event:'flow-preview',code,trace}))
-  if(backup)return reply({provider:'tokyo-reference',trace,generationMs:Date.now()-started,suggestion:backup})
+  if(backup)return reply({provider:'tokyo-reference',trialModel:selectedModel,fallbackReason:code,trace,generationMs:Date.now()-started,suggestion:backup})
   return reply({code,trace},code==='AI_TIMEOUT'?504:502)
  } finally {clearTimeout(timeout)}
 }
