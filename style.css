@@ -462,11 +462,11 @@ nav button{flex:0 0 auto;min-height:44px;white-space:nowrap;overflow-wrap:normal
 }
 :is(.av-world-interior,.av-plan-interior,.av-encyclopedia) #brand .av-ref-header-left{left:0;top:0;mask-image:linear-gradient(90deg,black 45%,transparent)}
 :is(.av-world-interior,.av-plan-interior,.av-encyclopedia) #brand .av-ref-header-right{right:0;bottom:0;width:48%;mask-image:linear-gradient(90deg,transparent,black 24%)}
-.av-world-interior :is(#nav,#main,#footer){width:min(calc(100% - 2rem),var(--world-width))}
-.av-world-interior #nav{padding:.8rem 0;border-color:#e7d7d6;gap:.45rem}
-.av-world-interior #nav button{background:#f3ebe7;border-color:transparent;color:#493943;padding-inline:.75rem}
-.av-world-interior #nav button[aria-current=page]{background:#f5dbe3;border-color:#e8bbc8;color:#693245;font-weight:700}
-.av-world-interior #nav button:hover{border-color:#b9798e}
+.av-world-interior :is(#main,#footer){width:min(calc(100% - 2rem),var(--world-width))}
+
+
+
+
 .av-world-interior #main{min-height:0;padding:clamp(1.1rem,2.4vw,1.8rem) 0 1.8rem}
 .av-world-interior #footer{justify-content:center;border-color:#e7d7d6}
 .world-intro{margin:0 0 .85rem;color:var(--world-rose)}
@@ -508,13 +508,13 @@ nav button{flex:0 0 auto;min-height:44px;white-space:nowrap;overflow-wrap:normal
 @media(max-width:560px){
   :is(.av-world-interior,.av-plan-interior,.av-encyclopedia) #brand .av-ref-header-left{display:none}
   :is(.av-world-interior,.av-plan-interior,.av-encyclopedia) #brand .av-ref-header-right{opacity:.6}
-  .av-world-interior #nav button{font-size:.9rem;padding-inline:.57rem}
+
   .world-pickers>.grid{grid-template-columns:1fr;gap:.65rem}
   .av-world-interior .country-scene{aspect-ratio:1.9}
 }
 @media(forced-colors:active){
   .av-world-interior .world-pickers select{-webkit-appearance:auto;appearance:auto;background-image:none}
-  .av-world-interior #nav button[aria-current=page]{border:2px solid Highlight}
+
 }
 
 /* A carried-over destination is a summary, not a second selection step. */
@@ -536,11 +536,11 @@ nav button{flex:0 0 auto;min-height:44px;white-space:nowrap;overflow-wrap:normal
   --world-width:48rem;--plan-ink:#244961;--plan-accent:#325c7d;--plan-edge:#c9dce7;
   min-height:100vh;background:linear-gradient(145deg,#eaf4fa 0%,#f7fbfc 45%,#fbf8f0 100%);
 }
-.av-plan-interior :is(#nav,#main,#footer){width:min(calc(100% - 2rem),var(--world-width))}
-.av-plan-interior #nav{padding:.8rem 0;border-color:var(--plan-edge);gap:.45rem}
-.av-plan-interior #nav button{background:#edf4f7;border-color:transparent;color:#294657;padding-inline:.75rem}
-.av-plan-interior #nav button[aria-current=page]{background:#d7eafa;border-color:#a8cce5;color:#204866;font-weight:700}
-.av-plan-interior #nav button:hover{border-color:#789eb9}
+.av-plan-interior :is(#main,#footer){width:min(calc(100% - 2rem),var(--world-width))}
+
+
+
+
 .av-plan-interior #main{min-height:0;padding:clamp(1.1rem,2.4vw,1.8rem) 0 1.8rem}
 .av-plan-interior #footer{justify-content:center;border-color:var(--plan-edge)}
 .plan-intro{margin:0 0 .9rem;color:var(--plan-ink)}
@@ -572,25 +572,6 @@ nav button{flex:0 0 auto;min-height:44px;white-space:nowrap;overflow-wrap:normal
 @media(min-width:760px){
   .av-plan-interior form :is(label,input:not([type=checkbox]),select,textarea){font-size:1.0625rem}
 }
-@media(max-width:560px){
-  .av-plan-interior #nav button{font-size:.9rem;padding-inline:.57rem}
-}
-
-/* Explore: span the image edge-to-edge with six equally sized navigation buttons. */
-.av-world-interior #nav{
-  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
-}
-.av-world-interior #nav button{
-  justify-content:center;min-width:0;min-height:54px;padding:.4rem .2rem;
-  font-size:1.125rem;line-height:1.25;text-align:center;
-}
-@media(max-width:679px){
-  .av-world-interior #nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
-  .av-world-interior #nav button{min-height:48px;font-size:.975rem}
-}
-@media(max-width:319px){
-  .av-world-interior #nav{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
 
 /* A neutral destination masthead: keep the brand, reserve regional scenery for the hero. */
 :is(.av-world-interior,.av-encyclopedia).av-home-art #brand :is(.av-ref-header-left,.av-ref-header-right){display:none}
@@ -601,11 +582,11 @@ nav button{flex:0 0 auto;min-height:44px;white-space:nowrap;overflow-wrap:normal
 }
 .av-encyclopedia{--world-width:48rem;--guide-ink:#264a34;--guide-edge:#d5e4d4;min-height:100vh;
   background:linear-gradient(135deg,#eaf4e9,#f8fbf4 45%,#fdf8ef)}
-.av-encyclopedia :is(#nav,#main,#footer){width:min(calc(100% - 2rem),var(--world-width))}
-.av-encyclopedia #nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.45rem;border-color:var(--guide-edge);padding:.8rem 0}
-.av-encyclopedia #nav button{justify-content:center;min-width:0;min-height:48px;text-align:center;padding:.4rem .2rem;background:#eef2e8;border-color:transparent;color:#314c38}
-.av-encyclopedia #nav button[aria-current=page]{background:#d9ead2;border-color:#a9c3a0;font-weight:700;color:#244833}
-.av-encyclopedia #nav button:hover{border-color:#829b74}
+.av-encyclopedia :is(#main,#footer){width:min(calc(100% - 2rem),var(--world-width))}
+
+
+
+
 .av-encyclopedia #main{padding:clamp(1rem,2.3vw,1.8rem) 0 1.6rem;min-height:0}
 .av-encyclopedia #footer{justify-content:center;border-color:var(--guide-edge)}
 .av-encyclopedia :focus-visible{outline-color:#426648}
@@ -639,15 +620,9 @@ nav button{flex:0 0 auto;min-height:44px;white-space:nowrap;overflow-wrap:normal
 .guide-labels span{color:#34553c;background:#edf4e8;border-radius:1rem;padding:.08rem .42rem;font-size:.74rem}
 .guide-spot-tail a{font-size:.85rem;color:#24614c;padding:.35rem 0}
 .guide-footnote{font-size:.84rem;color:#526651;margin:.55rem 0 0}
-@media(max-width:679px){
-  .av-encyclopedia #nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
-}
 @media(max-width:540px){
   .guide-results{grid-template-columns:minmax(0,1fr)}
   :is(.av-world-interior,.av-encyclopedia) #brand::after{width:49%;opacity:.65;background-size:auto 96%}
-}
-@media(max-width:319px){
-  .av-encyclopedia #nav{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
 .guide-figure{margin:0;min-width:0}
@@ -662,4 +637,35 @@ nav button{flex:0 0 auto;min-height:44px;white-space:nowrap;overflow-wrap:normal
   .guide-results-single .guide-spot-with-photo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,39%);align-items:center}
   .guide-results-single .guide-figure{padding:.85rem .85rem .85rem 0}
   .guide-results-single .guide-spot-copy{min-height:100%}
+}
+
+
+/* Every interior view uses the same navigation geometry; skins only set active colors. */
+.av-world-interior{--nav-active-bg:#f5dbe3;--nav-active-edge:#e8bbc8;--nav-active-fg:#693245}
+.av-plan-interior{--nav-active-bg:#d7eafa;--nav-active-edge:#a8cce5;--nav-active-fg:#204866}
+.av-encyclopedia{--nav-active-bg:#d9ead2;--nav-active-edge:#a9c3a0;--nav-active-fg:#244833}
+body #nav:not(:empty){
+  display:grid;width:min(calc(100% - 2rem),48rem);
+  grid-template-columns:repeat(6,minmax(0,1fr));gap:.45rem;
+  padding:.8rem 0;border-bottom:1px solid #dce2d8;
+}
+body #nav:not(:empty)>button{
+  justify-content:center;min-width:0;min-height:54px;padding:.4rem .2rem;
+  background:#f1eee7;border:1px solid transparent;border-radius:.55rem;color:#36483d;
+  font-size:1.125rem;font-weight:650;line-height:1.25;text-align:center;
+}
+body #nav:not(:empty)>button:hover{border-color:#91a391}
+body #nav:not(:empty)>button[aria-current=page]{
+  background:var(--nav-active-bg,#244742);border-color:var(--nav-active-edge,#244742);
+  color:var(--nav-active-fg,#fff);font-weight:650
+}
+@media(max-width:679px){
+  body #nav:not(:empty){grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+  body #nav:not(:empty)>button{min-height:48px;font-size:.975rem}
+}
+@media(max-width:319px){
+  body #nav:not(:empty){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(forced-colors:active){
+  body #nav:not(:empty)>button[aria-current=page]{border-color:Highlight}
 }
