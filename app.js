@@ -1,8 +1,8 @@
 import {zh as t} from './text.js'
-import {makeTokyoPlan,supportsTokyoPlan} from './tokyo-plan.js'
+import {japanAreaOptions,japanLocationError,makeJapanPlan} from './japan-planner.js'
 import {makeItineraryPdf} from './itinerary-pdf.js'
 import * as db from './db.js'
-import {VERSION,parse,parseSuggestion,snapshot,spot,spotFields,requestFields,url} from './schema.js'
+import {VERSION,book as validateBook,parse,snapshot,spot,spotFields,requestFields,url} from './schema.js'
 
 import {decodeLink,drawQr,encodeLink,shareHash} from './share-link.js'
 import {tools} from './toolbox.js'
@@ -38,7 +38,13 @@ themes.begin(owner(),false,false)
 await themes.loadJapan().catch(()=>{})
 const countries = Object.keys(destinations)
 const otherPlace = '__other__'
-const mainRegions = ['關東','關西','北海道']
+const japanCatalog=destinations.日本
+const japanAreaLabels=new Map(japanAreaOptions.map(a=>[a.value,a.label]))
+for (const area of japanAreaOptions) japanCatalog[area.value]=[...new Set([...(japanCatalog[area.value]??[]),...area.cities])]
+const mainRegions = [...new Set(['關東','關西','北海道','中部','東北','中國','四國','九州','沖繩',
+  ...Object.keys(japanCatalog)])]
+const draftNotices=new Map()
+const officialReference='以上資訊僅供參考，詳情以官方公告為準。'
 const cityHighlights = {關東:['東京','橫濱','箱根'],關西:['大阪','京都','神戶']}
 const placeNames = value => value.split(/[、，,；;\n]/).map(part=>part.trim()).filter(Boolean)
 const readQuery = () => {
@@ -275,6 +281,7 @@ function destinationFields({scope,countries,initial={},onChange,required=false})
   const customCities = area(prefix+'custom-cities','',{rows:2,maxlength:800,placeholder:t.customPlacesExample})
   const customRegionField = field(requiredLabel(t.customRegion),customRegion)
   const customCityField = field(requiredLabel(t.customPlaces),customCities)
+  const cityError=el('p',{class:'form-feedback',role:'status',hidden:true})
   const selectedCities = new Set(Array.isArray(initial.cities) ? initial.cities : [])
   let region
   let city
@@ -293,8 +300,19 @@ function destinationFields({scope,countries,initial={},onChange,required=false})
     customCity:customCityEnabled
   })
   const valid = () => Boolean(country.value && regionValue() && get().cities.length &&
-    (!customCityEnabled || placeNames(customCities.value).length))
-  const notify = () => onChange(get(),valid())
+    (!customCityEnabled || placeNames(customCities.value).length) && !japanLocationError(get()))
+  const notify = () => {
+    cityError.textContent=japanLocationError(get())
+    cityError.hidden=!cityError.textContent
+    onChange(get(),valid())
+  }
+  const availableCities=() => {
+    const region=regionValue()
+    const catalog=destinations[country.value]?.[region] ?? []
+    if (country.value!=='日本')return catalog.slice(0,3)
+    const macro=japanAreaOptions.filter(x=>x.label.startsWith(region+' · ')).flatMap(x=>x.cities.filter(c=>!c.includes('（全')))
+    return [...new Set([...(cityHighlights[region]??[]),...catalog,...macro])]
+  }
   const clearCities = () => {
     selectedCities.clear()
     customCities.value=''
@@ -305,8 +323,7 @@ function destinationFields({scope,countries,initial={},onChange,required=false})
     customRegionField.hidden=!customRegionEnabled
     customRegion.disabled=!customRegionEnabled
     customRegion.required=required && customRegionEnabled
-    const catalog = destinations[country.value]?.[regionValue()] ?? []
-    const options = country.value==='日本' && cityHighlights[regionValue()] || catalog.slice(0,3)
+    const options = availableCities()
     customCityEnabled ||= Boolean(region.value && !options.length)
     city = choice('city',options,customCityEnabled ? otherPlace : preferred)
     city.disabled = !region.value || !regionValue()
@@ -332,7 +349,7 @@ function destinationFields({scope,countries,initial={},onChange,required=false})
       refresh()
     }
     customCities.oninput=notify
-    cityWrap.replaceChildren(field(required ? requiredLabel(t.fields.cities) : t.fields.cities,city),customCityField,...(singleCity ? [] : [picked]))
+    cityWrap.replaceChildren(field(required ? requiredLabel(t.fields.cities) : t.fields.cities,city),customCityField,...(singleCity ? [] : [picked]),cityError)
     refresh()
   }
   function updateRegions(restored={}) {
@@ -340,6 +357,10 @@ function destinationFields({scope,countries,initial={},onChange,required=false})
     const options = country.value==='日本' ? mainRegions : available.slice(0,3)
     const manuallyEntered = restored.customRegion || (restored.region && !options.includes(restored.region))
     region = choice('region',options,manuallyEntered ? otherPlace : restored.region)
+    if (country.value==='日本') for (const option of region.options) {
+      if (japanAreaLabels.has(option.value)) option.textContent=japanAreaLabels.get(option.value)
+      if (option.value==='中國') option.textContent='中國地方'
+    }
     region.disabled=!country.value
     region.required=required
     customRegion.value=manuallyEntered ? restored.region : ''
@@ -357,8 +378,7 @@ function destinationFields({scope,countries,initial={},onChange,required=false})
       updateCities()
     }
     const selected = [...selectedCities].at(-1)
-    const catalog = destinations[country.value]?.[regionValue()] ?? []
-    const popular = country.value==='日本' && cityHighlights[regionValue()] || catalog.slice(0,3)
+    const popular = availableCities()
     updateCities(popular.includes(selected) ? selected : '')
   }
   country.required=required
@@ -615,7 +635,7 @@ async function plan() {
       request,original:[],working:[],final:null,notes:''}
     submit.disabled = true
     try {
-      const generation = hasDraft(existing) ? {} : firstDraft(item)
+      const generation = hasDraft(existing) ? {} : await firstDraft(item)
       const nextMode = generation.days || existing?.working?.length ? 'working' : existing?.final?.length ? 'final' : 'summary'
       const installFirstDraft = draft => {
         if (generation.days && !hasDraft(draft)) {
@@ -634,7 +654,11 @@ async function plan() {
         installFirstDraft(item)
         await db.save(account,item)
       }
-      await go('book',existing?.id ?? item.id,nextMode)
+      const savedId=existing?.id ?? item.id
+      if (generation.error || generation.warning) draftNotices.set(savedId,generation.error || generation.warning)
+      else draftNotices.delete(savedId)
+      if(view!=='plan' || owner()!==account || openId!==editingId)return
+      await go('book',savedId,nextMode)
       status(generation.days ? '已儲存需求並產生第一版行程。' :
         hasDraft(existing) ? '已儲存需求，既有行程已保留。' : t.saved)
     } catch {status(t.saveFailed)}
@@ -765,21 +789,19 @@ function requestSummary(item,open=true) {
 function hasDraft(item) {
   return Boolean(item?.original?.length || item?.working?.length || item?.final?.length || item?.suggestion?.length)
 }
-function firstDraft(item) {
-  if (!supportsTokyoPlan(item.request)) return {}
+async function firstDraft(item) {
+  if (item.request.country!=='日本') return {}
   try {
-    const result=makeTokyoPlan(item.request)
+    const result=await makeJapanPlan(item.request)
     if(result.error) return {error:result.error}
-    return {days:parseSuggestion(JSON.stringify({schema:VERSION,kind:'aurelia-suggestion',
-      requestId:item.requestId,days:result.days}),item)}
+    return {days:validateBook({...item,original:result.days,working:result.days}).working,warning:result.warning}
   } catch {return {error:'這次未能產生草稿。可回行程規劃再儲存，或到「編輯版本」自行加入行程。'}}
 }
 function pendingDraftNotice(item) {
   if (hasDraft(item)) return null
-  if (!supportsTokyoPlan(item.request))
-    return card(el('p',{},'自動排程目前支援東京 5 天。其他行程可在「編輯版本」自行加入日期和景點。'))
-  const attempt=firstDraft(item)
-  return card(el('p',{},attempt.error ?? '回「行程規劃」儲存需求，即可自動產生第一版行程。'))
+  if (item.request.country!=='日本')
+    return card(el('p',{},'自動排程目前支援日本。其他行程可在「編輯版本」自行加入日期和景點。'))
+  return card(el('p',{},draftNotices.get(item.id) || '回「行程規劃」儲存需求，即可自動產生第一版行程。'))
 }
 async function bookPage() {
   const id = openId
@@ -810,7 +832,13 @@ async function bookPage() {
         draft.working=structuredClone(draft.suggestion)
       },'working')
     })))
-  main.append(...days.map((day,index)=>renderDay(item,day,index,mode==='working')))
+  if (days.length) {
+    if (item.request.country==='日本' && days.some(d=>d.stops.some(x=>x.source?.startsWith('https://www.wikidata.org/wiki/'))))
+      main.append(el('p',{class:'meta'},'本機草稿依景點位置分組，不查即時班次或營業資訊。景點底資料：',
+        el('a',{href:'https://www.wikidata.org/wiki/Wikidata:Licensing',target:'_blank',rel:'noopener noreferrer'},'Wikidata（CC0）'),'。'))
+    if (draftNotices.has(item.id)) main.append(el('p',{class:'meta',role:'status'},draftNotices.get(item.id)))
+    main.append(el('p',{class:'meta'},officialReference),...days.map((day,index)=>renderDay(item,day,index,mode==='working')))
+  }
   if (mode==='working') {
     const note = area('notes',item.notes,{rows:3,placeholder:'例如：飯店先寄放行李、回程提早 3 小時到機場'})
     main.append(row(action(t.addDay,()=>persist(item,draft=>draft.working.push({date:'',theme:'',stops:[]}))),
@@ -971,7 +999,7 @@ function encyclopedia() {
     el('div',{class:'guide-search'},field('搜尋景點',search),el('button',{type:'submit',class:'primary'},'搜尋')),
     el('div',{class:'guide-filters'},field('目的地',destination),field('城市或地區',city)),facets)
   main.append(form,el('div',{class:'guide-result-head'},summary,clear),results,row(more),
-    el('p',{class:'guide-footnote'},'景點持續擴充中。開放時間、票價與臨時公告，請以官方資訊為準。'))
+    el('p',{class:'guide-footnote'},'景點持續擴充中。'+officialReference))
   cities()
   refresh()
 }

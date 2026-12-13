@@ -1,0 +1,164 @@
+import {japanIndex,japanRegions,japanFiles} from './japan-index.js'
+
+export const japanAreas=Object.entries(japanIndex).map(([code,[name,region]])=>({code,name,region}))
+const jpName=x=>String(x??'').normalize('NFKC').trim().replaceAll('広','廣').replaceAll('静','靜').replaceAll('沢','澤').replaceAll('児','兒').replaceAll('浜','濱').replaceAll('横','橫').replaceAll('児','兒').replaceAll('覇','霸').replaceAll('龜','龜').replaceAll('徳','德').replaceAll('関','關').replace(/市$/,'').toLowerCase().replace(/[\s・_\-]/g,'')
+const synonyms={
+  tokyo:'東京','東京都':'東京',yokohama:'橫濱','橫浜':'橫濱',
+  kyoto:'京都',osaka:'大阪',sapporo:'札幌',nagoya:'名古屋',naha:'那霸',
+  fukuoka:'福岡',sendai:'仙台',kanazawa:'金澤',kamakura:'鎌倉',nikko:'日光',
+  hakodate:'函館',otaru:'小樽',hakone:'箱根',kobe:'神戶','神戸':'神戶',
+  hiroshima:'廣島',nara:'奈良',kumamoto:'熊本',nagasaki:'長崎'
+}
+const key=x=>synonyms[jpName(x)]??jpName(x)
+const allName=(code,name)=>name+'（'+(code==='01'?'全道':code==='13'?'全都':['26','27'].includes(code)?'全府':'全縣')+'）'
+export const japanAreaOptions=japanAreas.map(({code,name,region})=>({value:name,label:name===region?name:region+' · '+name,
+  cities:[allName(code,name),...japanIndex[code][2]]}))
+const groupAliases={東海:'中部',北陸:'中部',近畿:'關西',中国:'中國',山陽:'中國',山陰:'中國',沖縄:'沖繩'}
+function scope(value){
+ const plain=String(value??'').trim().replaceAll('関','關').replaceAll('中国','中國').replaceAll('沖縄','沖繩').replaceAll('静','靜').replaceAll('徳','德').replaceAll('広','廣').replaceAll('児','兒');
+ const r=groupAliases[plain]??plain
+ const exact=japanAreas.find(x=>x.name===r || [x.name+'縣',x.name+'県',x.name+'府',x.name+'都'].includes(r))
+ return exact ? [exact.code] : japanAreas.filter(a=>a.region===r).map(a=>a.code)
+}
+function findCity(value,codes){
+ const k=key(value)
+ const out=[]
+ for(const code of codes){
+   const [name,_region,cities]=japanIndex[code]
+   if(key(allName(code,name))===k)out.push({code,city:'',label:allName(code,name)})
+   else {
+     const selected=cities.find(c=>key(c)===k)
+     if(selected)out.push({code,city:selected,label:selected})
+   }
+ }
+ return out
+}
+export function japanLocationError(request){
+ if(request?.country!=='日本' || !request.region || !Array.isArray(request.cities))return ''
+ const codes=scope(request.region)
+ if(!codes.length)return ''
+ for(const c of request.cities){
+   if(findCity(c,codes).length)continue
+   const insideJapan=findCity(c,Object.keys(japanIndex))
+   if(insideJapan.length===1){
+     const {city,code}=insideJapan[0], [pref,region]=japanIndex[code]
+     return (city||c)+'位於'+region+(pref!==region?'（'+pref+'）':'')+'，請修改旅遊區域。'
+   }
+ }
+ return ''
+}
+const loads=new Map()
+async function loadRegion(region){
+ if(!loads.has(region)){
+   const file=japanFiles[japanRegions.indexOf(region)]
+   if(!file)throw new Error('region')
+   loads.set(region,fetch('./'+file).then(async r=>{
+     if(!r.ok)throw new Error('places')
+     const bytes=new Uint8Array(await r.arrayBuffer())
+     if(bytes[0]!==31 || bytes[1]!==139)return JSON.parse(new TextDecoder().decode(bytes))
+     if(typeof DecompressionStream!=='function')throw new Error('decompression unavailable')
+     const unpack=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
+     return new Response(unpack).json()
+   }).catch(e=>{loads.delete(region);throw e}))
+ }
+ return loads.get(region)
+}
+const radians=Math.PI/180
+function dist(a,b){
+ const dLat=(a[3]-b[3])*radians,dLon=(a[4]-b[4])*radians
+ const h=Math.sin(dLat/2)**2+Math.cos(a[3]*radians)*Math.cos(b[3]*radians)*Math.sin(dLon/2)**2
+ return 12742*Math.asin(Math.min(1,Math.sqrt(h)))
+}
+const pieces=x=>String(x??'').split(/[、,，;；\n]/).map(s=>s.trim()).filter(Boolean)
+const isDate=x=>/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x+'T00:00:00Z').toISOString().slice(0,10)===x
+const dayMs=86400000
+function sameName(spot,text){return [spot[1],spot[7],spot[1]==='金閣寺'?'鹿苑寺':''].filter(Boolean).some(n=>key(n)===key(text))}
+const interests={
+ '歷史文化':['寺院','神社','古蹟','城郭','世界遺產'],
+ '自然風景':['庭園','公園','瀑布','觀景點','國家公園'],
+ '藝術展館':['美術館','博物館'],
+ '親子景點':['動物園','水族館','遊樂園','公園'],
+ '攝影':['觀景點','庭園','世界遺產'],
+ '城市散步':['公園','庭園','美術館','博物館']
+}
+export async function makeJapanPlan(req,loader=loadRegion){
+ if(req?.country!=='日本')return {error:'目前一鍵排程支援日本。'}
+ const wrong=japanLocationError(req)
+ if(wrong)return {error:wrong}
+ const days=Number(req.days)
+ if(!Number.isInteger(days)||days<1||days>366)return {error:'請填寫有效的旅遊天數。'}
+ const start=String(req.start||''),end=String(req.end||'')
+ if((start&&!isDate(start))||(end&&!isDate(end)))return {error:'請先修正旅遊日期。'}
+ if(start&&end&&Math.round((Date.parse(end)-Date.parse(start))/dayMs)+1!==days)
+   return {error:'出發日、返回日和旅遊天數不一致，請修改後再儲存。'}
+ const codeList=scope(req.region)
+ if(!codeList.length)return {error:'請從日本的地區或都道府縣下拉選單選擇目的地。'}
+ const selected=[]
+ for(const city of req.cities??[]){
+   const options=findCity(city,codeList)
+   if(options.length!==1)return {error:options.length?'有同名地區，請改選都道府縣：'+city : '尚無法確認「'+city+'」的地區。請從目的地選單選擇，避免排錯縣市。'}
+   if(!selected.some(x=>x.code===options[0].code&&x.city===options[0].city))selected.push(options[0])
+ }
+ if(!selected.length)return {error:'請選擇至少一個目的地。'}
+ if(selected.length>days)return {error:'旅遊天數少於選定目的地數量，請增加天數或減少目的地。'}
+ if(selected.some(d=>!d.city&&selected.some(x=>x.code===d.code&&x.city)))return {error:'「全縣」與同縣的城市請擇一，避免重複安排行程。'}
+ let copies
+ try{
+   copies=await Promise.all(selected.map(async d=>{
+     const table=await loader(japanIndex[d.code][1])
+     const points=(table[d.code]??[]).filter(x=>!d.city||x[2]===d.city)
+     return {...d,points}
+   }))
+ }catch{
+   return {error:'暫時讀不到日本景點資料。已可保留需求，請連線後再儲存一次。'}
+ }
+ if(copies.some(x=>!x.points.length))return {error:'這個目的地的景點資料不足，先保留需求，不會用其他縣市代替。'}
+ const required=pieces(req.must), excluded=pieces(req.avoid)
+ const used=new Set(), usedNames=new Set(), satisfied=new Set(), prefer=new Set((Array.isArray(req.interests)?req.interests:[]).flatMap(x=>interests[x]??[]))
+ const slow=req.pace==='悠閒', fast=req.pace==='緊湊'
+ const cap=slow?2:fast?4:3
+ const uid=x=>x[0]||x[1]+'@'+x[3]+','+x[4]
+ let warning=''
+ const missing=required.filter(n=>!copies.some(c=>c.points.some(x=>sameName(x,n))))
+ if(missing.length)warning='尚未核對必去景點：'+missing.join('、')+'。請在編輯版本補上。'
+ if(required.some(n=>excluded.includes(n)))return {error:'有景點同時列為必去和避開，請先修改需求。'}
+ const arrival=String(req.arrivalTime??'')
+ const h=/^\d\d:\d\d$/.test(arrival)?Number(arrival.split(':')[0]):null
+ const remaining=days-copies.length
+ const baseCount=Math.floor(remaining/copies.length), extra=remaining%copies.length
+ const basis=start?Date.parse(start):end?Date.parse(end)-(days-1)*dayMs:NaN
+ const dated=[]
+ for(const [i,d] of copies.entries()){
+   const desired=1+baseCount+(i<extra?1:0)
+   let pool=d.points.filter(p=>!excluded.some(t=>sameName(p,t)))
+   const rank=(p)=>p[6]+(prefer.has(p[5])?3:0)+(required.some(t=>sameName(p,t))?70:0)
+   for(let j=0;j<desired;j++){
+     const count=dated.length===0&&h!=null?(h>=18?0:h>=14?1:cap):cap
+     let spots=[]
+     const uniqueName=p=>d.code+'|'+p[2]+'|'+key(p[1])
+     pool=pool.filter(p=>!used.has(uid(p))&&!usedNames.has(uniqueName(p))).sort((a,b)=>rank(b)-rank(a))
+     for(let k=0;k<count && pool.length;k++){
+       const head=spots[0],last=spots.at(-1)
+       const candidate=(head ? pool.filter(p=>p[2]===head[2]&&dist(head,p)<(slow?5:8)&&dist(last,p)<(slow?5:8)) : pool).filter(p=>
+         !spots.some(x=>key(x[1])===key(p[1])||dist(x,p)<0.08))
+       if(!candidate.length)break
+       candidate.sort((a,b)=>(rank(b)-(last?dist(last,b)*0.85:0))-(rank(a)-(last?dist(last,a)*0.85:0)))
+       const p=candidate[0];spots.push(p);used.add(uid(p));usedNames.add(uniqueName(p))
+       for(const target of required)if(sameName(p,target))satisfied.add(target)
+       pool=pool.filter(x=>x!==p&&!usedNames.has(uniqueName(x)))
+     }
+     const date=Number.isFinite(basis)?new Date(basis+dated.length*dayMs).toISOString().slice(0,10):''
+     const theme=spots.length?(spots[0][2]||d.label)+'散策':d.label+'・自由活動（未安排）'
+     const [pref,region]=japanIndex[d.code]
+     dated.push({date,theme,stops:spots.map(p=>({
+       name:p[1],country:'日本',region:region+'・'+pref,city:p[2]||pref,
+       intro:'景點類型：'+p[5],
+       source:p[8]||'https://www.wikidata.org/wiki/'+p[0]
+     }))})
+   }
+ }
+ const unplaced=required.filter(x=>!satisfied.has(x)&&!missing.includes(x))
+ if(unplaced.length)warning+=(warning?' ':'')+'下列必去景點未能排入這份草稿：'+unplaced.join('、')+'。'
+ if(dated.some(d=>!d.stops.length))warning+=(warning?' ':'')+'未排滿的日期已留為自由活動。'
+ return {days:dated,warning}
+}
