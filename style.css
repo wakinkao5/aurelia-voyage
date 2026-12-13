@@ -428,3 +428,6 @@ nav button{flex:0 0 auto;min-height:44px;white-space:nowrap;overflow-wrap:normal
 @media(max-width:680px){
  .av-home-spring #brand .av-ref-header-right{mask-image:linear-gradient(90deg,transparent,black 24%)}
 }
+
+/* Keep the world destination picker compact, without changing the artwork. */
+.world-pickers{width:min(100%,42rem);margin-inline:auto}

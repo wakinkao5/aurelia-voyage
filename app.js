@@ -209,7 +209,7 @@ async function render() {
   main.dataset.page = view
   const illustratedHome=view==='home'
   document.body.classList.toggle('av-home-spring',illustratedHome)
-  brand.querySelector('.brand-copy small').textContent=illustratedHome?'AV 旅遊管家 · Travel Concierge':t.tagline
+  brand.querySelector('.brand-copy small').textContent=illustratedHome?'旅遊顧問 · Travel Concierge':t.tagline
   removeEventListener('beforeunload',protectUnsavedContent)
   main.replaceChildren()
   const page = {home,world,plan,encyclopedia,books,shared,toolbox,about,settings,book:bookPage,share:sharePage}[view]
@@ -372,7 +372,7 @@ function world() {
     next.disabled=!valid
     if (valid) saveQuery(selection)
   }})
-  main.append(scene,card(destinationsForm.node,row(next)))
+  main.append(scene,el('section',{class:'card world-pickers'},destinationsForm.node,row(next)))
 }
 function toolbox() {
   heading(t.toolbox)
