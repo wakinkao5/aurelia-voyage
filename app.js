@@ -1,7 +1,5 @@
 import {guideDayRoutes} from './guide-day-routes.js'
 import {verifiedPhoto} from './guide-photo-index.js'
-import {guideScene} from './guide-scenes.js'
-import {landmarkDrawing} from './guide-landmarks.js'
 import {zh as t} from './text.js'
 import {japanAreaOptions,japanLocationError,makeJapanPlan} from './japan-planner.js'
 import {makeItineraryPdf} from './itinerary-pdf.js'
@@ -872,12 +870,7 @@ function japanStopVisual(entry){
   const exact=city ? curatedGuide.find(x=>x.destination==='日本'&&guideKey(x.city)===city&&x.names.includes(name)) : null
   if(exact)return exact
   const id=String(entry.source??'').match(/^https:\/\/www\.wikidata\.org\/wiki\/(Q[1-9]\d*)$/)?.[1]
-  const named=[
-    [/神社|大社|神宮|千本鳥居/,'神社'],[/寺|大仏|佛|仏堂/,'寺院'],[/市場|屋台|食堂|拉麵|餐廳|居酒屋/,'美食'],
-    [/商店街|老街|年坂/,'歷史街道'],[/瀑布|滝|水族館/,'瀑布'],[/公園|池|山|庭園|溫泉|温泉/,'自然景觀'],
-    [/商店|藥妝|唐吉|購物|global work/i,'購物'],[/美術館|博物館|資料館/,'博物館']
-  ]
-  return {name:entry.name,city:entry.city,photo:id?verifiedPhoto({id}):null,tags:[String(entry.intro??'').match(/^景點類型：([^\n]{1,15})$/)?.[1]||named.find(([re])=>re.test(entry.name))?.[1]||'城市地標']}
+  return id?{id,photo:verifiedPhoto({id})}:null
 }
 function spotCard(entry, print=false, showSource=true, country='') {
   const image = !print && entry.photoCredit && url(entry.photo)
@@ -888,14 +881,14 @@ function spotCard(entry, print=false, showSource=true, country='') {
       .map(key=>el('p',{},el('strong',{},t.spots[key]),'　',entry[key])),
     showSource && url(entry.source) ? el('a',{href:url(entry.source),target:'_blank',rel:'noopener noreferrer',referrerpolicy:'no-referrer'},t.sources) : '',
     entry.photoCredit ? el('p',{class:'meta'},t.photoSource+'　'+entry.photoCredit) : '')
-  if(!print&&(entry.country||country)==='日本'){
-    const place=japanStopVisual(entry)
-    const photo=image?{src:image,alt:entry.name,credit:entry.photoCredit}:place.photo
-    return el('div',{class:'book-spot-visual'},desc,guideImage({...place,photo}))
-  }
-  return el('div',{class:image ? 'spot-grid' : ''},image ? el('img',{
-    src:image,alt:entry.name,loading:'lazy',referrerpolicy:'no-referrer'
-  }) : '',desc)
+  if(print)return desc
+  const destination=entry.country||country
+  const place=destination==='日本'?japanStopVisual(entry):curatedGuide.find(x=>x.destination===destination&&x.name===entry.name&&x.city===entry.city)
+  const card=el('div',{class:'book-spot-visual av-place'},desc)
+  if(image)attachPhoto(card,{src:image,alt:entry.name})
+  else if(place?.photo)attachPhoto(card,place.photo)
+  else if(place)enrich(card,place)
+  return card
 }
 async function addGuidePlace(place){
   const account=owner()
@@ -1007,24 +1000,63 @@ async function addGuidePlace(place){
   document.body.append(modal)
   modal.showModal()
 }
-function guideImage(place){
-  const fallback=()=>{
-    const drawn=landmarkDrawing(place.name)
-    return el('figure',{class:'guide-illustration'+(drawn?' guide-landmark-art':'')},
-      drawn||guideScene(place),el('figcaption',{},drawn?'地標示意圖（非實景）':'類別插畫（非實景）'))
+const photoLoads=new Map()
+const markets={日本:'jp',香港:'hk',泰國:'th',新加坡:'sg',馬來西亞:'my',韓國:'kr'}
+function photoGroup(s){
+  return s.id?'jp-'+s.id.slice(-1):markets[s.destination]
+}
+function enrich(card,s){
+  const group=photoGroup(s)
+  if(!group||s.photo)return
+  if(!photoLoads.has(group)){
+    photoLoads.set(group,fetch('./photos/'+group+'.json').then(r=>{
+      if(!r.ok)throw Error('photo index')
+      return r.json()
+    }).catch(()=>{photoLoads.delete(group);return {}}))
   }
-  if(!place.photo)return fallback()
-  const {src,alt,credit,creditUrl,license,licenseUrl}=place.photo
-  return el('figure',{class:'guide-figure'},
-    el('img',{class:'guide-photo',src,alt,loading:'lazy',decoding:'async',onerror:event=>{
-      const figure=event.currentTarget.closest('figure')
-      const card=figure?.closest('.guide-spot')
-      if(!figure)return
-      card?.classList.replace('guide-spot-with-photo','guide-spot-with-illustration')
-      figure.replaceWith(fallback())
-    }}),
-    credit ? el('figcaption',{},creditUrl?el('a',{href:creditUrl,target:'_blank',rel:'noopener noreferrer'},credit):credit,
-      license?[' · ',el('a',{href:licenseUrl,target:'_blank',rel:'noopener noreferrer'},license)]:null):null)
+  photoLoads.get(group).then(data=>{
+    const key=s.id||[s.destination,s.prefCode,s.city,s.name].join('|')
+    if(card.isConnected&&Object.hasOwn(data,key))attachPhoto(card,data[key])
+  })
+}
+function attachPhoto(card,p){
+  const credit=el('footer',{class:'av-credit'},
+    p.creditUrl?el('a',{href:p.creditUrl,target:'_blank',rel:'noopener noreferrer'},p.credit):p.credit,
+    ' · ',el('a',{href:p.licenseUrl||'https://creativecommons.org/publicdomain/zero/1.0/',target:'_blank',rel:'noopener noreferrer'},p.license||'CC0'),' · 裁切')
+  const img=el('img',{class:'guide-photo',alt:p.alt,loading:'lazy',decoding:'async',referrerpolicy:'no-referrer',
+    sizes:p.small?'(max-width: 520px) 94vw, (max-width: 760px) 96vw, 580px':null,
+    srcset:p.small?p.small+' 480w, '+p.src+' '+p.width+'w':null,
+    onerror:()=>{
+      if(img.hasAttribute('srcset')){img.removeAttribute('srcset');img.src=p.src;return}
+      img.remove();credit.remove()
+    },src:p.src})
+  if(p.focus!=null)img.style.objectPosition='50% '+p.focus+'%'
+  card.prepend(img)
+  if(p.creditUrl)card.append(credit)
+}
+function guideCard(s){
+  const location=[s.destination,s.pref,s.city].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' ・ ')
+  const link=(href,label)=>el('a',{href,target:'_blank',rel:'noopener noreferrer'},label+' ↗')
+  const extra={'26|京都|清水寺':'https://www.kiyomizudera.or.jp/','27|箕面|勝尾寺':'https://katsuo-ji-temple.or.jp/seasons/map.php','26|京都|伏見稻荷大社':'https://inari.jp/trip/map01/'}[[s.prefCode,s.city,s.name].join('|')]
+  const summary=s.basic?null:s.intro.length>80?s.intro.slice(0,77).replace(/[，、。]?[^，、。]{0,18}$/,'')+'…':s.intro
+  const details=el('details',{class:'av-detail'},el('summary',{},'查看詳細介紹'),
+    el('p',{},s.basic?location+' ・ '+s.tags.join('、')+'（Wikidata '+s.id+'）':s.intro),
+    s.transport&&s.transport.length>46?el('p',{},s.transport):null,
+    el('div',{},link(s.source,s.basic?'資料來源':'官方資訊'),
+      s.name==='尖沙咀海濱長廊'&&link('https://www.avenueofstars.com.hk/en/','沿線星光大道'),
+      s.name==='國油雙峰塔'&&link('https://www.malaysia.travel/explore/petronas-twin-tower-orig','馬來西亞觀光局'),
+      extra&&link(extra,'看官方照片'),s.map&&link(s.map,'地圖')))
+  details.ontoggle=()=>{details.firstChild.textContent=details.open?'收合詳細介紹':'查看詳細介紹'}
+  const card=el('article',{class:'guide-spot av-place'},el('div',{class:'guide-spot-copy'},
+    el('p',{class:'guide-location'},location),el('h2',{tabindex:'-1'},s.name),
+    el('div',{class:'guide-labels'},s.tags.map(tag=>el('span',{},tag))),
+    summary&&el('p',{class:'guide-desc'},summary),
+    s.transport?el('p',{class:'guide-transit'},el('strong',{},'交通　'),s.transport.length>46?s.transport.slice(0,43)+'…':s.transport):
+    s.map?el('p',{class:'guide-transit'},link(s.map,'查看位置與交通路線')):null,
+    action('＋ 加入行程',()=>addGuidePlace(s),{class:'guide-add-place-button','aria-label':'加入行程：'+s.name}),details))
+  if(s.photo)attachPhoto(card,s.photo)
+  else enrich(card,s)
+  return card
 }
 let guideListener
 let guideData
@@ -1169,18 +1201,7 @@ function encyclopedia() {
         waiting||incomplete?'':'找不到符合的景點，試試其他關鍵字或清除篩選。')+
       (waiting?' 正在載入日本景點索引…':incomplete?' 部分日本景點資料未載入，請重試。':'')
     results.classList.toggle('guide-results-single',visible.length===1)
-    results.replaceChildren(...visible.map(spot=>el('article',{class:'guide-spot '+(spot.photo?'guide-spot-with-photo':'guide-spot-with-illustration')},
-      el('div',{class:'guide-spot-copy'},
-        el('p',{class:'guide-location'},[spot.destination,spot.pref,spot.city].filter((part,i,a)=>part&&a.indexOf(part)===i).join(' ・ ')),
-        el('h2',{tabindex:'-1'},spot.name),
-        spot.basic ? el('p',{class:'guide-desc'},'索引資料｜'+spot.tags[0]+'，可查看地圖位置及來源。') : el('p',{class:'guide-desc'},spot.intro),
-        spot.transport ? el('p',{class:'guide-transit'},el('strong',{},'怎麼去'),'　',spot.transport) : null,
-        el('div',{class:'guide-spot-tail'},el('div',{class:'guide-labels'},spot.tags.map(tag=>el('span',{},tag))),
-          el('div',{},el('a',{href:spot.source,target:'_blank',rel:'noopener noreferrer','aria-label':spot.name+(spot.basic?' Wikidata 資料來源':'官方資訊')+'（另開分頁）'},spot.basic?'資料來源 ↗':'官方資訊 ↗'),
-          ((spot.prefCode==='26' && spot.city==='京都' && ['清水寺','伏見稻荷大社'].includes(spot.name)) || (spot.prefCode==='27' && spot.city==='箕面' && spot.name==='勝尾寺')) ? ['　',el('a',{href:spot.name==='清水寺'?'https://www.kiyomizudera.or.jp/':spot.name==='勝尾寺'?'https://katsuo-ji-temple.or.jp/seasons/map.php':'https://inari.jp/trip/map01/',target:'_blank',rel:'noopener noreferrer'},'看官方照片 ↗')] : null,
-          spot.map ? ['　',el('a',{href:spot.map,target:'_blank',rel:'noopener noreferrer'},'地圖 ↗')] : null)),
-        row(action('加入行程',()=>addGuidePlace(spot),{class:'guide-add-place-button','aria-label':'加入行程：'+spot.name}))),
-      guideImage(spot))))
+    results.replaceChildren(...visible.map(guideCard))
   }
   const form=el('form',{class:'guide-controls',onsubmit:event=>{event.preventDefault();clearTimeout(timer);update()}},
     el('div',{class:'guide-search'},field('搜尋景點',search),el('button',{type:'submit',class:'primary'},'搜尋')),

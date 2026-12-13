@@ -763,3 +763,30 @@ body #nav:not(:empty)>button[aria-current=page]{
 .guide-route h2{margin:.15rem 0;font-size:1.08rem}
 .guide-route ol{padding-left:1.3rem;margin:.45rem 0}.guide-route p{font-size:.88rem;margin:.4rem 0}
 .guide-route-links{display:flex;flex-wrap:wrap;gap:.35rem .75rem}.guide-route-links a{font-size:.85rem;color:#24614c}
+
+/* Voyage 1.8 · attraction guide */
+.guide-results .av-place,.book-spot-visual.av-place{display:flex;flex-direction:column;align-items:stretch;min-width:0;overflow-wrap:anywhere;gap:0}
+.guide-results .av-place{border-radius:18px;border:1px solid #dfe5da;box-shadow:0 5px 18px #123f3010}
+.av-place>.guide-photo{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.guide-results .av-place>.guide-photo{border-radius:0}
+.guide-results .av-place .guide-spot-copy{min-height:auto;padding:15px 16px 0}
+.av-place .guide-location{letter-spacing:.065em;color:#746033;font-size:.82rem}
+.av-place h2{font-size:clamp(1.32rem,4.8vw,1.58rem);line-height:1.32;letter-spacing:.025em;margin:.13rem 0 .46rem}
+.av-place .guide-labels{margin-bottom:.65rem}
+.av-place .guide-labels span{font-size:.8rem;padding:.13rem .56rem}
+.av-place .guide-desc{font-size:1rem;line-height:1.65}
+.av-place .guide-transit{font-size:.9rem;line-height:1.55;color:#536258;margin-bottom:.75rem}
+.av-place .guide-add-place-button{background:#104839;color:white;font-size:1rem;font-weight:650;border:none;border-radius:12px;min-height:46px}
+.av-place .guide-add-place-button:hover{background:#22604a}
+.av-detail{margin:0;padding:0;border:none;background:none}
+.av-detail summary{display:block;list-style:none;text-align:center;color:#205540;padding:12px 0;cursor:pointer;font-weight:600;font-size:.94rem}
+.av-detail summary::-webkit-details-marker{display:none}
+.av-detail summary::after{content:' ﹀';font-size:.78em}
+.av-detail[open] summary::after{content:' ︿'}
+.av-detail>div{display:flex;flex-wrap:wrap;gap:1rem;padding-bottom:14px}
+.av-credit{background:#f7f8f4;text-align:left;font-size:.76rem;line-height:1.5;padding:.48rem 1rem;color:#536257}
+.av-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.guide-results-single .av-place{width:100%;max-width:780px;justify-self:center}
+@media(max-width:720px){.guide-results{grid-template-columns:minmax(0,1fr)}}
+.av-place .av-credit{display:block;width:100%;margin:0}
+.av-place .guide-add-place-button{justify-content:center}
