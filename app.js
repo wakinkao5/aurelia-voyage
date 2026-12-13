@@ -54,6 +54,7 @@ let view = pendingHash ? 'shared' : 'home'
 addEventListener('hashchange', () => {
   pendingHash = shareHash(location.hash) ? location.hash : ''
   if (pendingHash) void go('shared')
+  else if (view==='shared') void go('books')
 })
 let openId
 let statusTimer
@@ -214,7 +215,7 @@ async function render() {
   brand.querySelector('.brand-copy small').textContent=illustratedHome || view==='world' || view==='plan' ?'旅遊顧問 · Travel Concierge':t.tagline
   removeEventListener('beforeunload',protectUnsavedContent)
   main.replaceChildren()
-  const page = {home,world,plan,encyclopedia,books,shared,toolbox,about,settings,book:bookPage,share:sharePage}[view]
+  const page = {home,world,plan,encyclopedia,books,shared,toolbox,about,settings,restore:backupRestore,book:bookPage,share:sharePage}[view]
   await page()
 }
 function home() {
@@ -427,7 +428,7 @@ function backupSettings() {
       if(account!==owner())return
       if(!records.length){hint.textContent='沒有可備份的旅遊書。';return}
       download(fileOf('aurelia-backup.json',{kind:'aurelia-backup',schema:VERSION,books:records.map(item=>snapshot(item,true))}))
-    }),action('還原備份',()=>go('shared'))),hint)
+    }),action('還原備份',()=>go('restore'))),hint)
 }
 function japanThemeSettings() {
   const current = themes.japanStatus()
@@ -648,7 +649,7 @@ async function books() {
   const account = owner()
   const records = await db.list(account)
   if (view !== 'books' || owner() !== account) return
-  main.append(row(action(t.plan,() => go('plan'),{class:'primary'}),action(t.shared,() => go('shared'))))
+  main.append(row(action(t.plan,() => go('plan'),{class:'primary'})))
   if (!records.length) main.append(el('p',{},t.noBooks))
   main.append(el('div',{class:'grid'},records.sort((a,b)=>b.updated.localeCompare(a.updated)).map(item =>
     card(el('h2',{},item.title),el('p',{class:'meta'},metadata(item)),
@@ -687,26 +688,39 @@ function metadata(item) {
   return [range,item.request.days && item.request.days+' 天',item.request.people && item.request.people+' 人',
     t.rev+' '+item.revision,t.updated+' '+dateText(item.updated)].filter(Boolean).join(' · ')
 }
+function leaveSharedLink() {
+  pendingHash = ''
+  if (shareHash(location.hash)) history.replaceState(null,'',location.pathname+location.search)
+  return go('books')
+}
 function shared() {
-  heading(t.import,t.sharedIntro)
-  const file = input('import','',{type:'file',accept:'application/json,.json'})
-  main.append(card(field(t.import,file),action(t.receive,async event => {
-    if (!file.files[0]) return status(t.invalidFile)
-    if (file.files[0].size > 20*1024*1024) return status(t.fileTooLarge)
-    let items
-    try {items = parse(JSON.parse(await file.files[0].text()))}
-    catch {return status(t.invalidFile)}
-    await importItems(items)
-  },{class:'primary'})))
-  if (pendingHash) main.prepend(card(el('p',{},t.linkReceived),
-    action(t.linkRead,async () => {
+  if (!pendingHash) return go('books')
+  heading('旅伴分享的行程')
+  main.append(row(action('返回我的旅遊書',leaveSharedLink)),
+    card(el('p',{},t.linkReceived),action(t.linkRead,async () => {
       try {
         const raw = await decodeLink(pendingHash)
         if (raw.kind !== 'aurelia-trip') throw new Error('invalid share')
         const items = parse(raw).map(item=>snapshot(item))
         if (!confirm(items[0].title+' · '+t.rev+' '+items[0].revision+'\n'+t.linkConfirm)) return
         await importItems(items,true)
-      } catch {status(t.linkInvalid)}
+      } catch {status('無法讀取行程連結，請旅伴重新分享。')}
+    },{class:'primary'})))
+}
+function backupRestore() {
+  heading('還原備份','請選擇從「設定」備份的旅遊書檔案。')
+  const file = input('restore','',{type:'file',accept:'application/json,.json'})
+  main.append(row(action('返回設定',()=>go('settings'))),
+    card(field('選擇備份檔',file),action('還原旅遊書',async () => {
+      if (!file.files[0]) return status('請先選擇旅遊書備份檔。')
+      if (file.files[0].size > 20*1024*1024) return status(t.fileTooLarge)
+      let items
+      try {
+        const raw=JSON.parse(await file.files[0].text())
+        if (raw.kind!=='aurelia-backup') throw new Error('not a backup')
+        items=parse(raw)
+      } catch {return status('這不是 AV 的旅遊書備份檔。')}
+      await importItems(items)
     },{class:'primary'})))
 }
 async function importItems(items,linked=false) {
