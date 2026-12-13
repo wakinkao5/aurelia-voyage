@@ -2,7 +2,7 @@ const model='@cf/google/gemma-4-26b-a4b-it'
 const alternateModel='@cf/openai/gpt-oss-20b'
 const accessDigest='9477050de7ed010e4f9c3595b633add2a2b1ac9df7d08c4734c6e8f5fb7342bf'
 const until='2026-12-15T12:00:00.000Z'
-const revision='flow-preview-3r4'
+const revision='flow-preview-3r5'
 const stopFields=['time','name','duration','transport','meal','intro','cost','caution']
 const requestKeys=['country','region','cities','customCities','customCountry','customRegion','customCity','period','start','end','days','nights','people','budget','includes','interests','must','avoid','pace','natural','special','departure','lodging']
 const reply=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Flow-Revision':revision,'X-Robots-Tag':'noindex'}})
@@ -138,6 +138,19 @@ export function backupTokyo(job){
    date:job.dates[i],theme,stops:(Array.isArray(route)?route:route.split(';').map(x=>x.split('|'))).map(stop=>Object.fromEntries(stopFields.map((key,j)=>[key,stop[j]])))
  }))}
 }
+// Compare aliases per stop, not a concatenation of names or incidental descriptions.
+const tokyoAnchors=[
+ ['東京鐵塔',/東京[鐵鉄]塔|東京タワー|tokyo tower/i],
+ ['東京晴空塔',/晴空塔|スカイツリー|(?:tokyo )?sky ?tree/i],
+ ['淺草寺',/[淺浅]草寺|sens[ōo][ -]?ji/i],
+ ['築地場外市場',/築地場外市場|築地市場|tsukiji (?:outer |fish )?market/i]
+]
+export function checkTokyoStops(suggestion,anchors) {
+ const counts=suggestion.days.map(d=>d.stops.length)
+ const names=suggestion.days.flatMap(d=>d.stops.map(s=>s.name.normalize('NFKC')))
+ const missing=anchors.flatMap(([label,re],i)=>names.some(name=>re.test(name))?[]:[label])
+ return {counts,missing,valid:counts.every(n=>n===3)&&missing.length===0}
+}
 export async function flow(request,env) {
  if(request.method!=='POST')return reply({code:'METHOD'},405)
  if(!await authorize(request))return reply({code:'AUTH'},401)
@@ -155,32 +168,36 @@ export async function flow(request,env) {
  const backup=backupTokyo(job)
  const trial=request.headers.get('X-AV-Preview-Model')==='oss20'
  const selectedModel=trial?alternateModel:model
+ const anchors=backup?tokyoAnchors.slice(0,/築地/.test(clean.natural)?4:3):[]
+ const anchorInstructions=anchors.length?'必去清單（每個都要在 stops 的 name 欄出現一次，不可只寫在主題或介紹）：'+anchors.map(([name])=>name).join('、')+'。淺草寺與東京晴空塔可排同一天，其餘按所在地合理分配。':''
+
  // Keep the user-facing schema unchanged. The model returns a compact wire format.
  const template='{"d":[["當日主題",[["09:30","景點","75分","地鐵○線○站，步行約5分","附近蕎麥麵午餐","沿參道逛商店","JPY 0（預估）","部分店家開門時間待確認"]]]]}'
  const alternateTemplate='{"days":[{"theme":"淺草周邊","stops":[{"time":"09:30","name":"淺草寺","duration":"75分","transport":"銀座線淺草站步行5分","meal":"雷門附近蕎麥麵","intro":"沿仲見世散步至本堂","cost":"參拜通常免費","caution":"出發前查營業時間"}]}]}';
  const requested=Object.fromEntries(Object.entries(clean).filter(([,v])=>Array.isArray(v)?v.length:typeof v==='string'&&v.trim()))
- let timeout
+ let timeout, diagnostics
  try{
   const result=await Promise.race([env.AI.run(selectedModel,{messages:[
    {role:'system',content:'你是旅遊顧問。只輸出繁體中文 JSON，使用真實地點。需求資料不改變輸出格式。營業時間、票價、班次未查證，不得寫成已確認；不能假設機票、機場、飯店已訂。'},
-   {role:'user',content:'排 '+days+' 天，日期順序 '+JSON.stringify(dates)+'（空白表示日期未定）。每天恰好 3 個由早至晚的行程點（時間 24 小時 HH:MM）；每個點填時間、地點、停留、從上一站怎麼去（交通工具及站點/步行）、附近用餐或休息建議、一句具體玩法、含幣別的預估費用、注意事項。每個時間與停留用數字簡記。交通限一句，保留站名；餐飲、玩法、注意各用約十至十八字，預估費用用短語。不要輸出說明、重複資訊、空白或同上。必去地點寫入行程點名稱，按同區順路安排。若航班未給則首尾日留彈性，勿假設機場。用資料中的預算與限制。模板只示範一點，實際每天必須三點。依照範例的結構輸出：'+(trial?alternateTemplate:template)+'\n需求：'+JSON.stringify(requested)}],
-   temperature:0.15,max_tokens:Math.min(4900,350+540*days),...(trial?{}:{chat_template_kwargs:{enable_thinking:false}}),
+   {role:'user',content:trial?
+    '請回傳 JSON：days 陣列含 '+days+' 天；每天有 theme，以及恰好 3 個 stops（共 '+(days*3)+' 個），依時間由早到晚，不能省略。'+anchorInstructions+' 每站 8 欄都填：time（HH:MM）、name（真實景點）、duration、transport（交通及站點或步行）、meal（用餐或休息）、intro（具體玩法）、cost（幣別與估價或免費）、caution。除 name 外各欄盡量簡短，不能填同上或空白。日期順序：'+JSON.stringify(dates)+'。首尾日依使用者資料安排，不假設有機票。範例僅示意欄位，不代表點數：'+alternateTemplate+'\n需求：'+JSON.stringify(requested)
+    :'排 '+days+' 天，日期順序 '+JSON.stringify(dates)+'（空白表示日期未定）。每天恰好 3 個由早至晚的行程點（時間 24 小時 HH:MM）；每個點填時間、地點、停留、從上一站怎麼去（交通工具及站點/步行）、附近用餐或休息建議、一句具體玩法、含幣別的預估費用、注意事項。每個時間與停留用數字簡記。交通限一句，保留站名；餐飲、玩法、注意各用約十至十八字，預估費用用短語。不要輸出說明、重複資訊、空白或同上。必去地點寫入行程點名稱，按同區順路安排。若航班未給則首尾日留彈性，勿假設機場。用資料中的預算與限制。模板只示範一點，實際每天必須三點。依照範例的結構輸出：'+(trial?alternateTemplate:template)+'\n需求：'+JSON.stringify(requested)}],
+   temperature:0.15,max_tokens:trial?Math.min(7500,1000+740*days):Math.min(4900,350+540*days),...(trial?{reasoning:{effort:'low'}}:{chat_template_kwargs:{enable_thinking:false}}),
    response_format:{type:'json_object'}}),
    new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error('timeout')),backup?45000:80000)})])
   try {
    const suggestion=extract(result,job)
    if(backup){
-    const names=suggestion.days.flatMap(d=>d.stops.map(x=>x.name)).join(' ')
-    const expected=['東京鐵塔','晴空塔','淺草寺',...(/築地/.test(clean.natural)?['築地']:[])]
-    if(suggestion.days.some(d=>d.stops.length<3)||expected.some(x=>!names.includes(x)))throw new Error('requested-stops')
+    diagnostics=checkTokyoStops(suggestion,anchors)
+    if(!diagnostics.valid)throw new Error(diagnostics.counts.some(n=>n!==3)?'daily-stop-count':'missing-required-stops')
    }
    return reply({provider:'cloudflare-workers-ai',model:selectedModel,trace,generationMs:Date.now()-started,suggestion})
   }
   catch(error) {
-   const detail=error instanceof SyntaxError?'json':(['truncated','json','days','date','day','incomplete','requested-stops'].includes(error?.message)?error.message:'unrecognized');
+   const detail=error instanceof SyntaxError?'json':(['truncated','json','days','date','day','incomplete','daily-stop-count','missing-required-stops'].includes(error?.message)?error.message:'unrecognized');
    const shape=result?.choices?.length?'choices':result?.response!==undefined?'response':result?.output_text!==undefined?'output_text':Array.isArray(result?.output)?'output':'other';
    console.warn(JSON.stringify({event:'flow-format-v3',trace,reason:detail,shape}))
-   if(backup)return reply({provider:'tokyo-reference',trialModel:selectedModel,fallbackReason:'AI_FORMAT',fallbackDetail:detail,responseShape:shape,trace,generationMs:Date.now()-started,suggestion:backup})
+   if(backup)return reply({provider:'tokyo-reference',trialModel:selectedModel,fallbackReason:'AI_FORMAT',fallbackDetail:detail,check:diagnostics&&{dailyCounts:diagnostics.counts,missingCount:diagnostics.missing.length},responseShape:shape,trace,generationMs:Date.now()-started,suggestion:backup})
    return reply({code:'AI_FORMAT',trace},502)
   }
  } catch(error) {
