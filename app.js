@@ -210,7 +210,8 @@ async function render() {
   const illustratedHome=view==='home'
   document.body.classList.toggle('av-home-spring',illustratedHome)
   document.body.classList.toggle('av-world-interior',view==='world')
-  brand.querySelector('.brand-copy small').textContent=illustratedHome || view==='world' ?'旅遊顧問 · Travel Concierge':t.tagline
+  document.body.classList.toggle('av-plan-interior',view==='plan')
+  brand.querySelector('.brand-copy small').textContent=illustratedHome || view==='world' || view==='plan' ?'旅遊顧問 · Travel Concierge':t.tagline
   removeEventListener('beforeunload',protectUnsavedContent)
   main.replaceChildren()
   const page = {home,world,plan,encyclopedia,books,shared,toolbox,about,settings,book:bookPage,share:sharePage}[view]
@@ -518,17 +519,31 @@ async function plan() {
   const existing = editingId ? await currentBook(editingId) : null
   if (view!=='plan' || openId!==editingId || owner()!==account) return
   if (editingId && !existing) return go('books')
-  heading(t.plan,t.planIntro)
+  main.append(el('div',{class:'plan-intro'},el('p',{class:'plan-eyebrow',lang:'en'},'Trip planner'),
+    el('h1',{},t.plan),el('p',{class:'lead'},t.planIntro)))
   const id = owner()
   const scene = countryScene()
+  const japanPlannerImage = el('img',{
+    alt:'麵包超人在雪中的日本車站等新幹線',width:960,height:540,decoding:'async'})
+  scene.append(japanPlannerImage)
   const requestData = existing?.request ?? {}
   const previous = existing ? requestData : readQuery()
+  const destinationSummary = el('span',{class:'plan-destination-name'})
+  const destinationEdit = el('span',{class:'plan-destination-edit'},'修改目的地')
+  const destinationPanel = el('details',{class:'plan-destination'},
+    el('summary',{},el('span',{class:'plan-destination-label'},'目的地'),destinationSummary,destinationEdit))
   const destinationsForm = destinationFields({scope:'plan',countries,required:true,
-    initial:countries.includes(previous.country) ? previous : {},onChange(selection){
+    initial:countries.includes(previous.country) ? previous : {},onChange(selection,valid){
       if (owner()!==id) return
-      showDestination(selection.country,scene)
+      scene.hidden = selection.country!=='日本'
+      if (!scene.hidden && !japanPlannerImage.hasAttribute('src')) japanPlannerImage.src='./plan-japan-anpanman.webp'
+      const name = [selection.country,selection.region,selection.cities.join('、')].filter(Boolean).join(' › ')
+      destinationSummary.textContent=name || '尚未選擇'
+      destinationEdit.textContent=valid ? '修改目的地' : '選擇目的地'
       saveQuery(selection)
     }})
+  destinationPanel.open = !destinationsForm.valid()
+  destinationPanel.append(destinationsForm.node)
   main.append(scene)
   const fieldInput = (name,attrs) => field(t.fields[name],input(name,requestData[name] ?? '',attrs))
   const options = name => el('fieldset',{},el('legend',{},t.fields[name]),row(t[name].map(value=>el('label',{class:'check'},input(name,value,{type:'checkbox',checked:requestData[name]?.includes(value)}),value))))
@@ -554,8 +569,8 @@ async function plan() {
   const feedback = el('p',{class:'form-feedback',role:'alert'})
   const form = el('form',{},row(simple,detail),card(
     field(requiredLabel(t.title),title),
-    destinationsForm.node,el('div',{class:'grid'},
-      fieldInput('start',{type:'date'}),fieldInput('period',{placeholder:t.periodExample,maxlength:100}),
+    destinationPanel,el('div',{class:'grid'},
+      fieldInput('start',{type:'date'}),fieldInput('arrivalTime',{type:'time',step:60,title:'以目的地當地時間為準'}),
       field(requiredLabel(t.fields.days),days),fieldInput('people',{type:'number',min:1}),
       fieldInput('budget',{type:'number',min:0})),
     field(t.otherRequest,area('natural',requestData.natural ?? '',{placeholder:t.placeholder,maxlength:16000}))),extra,feedback)
@@ -565,6 +580,7 @@ async function plan() {
   form.append(el('p',{class:'meta'},t.localTravelNotice))
   form.addEventListener('invalid',event=>{
     if (extra.contains(event.target)) setMode(true)
+    if (destinationPanel.contains(event.target)) destinationPanel.open=true
     feedback.textContent=event.target.validity.valueMissing ? t.requiredTrip : t.invalidTrip
   },true)
   form.addEventListener('input',()=>{feedback.textContent=''})
@@ -576,11 +592,14 @@ async function plan() {
     const name = title.value.trim()
     const selection = destinationsForm.get()
     const request = Object.fromEntries(requestFields.map(key => [key,
-      Object.hasOwn(selection,key) ? selection[key] : ['includes','interests'].includes(key) ? data.getAll(key) : String(data.get(key) ?? '').trim()]))
+      Object.hasOwn(selection,key) ? selection[key] : key==='period' ? requestData.period ?? '' : ['includes','interests'].includes(key) ? data.getAll(key) : String(data.get(key) ?? '').trim()]))
     if (!name || !destinationsForm.valid() || !Number.isInteger(Number(request.days)) || Number(request.days)<1) {
       feedback.textContent = name && !destinationsForm.valid() ? t.destinationRequired : t.requiredTrip
       if (!name) title.focus()
-      else if (!destinationsForm.valid()) destinationsForm.focusInvalid()
+      else if (!destinationsForm.valid()) {
+        destinationPanel.open=true
+        destinationsForm.focusInvalid()
+      }
       else days.focus()
       return
     }

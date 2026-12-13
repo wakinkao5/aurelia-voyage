@@ -1,7 +1,7 @@
 importScripts('./release-worker.js')
 const prefix = 'aurelia-voyage-'
 const version = prefix + self.aureliaCacheVersion
-const assets = ['./','./index.html','./style.css','./app.js','./tokyo-plan.js','./itinerary-pdf.js','./text.js','./release.js','./release-worker.js','./edition.js','./install.js','./themes.js','./home-icons.js','./toolbox.js','./share-link.js','./qr.js','./db.js','./schema.js','./destinations.json','./manifest.webmanifest','./logo.jpg','./av-sakura-source.webp','./world-earth.webp','./world-jp.webp','./world-kr.webp','./world-sg.webp','./world-th.webp','./world-hk.webp','./world-my.webp','./icon-192.png','./icon-512.png']
+const assets = ['./','./index.html','./style.css','./app.js','./tokyo-plan.js','./itinerary-pdf.js','./text.js','./release.js','./release-worker.js','./edition.js','./install.js','./themes.js','./home-icons.js','./toolbox.js','./share-link.js','./qr.js','./db.js','./schema.js','./destinations.json','./manifest.webmanifest','./logo.jpg','./av-sakura-source.webp','./plan-japan-anpanman.webp','./world-earth.webp','./world-jp.webp','./world-kr.webp','./world-sg.webp','./world-th.webp','./world-hk.webp','./world-my.webp','./icon-192.png','./icon-512.png']
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(version)
   await cache.addAll(assets.map(path => new Request(new URL(path,self.registration.scope),{cache:'reload'})))
