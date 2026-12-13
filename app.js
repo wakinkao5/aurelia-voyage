@@ -876,6 +876,116 @@ function spotCard(entry, print=false, showSource=true) {
     src:image,alt:entry.name,loading:'lazy',referrerpolicy:'no-referrer'
   }) : '',desc)
 }
+async function addGuidePlace(place){
+  const account=owner()
+  const page=main.firstElementChild
+  let items
+  try {items=(await db.list(account)).sort((a,b)=>String(b.updated).localeCompare(String(a.updated)))}
+  catch {status('無法讀取這台裝置的旅遊書。請再試一次。');return}
+  if(view!=='encyclopedia'||owner()!==account||!page?.isConnected||document.querySelector('.guide-add-dialog'))return
+
+  const modal=el('dialog',{class:'install-dialog guide-add-dialog','aria-labelledby':'guide-add-title'})
+  const close=()=>modal.close()
+  modal.append(el('h2',{id:'guide-add-title'},'加入行程'),el('p',{class:'guide-add-place'},place.name),
+    el('p',{class:'meta'},[place.destination,place.pref,place.city].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' ・ ')))
+  modal.addEventListener('close',()=>modal.remove(),{once:true})
+  const exitTo=(next,id,mode)=>{
+    close()
+    return go(next,id,mode)
+  }
+  if(!items.length){
+    modal.append(el('p',{},'這台裝置還沒有旅遊書。先到「行程規劃」建立一本，再回來加景點。'),
+      row(action('關閉',close),action('前往行程規劃',()=>exitTo('plan'),{class:'primary'})))
+  }else{
+    const eligible=id=>items.find(x=>x.id===id)
+    const bookSelect=select('guide-add-book',['',...items.map(x=>x.id)],items.length===1?items[0].id:'')
+    bookSelect.firstElementChild.textContent='請選擇旅遊書'
+    items.forEach((x,i)=>{
+      bookSelect.options[i+1].textContent=x.title+(x.request?.start?'（'+x.request.start+'）':'')
+    })
+    const day=select('guide-add-day',[''])
+    const info=el('p',{class:'meta',role:'status','aria-live':'polite'})
+    const footer=row()
+    const confirm=el('button',{type:'submit',class:'primary'},'加入這一天')
+    const viewWorking=action('前往編輯版',()=>exitTo('book',bookSelect.value,'working'))
+    const form=el('form',{class:'guide-add-fields'},field('旅遊書',bookSelect),field('行程日期',day),
+      el('p',{class:'meta'},'新增到選定日期的最後一站，只改編輯版本，不更動個人正式版。'),
+      info,footer)
+    footer.append(action(t.cancel,close),viewWorking,confirm)
+    let current
+    let saving=false
+    const maxStops=100
+    const isDuplicate=(entry)=>{
+      if(guideKey(entry.name)!==guideKey(place.name))return false
+      return (!entry.country||!place.destination||entry.country===place.destination) &&
+        (!entry.city||!place.city||guideKey(entry.city)===guideKey(place.city))
+    }
+    function selectedDay(){
+      return day.value===''?undefined:current?.working?.[Number(day.value)]
+    }
+    function checkDay(){
+      const stops=selectedDay()?.stops
+      const duplicate=stops?.some(isDuplicate)
+      const full=stops?.length>=maxStops
+      confirm.disabled=saving||!stops||duplicate||full
+      info.textContent=!current?'請先選擇旅遊書。':!current.working?.length?'這本還沒有可編輯的日期，請先在編輯版新增一天。':
+        duplicate?'這一天已經有這個景點。':full?'這一天的景點已滿，請改選日期。':''
+    }
+    function setBook(){
+      current=eligible(bookSelect.value)
+      const days=current?.working??[]
+      day.replaceChildren(el('option',{value:''},'請選擇日期'),
+        ...days.map((d,i)=>el('option',{value:i},
+          [t.day+' '+(i+1),d.date,d.theme].filter(Boolean).join(' · '))))
+      day.value=days.length===1?'0':''
+      day.disabled=!days.length
+      viewWorking.hidden=!(current&&!days.length)
+      checkDay()
+    }
+    bookSelect.onchange=setBook
+    day.onchange=checkDay
+    setBook()
+    form.onsubmit=async event=>{
+      event.preventDefault()
+      if(saving||confirm.disabled||view!=='encyclopedia'||owner()!==account||!modal.open)return
+      const selected=selectedDay()
+      if(!selected||!current)return
+      const id=current.id, revision=current.revision, index=Number(day.value)
+      const caption=t.day+' '+(index+1)+(selected.date?'（'+selected.date+'）':'')
+      const itemName=current.title
+      const stopRecord=spot({
+        name:place.name,country:place.destination,region:place.pref||place.region,city:place.city,
+        intro:place.intro,transport:place.transport,source:url(place.source)
+      })
+      saving=true
+      confirm.disabled=true
+      try{
+        const saved=await db.update(account,id,revision,item=>{
+          const stops=item.working[index]?.stops
+          if(!stops||stops.some(isDuplicate)||stops.length>=maxStops)throw new Error('changed')
+          stops.push(stopRecord)
+        })
+        if(!modal.open||!modal.isConnected)return
+        if(!saved){
+          info.textContent='旅遊書已在其他頁更新，請重新開啟「加入行程」再選一次。'
+          return
+        }
+        form.replaceWith(el('div',{class:'guide-add-done'},el('p',{role:'status'},'已加入「'+itemName+'」的 '+caption+'。'),
+          row(action('繼續找景點',close),action('查看編輯版',()=>exitTo('book',id,'working'),{class:'primary'}))))
+        modal.querySelector('.guide-add-done button')?.focus()
+      }catch{
+        if(modal.open){
+          saving=false
+          checkDay()
+          info.textContent='無法儲存。請再試一次，或關閉後重新選擇旅遊書。'
+        }
+      }
+    }
+    modal.append(form)
+  }
+  document.body.append(modal)
+  modal.showModal()
+}
 let guideListener
 let guideData
 let guideLoad
@@ -1019,7 +1129,8 @@ function encyclopedia() {
         spot.transport ? el('p',{class:'guide-transit'},el('strong',{},'怎麼去'),'　',spot.transport) : null,
         el('div',{class:'guide-spot-tail'},el('div',{class:'guide-labels'},spot.tags.map(tag=>el('span',{},tag))),
           el('div',{},el('a',{href:spot.source,target:'_blank',rel:'noopener noreferrer','aria-label':spot.name+(spot.basic?' Wikidata 資料來源':'官方資訊')+'（另開分頁）'},spot.basic?'資料來源 ↗':'官方資訊 ↗'),
-          spot.map ? ['　',el('a',{href:spot.map,target:'_blank',rel:'noopener noreferrer'},'地圖 ↗')] : null))),
+          spot.map ? ['　',el('a',{href:spot.map,target:'_blank',rel:'noopener noreferrer'},'地圖 ↗')] : null)),
+        row(action('加入行程',()=>addGuidePlace(spot),{class:'guide-add-place-button','aria-label':'加入行程：'+spot.name}))),
       spot.photo ? el('figure',{class:'guide-figure'},
         el('img',{class:'guide-photo',src:spot.photo.src,alt:spot.photo.alt,loading:'lazy',decoding:'async'}),
         spot.photo.credit ? el('figcaption',{},el('a',{href:spot.photo.creditUrl,target:'_blank',rel:'noopener noreferrer'},spot.photo.credit),
