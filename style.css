@@ -669,3 +669,13 @@ body #nav:not(:empty)>button[aria-current=page]{
 @media(forced-colors:active){
   body #nav:not(:empty)>button[aria-current=page]{border-color:Highlight}
 }
+
+.av-encyclopedia .guide-filters.guide-filters-japan{width:min(100%,40rem);grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:560px){
+  .av-encyclopedia .guide-filters.guide-filters-japan{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.guide-filters [hidden]{display:none}
+.guide-spot-with-illustration{display:grid;grid-template-columns:minmax(0,1fr) minmax(74px,23%);align-items:center}
+.guide-illustration{align-self:stretch;margin:.7rem .7rem .7rem 0;border-radius:.7rem;background:#eff2e9;color:#385949;display:grid;align-content:center;justify-items:center;gap:.2rem;padding:.4rem;min-height:5rem}
+.guide-illustration svg{width:clamp(1.5rem,5vw,3rem);aspect-ratio:1}
+.guide-illustration figcaption{font-size:.69rem;line-height:1.15;text-align:center}

@@ -9,9 +9,9 @@ import {tools} from './toolbox.js'
 import {install,isInstalled,platform} from './install.js'
 
 import * as themes from './themes.js'
-import {japanThemeUrl} from './edition.js'
 import {homeIcon} from './home-icons.js'
 import {spotGuide} from './spot-guide.js'
+import {guideKey,guideIllustration,indexGuide,loadGuide,prefectures} from './japan-guide.js'
 
 const destinations = await fetch('./destinations.json').then(response => response.json())
 const main = document.querySelector('#main')
@@ -20,22 +20,6 @@ const legacyOwner = 'local-v1'
 // Keep the locally selected storage key so this update won't hide existing books.
 const profileEmail = localStorage.getItem('aurelia-local-email') || ''
 const owner = () => profileEmail ? 'email:'+profileEmail.toLowerCase() : legacyOwner
-let artworkRequest
-
-function loadArtwork() {
-  if (!profileEmail || !japanThemeUrl || themes.destinationArtwork()) return Promise.resolve()
-  if (!artworkRequest) artworkRequest = fetch(japanThemeUrl,{cache:'no-store',credentials:'omit'})
-    .then(response=>{
-      if (!response.ok) throw new Error('artwork access')
-      return response.json()
-    })
-    .then(themes.registerJapan)
-    .catch(()=>{})
-    .finally(()=>{artworkRequest=undefined})
-  return artworkRequest
-}
-themes.begin(owner(),false,false)
-await themes.loadJapan().catch(()=>{})
 const countries = Object.keys(destinations)
 const otherPlace = '__other__'
 const japanCatalog=destinations.日本
@@ -256,21 +240,6 @@ function home() {
 function countryScene() {
   return el('div',{class:'country-scene',hidden:true})
 }
-function showDestination(country, scene) {
-  const id = owner()
-  const apply = () => {
-    const artwork = country==='日本' && profileEmail && owner()===id ? themes.destinationArtwork() : ''
-    themes.showCountry(artwork ? country : '')
-    scene.hidden = !artwork
-    if (artwork && scene.querySelector('img')?.getAttribute('src')!==artwork)
-      scene.replaceChildren(el('img',{src:artwork,alt:themes.japanStatus().name || t.japanScene,decoding:'async'}))
-  }
-  const request = scene.dataset.request = String(Number(scene.dataset.request || 0) + 1)
-  apply()
-  if (country==='日本' && profileEmail && japanThemeUrl && !themes.destinationArtwork()) void loadArtwork().then(()=>{
-    if (scene.isConnected && request===scene.dataset.request) apply()
-  })
-}
 function destinationFields({scope,countries,initial={},onChange,required=false}) {
   const singleCity = scope === 'world'
   const prefix = singleCity ? 'world-' : ''
@@ -437,7 +406,7 @@ function settings() {
   heading(t.settings)
   main.append(card(el('h2',{},t.install),
     isInstalled() ? el('p',{},t.installDone) : row(action(t.installNow,showInstall,{class:'primary'})),
-    el('p',{},t.ios),el('p',{},t.android),el('p',{},t.offline)), japanThemeSettings(), themeSettings(),
+    el('p',{},t.ios),el('p',{},t.android),el('p',{},t.offline)),
     backupSettings(),card(el('h2',{},t.versionInfo),el('p',{},t.brand+' · '+t.version),
       'serviceWorker' in navigator ? action(t.checkUpdate,() => checkUpdate(true)) : ''))
 }
@@ -451,90 +420,6 @@ function backupSettings() {
       if(!records.length){hint.textContent='沒有可備份的旅遊書。';return}
       download(fileOf('aurelia-backup.json',{kind:'aurelia-backup',schema:VERSION,books:records.map(item=>snapshot(item,true))}))
     }),action('還原備份',()=>go('restore'))),hint)
-}
-function japanThemeSettings() {
-  const current = themes.japanStatus()
-  const file = input('japan-art','',{type:'file',accept:'.json,application/json,image/png,image/jpeg,image/webp'})
-  const feedback = el('p',{class:'meta',role:'status'})
-  const save = action(current.hasArt ? t.japanReplace : t.japanImport,async event=>{
-    const button = event.currentTarget
-    button.disabled=true
-    try {
-      await themes.importJapanArtwork(file.files[0])
-      await render()
-      status(t.japanApplied)
-    } catch (error) {
-      feedback.textContent = {'japan storage':t.japanStorageError,'japan read':t.japanReadError,
-        'japan json':t.japanJsonError}[error.message] ?? t.japanLocalError
-    }
-    finally {button.disabled=false}
-  },{class:'primary'})
-  const switchTheme = async enabled=>{await themes.setJapanEnabled(enabled);await render()}
-  return card(el('h2',{},t.themeManagement),el('h3',{},t.japanWinterTheme),
-    el('p',{},t.japanCurrent+' '+(current.enabled ? current.name || t.japanScene : t.japanDefault)),
-    el('p',{class:'meta'},t.japanLocalHelp),field(t.japanLocalFile,file),row(save,
-      current.hasArt && (current.enabled
-        ? action(t.japanRestore,()=>switchTheme(false))
-        : action(t.japanLocalApply,()=>switchTheme(true))),
-      current.hasArt && action(t.japanRemove,async()=>{await themes.removeJapanArtwork();await render()})),feedback)
-}
-function themeSettings() {
-  const choices = themes.available()
-  const prefs = themes.preference()
-  const selected = select('theme',Object.keys(choices),themes.selectedTheme())
-  for (const option of selected.options) option.textContent = choices[option.value]
-  const preview = el('div',{class:'private-preview'})
-  function updatePreview() {
-    const image=profileEmail ? themes.previewImage(selected.value) : ''
-    preview.replaceChildren(image ? el('img',{src:image,alt:choices[selected.value]+' '+t.themePreview}) : '')
-  }
-  updatePreview()
-  selected.onchange = () => {
-    themes.pick(selected.value,Boolean(themes.preference().fixed))
-    themes.showCountry()
-    updatePreview()
-  }
-  const random = input('random','yes',{type:'checkbox',checked:prefs.random})
-  random.onchange = () => {themes.randomize(random.checked); void render()}
-  const fixed = input('fixed','yes',{type:'checkbox',checked:Boolean(prefs.fixed)})
-  fixed.onchange = () => {themes.pick(selected.value,fixed.checked); void render()}
-  const slot = select('private-theme',Object.keys(themes.privateThemes))
-  for (const option of slot.options) option.textContent = themes.privateThemes[option.value].label
-  const raster = {type:'file',accept:'image/png,image/jpeg,image/webp'}
-  const character = input('character','',raster)
-  const background = input('background','',raster)
-  const ornament = input('ornament','',raster)
-  const icons = Array.from({length:6},(_,index)=>input('icon-'+index,'',raster))
-  const packFile = input('theme-pack','',{type:'file',accept:'.json,application/json'})
-  return card(el('h2',{},t.theme),el('p',{class:'meta'},t.destinationThemePolicy),
-    field(t.activeTheme,selected),preview,
-    row(el('label',{class:'check'},random,t.randomTheme),el('label',{class:'check'},fixed,t.fixedTheme)),
-    row(action(t.resetTheme,() => {themes.reset();return render()})),
-    el('div',{class:'pack-import'},el('h3',{},t.packImport),el('p',{},t.packHelp),
-      field(t.packFile,packFile),row(action(t.packApply,async () => {
-        try {
-          const labels=await themes.importThemeFile(packFile.files[0])
-          await render()
-          status(labels.length===4 ? t.bundleImported : t.themeImported+' '+labels[0])
-        } catch {status(t.packError)}
-      },{class:'primary'}))),
-    el('details',{},el('summary',{},t.privateTheme),el('p',{},t.privateThemeHelp),
-      field(t.privateSlot,slot),field(t.character,character),field(t.themeBackground,background),
-      field(t.themeOrnament,ornament),el('details',{},el('summary',{},t.themeIcons),
-        icons.map((file,index)=>field(t[navItems[index]],file))),
-      row(action(t.importTheme,async () => {
-        try {
-          await themes.importPack(slot.value,character.files[0],{
-            background:background.files[0],ornament:ornament.files[0],
-            icons:icons.map(file=>file.files[0]).filter(Boolean)
-          })
-          await render()
-          status(t.themeImported)
-        } catch {status(t.themeImportError)}
-      },{class:'primary'}),action(t.removeTheme,() => {
-        themes.removePack(slot.value)
-        return render()
-      }))))
 }
 async function plan() {
   const editingId = openId
@@ -928,78 +813,152 @@ function spotCard(entry, print=false, showSource=true) {
     src:image,alt:entry.name,loading:'lazy',referrerpolicy:'no-referrer'
   }) : '',desc)
 }
+let guideListener
+let guideData
+let guideLoad
+const curatedGuide=spotGuide.map(indexGuide)
 function encyclopedia() {
   main.append(el('div',{class:'guide-intro'},
     el('p',{class:'guide-kicker',lang:'en'},'Attraction Guide'),
-    el('h1',{},t.encyclopedia),el('p',{class:'lead'},'依目的地或類別找景點，不用先建立行程。')))
+    el('h1',{},t.encyclopedia),el('p',{class:'lead'},'依關鍵字、地區或類別找景點，不用先建立行程。')))
   const places=[...new Set(spotGuide.map(x=>x.destination))]
-  const tags=[...new Set(spotGuide.flatMap(x=>x.tags))]
+  const tags=[...new Set([...spotGuide.flatMap(x=>x.tags),'寺院','神社','商店','市場','博物館','美術館'])]
   const destination=select('guide-destination',['',...places])
+  const pref=select('guide-pref',['',...prefectures.map(p=>p.code)])
+  pref.firstElementChild.textContent='全部都道府縣'
+  prefectures.forEach((p,i)=>pref.options[i+1].textContent=p.name)
+  const prefField=field('都道府縣',pref)
   const city=select('guide-city',[''])
-  const search=input('guide-search','',{type:'search',placeholder:'例如：淺草寺、東京、維多利亞港'})
+  const search=input('guide-search','',{type:'search',placeholder:'例如：二年坂、神社、維多利亞港'})
   search.maxLength=96
+  const filters=el('div',{class:'guide-filters'},field('目的地',destination),prefField,field('城市或地區',city))
   const facets=el('div',{class:'guide-tags','aria-label':'景點類別',role:'group'})
   const summary=el('p',{class:'guide-count',role:'status','aria-live':'polite'})
   const results=el('div',{class:'guide-results'})
+  const pageSize=24
+  let category='',showAll=false,limit=pageSize,loading=false,loadError=false,timer
   const clear=action('清除篩選',()=>{
     destination.value=''
+    pref.value=''
     search.value=''
     category=''
     showAll=false
-    cities()
-    refresh()
+    cities(true)
+    update()
   })
-  const more=action('查看全部景點',()=>{showAll=true;refresh();summary.focus()})
-  summary.tabIndex=-1
-  let category=''
-  let showAll=false
-  const filterButtons=['',...tags].map(tag=>action(tag || '全部類別',()=>{
-    category=tag
+  const more=action('瀏覽全部景點',()=>{
+    if(!isFiltering()&&!showAll){showAll=true;update()}
+    else {
+      const target=limit
+      limit+=pageSize
+      refresh()
+      results.children[target]?.querySelector('h2')?.focus()
+    }
+  })
+  const retry=action('重新載入索引',()=>update())
+  const requestGuide=()=>{
+    if(guideLoad || guideData?.complete)return
+    loading=true
+    loadError=false
     refresh()
-  },{'aria-pressed':String(!tag)}))
+    guideLoad=loadGuide(curatedGuide).then(data=>{guideData=data}).catch(()=>{}).finally(()=>{
+      guideLoad=undefined
+      dispatchEvent(new Event('aurelia-guide-loaded'))
+    })
+  }
+  const filterButtons=['',...tags].map(tag=>action(tag || '全部類別',()=>{category=tag;update()},{'aria-pressed':String(!tag)}))
   facets.append(...filterButtons)
-  function cities(){
-    const available=[...new Set(spotGuide.filter(x=>!destination.value || x.destination===destination.value).map(x=>x.city))]
-    city.replaceChildren(...['',...available].map(value=>el('option',{value},value||'全部城市')))
+  const extraCities=(code)=>[...new Set(guideData?.basics.filter(x=>x.prefCode===code&&x.city).map(x=>x.city))]
+  function cities(reset=false){
+    const current=reset?'':city.value
+    const japan=destination.value==='日本'
+    prefField.hidden=!japan
+    filters.classList.toggle('guide-filters-japan',japan)
+    if(!japan)pref.value=''
+    const available=japan
+      ? prefectures.filter(p=>!pref.value||p.code===pref.value).flatMap(p=>[...new Set([...p.cities,...extraCities(p.code),...curatedGuide.filter(x=>x.prefCode===p.code).map(x=>x.city)])].map(name=>[p.code+'|'+name,name,p.name]))
+      : curatedGuide.filter(x=>!destination.value||x.destination===destination.value).map(x=>[x.city,x.city,''])
+    const unique=[...new Map(available.map(x=>[x[0],x])).values()]
+    city.replaceChildren(el('option',{value:''},'全部城市'),...unique.map(([value,name,area])=>
+      el('option',{value},area&&!pref.value&&area!==name?area+' · '+name:name)))
+    city.value=unique.some(x=>x[0]===current)?current:''
   }
   destination.firstElementChild.textContent='全部目的地'
-  destination.onchange=()=>{cities();refresh()}
-  city.onchange=refresh
-  search.oninput=refresh
-  function normalize(value){return value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')}
+  destination.onchange=()=>{pref.value='';cities(true);update()}
+  pref.onchange=()=>{cities(true);update()}
+  city.onchange=()=>update()
+  search.oninput=()=>{clearTimeout(timer);timer=setTimeout(update,125)}
+  const getTerms=()=>search.value.trim().split(/[\s、，,]+/).map(guideKey).filter(Boolean)
+  const isFiltering=()=>Boolean(getTerms().length||destination.value||city.value||category)
+  const needJapan=()=>!destination.value||destination.value==='日本'
+  function update(){
+    limit=pageSize
+    const pending=needJapan()&&(isFiltering()||showAll)&&!guideData?.complete
+    if(pending){
+      if(!guideLoad)requestGuide()
+      else loading=true
+    }
+    refresh()
+  }
   function refresh(){
-    const terms=search.value.trim().split(/\s+/).map(normalize).filter(Boolean)
-    const filtering=Boolean(terms.length || destination.value || city.value || category)
-    const matching=spotGuide.filter(spot=>
+    const terms=getTerms()
+    const featured=!isFiltering()&&!showAll
+    const index=featured?curatedGuide:[...curatedGuide,...(guideData?.basics??[])]
+    const geoTerms=terms.length>1?terms.filter(term=>['名古屋','東京','京都','大阪','札幌','那霸','金澤','仙台'].some(city=>guideKey(city)===term)):[]
+    const matching=index.filter(spot=>
       (!destination.value || spot.destination===destination.value) &&
-      (!city.value || spot.city===city.value) &&
+      (!pref.value || spot.prefCode===pref.value) &&
+      (!city.value || (city.value.includes('|') ? spot.prefCode+'|'+spot.city===city.value : spot.city===city.value)) &&
       (!category || spot.tags.includes(category)) &&
-      terms.every(term=>normalize([spot.name,spot.destination,spot.city,...spot.aliases,...spot.tags].join(' ')).includes(term)))
-    const featured=!filtering&&!showAll
-    const visible=featured ? matching.slice(0,6) : matching
+      terms.every(term=>geoTerms.includes(term) ? [spot.city,spot.pref].some(loc=>guideKey(loc)===term) : spot.searchable.some(item=>item.includes(term))))
+    if(terms.length){
+      const rank=spot=>terms.reduce((score,term)=>score+(spot.names.includes(term)?6:
+        spot.names.some(n=>n.startsWith(term))?4:spot.names.some(n=>n.includes(term))?2:0),0)
+      matching.sort((a,b)=> (rank(b)-rank(a)) || (Number(!!a.basic)-Number(!!b.basic)) || ((b.weight||0)-(a.weight||0)))
+    }
+    const visible=matching.slice(0,featured ? 6 : limit)
     filterButtons.forEach((button,index)=>button.setAttribute('aria-pressed',String((['',...tags][index])===category)))
-    clear.hidden=!filtering&&!showAll
-    more.hidden=!featured
-    more.textContent='查看全部 '+spotGuide.length+' 個景點'
-    summary.textContent=featured ? '精選景點 '+visible.length+' 個，共收錄 '+spotGuide.length+' 個' :
-      matching.length ? '找到 '+matching.length+' 個景點' : '找不到符合的景點，試試其他關鍵字或清除篩選。'
+    clear.hidden=featured
+    more.hidden=!featured&&visible.length>=matching.length
+    more.textContent=featured?'瀏覽全部景點':'顯示更多景點（還有 '+(matching.length-visible.length).toLocaleString('zh-TW')+' 個）'
+    retry.hidden=featured||!needJapan()||!loadError
+    const waiting=!featured&&needJapan()&&loading
+    const incomplete=!featured&&needJapan()&&loadError
+    summary.textContent=featured ? '精選景點 '+visible.length+' 個。可切換地區或搜尋日本景點索引。' :
+      (matching.length?'找到 '+matching.length.toLocaleString('zh-TW')+' 個景點'+(matching.length>visible.length?'，目前顯示 '+visible.length+' 個':''):
+        waiting||incomplete?'':'找不到符合的景點，試試其他關鍵字或清除篩選。')+
+      (waiting?' 正在載入日本景點索引…':incomplete?' 部分日本景點資料未載入，請重試。':'')
     results.classList.toggle('guide-results-single',visible.length===1)
-    results.replaceChildren(...visible.map(spot=>el('article',{class:spot.photo ? 'guide-spot guide-spot-with-photo' : 'guide-spot'},
+    results.replaceChildren(...visible.map(spot=>el('article',{class:'guide-spot '+(spot.photo?'guide-spot-with-photo':'guide-spot-with-illustration')},
       el('div',{class:'guide-spot-copy'},
-        el('p',{class:'guide-location'},spot.destination+' ・ '+spot.city),
-        el('h2',{},spot.name),el('p',{class:'guide-desc'},spot.intro),
-        el('p',{class:'guide-transit'},el('strong',{},'怎麼去'),'　',spot.transport),
+        el('p',{class:'guide-location'},[spot.destination,spot.pref,spot.city].filter((part,i,a)=>part&&a.indexOf(part)===i).join(' ・ ')),
+        el('h2',{tabindex:'-1'},spot.name),
+        spot.basic ? el('p',{class:'guide-desc'},'索引資料｜'+spot.tags[0]+'，可查看地圖位置及來源。') : el('p',{class:'guide-desc'},spot.intro),
+        spot.transport ? el('p',{class:'guide-transit'},el('strong',{},'怎麼去'),'　',spot.transport) : null,
         el('div',{class:'guide-spot-tail'},el('div',{class:'guide-labels'},spot.tags.map(tag=>el('span',{},tag))),
-          el('a',{href:spot.source,target:'_blank',rel:'noopener noreferrer','aria-label':spot.name+'官方資訊（另開分頁）'},'官方資訊 ↗'))),
+          el('div',{},el('a',{href:spot.source,target:'_blank',rel:'noopener noreferrer','aria-label':spot.name+(spot.basic?' Wikidata 資料來源':'官方資訊')+'（另開分頁）'},spot.basic?'資料來源 ↗':'官方資訊 ↗'),
+          spot.map ? ['　',el('a',{href:spot.map,target:'_blank',rel:'noopener noreferrer'},'地圖 ↗')] : null))),
       spot.photo ? el('figure',{class:'guide-figure'},
         el('img',{class:'guide-photo',src:spot.photo.src,alt:spot.photo.alt,loading:'lazy',decoding:'async'}),
-        spot.photo.credit ? el('figcaption',{},el('a',{href:spot.photo.creditUrl,target:'_blank',rel:'noopener noreferrer'},spot.photo.credit)) : null) : null)))
+        spot.photo.credit ? el('figcaption',{},el('a',{href:spot.photo.creditUrl,target:'_blank',rel:'noopener noreferrer'},spot.photo.credit),
+          spot.photo.license ? [' · ',el('a',{href:spot.photo.licenseUrl,target:'_blank',rel:'noopener noreferrer'},spot.photo.license)] : null) : null) : el('figure',{class:'guide-illustration'},guideIllustration(spot.tags),el('figcaption',{},'類別示意圖')))))
   }
-  const form=el('form',{class:'guide-controls',onsubmit:event=>{event.preventDefault();refresh()}},
+  const form=el('form',{class:'guide-controls',onsubmit:event=>{event.preventDefault();clearTimeout(timer);update()}},
     el('div',{class:'guide-search'},field('搜尋景點',search),el('button',{type:'submit',class:'primary'},'搜尋')),
-    el('div',{class:'guide-filters'},field('目的地',destination),field('城市或地區',city)),facets)
-  main.append(form,el('div',{class:'guide-result-head'},summary,clear),results,row(more),
-    el('p',{class:'guide-footnote'},'景點持續擴充中。'+officialReference))
+    filters,facets)
+  main.append(form,el('div',{class:'guide-result-head'},summary,clear,retry),results,row(more),
+    el('p',{class:'guide-footnote'},'精選介紹和日本景點索引持續擴充。索引資料來自 Wikidata。'+officialReference))
+  const onLoaded=()=>{
+    if(!form.isConnected)return
+    loading=false
+    loadError=!guideData?.complete
+    if(destination.value==='日本')cities()
+    refresh()
+  }
+  // The in-flight promise is shared; only the active guide subscribes.
+  window.removeEventListener('aurelia-guide-loaded',guideListener)
+  guideListener=onLoaded
+  window.addEventListener('aurelia-guide-loaded',guideListener)
   cities()
   refresh()
 }

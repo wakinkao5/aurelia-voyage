@@ -48,7 +48,7 @@ export function japanLocationError(request){
  return ''
 }
 const loads=new Map()
-async function loadRegion(region){
+export async function loadRegion(region){
  if(!loads.has(region)){
    const file=japanFiles[japanRegions.indexOf(region)]
    if(!file)throw new Error('region')
