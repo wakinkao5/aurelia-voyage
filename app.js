@@ -11,6 +11,7 @@ import {install,isInstalled,platform} from './install.js'
 import * as themes from './themes.js'
 import {japanThemeUrl} from './edition.js'
 import {homeIcon} from './home-icons.js'
+import {spotGuide} from './spot-guide.js'
 
 const destinations = await fetch('./destinations.json').then(response => response.json())
 const main = document.querySelector('#main')
@@ -212,7 +213,8 @@ async function render() {
   document.body.classList.toggle('av-home-spring',illustratedHome)
   document.body.classList.toggle('av-world-interior',view==='world')
   document.body.classList.toggle('av-plan-interior',view==='plan')
-  brand.querySelector('.brand-copy small').textContent=illustratedHome || view==='world' || view==='plan' ?'旅遊顧問 · Travel Concierge':t.tagline
+  document.body.classList.toggle('av-encyclopedia',view==='encyclopedia')
+  brand.querySelector('.brand-copy small').textContent=illustratedHome || ['world','plan','encyclopedia'].includes(view) ?'旅遊顧問 · Travel Concierge':t.tagline
   removeEventListener('beforeunload',protectUnsavedContent)
   main.replaceChildren()
   const page = {home,world,plan,encyclopedia,books,shared,toolbox,about,settings,restore:backupRestore,book:bookPage,share:sharePage}[view]
@@ -898,25 +900,77 @@ function spotCard(entry, print=false, showSource=true) {
     src:image,alt:entry.name,loading:'lazy',referrerpolicy:'no-referrer'
   }) : '',desc)
 }
-async function encyclopedia() {
-  heading(t.encyclopedia,t.encyclopediaIntro)
-  const scene = countryScene()
-  showDestination(readQuery().country,scene)
-  main.append(scene)
-  const records = await db.list(owner())
-  if (view!=='encyclopedia') return
-  const spots = records.flatMap(item => (item.final ?? (item.working.length ? item.working : item.original)).flatMap(day=>day.stops))
-  const entries = [...new Map(spots.map(entry => [JSON.stringify([entry.name,entry.city,entry.source]),entry])).values()]
-  const search = input('search','',{type:'search'})
-  const output = el('div')
-  function filter() {
-    const keyword = search.value.trim().toLowerCase()
-    output.replaceChildren(...entries.filter(entry => [entry.name,entry.city,entry.country].join(' ').toLowerCase().includes(keyword))
-      .map(entry=>card(spotCard(entry))))
+function encyclopedia() {
+  main.append(el('div',{class:'guide-intro'},
+    el('p',{class:'guide-kicker',lang:'en'},'Attraction Guide'),
+    el('h1',{},t.encyclopedia),el('p',{class:'lead'},'依目的地或類別找景點，不用先建立行程。')))
+  const places=[...new Set(spotGuide.map(x=>x.destination))]
+  const tags=[...new Set(spotGuide.flatMap(x=>x.tags))]
+  const destination=select('guide-destination',['',...places])
+  const city=select('guide-city',[''])
+  const search=input('guide-search','',{type:'search',placeholder:'例如：淺草寺、東京、維多利亞港'})
+  search.maxLength=96
+  const facets=el('div',{class:'guide-tags','aria-label':'景點類別',role:'group'})
+  const summary=el('p',{class:'guide-count',role:'status','aria-live':'polite'})
+  const results=el('div',{class:'guide-results'})
+  const clear=action('清除篩選',()=>{
+    destination.value=''
+    search.value=''
+    category=''
+    showAll=false
+    cities()
+    refresh()
+  })
+  const more=action('查看全部景點',()=>{showAll=true;refresh();summary.focus()})
+  summary.tabIndex=-1
+  let category=''
+  let showAll=false
+  const filterButtons=['',...tags].map(tag=>action(tag || '全部類別',()=>{
+    category=tag
+    refresh()
+  },{'aria-pressed':String(!tag)}))
+  facets.append(...filterButtons)
+  function cities(){
+    const available=[...new Set(spotGuide.filter(x=>!destination.value || x.destination===destination.value).map(x=>x.city))]
+    city.replaceChildren(...['',...available].map(value=>el('option',{value},value||'全部城市')))
   }
-  search.oninput=filter
-  main.append(field(t.lookup,search),output)
-  filter()
+  destination.firstElementChild.textContent='全部目的地'
+  destination.onchange=()=>{cities();refresh()}
+  city.onchange=refresh
+  search.oninput=refresh
+  function normalize(value){return value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')}
+  function refresh(){
+    const terms=search.value.trim().split(/\s+/).map(normalize).filter(Boolean)
+    const filtering=Boolean(terms.length || destination.value || city.value || category)
+    const matching=spotGuide.filter(spot=>
+      (!destination.value || spot.destination===destination.value) &&
+      (!city.value || spot.city===city.value) &&
+      (!category || spot.tags.includes(category)) &&
+      terms.every(term=>normalize([spot.name,spot.destination,spot.city,...spot.aliases,...spot.tags].join(' ')).includes(term)))
+    const featured=!filtering&&!showAll
+    const visible=featured ? matching.slice(0,6) : matching
+    filterButtons.forEach((button,index)=>button.setAttribute('aria-pressed',String((['',...tags][index])===category)))
+    clear.hidden=!filtering&&!showAll
+    more.hidden=!featured
+    more.textContent='查看全部 '+spotGuide.length+' 個景點'
+    summary.textContent=featured ? '精選景點 '+visible.length+' 個，共收錄 '+spotGuide.length+' 個' :
+      matching.length ? '找到 '+matching.length+' 個景點' : '找不到符合的景點，試試其他關鍵字或清除篩選。'
+    results.replaceChildren(...visible.map(spot=>el('article',{class:'guide-spot'}, 
+      el('div',{class:'guide-spot-copy'},
+        el('p',{class:'guide-location'},spot.destination+' ・ '+spot.city),
+        el('h2',{},spot.name),el('p',{class:'guide-desc'},spot.intro),
+        el('p',{class:'guide-transit'},el('strong',{},'怎麼去'),'　',spot.transport),
+        el('div',{class:'guide-spot-tail'},el('div',{class:'guide-labels'},spot.tags.map(tag=>el('span',{},tag))),
+          el('a',{href:spot.source,target:'_blank',rel:'noopener noreferrer','aria-label':spot.name+'官方資訊（另開分頁）'},'官方資訊 ↗'))),
+      spot.photo ? el('img',{class:'guide-photo',src:'./world-'+spot.photo+'.webp',alt:'',width:720,height:358,loading:'lazy',decoding:'async'}) : null)))
+  }
+  const form=el('form',{class:'guide-controls',onsubmit:event=>{event.preventDefault();refresh()}},
+    el('div',{class:'guide-search'},field('搜尋景點',search),el('button',{type:'submit',class:'primary'},'搜尋')),
+    el('div',{class:'guide-filters'},field('目的地',destination),field('城市或地區',city)),facets)
+  main.append(form,el('div',{class:'guide-result-head'},summary,clear),results,row(more),
+    el('p',{class:'guide-footnote'},'景點持續擴充中。開放時間、票價與臨時公告，請以官方資訊為準。'))
+  cities()
+  refresh()
 }
 async function sharePage() {
   const id = openId

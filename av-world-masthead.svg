@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220">
+  <defs>
+    <radialGradient id="wash"><stop stop-color="#4b887d" stop-opacity=".78"/><stop offset="1" stop-color="#164644" stop-opacity="0"/></radialGradient>
+    <linearGradient id="land" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f5e8bb"/><stop offset="1" stop-color="#c9a771"/></linearGradient>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".7" fill="#f9e9be"/></pattern>
+    <g id="coasts">
+      <path d="M71 69 92 54l23-4 26-20 24 2 16-13 21 5 16 14-4 16-13 8-1 12-19 6-6 16-21 6-4 14 13 13 19 1 11 14 16 8-6 10-18-3-18-16-15-3-8-16-17-7-1-19-28-16-19-3z"/>
+      <path d="M223 30l16-9 20 4 7 13-12 15-15 3-14-9zM209 145l18-5 25 11 20 17-3 16-16 5-7 17-14 9-9-14 2-13-14-12-5-12z"/>
+      <path d="M318 64l17-7 6-15 12 8 12-16 22 0 19 10 14-11 22 5 19-14 26 7 19-10 27 9 18 0 28 10 25 1 22 12 3 14-19 7-23 15-17-2-9 15-17 11-7 16-20 1-10 21-13-4-8-21-14-14-12-1-9 20-14-7-9-17-18-7-11 9-7-14-23-5-15 5-13-14-22-1-7-13z"/>
+      <path d="M345 104l23-11 24 7 25 4 9 18-7 12-14 10-6 23-13 15-14-6-13-18-3-16-15-7-8-13zM427 169l8 6-6 16-5-4z"/>
+      <path d="M523 153l17 4 18 12-4 6-19-6zM570 94l9-8 5 5-9 14zM561 188l14-12 24-1 9-10 11 9 18 5 11 16-9 11-19 0-8-5-29 7-18-7zM665 195l7-4 5 7-9 16-6-3z"/>
+    </g>
+  </defs>
+  <ellipse cx="430" cy="104" rx="320" ry="137" fill="url(#wash)"/>
+  <g fill="none" stroke="#e8dbb4" opacity=".17">
+    <path d="M55 51H697M38 84H708M41 117H710M60 150H700M92 183H684"/>
+    <path d="M152 12c-41 64-41 129 0 198M250 12c-24 67-24 130 0 198M354 12v198M463 12c24 70 24 139 0 198M571 12c41 64 41 129 0 198M654 12c48 64 48 129 0 198"/>
+  </g>
+  <use href="#coasts" fill="url(#land)" opacity=".36"/>
+  <use href="#coasts" fill="url(#dots)" opacity=".37"/>
+  <g fill="none" stroke="#fae2a1" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3 6" opacity=".91">
+    <path d="M168 82 Q258-3 354 68 Q454 5 575 105"/>
+    <path d="M354 68 Q432 157 539 152 Q596 154 614 191"/>
+  </g>
+  <g fill="#f6deb0" stroke="#164644" stroke-width="2">
+    <circle cx="168" cy="82" r="4"/><circle cx="354" cy="68" r="4"/><circle cx="575" cy="105" r="4"/><circle cx="539" cy="152" r="4"/><circle cx="614" cy="191" r="4"/>
+  </g>
+  <path d="m482 53 23 2-9 4 2 11-4-1-4-9-7 2 1 5-3-1-2-7 3-2z" fill="#f8eac4" transform="rotate(17 493 60)"/>
+</svg>
