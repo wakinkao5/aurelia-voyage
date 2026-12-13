@@ -246,18 +246,14 @@ function home() {
 function countryScene() {
   return el('div',{class:'country-scene',hidden:true})
 }
-function showDestination(country, scene, fallback) {
+function showDestination(country, scene) {
   const id = owner()
   const apply = () => {
     const artwork = country==='日本' && profileEmail && owner()===id ? themes.destinationArtwork() : ''
     themes.showCountry(artwork ? country : '')
-    const src = artwork || fallback?.src
-    scene.hidden = !src
-    scene.classList.toggle('world-private-illustration',Boolean(fallback && artwork))
-    if (src && scene.querySelector('img')?.getAttribute('src')!==src) {
-      const alt = artwork ? themes.japanStatus().name || t.japanScene : fallback.alt
-      scene.replaceChildren(el('img',{src,alt,decoding:'async'}))
-    }
+    scene.hidden = !artwork
+    if (artwork && scene.querySelector('img')?.getAttribute('src')!==artwork)
+      scene.replaceChildren(el('img',{src:artwork,alt:themes.japanStatus().name || t.japanScene,decoding:'async'}))
   }
   const request = scene.dataset.request = String(Number(scene.dataset.request || 0) + 1)
   apply()
@@ -266,7 +262,8 @@ function showDestination(country, scene, fallback) {
   })
 }
 function destinationFields({scope,countries,initial={},onChange,required=false}) {
-  const prefix = scope === 'world' ? 'world-' : ''
+  const singleCity = scope === 'world'
+  const prefix = singleCity ? 'world-' : ''
   const country = select(prefix+'country',['',...countries],initial.country)
   const regionWrap = el('div')
   const cityWrap = el('div')
@@ -322,6 +319,7 @@ function destinationFields({scope,countries,initial={},onChange,required=false})
       notify()
     }
     city.onchange = () => {
+      if (singleCity) selectedCities.clear()
       if (city.value===otherPlace) customCityEnabled=true
       else if (city.value) {
         selectedCities.add(city.value)
@@ -330,7 +328,7 @@ function destinationFields({scope,countries,initial={},onChange,required=false})
       refresh()
     }
     customCities.oninput=notify
-    cityWrap.replaceChildren(field(required ? requiredLabel(t.fields.cities) : t.fields.cities,city),customCityField,picked)
+    cityWrap.replaceChildren(field(required ? requiredLabel(t.fields.cities) : t.fields.cities,city),customCityField,...(singleCity ? [] : [picked]))
     refresh()
   }
   function updateRegions(restored={}) {
@@ -380,12 +378,17 @@ function world() {
   main.append(el('div',{class:'world-intro'},
     el('p',{class:'world-eyebrow',lang:'en'},'Explore the world'),
     el('h1',{},t.world)))
-  const scene = countryScene()
+  const heroImage = el('img',{width:720,height:358,decoding:'async'})
+  const scene = el('div',{class:'country-scene'},heroImage)
   const next = action(['開始行程規劃',el('span',{'aria-hidden':'true'},'→')],() => go('plan'),
     {class:'primary world-next',disabled:true})
   const destinationsForm = destinationFields({scope:'world',countries,onChange(selection,valid){
-    const [image,description] = worldScenes[selection.country] ?? worldScenes.日本
-    showDestination(selection.country,scene,{src:'./world-'+image+'.webp',alt:description+'（場景示意）'})
+    const [image,description] = worldScenes[selection.country] ?? ['earth','從太空俯瞰藍色地球']
+    const src = './world-'+image+'.webp'
+    if (heroImage.getAttribute('src')!==src) {
+      heroImage.alt=description+'（場景示意）'
+      heroImage.src=src
+    }
     next.disabled=!valid
     if (valid) saveQuery(selection)
   }})

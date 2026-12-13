@@ -1,1 +1,1 @@
-export const release = {label:'V1.5.19', cache:'1.5.19'}
+export const release = {label:'V1.5.20', cache:'1.5.20'}
