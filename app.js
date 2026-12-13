@@ -793,7 +793,7 @@ function renderDay(item,day,index,editable) {
     }))))
   if (!day.stops.length) section.append(el('p',{class:'meta'},t.noSpots))
   for (const [i,entry] of day.stops.entries()) {
-    const panel = el('article',{class:'stop'},spotCard(entry))
+    const panel = el('article',{class:'stop'},spotCard(entry,false,false))
     if (editable) {
       const update = task => persist(item,draft => task(draft.working[index].stops,draft.working))
       const move = el('select',{'aria-label':t.move},
@@ -834,14 +834,14 @@ function editSpot(parent,entry,save) {
   parent.append(form)
   form.querySelector('input').focus()
 }
-function spotCard(entry, print=false) {
+function spotCard(entry, print=false, showSource=true) {
   const image = !print && entry.photoCredit && url(entry.photo)
   const crowd = Object.hasOwn(t.crowdLevels,entry.crowd) ? entry.crowd : 'unknown'
   const desc = el('div',{},el('h3',{},entry.name,crowd!=='unknown'&&' ',crowd!=='unknown'&&el('span',{class:'crowd crowd-'+crowd},t.crowdLevels[crowd])),
     el('p',{class:'meta'},[entry.country,entry.region,entry.city].filter(Boolean).join('・')),
     spotFields.filter(key=>!['name','country','region','city','source','photo','photoCredit','crowd'].includes(key) && entry[key])
       .map(key=>el('p',{},el('strong',{},t.spots[key]),'　',entry[key])),
-    url(entry.source) ? el('a',{href:url(entry.source),target:'_blank',rel:'noopener noreferrer',referrerpolicy:'no-referrer'},t.sources) : '',
+    showSource && url(entry.source) ? el('a',{href:url(entry.source),target:'_blank',rel:'noopener noreferrer',referrerpolicy:'no-referrer'},t.sources) : '',
     entry.photoCredit ? el('p',{class:'meta'},t.photoSource+'　'+entry.photoCredit) : '')
   return el('div',{class:image ? 'spot-grid' : ''},image ? el('img',{
     src:image,alt:entry.name,loading:'lazy',referrerpolicy:'no-referrer'
