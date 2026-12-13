@@ -17,7 +17,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url)
   if (event.request.method !== 'GET' || !url.href.startsWith(self.registration.scope)) return
   const relative=url.pathname.slice(new URL(self.registration.scope).pathname.length)
-  const guidePhoto=/^spot-media\/av17[89]-\d{3}\.webp$/.test(relative)&&!url.search
+  const guidePhoto=/^spot-media\/(?:av17[89]-\d{3}|Q[1-9]\d{0,12})\.webp$/.test(relative)&&!url.search
   if (guidePhoto) {
     event.respondWith(caches.open(version).then(async cache=>{
       const existing=await cache.match(event.request)
