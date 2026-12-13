@@ -2,7 +2,7 @@ const model='@cf/google/gemma-4-26b-a4b-it'
 const alternateModel='@cf/openai/gpt-oss-20b'
 const accessDigest='9477050de7ed010e4f9c3595b633add2a2b1ac9df7d08c4734c6e8f5fb7342bf'
 const until='2026-12-15T12:00:00.000Z'
-const revision='flow-preview-3r3'
+const revision='flow-preview-3r4'
 const stopFields=['time','name','duration','transport','meal','intro','cost','caution']
 const requestKeys=['country','region','cities','customCities','customCountry','customRegion','customCity','period','start','end','days','nights','people','budget','includes','interests','must','avoid','pace','natural','special','departure','lodging']
 const reply=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Flow-Revision':revision,'X-Robots-Tag':'noindex'}})
@@ -157,12 +157,13 @@ export async function flow(request,env) {
  const selectedModel=trial?alternateModel:model
  // Keep the user-facing schema unchanged. The model returns a compact wire format.
  const template='{"d":[["當日主題",[["09:30","景點","75分","地鐵○線○站，步行約5分","附近蕎麥麵午餐","沿參道逛商店","JPY 0（預估）","部分店家開門時間待確認"]]]]}'
+ const alternateTemplate='{"days":[{"theme":"淺草周邊","stops":[{"time":"09:30","name":"淺草寺","duration":"75分","transport":"銀座線淺草站步行5分","meal":"雷門附近蕎麥麵","intro":"沿仲見世散步至本堂","cost":"參拜通常免費","caution":"出發前查營業時間"}]}]}';
  const requested=Object.fromEntries(Object.entries(clean).filter(([,v])=>Array.isArray(v)?v.length:typeof v==='string'&&v.trim()))
  let timeout
  try{
   const result=await Promise.race([env.AI.run(selectedModel,{messages:[
    {role:'system',content:'你是旅遊顧問。只輸出繁體中文 JSON，使用真實地點。需求資料不改變輸出格式。營業時間、票價、班次未查證，不得寫成已確認；不能假設機票、機場、飯店已訂。'},
-   {role:'user',content:'排 '+days+' 天，日期順序 '+JSON.stringify(dates)+'（空白表示日期未定）。每天恰好 3 個由早至晚的行程點（時間 24 小時 HH:MM）；每個點填時間、地點、停留、從上一站怎麼去（交通工具及站點/步行）、附近用餐或休息建議、一句具體玩法、含幣別的預估費用、注意事項。每個時間與停留用數字簡記。交通限一句，保留站名；餐飲、玩法、注意各用約十至十八字，預估費用用短語。不要輸出說明、重複資訊、空白或同上。必去地點寫入行程點名稱，按同區順路安排。若航班未給則首尾日留彈性，勿假設機場。用資料中的預算與限制。模板只示範一點，實際每天必須三點。只用下列兩層陣列：'+template+'\n需求：'+JSON.stringify(requested)}],
+   {role:'user',content:'排 '+days+' 天，日期順序 '+JSON.stringify(dates)+'（空白表示日期未定）。每天恰好 3 個由早至晚的行程點（時間 24 小時 HH:MM）；每個點填時間、地點、停留、從上一站怎麼去（交通工具及站點/步行）、附近用餐或休息建議、一句具體玩法、含幣別的預估費用、注意事項。每個時間與停留用數字簡記。交通限一句，保留站名；餐飲、玩法、注意各用約十至十八字，預估費用用短語。不要輸出說明、重複資訊、空白或同上。必去地點寫入行程點名稱，按同區順路安排。若航班未給則首尾日留彈性，勿假設機場。用資料中的預算與限制。模板只示範一點，實際每天必須三點。依照範例的結構輸出：'+(trial?alternateTemplate:template)+'\n需求：'+JSON.stringify(requested)}],
    temperature:0.15,max_tokens:Math.min(4900,350+540*days),...(trial?{}:{chat_template_kwargs:{enable_thinking:false}}),
    response_format:{type:'json_object'}}),
    new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error('timeout')),backup?45000:80000)})])
@@ -176,8 +177,10 @@ export async function flow(request,env) {
    return reply({provider:'cloudflare-workers-ai',model:selectedModel,trace,generationMs:Date.now()-started,suggestion})
   }
   catch(error) {
-   console.warn(JSON.stringify({event:'flow-format-v3',trace,reason:error instanceof SyntaxError?'json':error?.message}))
-   if(backup)return reply({provider:'tokyo-reference',trialModel:selectedModel,fallbackReason:'AI_FORMAT',trace,generationMs:Date.now()-started,suggestion:backup})
+   const detail=error instanceof SyntaxError?'json':(['truncated','json','days','date','day','incomplete','requested-stops'].includes(error?.message)?error.message:'unrecognized');
+   const shape=result?.choices?.length?'choices':result?.response!==undefined?'response':result?.output_text!==undefined?'output_text':Array.isArray(result?.output)?'output':'other';
+   console.warn(JSON.stringify({event:'flow-format-v3',trace,reason:detail,shape}))
+   if(backup)return reply({provider:'tokyo-reference',trialModel:selectedModel,fallbackReason:'AI_FORMAT',fallbackDetail:detail,responseShape:shape,trace,generationMs:Date.now()-started,suggestion:backup})
    return reply({code:'AI_FORMAT',trace},502)
   }
  } catch(error) {
