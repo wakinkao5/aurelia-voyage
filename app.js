@@ -76,6 +76,9 @@ let statusTimer
 let currentVersion = 'working'
 const navItems = ['world','plan','encyclopedia','books','shared','toolbox']
 const publicNav = navItems.flatMap((key,index)=>key==='shared'?[]:[{key,index}])
+const homeArt=new Image()
+homeArt.addEventListener('load',()=>document.body.classList.add('av-home-art'),{once:true})
+homeArt.src='./av-spring-illustrations.webp'
 
 function status(message) {
   const target = document.querySelector('#status')
@@ -193,6 +196,9 @@ async function render() {
   themes.showCountry()
   footer.hidden = !identityConfirmed()
   main.dataset.page = view
+  const illustratedHome=view==='home'&&identityConfirmed()
+  document.body.classList.toggle('av-home-spring',illustratedHome)
+  brand.querySelector('.brand-copy small').textContent=illustratedHome?'AV 旅遊管家 · Travel Concierge':t.tagline
   removeEventListener('beforeunload',protectUnsavedContent)
   main.replaceChildren()
   const page = {home,world,plan,encyclopedia,books,shared,toolbox,about,settings,book:bookPage,share:sharePage}[view]
@@ -225,12 +231,21 @@ function home() {
     main.append(el('section',{class:'identity-panel','aria-label':t.chooseMode},email,form,guest))
     return
   }
-  main.append(el('section',{class:'theme-home','aria-label':t.home},
-      el('div',{class:'home-grid'},publicNav.map(({key,index}) => {
-        const button = action(t[key],() => go(key),{class:'tile tile-'+key,'data-icon':index})
-        button.prepend(el('span',{'aria-hidden':'true',class:'tile-icon'},homeIcon(index)))
-        return button
-      }))))
+  const descriptions={
+    world:'熱門目的地・旅遊靈感',
+    plan:'一鍵排程・自訂行程',
+    encyclopedia:'景點介紹・交通資訊',
+    books:'管理行程・收藏旅遊書',
+    toolbox:'匯率換算・退稅指南・實用工具'
+  }
+  const grid=el('div',{class:'av-travel-grid'},publicNav.map(({key,index}) => {
+    const art=el('span',{'aria-hidden':'true',class:'av-tile-art tile-icon'},homeIcon(index))
+    return action([art,el('span',{class:'av-tile-text'},el('strong',{},t[key]),el('span',{},descriptions[key])),
+      el('span',{'aria-hidden':'true',class:'av-tile-arrow'},'→')],()=>go(key),
+      {class:'av-travel-card tile-'+key,'aria-label':t[key],'data-icon':index})
+  }))
+  main.append(el('section',{class:'av-travel-entrance','aria-label':'旅遊服務入口'},
+    el('p',{class:'av-entrance-kicker'},'旅遊服務入口'),grid))
 }
 function countryScene() {
   return el('div',{class:'country-scene',hidden:true})
@@ -713,61 +728,7 @@ function requestSummary(item) {
     el('p',{},el('strong',{},t.title),'　',item.title),
     requestEntries(item).map(([label,value])=>el('p',{},el('strong',{},label),'　',value)))
 }
-function planningPrompt(item) {
-  const noEmail = value => String(value).replace(/[\w.!#$%&'*+/=?^`{|}~-]+@[\w.-]+\.[a-z]{2,}/gi,'[Email 已省略]')
-  const sample = {kind:'aurelia-suggestion',schema:VERSION,requestId:item.requestId,days:[
-    {date:'YYYY-MM-DD',theme:'當日主題',stops:[{name:'景點名稱',time:'建議時間',transport:'交通方式',meal:'餐飲建議',
-      cost:'預估費用及幣別',caution:'注意事項',city:'城市',intro:'景點簡介',source:'HTTPS 官方來源，未查證時留空',note:''}]}
-  ]}
-  return [
-    '請以繁體中文規劃以下旅程。依旅遊人數、預算及偏好安排每日行程，註明資訊未查證之處。不要捏造營業時間或確定費用。',
-    '旅遊專案：'+noEmail(item.title),...requestEntries(item).map(([label,value])=>label+'：'+noEmail(value)),
-    '只回傳可解析的 JSON。保留 kind、schema、requestId，每天一個 days 項目，景點名稱放在 stops 的 name。請將以下示例換成完整行程：',
-    JSON.stringify(sample,null,2)
-  ].join('\n')
-}
 function projectActions(item) {
-  const output = el('div')
-  const controls = row(action(t.copyPlanning,async()=>{
-    const prompt = planningPrompt(item)
-    try {await navigator.clipboard.writeText(prompt);status(t.promptCopied)}
-    catch {
-      const manual = area('planning-prompt',prompt,{readonly:true,rows:10})
-      output.replaceChildren(field(t.manualCopy,manual))
-      manual.select()
-    }
-  },{class:'primary'}), action(t.importSuggestion,()=>{
-    const paste = area('suggestion-json','',{rows:8})
-    const file = input('suggestion-file','',{type:'file',accept:'.json,application/json'})
-    const hint = el('p',{class:'form-feedback',role:'alert'})
-    const save = action(t.receive,async event=>{
-      if (file.files[0]?.size>20*1024*1024 || paste.value.length>20*1024*1024) return hint.textContent=t.fileTooLarge
-      let source
-      try {source=paste.value.trim() || await file.files[0]?.text()}
-      catch {return hint.textContent=t.suggestionRead}
-      if (!source) return hint.textContent=t.suggestionRead
-      let days
-      try {days=parseSuggestion(source,item)}
-      catch(error) {return hint.textContent=t.suggestionErrors[error.message] ?? t.invalidFile}
-      if (item.original.length && !confirm(t.reimportPrompt)) return
-      const button = event.currentTarget
-      button.disabled=true
-      try {
-        const account=owner()
-        const saved=await db.update(account,item.id,item.revision,draft=>{
-          if (draft.original.length) draft.suggestion=days
-          else draft.original=days
-          if (!draft.working.length) draft.working=structuredClone(days)
-        })
-        if (!saved || account!==owner()) return hint.textContent=t.saveFailed
-        await go('book',item.id,'working')
-        status(t.imported)
-      } catch {hint.textContent=t.saveFailed}
-      finally {button.disabled=false}
-    },{class:'primary'})
-    output.replaceChildren(card(field(t.pasteSuggestion,paste),field(t.suggestionFile,file),hint,row(save)))
-    paste.focus()
-  },{class:'primary'}))
   const canBuild=!item.original.length&&!item.working.length&&!item.final?.length&&supportsTokyoPlan(item.request)
   const quickHint=el('p',{class:'form-feedback',role:'status'})
   const quickBuild=canBuild?action('一鍵排東京 5 日草稿',async event=>{
@@ -789,7 +750,11 @@ function projectActions(item) {
     }catch{quickHint.textContent=t.saveFailed}
     finally{button.disabled=false}
   },{class:'primary'}):null
-  return card(canBuild&&el('p',{},'由東京景點資料排出五天，可自行修改。這是本機草稿，不會查詢即時營業或票價，也不會上傳資料。'),canBuild&&row(quickBuild),canBuild&&quickHint,el('details',{class:'av-alternatives'},el('summary',{},'其他規劃方式'),el('p',{},t.manualPlanning),controls,output))
+  if(canBuild)return card(el('p',{},'由東京景點資料排出五天，可自行修改。這是本機草稿，不會查詢即時營業或票價，也不會上傳資料。'),row(quickBuild),quickHint)
+  if(!item.original.length&&!item.working.length&&!item.final?.length&&!supportsTokyoPlan(item.request)){
+    return card(el('p',{},'一鍵排程目前支援東京五日。其他旅程可在「編輯版本」自行加入日期及景點。'))
+  }
+  return null
 }
 async function bookPage() {
   const id = openId
@@ -807,12 +772,13 @@ async function bookPage() {
     : go('book',item.id,'summary')),
     ...['summary','working','final'].map(key=>
       action(t[key],()=>go('book',item.id,key),{'aria-current':mode===key ? 'page' : null})),
-    action(t.share,()=>go('share',item.id,mode)),
-    el('details',{class:'book-more',open:mode==='original'},el('summary',{},'更多'),
-      action(t.original,()=>go('book',item.id,'original'),{'aria-current':mode==='original'?'page':null}))))
+    action(t.share,()=>go('share',item.id,mode))))
   main.append(requestSummary(item))
   const days = item[mode] ?? []
-  if (item.requestId && (mode==='summary' || (!days.length && ['original','working'].includes(mode)))) main.append(projectActions(item))
+  if (item.requestId && (mode==='summary' || (!days.length && ['original','working'].includes(mode)))) {
+    const actions=projectActions(item)
+    if(actions)main.append(actions)
+  }
   if (mode==='final' && !days.length) main.append(card(el('p',{},t.finalGuide),
     action(t.edit,()=>go('book',item.id,'working'),{class:'primary'})))
   if (mode==='original' && item.suggestion?.length) main.append(el('details',{},el('summary',{},t.latestSuggestion),
@@ -952,7 +918,7 @@ async function sharePage() {
   const shared = snapshot({...item,final:hasStops(item.final)?item.final:null})
   const payload = {kind:'aurelia-trip',schema:VERSION,book:shared}
   const file = fileOf('aurelia-'+item.id+'.json',payload)
-  const exportStatus=el('p',{class:'form-feedback',role:'status'})
+  const exportStatus=el('p',{class:'av-export-status',role:'status'})
   const emailPanel=el('div',{class:'av-share-output'})
   let pdfPromise
   const getPdf=()=>pdfPromise??=(async()=>{
@@ -967,7 +933,7 @@ async function sharePage() {
     try{
       const pdf=await getPdf()
       download(pdf)
-      exportStatus.textContent='已開始下載 PDF。請到下載項目查看。'
+      exportStatus.textContent='若瀏覽器詢問是否允許下載，請選「允許」，再到下載項目查看 PDF。'
     }catch{exportStatus.textContent='PDF 產生失敗，請再試一次。你的行程仍保留。'}
     finally{button.disabled=false}
   }
@@ -1022,6 +988,7 @@ async function sharePage() {
     output.replaceChildren(el('p',{},warning),row(confirmLink,action('取消',()=>output.replaceChildren())))
   })
   main.append(card(el('p',{},'PDF 和分享連結只包含行程副本，不含原始需求或私人備註。'),
+    el('p',{class:'meta'},'第一次下載時，Safari 等瀏覽器可能會先詢問是否允許下載。這是下載許可，不會上傳或寄出行程。'),
     row(action('下載 PDF',pdfDownload,{class:'primary'}),action('用 Email 分享 PDF',emailPdf),supportsLink&&makeLink),
     exportStatus,emailPanel,output,
     el('details',{class:'av-alternatives'},el('summary',{},'更多分享方式'),

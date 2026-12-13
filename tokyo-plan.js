@@ -24,14 +24,14 @@ export function supportsTokyoPlan(req) {
  return req?.country==='日本' && Number(req.days)===5 && places.length>0 && places.every(x=>['東京','東京都','tokyo'].includes(text(x)))
 }
 export function makeTokyoPlan(req) {
- if(!supportsTokyoPlan(req))return {error:'目前一鍵草稿支援「日本・東京・5 天」，其他旅程可沿用下方的匯入。'}
+ if(!supportsTokyoPlan(req))return {error:'目前一鍵草稿支援「日本・東京・5 天」，其他旅程可自行編輯。'}
  const start=String(req.start||''),end=String(req.end||'')
  if((start&&!validDate(start))||(end&&!validDate(end)))return {error:'請先修正旅遊日期，再安排行程。'}
  if(start&&end&&Date.parse(end)-Date.parse(start)!==4*86400000)return {error:'起訖日期與 5 天不一致，請修改旅遊需求。'}
  const basis=start|| (end?new Date(Date.parse(end)-4*86400000).toISOString().slice(0,10):'')
  const must=fields(req.must),avoid=fields(req.avoid)
  const unknown=must.filter(x=>!find(x))
- if(unknown.length)return {error:'目前的東京資料還沒有：'+unknown.join('、')+'。可改用下方匯入，或先在旅遊需求調整必去景點。'}
+ if(unknown.length)return {error:'目前的東京資料還沒有：'+unknown.join('、')+'。可先調整旅遊需求，或在「編輯版本」自行加入景點。'}
  const excluded=new Set(avoid.flatMap(x=>{const hit=find(x);return hit?[hit.index]:[]}))
  const required=new Set(must.map(x=>find(x).index))
  const natural=text(req.natural)
@@ -44,7 +44,7 @@ export function makeTokyoPlan(req) {
   }
  })
  if([...required].some(i=>excluded.has(i)))return {error:'必去景點和避開的行程區域重疊，請先調整需求。'}
- if(required.size>5)return {error:'必去景點跨超過五個區域，請減少必去區域，或沿用匯入。'}
+ if(required.size>5)return {error:'必去景點跨超過五個區域，請減少必去區域，或自行編輯。'}
  const available=routes.map((_,i)=>i).filter(i=>!excluded.has(i))
  if(available.length<5)return {error:'避開的區域太多，現有資料不足以排滿五天。'}
  const selected=new Set(required)
