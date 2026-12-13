@@ -439,3 +439,28 @@ nav button{flex:0 0 auto;min-height:44px;white-space:nowrap;overflow-wrap:normal
   .world-pickers label,.world-pickers select,.world-pickers input,.world-pickers textarea,.world-pickers button{font-size:1.125rem}
   .world-pickers select{margin-top:.25rem;min-height:44px}
 }
+
+/* Match the illustration edge without stretching its controls; draw a taller native select. */
+@media (min-width:760px) {
+  main[data-page=world]{--av-world-illustration-width:48rem}
+  main[data-page=world]>.country-scene{width:min(100%,var(--av-world-illustration-width))}
+  main[data-page=world]>.country-scene:not([hidden])+.world-pickers{width:min(100%,var(--av-world-illustration-width))}
+  .world-pickers>.grid,.world-pickers>.row{width:min(100%,37rem);margin-inline:auto}
+  .world-pickers select{
+    -webkit-appearance:none;appearance:none;
+    height:3.25rem;min-height:3.25rem;padding-block:.55rem;padding-inline:.72rem 2rem;
+    background-color:#fff;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23345247' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right .7rem center;background-size:1rem;
+  }
+  .world-pickers select:disabled{background-color:#f4f3ee}
+}
+@media (min-width:760px) and (forced-colors:active) {
+  .world-pickers select{-webkit-appearance:auto;appearance:auto;background-image:none}
+}
+
+@media (min-width:760px) {
+  main[data-page=plan]>.country-scene:not([hidden])+form{
+    width:min(100%,48rem);margin-inline:auto;
+  }
+}
