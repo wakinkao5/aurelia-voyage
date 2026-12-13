@@ -431,3 +431,11 @@ nav button{flex:0 0 auto;min-height:44px;white-space:nowrap;overflow-wrap:normal
 
 /* Keep the world destination picker compact, without changing the artwork. */
 .world-pickers{width:min(100%,42rem);margin-inline:auto}
+
+/* Desktop: three compact destination controls; leave the phone layout alone. */
+@media (min-width:760px) {
+  .world-pickers{width:min(100%,39rem)}
+  .world-pickers > .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+  .world-pickers label,.world-pickers select,.world-pickers input,.world-pickers textarea,.world-pickers button{font-size:1.125rem}
+  .world-pickers select{margin-top:.25rem;min-height:44px}
+}
