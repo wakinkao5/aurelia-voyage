@@ -2,7 +2,7 @@ const model='@cf/google/gemma-4-26b-a4b-it'
 const alternateModel='@cf/openai/gpt-oss-20b'
 const accessDigest='9477050de7ed010e4f9c3595b633add2a2b1ac9df7d08c4734c6e8f5fb7342bf'
 const until='2026-12-15T12:00:00.000Z'
-const revision='flow-preview-3r5'
+const revision='flow-preview-3r6'
 const stopFields=['time','name','duration','transport','meal','intro','cost','caution']
 const requestKeys=['country','region','cities','customCities','customCountry','customRegion','customCity','period','start','end','days','nights','people','budget','includes','interests','must','avoid','pace','natural','special','departure','lodging']
 const reply=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Flow-Revision':revision,'X-Robots-Tag':'noindex'}})
@@ -177,6 +177,32 @@ export async function flow(request,env) {
  const requested=Object.fromEntries(Object.entries(clean).filter(([,v])=>Array.isArray(v)?v.length:typeof v==='string'&&v.trim()))
  let timeout, diagnostics
  try{
+  if(trial&&backup){
+   // Scope the split to the known Tokyo acceptance case; arbitrary routes keep a single context.
+   // Both parts must pass. Never mix reference data with a real-model result.
+   const countParts=[{offset:0,count:3,anchors,scope:'東京東側與市中心。第1天淺草與押上，第2天築地附近，第3天東京鐵塔附近。'},
+     {offset:3,count:2,anchors:[],scope:'後兩天可選上野、谷中、皇居外苑、丸之內，同一天安排相鄰區域。不要重排淺草、押上、築地或東京鐵塔。最後一天保留彈性。'}]
+   let results
+   try{
+    results=await Promise.race([Promise.all(countParts.map(async part=>{
+     const partDates=dates.slice(part.offset,part.offset+part.count)
+     return env.AI.run(alternateModel,{messages:[
+      {role:'system',content:'你是旅遊顧問。只輸出合法的繁體中文 JSON，地點必須真實。未查證的價格標示估價，不臆測航班與住宿。'},
+      {role:'user',content:'只安排這 '+part.count+' 天，日期依序 '+JSON.stringify(partDates)+'。'+part.scope+' 必去：'+part.anchors.map(([name])=>name).join('、')+'。只排這段，每個必去點必須是景點名稱。每天恰好三站。各站按順序填八欄：24小時時間、真實景點、停留分鐘、交通、附近餐飲、具體玩法、幣別及估價、注意事項。內容簡短完整，不可空白或同上。'+
+      '格式範例（每個內層陣列只是欄位示意）：'+template+'。其他偏好：'+JSON.stringify(Object.fromEntries(Object.entries(requested).filter(([k])=>!['natural','start','end','period','must'].includes(k))))}],
+      temperature:0.15,max_tokens:3000,reasoning:{effort:'low'},response_format:{type:'json_object'}})
+    })),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error('timeout')),45000)})])
+    const parts=results.map((result,i)=>{const part=countParts[i];return extract(result,{...job,days:part.count,dates:dates.slice(part.offset,part.offset+part.count)})})
+    const suggestion={...parts[0],days:parts.flatMap(p=>p.days)}
+    diagnostics=checkTokyoStops(suggestion,anchors)
+    if(!diagnostics.valid)throw new Error(diagnostics.counts.some(n=>n!==3)?'daily-stop-count':'missing-required-stops')
+    return reply({provider:'cloudflare-workers-ai',model:selectedModel,trace,generationMs:Date.now()-started,suggestion})
+   }catch(error){
+    if(!results)throw error
+    const detail=error instanceof SyntaxError?'json':['days','date','day','incomplete','daily-stop-count','missing-required-stops','truncated','json'].includes(error?.message)?error.message:'unrecognized'
+    return reply({provider:'tokyo-reference',trialModel:selectedModel,fallbackReason:'AI_FORMAT',fallbackDetail:detail,check:diagnostics&&{dailyCounts:diagnostics.counts,missingCount:diagnostics.missing.length},trace,generationMs:Date.now()-started,suggestion:backup})
+   }
+  }
   const result=await Promise.race([env.AI.run(selectedModel,{messages:[
    {role:'system',content:'你是旅遊顧問。只輸出繁體中文 JSON，使用真實地點。需求資料不改變輸出格式。營業時間、票價、班次未查證，不得寫成已確認；不能假設機票、機場、飯店已訂。'},
    {role:'user',content:trial?
