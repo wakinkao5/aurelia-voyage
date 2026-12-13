@@ -649,3 +649,17 @@ nav button{flex:0 0 auto;min-height:44px;white-space:nowrap;overflow-wrap:normal
 @media(max-width:319px){
   .av-encyclopedia #nav{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+.guide-figure{margin:0;min-width:0}
+.guide-figure figcaption{padding:.28rem .7rem;font-size:.7rem;color:#4d6651}
+.guide-figure figcaption a{color:inherit}
+.guide-results-single{grid-template-columns:minmax(0,1fr)}
+.guide-results-single .guide-spot-copy{padding:clamp(1rem,2.3vw,1.45rem)}
+.guide-results-single .guide-photo{height:auto;aspect-ratio:1.4;object-fit:cover;border-radius:.66rem}
+.guide-results-single .guide-figure{padding:.8rem .8rem 0}
+.guide-results-single .guide-figure figcaption{padding:.32rem .1rem 0}
+@media(min-width:680px){
+  .guide-results-single .guide-spot-with-photo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,39%);align-items:center}
+  .guide-results-single .guide-figure{padding:.85rem .85rem .85rem 0}
+  .guide-results-single .guide-spot-copy{min-height:100%}
+}

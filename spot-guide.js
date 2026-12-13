@@ -2,8 +2,10 @@
 // Do not mix trip data or time-sensitive prices/opening hours into this catalog.
 export const spotGuide = [
  ['淺草寺','日本','東京',['古蹟','文化'],['浅草寺','雷門','Senso-ji','Sensoji','Asakusa'],
-  '從雷門沿仲見世通走向本堂，沿路可看五重塔，也能逛淺草老街。',
-  '東京地鐵、都營地下鐵或東武鐵道至淺草站，再步行。','https://t-navi.city.taito.lg.jp/spot/1001'],
+  '淺草寺是東京最古老的佛寺。相傳西元 628 年，兩名漁夫從隅田川撈起觀音像，成為寺院的起源。從掛著大紅燈籠的雷門出發，穿過賣仙貝和人形燒的仲見世商店街，經寶藏門抵達本堂。參拜後可在境內欣賞五重塔，再到附近的隅田川河畔散步。',
+  '搭東京地鐵銀座線、都營淺草線或東武鐵道到淺草站，再步行約 5 分鐘。','https://t-navi.city.taito.lg.jp/spot/1001',
+  {src:'./spot-sensoji.webp',alt:'東京淺草寺本堂與參道',credit:'Akonnchiroll／Wikimedia Commons・CC0',
+    creditUrl:'https://commons.wikimedia.org/wiki/File:Sensoji_2023.jpg'}],
  ['景福宮','韓國','首爾',['古蹟','文化'],['경복궁','Gyeongbokgung'],
   '宮門、石造庭院和殿閣構成首爾經典的王宮景觀。',
   '首爾地鐵至景福宮站，再步行。','https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=87740'],
@@ -62,4 +64,5 @@ export const spotGuide = [
   '由傳統市場改建，現在可在室內逛藝品、手工藝與紀念品。',
   '搭車至 Pasar Seni 站，再步行。','https://centralmarket.com.my/visit/']
 ].map(([name,destination,city,tags,aliases,intro,transport,source,photo]) =>
-  ({name,destination,city,tags,aliases,intro,transport,source,photo}))
+  ({name,destination,city,tags,aliases,intro,transport,source,
+    photo:typeof photo==='string' ? {src:'./world-'+photo+'.webp',alt:''} : photo}))

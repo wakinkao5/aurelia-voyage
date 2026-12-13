@@ -955,14 +955,17 @@ function encyclopedia() {
     more.textContent='查看全部 '+spotGuide.length+' 個景點'
     summary.textContent=featured ? '精選景點 '+visible.length+' 個，共收錄 '+spotGuide.length+' 個' :
       matching.length ? '找到 '+matching.length+' 個景點' : '找不到符合的景點，試試其他關鍵字或清除篩選。'
-    results.replaceChildren(...visible.map(spot=>el('article',{class:'guide-spot'}, 
+    results.classList.toggle('guide-results-single',visible.length===1)
+    results.replaceChildren(...visible.map(spot=>el('article',{class:spot.photo ? 'guide-spot guide-spot-with-photo' : 'guide-spot'},
       el('div',{class:'guide-spot-copy'},
         el('p',{class:'guide-location'},spot.destination+' ・ '+spot.city),
         el('h2',{},spot.name),el('p',{class:'guide-desc'},spot.intro),
         el('p',{class:'guide-transit'},el('strong',{},'怎麼去'),'　',spot.transport),
         el('div',{class:'guide-spot-tail'},el('div',{class:'guide-labels'},spot.tags.map(tag=>el('span',{},tag))),
           el('a',{href:spot.source,target:'_blank',rel:'noopener noreferrer','aria-label':spot.name+'官方資訊（另開分頁）'},'官方資訊 ↗'))),
-      spot.photo ? el('img',{class:'guide-photo',src:'./world-'+spot.photo+'.webp',alt:'',width:720,height:358,loading:'lazy',decoding:'async'}) : null)))
+      spot.photo ? el('figure',{class:'guide-figure'},
+        el('img',{class:'guide-photo',src:spot.photo.src,alt:spot.photo.alt,loading:'lazy',decoding:'async'}),
+        spot.photo.credit ? el('figcaption',{},el('a',{href:spot.photo.creditUrl,target:'_blank',rel:'noopener noreferrer'},spot.photo.credit)) : null) : null)))
   }
   const form=el('form',{class:'guide-controls',onsubmit:event=>{event.preventDefault();refresh()}},
     el('div',{class:'guide-search'},field('搜尋景點',search),el('button',{type:'submit',class:'primary'},'搜尋')),
