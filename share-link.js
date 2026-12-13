@@ -1,5 +1,6 @@
 const prefix = '#trip='
-const maxLink = 1800
+// A share URL and a QR code have different budgets. QR availability is checked by the UI.
+const maxLink = 8000
 const maxOutput = 100000
 export const shareHash = hash => hash.startsWith(prefix)
 

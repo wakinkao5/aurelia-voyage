@@ -1,5 +1,6 @@
 import {zh as t} from './text.js'
 import {makeTokyoPlan,supportsTokyoPlan} from './tokyo-plan.js'
+import {makeItineraryPdf} from './itinerary-pdf.js'
 import * as db from './db.js'
 import {VERSION,parse,parseSuggestion,snapshot,spot,spotFields,requestFields,url} from './schema.js'
 
@@ -74,6 +75,7 @@ let openId
 let statusTimer
 let currentVersion = 'working'
 const navItems = ['world','plan','encyclopedia','books','shared','toolbox']
+const publicNav = navItems.flatMap((key,index)=>key==='shared'?[]:[{key,index}])
 
 function status(message) {
   const target = document.querySelector('#status')
@@ -184,7 +186,7 @@ addEventListener('aurelia-installed', () => {
 
 async function render() {
   nav.replaceChildren(...(view==='home' ? [] : [
-    action(t.home,() => go('home')), ...navItems.map((key,index) => action(t[key],() => go(key),{
+    action(t.home,() => go('home')), ...publicNav.map(({key,index}) => action(t[key],() => go(key),{
       'data-winter-icon':index,'aria-current':view===key ? 'page' : null
     }))
   ]))
@@ -223,9 +225,8 @@ function home() {
     main.append(el('section',{class:'identity-panel','aria-label':t.chooseMode},email,form,guest))
     return
   }
-  main.append(el('div',{class:'identity-compact'},el('span',{},modeLabel())),
-    el('section',{class:'theme-home','aria-label':t.home},
-      el('div',{class:'home-grid'},navItems.map((key,index) => {
+  main.append(el('section',{class:'theme-home','aria-label':t.home},
+      el('div',{class:'home-grid'},publicNav.map(({key,index}) => {
         const button = action(t[key],() => go(key),{class:'tile tile-'+key,'data-icon':index})
         button.prepend(el('span',{'aria-hidden':'true',class:'tile-icon'},homeIcon(index)))
         return button
@@ -389,8 +390,19 @@ function settings() {
     card(el('h2',{},t.install),
     isInstalled() ? el('p',{},t.installDone) : row(action(t.installNow,showInstall,{class:'primary'})),
     el('p',{},t.ios),el('p',{},t.android),el('p',{},t.offline)), japanThemeSettings(), themeSettings(),
-    card(el('h2',{},t.versionInfo),el('p',{},t.brand+' · '+t.version),
+    backupSettings(),card(el('h2',{},t.versionInfo),el('p',{},t.brand+' · '+t.version),
       'serviceWorker' in navigator ? action(t.checkUpdate,() => checkUpdate(true)) : ''))
+}
+function backupSettings() {
+  const hint=el('p',{class:'meta',role:'status'})
+  return card(el('h2',{},'備份與還原'),el('p',{},'換裝置前，可先下載全部旅遊書，再用備份檔還原。備份含私人備註，請自行保管。'),
+    row(action('備份全部旅遊書',async()=>{
+      const account=owner()
+      const records=await db.list(account)
+      if(account!==owner())return
+      if(!records.length){hint.textContent='沒有可備份的旅遊書。';return}
+      download(fileOf('aurelia-backup.json',{kind:'aurelia-backup',schema:VERSION,books:records.map(item=>snapshot(item,true))}))
+    }),action('還原備份',()=>go('shared'))),hint)
 }
 function japanThemeSettings() {
   const current = themes.japanStatus()
@@ -603,12 +615,39 @@ async function books() {
   const account = owner()
   const records = await db.list(account)
   if (view !== 'books' || owner() !== account) return
-  main.append(row(action(t.plan,() => go('plan'),{class:'primary'}),
-    action(t.shared,() => go('shared')),records.length ? action(t.backup,() =>
-      download(fileOf('aurelia-backup.json',{kind:'aurelia-backup',schema:VERSION,books:records.map(item=>snapshot(item,true))}))) : ''))
+  main.append(row(action(t.plan,() => go('plan'),{class:'primary'}),action(t.shared,() => go('shared'))))
   if (!records.length) main.append(el('p',{},t.noBooks))
   main.append(el('div',{class:'grid'},records.sort((a,b)=>b.updated.localeCompare(a.updated)).map(item =>
-    card(el('h2',{},item.title),el('p',{class:'meta'},metadata(item)),action(t.open,() => go('book',item.id,'summary'))))))
+    card(el('h2',{},item.title),el('p',{class:'meta'},metadata(item)),
+      row(action(t.open,() => go('book',item.id,'summary')),
+        action('刪除',()=>confirmBookRemoval(account,item),{class:'danger','aria-label':'刪除 '+item.title+' '+(item.request.start||'日期未定')}))))))
+}
+function confirmBookRemoval(account,item) {
+  const title='刪除旅遊書？'
+  const label=item.title+' · '+(item.request.start||'出發日期未定')
+  const warning='刪除後無法復原，這台裝置上的這本旅遊書及各版本都會移除。'
+  const remove=async()=>{
+    if(account!==owner())return
+    await db.remove(account,item.id)
+    await go('books')
+    status(t.deleted)
+  }
+  const dialog=el('dialog',{class:'install-dialog','aria-labelledby':'remove-book-title'})
+  if(typeof dialog.showModal!=='function'){
+    if(confirm(title+'\n'+label+'\n'+warning))return remove()
+    return
+  }
+  const cancel=action(t.cancel,()=>dialog.close(),{autofocus:true})
+  const confirmDelete=action('確認刪除',async event=>{
+    const button=event.currentTarget
+    button.disabled=true
+    try{await remove();dialog.close()}
+    catch{status(t.saveFailed);button.disabled=false}
+  },{class:'danger'})
+  dialog.append(el('h2',{id:'remove-book-title'},title),el('p',{},label),el('p',{},warning),row(cancel,confirmDelete))
+  dialog.addEventListener('close',()=>dialog.remove(),{once:true})
+  document.body.append(dialog)
+  dialog.showModal()
 }
 function metadata(item) {
   const range = [item.request.start,item.request.end].filter(Boolean).join(' ～ ')
@@ -750,7 +789,7 @@ function projectActions(item) {
     }catch{quickHint.textContent=t.saveFailed}
     finally{button.disabled=false}
   },{class:'primary'}):null
-  return card(canBuild&&el('p',{},'由東京景點資料排出五天，可自行修改。這是本機草稿，不會查詢即時營業或票價，也不會上傳資料。'),canBuild&&row(quickBuild),canBuild&&quickHint,el('p',{},t.manualPlanning),controls,output)
+  return card(canBuild&&el('p',{},'由東京景點資料排出五天，可自行修改。這是本機草稿，不會查詢即時營業或票價，也不會上傳資料。'),canBuild&&row(quickBuild),canBuild&&quickHint,el('details',{class:'av-alternatives'},el('summary',{},'其他規劃方式'),el('p',{},t.manualPlanning),controls,output))
 }
 async function bookPage() {
   const id = openId
@@ -766,9 +805,11 @@ async function bookPage() {
   main.append(row(action(t.previous,()=>mode==='summary'
     ? item.requestId ? go('plan',item.id) : go('books')
     : go('book',item.id,'summary')),
-    ...['summary','working','original','final'].map(key=>
+    ...['summary','working','final'].map(key=>
       action(t[key],()=>go('book',item.id,key),{'aria-current':mode===key ? 'page' : null})),
-    action(t.share,()=>go('share',item.id,mode))))
+    action(t.share,()=>go('share',item.id,mode)),
+    el('details',{class:'book-more',open:mode==='original'},el('summary',{},'更多'),
+      action(t.original,()=>go('book',item.id,'original'),{'aria-current':mode==='original'?'page':null}))))
   main.append(requestSummary(item))
   const days = item[mode] ?? []
   if (item.requestId && (mode==='summary' || (!days.length && ['original','working'].includes(mode)))) main.append(projectActions(item))
@@ -783,7 +824,7 @@ async function bookPage() {
     })))
   main.append(...days.map((day,index)=>renderDay(item,day,index,mode==='working')))
   if (mode==='working') {
-    const note = area('notes',item.notes)
+    const note = area('notes',item.notes,{rows:3,placeholder:'例如：飯店先寄放行李、回程提早 3 小時到機場'})
     main.append(row(action(t.addDay,()=>persist(item,draft=>draft.working.push({date:'',theme:'',stops:[]}))),
       days.some(day=>day.stops.length) ? action(t.saveFinal,()=>{
         if (confirm(t.finalConfirm)) return persist(item,draft=>{
@@ -791,7 +832,7 @@ async function bookPage() {
           draft.final=structuredClone(draft.working)
         },'final')
       },{class:'primary'}) : ''),
-      card(field(t.notes,note),row(action(t.save,()=>persist(item,draft=>{draft.notes=note.value})))))
+      el('section',{class:'card trip-note'},field(t.notes,note),row(action(t.save,()=>persist(item,draft=>{draft.notes=note.value})))))
   } else if (mode==='final' && item.notes) main.append(card(el('h2',{},t.notes),el('p',{},item.notes)))
   if (mode==='summary') main.append(row(action(t.delete,async()=>{
     if (!confirm(t.deleteFirst+'\n'+item.title) || !confirm(t.deleteSecond)) return
@@ -828,10 +869,10 @@ function renderDay(item,day,index,editable) {
         try {await update((stops,all) => all[Number(move.value)].stops.push(stops.splice(i,1)[0]))}
         catch {status(t.saveFailed)}
       }
-      panel.append(row(action(t.editStop,() => editSpot(panel,entry,values => update(stops=>{stops[i]=values}))),
+      panel.append(el('div',{class:'stop-actions'},row(action(t.editStop,() => editSpot(panel,entry,values => update(stops=>{stops[i]=values}))),
         action(t.up,() => update(stops=>{[stops[i-1],stops[i]]=[stops[i],stops[i-1]]}),{disabled:i===0}),
         action(t.down,() => update(stops=>{[stops[i],stops[i+1]]=[stops[i+1],stops[i]]}),{disabled:i===day.stops.length-1}),
-        action(t.removeStop,() => update(stops=>stops.splice(i,1)),{class:'danger'})),move)
+        action(t.removeStop,() => update(stops=>stops.splice(i,1)),{class:'danger'})),move))
     }
     section.append(panel)
   }
@@ -861,7 +902,7 @@ function editSpot(parent,entry,save) {
 function spotCard(entry, print=false) {
   const image = !print && entry.photoCredit && url(entry.photo)
   const crowd = Object.hasOwn(t.crowdLevels,entry.crowd) ? entry.crowd : 'unknown'
-  const desc = el('div',{},el('h3',{},entry.name,' ',el('span',{class:'crowd crowd-'+crowd},t.crowdLevels[crowd])),
+  const desc = el('div',{},el('h3',{},entry.name,crowd!=='unknown'&&' ',crowd!=='unknown'&&el('span',{class:'crowd crowd-'+crowd},t.crowdLevels[crowd])),
     el('p',{class:'meta'},[entry.country,entry.region,entry.city].filter(Boolean).join('・')),
     spotFields.filter(key=>!['name','country','region','city','source','photo','photoCredit','crowd'].includes(key) && entry[key])
       .map(key=>el('p',{},el('strong',{},t.spots[key]),'　',entry[key])),
@@ -908,38 +949,83 @@ async function sharePage() {
     })),{class:'primary'}))
     return
   }
-  const shared = snapshot(item)
+  const shared = snapshot({...item,final:hasStops(item.final)?item.final:null})
   const payload = {kind:'aurelia-trip',schema:VERSION,book:shared}
   const file = fileOf('aurelia-'+item.id+'.json',payload)
-  const email = 'mailto:?subject='+encodeURIComponent(t.shareSubject)+'&body='+encodeURIComponent(t.shareBody+'\n'+new URL('./',location.href).href)
-  main.append(card(el('p',{},t.exportHint),row(action(t.export,() => download(file),{class:'primary'}),
-    navigator.canShare?.({files:[file]}) ? action(t.native,() => navigator.share({files:[file],title:t.shareSubject})) : '',
-    link(t.emailShare,email),action(t.line,async () => {
-      if (navigator.canShare?.({files:[file]})) await navigator.share({files:[file],title:t.shareSubject})
-      else {
-        download(file)
-        status(t.attach)
-      }
-    }),action(t.print,() => window.print())),el('p',{class:'meta'},t.attach),el('p',{class:'meta'},t.printHint)))
-  if (shared.working.length && 'CompressionStream' in globalThis && 'DecompressionStream' in globalThis) {
-    const output = el('div')
-    const makeLink = action(t.linkMake,async () => {
-      const href = await encodeLink(payload,location.href)
-      if (!href) return output.replaceChildren(el('p',{},t.linkLarge))
-      const address = input('share-link',href,{readonly:true})
-      const qr = el('div',{class:'share-qr'})
-      const mail = 'mailto:?subject='+encodeURIComponent(t.shareSubject)+'&body='+encodeURIComponent(href)
-      output.replaceChildren(field(t.linkAddress,address),row(
-        navigator.clipboard?.writeText ? action(t.linkCopy,async () => {
-          await navigator.clipboard.writeText(href)
-          status(t.linkCopied)
-        }) : '',
-        link(t.emailShare,mail),
-        navigator.share ? action(t.native,() => navigator.share({title:t.shareSubject,url:href})) : '',
-        action(t.linkQr,async () => qr.replaceChildren(await drawQr(href,t.linkQr)))),qr)
-    },{class:'primary'})
-    main.append(card(el('p',{},t.linkPrivacy),makeLink,output))
+  const exportStatus=el('p',{class:'form-feedback',role:'status'})
+  const emailPanel=el('div',{class:'av-share-output'})
+  let pdfPromise
+  const getPdf=()=>pdfPromise??=(async()=>{
+    const blob=await makeItineraryPdf(shared,shared.working)
+    const safeName=item.title.replace(/[\\/:*?"<>|\u0000-\u001f]/g,' ').trim().slice(0,90)
+    return new File([blob],(safeName||'AV 旅遊行程')+'.pdf',{type:'application/pdf'})
+  })().catch(error=>{pdfPromise=undefined;throw error})
+  const pdfDownload=async event=>{
+    const button=event.currentTarget
+    button.disabled=true
+    exportStatus.textContent='正在準備 PDF…'
+    try{
+      const pdf=await getPdf()
+      download(pdf)
+      exportStatus.textContent='已開始下載 PDF。請到下載項目查看。'
+    }catch{exportStatus.textContent='PDF 產生失敗，請再試一次。你的行程仍保留。'}
+    finally{button.disabled=false}
   }
+  const emailPdf=async event=>{
+    const button=event.currentTarget
+    button.disabled=true
+    exportStatus.textContent='正在準備 PDF…'
+    try{
+      const pdf=await getPdf()
+      const draft='mailto:?subject='+encodeURIComponent(item.title+'｜旅遊行程')+
+        '&body='+encodeURIComponent('分享這次的旅遊行程。')
+      const manual=el('div',{},el('p',{},'先下載 PDF，再開啟郵件草稿，把下載的 PDF 加為附件。網站不會代寄。'),
+        row(action('下載 PDF 附件',pdfDownload),link('開啟郵件草稿',draft)))
+      let canShare=false
+      try{canShare=Boolean(navigator.share&&navigator.canShare?.({files:[pdf]}))}catch{}
+      if(!canShare){emailPanel.replaceChildren(manual);exportStatus.textContent='';return}
+      const open=action('開啟分享選單',async()=>{
+        try{await navigator.share({files:[pdf],title:item.title})}
+        catch(error){if(error.name!=='AbortError')emailPanel.replaceChildren(manual)}
+      },{class:'primary'})
+      emailPanel.replaceChildren(el('p',{},'開啟分享選單後，選 Mail 或你的郵件 App。'),
+        row(open,action('手動附加 PDF',()=>emailPanel.replaceChildren(manual))))
+      exportStatus.textContent=''
+    }catch{exportStatus.textContent='PDF 產生失敗，未開啟郵件。請再試一次。'}
+    finally{button.disabled=false}
+  }
+  const output=el('div',{class:'av-share-output'})
+  const supportsLink=shared.working.length&&'CompressionStream' in globalThis&&'DecompressionStream' in globalThis
+  const makeLink=action('分享行程連結',async()=>{
+    const warning='任何拿到連結的人都可查看這份行程副本；送出後無法撤回。連結不含私人備註。'
+    const confirmLink=action('建立可分享連結',async event=>{
+      const button=event.currentTarget
+      button.disabled=true
+      let href=''
+      try{href=await encodeLink(payload,location.href)}catch{}
+      if(!href){
+        output.replaceChildren(el('p',{role:'status'},'這份行程無法放進連結。可以下載 PDF 傳給旅伴；原行程仍已儲存。'),row(action('下載 PDF',pdfDownload)))
+        return
+      }
+      const address=input('share-link',href,{readonly:true})
+      const qr=el('div',{class:'share-qr'})
+      const qrOk=href.length<=1800
+      output.replaceChildren(el('p',{class:'meta'},warning),field('行程連結',address),row(action('複製連結',async()=>{
+        try{await navigator.clipboard.writeText(href);status(t.linkCopied)}
+        catch{address.focus();address.select();status('請手動複製已選取的行程連結。')}
+      }),navigator.share?action('開啟分享選單',()=>navigator.share({title:item.title,url:href})):'',
+      qrOk&&action('顯示 QR Code',async()=>{
+        try{qr.replaceChildren(await drawQr(href,t.linkQr))}
+        catch{qr.replaceChildren(el('p',{},'此行程無法轉成 QR Code，請複製連結。'))}
+      })),qr,!qrOk&&el('p',{class:'meta'},'連結可分享，但內容太長，不能另外做成 QR Code。'))
+    },{class:'primary'})
+    output.replaceChildren(el('p',{},warning),row(confirmLink,action('取消',()=>output.replaceChildren())))
+  })
+  main.append(card(el('p',{},'PDF 和分享連結只包含行程副本，不含原始需求或私人備註。'),
+    row(action('下載 PDF',pdfDownload,{class:'primary'}),action('用 Email 分享 PDF',emailPdf),supportsLink&&makeLink),
+    exportStatus,emailPanel,output,
+    el('details',{class:'av-alternatives'},el('summary',{},'更多分享方式'),
+      el('p',{},'行程檔是給旅伴匯入 AV 使用；只想讓對方看行程，請用 PDF。'),row(action(t.export,()=>download(file))))))
   main.append(el('article',{id:'print'},el('h1',{},item.title),el('p',{},metadata(item)),
     shared.working.map((day,index)=>el('section',{class:'print-day'},
       el('h2',{},t.day+' '+(index+1)+' · '+day.date+' '+day.theme),
