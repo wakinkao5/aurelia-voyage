@@ -679,3 +679,26 @@ body #nav:not(:empty)>button[aria-current=page]{
 .guide-illustration{align-self:stretch;margin:.7rem .7rem .7rem 0;border-radius:.7rem;background:#eff2e9;color:#385949;display:grid;align-content:center;justify-items:center;gap:.2rem;padding:.4rem;min-height:5rem}
 .guide-illustration svg{width:clamp(1.5rem,5vw,3rem);aspect-ratio:1}
 .guide-illustration figcaption{font-size:.69rem;line-height:1.15;text-align:center}
+
+/* Guide filters use more of the existing card without widening the page. */
+.guide-search{width:min(100%,80%);gap:.65rem}
+.guide-filters,.av-encyclopedia .guide-filters.guide-filters-japan{width:min(100%,80%);gap:.75rem;margin-top:1rem}
+.guide-controls label{gap:.33rem}
+.guide-controls select{padding:.48rem .58rem;width:100%}
+.guide-tags{gap:.55rem;margin-top:1rem;align-items:flex-start}
+.guide-more-categories{align-self:stretch;max-width:100%;flex:1 1 8rem}
+.guide-more-categories summary{display:inline-flex;align-items:center;min-height:42px;border:1px solid #bdcdb8;border-radius:1.25rem;padding:.33rem .75rem;color:#365238;font-size:.9rem;cursor:pointer}
+.guide-more-categories summary::after{content:"⌄";margin-inline-start:.42rem}
+.guide-more-categories[open]{flex-basis:100%}
+.guide-more-categories[open] summary::after{content:"⌃"}
+.guide-extra-tags{margin-top:.55rem}
+.single-trip-import{padding:.9rem 1rem;margin:.8rem 0}
+.single-trip-import summary{font-weight:700;cursor:pointer}
+.single-trip-form{max-width:38rem}
+.single-trip-form input[type=file]{width:100%;min-width:0}
+.single-trip-form .row{margin-top:.55rem}
+.single-trip-preview{padding:.7rem .9rem;background:#f3f6ef;border:1px solid #d2ddd0;border-radius:.6rem}
+.single-trip-preview p{margin:.25rem 0}
+@media (max-width:640px){
+  .guide-search,.guide-filters,.av-encyclopedia .guide-filters.guide-filters-japan{width:100%}
+}

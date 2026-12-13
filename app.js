@@ -32,15 +32,6 @@ const draftNotices=new Map()
 const officialReference='以上資訊僅供參考，詳情以官方公告為準。'
 const cityHighlights = {關東:['東京','橫濱','箱根'],關西:['大阪','京都','神戶']}
 const placeNames = value => value.split(/[、，,；;\n]/).map(part=>part.trim()).filter(Boolean)
-const readQuery = () => {
-  try {return JSON.parse(localStorage.getItem(queryKey(owner())) || '{}') ?? {}}
-  catch {return {}}
-}
-const saveQuery = selection => {
-  try {localStorage.setItem(queryKey(owner()),JSON.stringify(selection))}
-  catch {}
-}
-const queryKey = id => 'aurelia-query:' + id
 let pendingHash = shareHash(location.hash) ? location.hash : ''
 let view = pendingHash ? 'shared' : 'home'
 addEventListener('hashchange', () => {
@@ -49,6 +40,7 @@ addEventListener('hashchange', () => {
   else if (view==='shared') void go('books')
 })
 let openId
+let currentPlanSeed
 let statusTimer
 let currentVersion = 'working'
 const navItems = ['world','plan','encyclopedia','books','shared','toolbox']
@@ -147,7 +139,8 @@ function dateText(value) {
 function heading(title,desc) {
   main.append(el('h1',{},title),desc ? el('p',{class:'lead'},desc) : '')
 }
-function go(next,id,mode='working') {
+function go(next,id,mode='working',planSeed) {
+  currentPlanSeed = next==='plan' && !id ? planSeed : undefined
   view = next
   openId = id
   currentVersion = mode
@@ -374,7 +367,9 @@ function world() {
     el('h1',{},t.world)))
   const heroImage = el('img',{width:720,height:358,decoding:'async'})
   const scene = el('div',{class:'country-scene'},heroImage)
-  const next = action(['開始行程規劃',el('span',{'aria-hidden':'true'},'→')],() => go('plan'),
+  const next = action(['開始行程規劃',el('span',{'aria-hidden':'true'},'→')],() => {
+    if(destinationsForm.valid())return go('plan',undefined,'working',destinationsForm.get())
+  },
     {class:'primary world-next',disabled:true})
   const destinationsForm = destinationFields({scope:'world',countries,onChange(selection,valid){
     const [image,description] = worldScenes[selection.country] ?? ['earth','從太空俯瞰藍色地球']
@@ -384,7 +379,6 @@ function world() {
       heroImage.src=src
     }
     next.disabled=!valid
-    if (valid) saveQuery(selection)
   }})
   main.append(scene,el('section',{class:'card world-pickers','aria-labelledby':'world-picker-title'},
     el('h2',{id:'world-picker-title'},'選擇旅遊目的地'),destinationsForm.node,row(next)))
@@ -436,7 +430,7 @@ async function plan() {
     alt:'麵包超人在雪中的日本車站等新幹線',width:960,height:540,decoding:'async'})
   scene.append(japanPlannerImage)
   const requestData = existing?.request ?? {}
-  const previous = existing ? requestData : readQuery()
+  const previous = existing ? requestData : currentPlanSeed ?? {}
   const destinationSummary = el('span',{class:'plan-destination-name'})
   const destinationEdit = el('span',{class:'plan-destination-edit'},'修改目的地')
   const destinationPanel = el('details',{class:'plan-destination'},
@@ -449,7 +443,6 @@ async function plan() {
       const name = [selection.country,selection.region,selection.cities.join('、')].filter(Boolean).join(' › ')
       destinationSummary.textContent=name || '尚未選擇'
       destinationEdit.textContent=valid ? '修改目的地' : '選擇目的地'
-      saveQuery(selection)
     }})
   destinationPanel.open = !destinationsForm.valid()
   destinationPanel.append(destinationsForm.node)
@@ -563,10 +556,79 @@ async function books() {
   if (view !== 'books' || owner() !== account) return
   main.append(row(action(t.plan,() => go('plan'),{class:'primary'})))
   if (!records.length) main.append(el('p',{},t.noBooks))
+  main.append(singleTripImport())
   main.append(el('div',{class:'grid'},records.sort((a,b)=>b.updated.localeCompare(a.updated)).map(item =>
     card(el('h2',{},item.title),el('p',{class:'meta'},metadata(item)),
       row(action(t.open,() => go('book',item.id,'summary')),
         action('刪除',()=>confirmBookRemoval(account,item),{class:'danger','aria-label':'刪除 '+item.title+' '+(item.request.start||'日期未定')}))))))
+}
+function singleTripImport() {
+  const inputId='single-trip-file'
+  const file=input('single-trip','',{id:inputId,type:'file',accept:'.json,application/json','aria-describedby':'single-trip-help'})
+  const feedback=el('p',{class:'meta',role:'status','aria-live':'polite'})
+  const preview=el('div',{class:'single-trip-preview',hidden:true})
+  const fileHelp='有 AV 單本行程檔（.json）可直接選取。只有 PDF、Word、Excel 或文字？把原始行程傳給棉花糖轉成 AV 檔，再回這裡匯入。'
+  const form=el('form',{class:'single-trip-form'},
+    el('p',{id:'single-trip-help'},fileHelp),el('p',{class:'meta'},'只新增到這台裝置，不覆蓋既有旅遊書，也不會公開。'),
+    field('選擇 AV 單本行程檔',file),row(el('button',{type:'submit',class:'primary'},'檢查行程檔')),feedback,preview)
+  let gate=0
+  file.onchange=()=>{gate++;preview.hidden=true;preview.replaceChildren();feedback.textContent=''}
+  form.onsubmit=async event=>{
+    event.preventDefault()
+    const current=++gate
+    const account=owner()
+    const selected=file.files?.[0]
+    let item
+    feedback.textContent=''
+    preview.hidden=true
+    preview.replaceChildren()
+    if(!selected){feedback.textContent='請先選擇 AV 的單本行程檔。';return}
+    if(/\.(pdf|docx?|xlsx?|csv|txt)$/i.test(selected.name)||selected.type==='application/pdf'){
+      feedback.textContent='這個格式不能直接匯入。請先傳給棉花糖轉成 AV 單本行程檔。'
+      return
+    }
+    if(selected.size>20*1024*1024){feedback.textContent=t.fileTooLarge;return}
+    try{
+      const raw=JSON.parse((await selected.text()).replace(/^\uFEFF/,''))
+      if(current!==gate||!form.isConnected||owner()!==account)return
+      if(raw?.kind==='aurelia-backup'){
+        feedback.textContent='這是整批備份檔。請到「設定」→「還原備份」。'
+        return
+      }
+      if(raw?.kind!=='aurelia-trip')throw new Error('not a trip')
+      ;[item]=parse(raw)
+      if(!item.working.length&&item.original.length)item.working=structuredClone(item.original)
+    }catch{
+      if(current===gate)feedback.textContent='讀不到有效的 AV 單本行程。請確認是棉花糖轉好的 .json 檔。'
+      return
+    }
+    const days=item.working.length||item.final?.length||0
+    const confirmImport=action('確認新增旅遊書',async event=>{
+      if(current!==gate||!form.isConnected||owner()!==account)return
+      const button=event.currentTarget
+      button.disabled=true
+      file.disabled=true
+      form.querySelector('button[type=submit]').disabled=true
+      try{
+        // IndexedDB add never updates an existing key, even if a collision occurs.
+        const copy={...item,id:uuid(),requestId:uuid(),received:0,submitted:false,updated:time()}
+        await db.add(account,copy)
+        if(!form.isConnected||owner()!==account)return
+        await go('book',copy.id,copy.working.length?'working':copy.final?.length?'final':'summary')
+        status('已新增一本旅遊書。原有行程未變更。')
+      }catch{
+        feedback.textContent='未能儲存旅遊書，既有行程未變更。請再試一次。'
+        button.disabled=false
+        file.disabled=false
+        form.querySelector('button[type=submit]').disabled=false
+      }
+    },{class:'primary'})
+    preview.replaceChildren(el('p',{},el('strong',{},item.title)),el('p',{class:'meta'},[item.request.start,days?days+' 天':'沒有逐日行程'].filter(Boolean).join(' · ')),
+      row(confirmImport,action(t.cancel,()=>{file.value='';file.onchange();file.focus()})))
+    preview.hidden=false
+    confirmImport.focus()
+  }
+  return el('details',{class:'card single-trip-import'},el('summary',{},'匯入既有行程'),form)
 }
 function confirmBookRemoval(account,item) {
   const title='刪除旅遊書？'
@@ -867,8 +929,15 @@ function encyclopedia() {
       dispatchEvent(new Event('aurelia-guide-loaded'))
     })
   }
-  const filterButtons=['',...tags].map(tag=>action(tag || '全部類別',()=>{category=tag;update()},{'aria-pressed':String(!tag)}))
-  facets.append(...filterButtons)
+  const quick=['','神社','寺院','古蹟','自然景觀','美食','購物']
+  const byTag=new Map(['',...tags].map(tag=>[tag,action(tag || '全部類別',()=>{
+    category=tag
+    update()
+  },{'aria-pressed':String(!tag)})]))
+  const moreLabel=el('summary',{},'更多類別')
+  const moreCategories=el('details',{class:'guide-more-categories'},moreLabel,
+    el('div',{class:'guide-tags guide-extra-tags','aria-label':'更多景點類別',role:'group'},tags.filter(tag=>!quick.includes(tag)).map(tag=>byTag.get(tag))))
+  facets.append(...quick.map(tag=>byTag.get(tag)).filter(Boolean),moreCategories)
   const extraCities=(code)=>[...new Set(guideData?.basics.filter(x=>x.prefCode===code&&x.city).map(x=>x.city))]
   function cities(reset=false){
     const current=reset?'':city.value
@@ -918,7 +987,8 @@ function encyclopedia() {
       matching.sort((a,b)=> (rank(b)-rank(a)) || (Number(!!a.basic)-Number(!!b.basic)) || ((b.weight||0)-(a.weight||0)))
     }
     const visible=matching.slice(0,featured ? 6 : limit)
-    filterButtons.forEach((button,index)=>button.setAttribute('aria-pressed',String((['',...tags][index])===category)))
+    for(const [tag,button] of byTag)button.setAttribute('aria-pressed',String(tag===category))
+    moreLabel.textContent=category&&!quick.includes(category)?'更多類別：'+category:'更多類別'
     clear.hidden=featured
     more.hidden=!featured&&visible.length>=matching.length
     more.textContent=featured?'瀏覽全部景點':'顯示更多景點（還有 '+(matching.length-visible.length).toLocaleString('zh-TW')+' 個）'

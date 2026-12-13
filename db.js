@@ -21,6 +21,7 @@ async function run(mode, operation) {
   })
 }
 export const list = owner => run('readonly', store => store.index('owner').getAll(owner))
+export const add = (owner, book) => run('readwrite', store => store.add({...book,owner}))
 export const save = (owner, book) => run('readwrite', store => store.put({...book,owner}))
 export const remove = (owner,id) => run('readwrite', store => store.delete([owner,id]))
 export const restore = (owner, books) => run('readwrite', store => {
