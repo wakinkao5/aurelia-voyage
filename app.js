@@ -209,7 +209,8 @@ async function render() {
   main.dataset.page = view
   const illustratedHome=view==='home'
   document.body.classList.toggle('av-home-spring',illustratedHome)
-  brand.querySelector('.brand-copy small').textContent=illustratedHome?'旅遊顧問 · Travel Concierge':t.tagline
+  document.body.classList.toggle('av-world-interior',view==='world')
+  brand.querySelector('.brand-copy small').textContent=illustratedHome || view==='world' ?'旅遊顧問 · Travel Concierge':t.tagline
   removeEventListener('beforeunload',protectUnsavedContent)
   main.replaceChildren()
   const page = {home,world,plan,encyclopedia,books,shared,toolbox,about,settings,book:bookPage,share:sharePage}[view]
@@ -245,14 +246,18 @@ function home() {
 function countryScene() {
   return el('div',{class:'country-scene',hidden:true})
 }
-function showDestination(country, scene) {
+function showDestination(country, scene, fallback) {
   const id = owner()
   const apply = () => {
     const artwork = country==='日本' && profileEmail && owner()===id ? themes.destinationArtwork() : ''
     themes.showCountry(artwork ? country : '')
-    scene.hidden = !artwork
-    if (artwork && scene.querySelector('img')?.getAttribute('src')!==artwork)
-      scene.replaceChildren(el('img',{src:artwork,alt:themes.japanStatus().name || t.japanScene,decoding:'async'}))
+    const src = artwork || fallback?.src
+    scene.hidden = !src
+    scene.classList.toggle('world-private-illustration',Boolean(fallback && artwork))
+    if (src && scene.querySelector('img')?.getAttribute('src')!==src) {
+      const alt = artwork ? themes.japanStatus().name || t.japanScene : fallback.alt
+      scene.replaceChildren(el('img',{src,alt,decoding:'async'}))
+    }
   }
   const request = scene.dataset.request = String(Number(scene.dataset.request || 0) + 1)
   apply()
@@ -363,16 +368,29 @@ function destinationFields({scope,countries,initial={},onChange,required=false})
     focusInvalid(){(!country.value ? country : !region.value ? region : !regionValue() ? customRegion : customCityEnabled ? customCities : city).focus()}
   }
 }
+const worldScenes = {
+  日本:['jp','櫻花與富士山'],
+  韓國:['kr','首爾宮殿與庭園'],
+  新加坡:['sg','濱海灣天際線'],
+  泰國:['th','曼谷昭披耶河畔的鄭王廟'],
+  香港:['hk','維多利亞港與渡輪'],
+  馬來西亞:['my','吉隆坡雙子星大樓與公園']
+}
 function world() {
-  heading(t.world)
+  main.append(el('div',{class:'world-intro'},
+    el('p',{class:'world-eyebrow',lang:'en'},'Explore the world'),
+    el('h1',{},t.world)))
   const scene = countryScene()
-  const next = action(t.plan,() => go('plan'),{class:'primary winter-action',disabled:true})
+  const next = action(['開始行程規劃',el('span',{'aria-hidden':'true'},'→')],() => go('plan'),
+    {class:'primary world-next',disabled:true})
   const destinationsForm = destinationFields({scope:'world',countries,onChange(selection,valid){
-    showDestination(selection.country,scene)
+    const [image,description] = worldScenes[selection.country] ?? worldScenes.日本
+    showDestination(selection.country,scene,{src:'./world-'+image+'.webp',alt:description+'（場景示意）'})
     next.disabled=!valid
     if (valid) saveQuery(selection)
   }})
-  main.append(scene,el('section',{class:'card world-pickers'},destinationsForm.node,row(next)))
+  main.append(scene,el('section',{class:'card world-pickers','aria-labelledby':'world-picker-title'},
+    el('h2',{id:'world-picker-title'},'選擇旅遊目的地'),destinationsForm.node,row(next)))
 }
 function toolbox() {
   heading(t.toolbox)

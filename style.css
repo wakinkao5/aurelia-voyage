@@ -429,38 +429,91 @@ nav button{flex:0 0 auto;min-height:44px;white-space:nowrap;overflow-wrap:normal
  .av-home-spring #brand .av-ref-header-right{mask-image:linear-gradient(90deg,transparent,black 24%)}
 }
 
-/* Keep the world destination picker compact, without changing the artwork. */
-.world-pickers{width:min(100%,42rem);margin-inline:auto}
-
-/* Desktop: three compact destination controls; leave the phone layout alone. */
-@media (min-width:760px) {
-  .world-pickers{width:min(100%,39rem)}
-  .world-pickers > .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-  .world-pickers label,.world-pickers select,.world-pickers input,.world-pickers textarea,.world-pickers button{font-size:1.125rem}
-  .world-pickers select{margin-top:.25rem;min-height:44px}
-}
-
-/* Match the illustration edge without stretching its controls; draw a taller native select. */
-@media (min-width:760px) {
-  main[data-page=world]{--av-world-illustration-width:48rem}
-  main[data-page=world]>.country-scene{width:min(100%,var(--av-world-illustration-width))}
-  main[data-page=world]>.country-scene:not([hidden])+.world-pickers{width:min(100%,var(--av-world-illustration-width))}
-  .world-pickers>.grid,.world-pickers>.row{width:min(100%,37rem);margin-inline:auto}
-  .world-pickers select{
-    -webkit-appearance:none;appearance:none;
-    height:3.25rem;min-height:3.25rem;padding-block:.55rem;padding-inline:.72rem 2rem;
-    background-color:#fff;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23345247' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    background-repeat:no-repeat;background-position:right .7rem center;background-size:1rem;
-  }
-  .world-pickers select:disabled{background-color:#f4f3ee}
-}
-@media (min-width:760px) and (forced-colors:active) {
-  .world-pickers select{-webkit-appearance:auto;appearance:auto;background-image:none}
-}
-
 @media (min-width:760px) {
   main[data-page=plan]>.country-scene:not([hidden])+form{
     width:min(100%,48rem);margin-inline:auto;
   }
+}
+
+/* Explore World has its own compact spring workspace. */
+.av-world-interior {
+  --world-width:48rem;
+  --world-rose:#773c50;
+  min-height:100vh;
+  background:linear-gradient(150deg,#fff6f4 0%,#faf7ef 44%,#f7efe9 100%);
+}
+.av-world-interior #brand{
+  isolation:isolate;position:relative;overflow:hidden;min-height:clamp(77px,8vw,116px);
+  background:#164644;gap:clamp(.55rem,1.55vw,1.1rem);
+  padding:.6rem max(1rem,calc((100% - var(--world-width))/2));
+}
+.av-world-interior #brand .brand-copy{position:relative;text-shadow:0 2px 9px #071e21bd}
+.av-world-interior #brand strong{display:block;font-size:clamp(1rem,3.6vw,2.1rem);line-height:1.13;letter-spacing:.045em}
+.av-world-interior #brand small{color:#fff3d7;font-size:clamp(.61rem,1.65vw,.93rem);letter-spacing:.045em;margin-top:.3rem}
+.av-world-interior #brand .brand-home{position:relative;flex:none}
+.av-world-interior.av-home-art #brand .brand-home img{display:none}
+.av-world-interior.av-home-art #brand .av-ref-mark{
+  display:block;width:clamp(40px,6.4vw,72px);height:auto;aspect-ratio:126/112;
+  mask-image:linear-gradient(90deg,transparent,black 11% 87%,transparent);mix-blend-mode:lighten
+}
+.av-world-interior.av-home-art #brand .av-ref-header-left,
+.av-world-interior.av-home-art #brand .av-ref-header-right{
+  display:block;position:absolute;height:100%;z-index:-1;pointer-events:none;
+}
+.av-world-interior #brand .av-ref-header-left{left:0;top:0;mask-image:linear-gradient(90deg,black 45%,transparent)}
+.av-world-interior #brand .av-ref-header-right{right:0;bottom:0;width:48%;mask-image:linear-gradient(90deg,transparent,black 24%)}
+.av-world-interior :is(#nav,#main,#footer){width:min(calc(100% - 2rem),var(--world-width))}
+.av-world-interior #nav{padding:.8rem 0;border-color:#e7d7d6;gap:.45rem}
+.av-world-interior #nav button{background:#f3ebe7;border-color:transparent;color:#493943;padding-inline:.75rem}
+.av-world-interior #nav button[aria-current=page]{background:#f5dbe3;border-color:#e8bbc8;color:#693245;font-weight:700}
+.av-world-interior #nav button:hover{border-color:#b9798e}
+.av-world-interior #main{min-height:0;padding:clamp(1.1rem,2.4vw,1.8rem) 0 1.8rem}
+.av-world-interior #footer{justify-content:center;border-color:#e7d7d6}
+.world-intro{margin:0 0 .85rem;color:var(--world-rose)}
+.world-intro h1{font-size:clamp(1.7rem,3.45vw,2.45rem);line-height:1.12;letter-spacing:.035em;margin:0}
+.world-eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;font-weight:750;margin:0 0 .25rem}
+.av-world-interior .country-scene{width:100%;border-radius:1.05rem;background:#f3dfe2;box-shadow:0 8px 22px #57314318}
+.av-world-interior .country-scene:not(.world-private-illustration) img{aspect-ratio:2.35;object-fit:cover}
+.av-world-interior .country-scene.world-private-illustration img{max-height:clamp(245px,40vh,400px);object-fit:contain;background:#f5ebe5}
+.av-world-interior .world-pickers{
+  width:100%;margin:0 auto;background:#fffcfb;border:1px solid #e6cbd3;
+  border-radius:1.05rem;padding:clamp(.9rem,2.5vw,1.65rem);box-shadow:0 5px 16px #5b2b4211;
+}
+.world-pickers h2{color:var(--world-rose);margin:0 0 .85rem;font-size:clamp(1.15rem,3vw,1.4rem)}
+.world-pickers>.grid,.world-pickers>.row{width:min(100%,37rem);margin-inline:auto}
+.world-pickers>.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.55rem,1.8vw,1rem)}
+.world-pickers>.grid>div{min-width:0}
+.av-world-interior .world-pickers :is(label,select,input,textarea,button){font-size:1.0625rem}
+.av-world-interior .world-pickers label{color:#5e3d49}
+.av-world-interior .world-pickers :is(select,input,textarea){
+  margin-top:.3rem;background-color:white;border-color:#cda8b3;color:#452f37;border-radius:.7rem
+}
+.av-world-interior .world-pickers select{
+  -webkit-appearance:none;appearance:none;
+  height:48px;min-height:48px;padding-block:.45rem;padding-inline:.75rem 1.95rem;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23773c50' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right .65rem center;background-size:.95rem
+}
+.av-world-interior .world-pickers select:disabled{background-color:#f5f0ef}
+.world-pickers>.row{justify-content:center;margin-top:1.05rem;margin-bottom:0}
+.av-world-interior .world-pickers .world-next{
+  justify-content:center;gap:.95rem;min-height:48px;padding:.55rem 1.2rem;
+  background:#86475e;border-color:#86475e;color:#fff;font-weight:700
+}
+.av-world-interior .world-pickers .world-next:hover:not(:disabled){background:#6f364c;border-color:#6f364c}
+.av-world-interior .world-pickers .world-next:disabled{opacity:1;background:#eee1e4;border-color:#e5d2d8;color:#614952}
+.av-world-interior :focus-visible{outline-color:#843c58}
+@media(min-width:760px){
+  .av-world-interior .world-pickers :is(label,select,input,textarea,button){font-size:1.125rem}
+}
+@media(max-width:560px){
+  .av-world-interior #brand .av-ref-header-left{display:none}
+  .av-world-interior #brand .av-ref-header-right{opacity:.6}
+  .av-world-interior #nav button{font-size:.9rem;padding-inline:.57rem}
+  .world-pickers>.grid{grid-template-columns:1fr;gap:.65rem}
+  .av-world-interior .country-scene:not(.world-private-illustration) img{aspect-ratio:1.9}
+}
+@media(forced-colors:active){
+  .av-world-interior .world-pickers select{-webkit-appearance:auto;appearance:auto;background-image:none}
+  .av-world-interior #nav button[aria-current=page]{border:2px solid Highlight}
 }
