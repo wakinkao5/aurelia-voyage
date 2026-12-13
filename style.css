@@ -738,3 +738,28 @@ body #nav:not(:empty)>button[aria-current=page]{
 .guide-results .guide-illustration.guide-landmark-art{padding:.25rem;min-height:0;aspect-ratio:auto}
 .guide-results .guide-illustration .landmark-drawing{width:100%;aspect-ratio:16 / 10}
 .guide-results-single .guide-spot-with-illustration:has(.guide-landmark-art){grid-template-columns:minmax(0,1fr) minmax(98px,31%)}
+
+/* Original illustrations fill the same visual space as a landscape thumbnail. */
+.guide-results .guide-spot-with-illustration{display:flex;flex-direction:column;align-items:stretch}
+.guide-results .guide-illustration,.guide-results .guide-illustration.guide-landmark-art{width:auto;align-self:stretch;min-width:0;margin:0 .75rem .75rem;padding:0;background:none;aspect-ratio:auto}
+.guide-results .guide-illustration .guide-scene,.guide-results .guide-illustration .landmark-drawing{display:block;width:100%;height:auto;aspect-ratio:16/10}
+.guide-results .guide-illustration figcaption{padding-top:.25rem;text-align:left}
+@media(min-width:800px){
+ .guide-results .guide-spot-with-illustration{display:grid;grid-template-columns:minmax(0,1fr) minmax(118px,37%);align-items:start}
+ .guide-results-single .guide-spot-with-illustration,.guide-results-single .guide-spot-with-illustration:has(.guide-landmark-art){grid-template-columns:minmax(0,1fr) minmax(220px,40%)}
+ .guide-results .guide-illustration,.guide-results .guide-illustration.guide-landmark-art{margin:.68rem .65rem .68rem 0}
+}
+
+.book-spot-visual{display:grid;gap:.8rem}
+.book-spot-visual .guide-figure,.book-spot-visual .guide-illustration{margin:0;min-width:0;align-self:start;padding:0;background:none;aspect-ratio:auto}
+.book-spot-visual .guide-photo,.book-spot-visual svg{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:.65rem}
+.book-spot-visual figcaption{padding:.22rem 0 0;text-align:left;font-size:.75rem}
+@media(min-width:680px){.book-spot-visual{grid-template-columns:minmax(0,1fr) minmax(140px,30%)}}
+.guide-day-routes{margin:.65rem 0 .25rem;padding:.65rem .85rem;border:1px solid var(--guide-edge);border-radius:.75rem;background:#f5f8f0;color:#2b4638}
+.guide-day-routes summary{cursor:pointer;font-weight:700;padding:.2rem 0}
+.guide-day-routes>p{margin:.45rem 0 .65rem;font-size:.9rem}
+.guide-route-grid{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.guide-route{padding:.75rem .85rem;border-radius:.65rem;background:white}
+.guide-route h2{margin:.15rem 0;font-size:1.08rem}
+.guide-route ol{padding-left:1.3rem;margin:.45rem 0}.guide-route p{font-size:.88rem;margin:.4rem 0}
+.guide-route-links{display:flex;flex-wrap:wrap;gap:.35rem .75rem}.guide-route-links a{font-size:.85rem;color:#24614c}

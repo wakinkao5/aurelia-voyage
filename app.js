@@ -1,3 +1,6 @@
+import {guideDayRoutes} from './guide-day-routes.js'
+import {verifiedPhoto} from './guide-photo-index.js'
+import {guideScene} from './guide-scenes.js'
 import {landmarkDrawing} from './guide-landmarks.js'
 import {zh as t} from './text.js'
 import {japanAreaOptions,japanLocationError,makeJapanPlan} from './japan-planner.js'
@@ -13,7 +16,7 @@ import * as themes from './themes.js'
 import {homeIcon} from './home-icons.js'
 import {spotGuide} from './spot-guide.js'
 import {popularJapan} from './guide-popular-japan.js'
-import {guideKey,guideIllustration,guideVisible,indexGuide,loadGuide,prefectures} from './japan-guide.js'
+import {guideKey,guideVisible,indexGuide,loadGuide,prefectures} from './japan-guide.js'
 
 const destinations = await fetch('./destinations.json').then(response => response.json())
 const main = document.querySelector('#main')
@@ -823,7 +826,7 @@ function renderDay(item,day,index,editable) {
     }))))
   if (!day.stops.length) section.append(el('p',{class:'meta'},t.noSpots))
   for (const [i,entry] of day.stops.entries()) {
-    const panel = el('article',{class:'stop'},spotCard(entry,false,false))
+    const panel = el('article',{class:'stop'},spotCard(entry,false,false,item.request.country))
     if (editable) {
       const update = task => persist(item,draft => task(draft.working[index].stops,draft.working))
       const move = el('select',{'aria-label':t.move},
@@ -864,7 +867,19 @@ function editSpot(parent,entry,save) {
   parent.append(form)
   form.querySelector('input').focus()
 }
-function spotCard(entry, print=false, showSource=true) {
+function japanStopVisual(entry){
+  const name=guideKey(entry.name),city=guideKey(entry.city)
+  const exact=city ? curatedGuide.find(x=>x.destination==='日本'&&guideKey(x.city)===city&&x.names.includes(name)) : null
+  if(exact)return exact
+  const id=String(entry.source??'').match(/^https:\/\/www\.wikidata\.org\/wiki\/(Q[1-9]\d*)$/)?.[1]
+  const named=[
+    [/神社|大社|神宮|千本鳥居/,'神社'],[/寺|大仏|佛|仏堂/,'寺院'],[/市場|屋台|食堂|拉麵|餐廳|居酒屋/,'美食'],
+    [/商店街|老街|年坂/,'歷史街道'],[/瀑布|滝|水族館/,'瀑布'],[/公園|池|山|庭園|溫泉|温泉/,'自然景觀'],
+    [/商店|藥妝|唐吉|購物|global work/i,'購物'],[/美術館|博物館|資料館/,'博物館']
+  ]
+  return {name:entry.name,city:entry.city,photo:id?verifiedPhoto({id}):null,tags:[String(entry.intro??'').match(/^景點類型：([^\n]{1,15})$/)?.[1]||named.find(([re])=>re.test(entry.name))?.[1]||'城市地標']}
+}
+function spotCard(entry, print=false, showSource=true, country='') {
   const image = !print && entry.photoCredit && url(entry.photo)
   const crowd = Object.hasOwn(t.crowdLevels,entry.crowd) ? entry.crowd : 'unknown'
   const desc = el('div',{},el('h3',{},entry.name,crowd!=='unknown'&&' ',crowd!=='unknown'&&el('span',{class:'crowd crowd-'+crowd},t.crowdLevels[crowd])),
@@ -873,6 +888,11 @@ function spotCard(entry, print=false, showSource=true) {
       .map(key=>el('p',{},el('strong',{},t.spots[key]),'　',entry[key])),
     showSource && url(entry.source) ? el('a',{href:url(entry.source),target:'_blank',rel:'noopener noreferrer',referrerpolicy:'no-referrer'},t.sources) : '',
     entry.photoCredit ? el('p',{class:'meta'},t.photoSource+'　'+entry.photoCredit) : '')
+  if(!print&&(entry.country||country)==='日本'){
+    const place=japanStopVisual(entry)
+    const photo=image?{src:image,alt:entry.name,credit:entry.photoCredit}:place.photo
+    return el('div',{class:'book-spot-visual'},desc,guideImage({...place,photo}))
+  }
   return el('div',{class:image ? 'spot-grid' : ''},image ? el('img',{
     src:image,alt:entry.name,loading:'lazy',referrerpolicy:'no-referrer'
   }) : '',desc)
@@ -991,7 +1011,7 @@ function guideImage(place){
   const fallback=()=>{
     const drawn=landmarkDrawing(place.name)
     return el('figure',{class:'guide-illustration'+(drawn?' guide-landmark-art':'')},
-      drawn||guideIllustration(place.tags),el('figcaption',{},drawn?'地標示意圖（非實景）':'類別示意圖'))
+      drawn||guideScene(place),el('figcaption',{},drawn?'地標示意圖（非實景）':'類別插畫（非實景）'))
   }
   if(!place.photo)return fallback()
   const {src,alt,credit,creditUrl,license,licenseUrl}=place.photo
@@ -999,17 +1019,25 @@ function guideImage(place){
     el('img',{class:'guide-photo',src,alt,loading:'lazy',decoding:'async',onerror:event=>{
       const figure=event.currentTarget.closest('figure')
       const card=figure?.closest('.guide-spot')
-      if(!card)return
-      card.classList.replace('guide-spot-with-photo','guide-spot-with-illustration')
+      if(!figure)return
+      card?.classList.replace('guide-spot-with-photo','guide-spot-with-illustration')
       figure.replaceWith(fallback())
     }}),
-    credit ? el('figcaption',{},el('a',{href:creditUrl,target:'_blank',rel:'noopener noreferrer'},credit),
+    credit ? el('figcaption',{},creditUrl?el('a',{href:creditUrl,target:'_blank',rel:'noopener noreferrer'},credit):credit,
       license?[' · ',el('a',{href:licenseUrl,target:'_blank',rel:'noopener noreferrer'},license)]:null):null)
 }
 let guideListener
 let guideData
 let guideLoad
 const curatedGuide=[...spotGuide,...popularJapan].filter(guideVisible).map(indexGuide)
+function dayRoutePanel(){
+  return el('details',{class:'guide-day-routes'},el('summary',{},'日本一日路線（'+guideDayRoutes.length+' 條）'),
+    el('p',{},'自由行路線建議，並非平台販售行程。'),
+    el('div',{class:'guide-route-grid'},guideDayRoutes.map(([city,title,stops,note,refs])=>
+      el('article',{class:'guide-route'},el('p',{class:'guide-location'},city),el('h2',{},title),
+      el('ol',{},stops.map(stop=>el('li',{},stop))),el('p',{},note),
+      el('div',{class:'guide-route-links'},refs.map(([label,href])=>el('a',{href,target:'_blank',rel:'noopener noreferrer'},label+' ↗')))))))
+}
 function encyclopedia() {
   main.append(el('div',{class:'guide-intro'},
     el('p',{class:'guide-kicker',lang:'en'},'Attraction Guide'),
@@ -1149,6 +1177,7 @@ function encyclopedia() {
         spot.transport ? el('p',{class:'guide-transit'},el('strong',{},'怎麼去'),'　',spot.transport) : null,
         el('div',{class:'guide-spot-tail'},el('div',{class:'guide-labels'},spot.tags.map(tag=>el('span',{},tag))),
           el('div',{},el('a',{href:spot.source,target:'_blank',rel:'noopener noreferrer','aria-label':spot.name+(spot.basic?' Wikidata 資料來源':'官方資訊')+'（另開分頁）'},spot.basic?'資料來源 ↗':'官方資訊 ↗'),
+          ((spot.prefCode==='26' && spot.city==='京都' && ['清水寺','伏見稻荷大社'].includes(spot.name)) || (spot.prefCode==='27' && spot.city==='箕面' && spot.name==='勝尾寺')) ? ['　',el('a',{href:spot.name==='清水寺'?'https://www.kiyomizudera.or.jp/':spot.name==='勝尾寺'?'https://katsuo-ji-temple.or.jp/seasons/map.php':'https://inari.jp/trip/map01/',target:'_blank',rel:'noopener noreferrer'},'看官方照片 ↗')] : null,
           spot.map ? ['　',el('a',{href:spot.map,target:'_blank',rel:'noopener noreferrer'},'地圖 ↗')] : null)),
         row(action('加入行程',()=>addGuidePlace(spot),{class:'guide-add-place-button','aria-label':'加入行程：'+spot.name}))),
       guideImage(spot))))
@@ -1156,7 +1185,7 @@ function encyclopedia() {
   const form=el('form',{class:'guide-controls',onsubmit:event=>{event.preventDefault();clearTimeout(timer);update()}},
     el('div',{class:'guide-search'},field('搜尋景點',search),el('button',{type:'submit',class:'primary'},'搜尋')),
     filters,facets,extraTags)
-  main.append(form,el('div',{class:'guide-result-head'},summary,clear,retry),results,row(more),
+  main.append(form,dayRoutePanel(),el('div',{class:'guide-result-head'},summary,clear,retry),results,row(more),
     el('p',{class:'guide-footnote'},'精選介紹和日本景點索引持續擴充。索引資料來自 Wikidata。'+officialReference))
   const onLoaded=()=>{
     if(!form.isConnected)return
