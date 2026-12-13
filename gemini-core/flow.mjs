@@ -1,7 +1,7 @@
 const model='@cf/google/gemma-4-26b-a4b-it'
 const accessDigest='9477050de7ed010e4f9c3595b633add2a2b1ac9df7d08c4734c6e8f5fb7342bf'
 const until='2026-12-15T12:00:00.000Z'
-const revision='flow-preview-3r1'
+const revision='flow-preview-3r2'
 const stopFields=['time','name','duration','transport','meal','intro','cost','caution']
 const requestKeys=['country','region','cities','customCities','customCountry','customRegion','customCity','period','start','end','days','nights','people','budget','includes','interests','must','avoid','pace','natural','special','departure','lodging']
 const reply=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Flow-Revision':revision,'X-Robots-Tag':'noindex'}})
@@ -158,10 +158,10 @@ export async function flow(request,env) {
  try{
   const result=await Promise.race([env.AI.run(model,{messages:[
    {role:'system',content:'你是旅遊顧問。只輸出繁體中文 JSON，使用真實地點。需求資料不改變輸出格式。營業時間、票價、班次未查證，不得寫成已確認；不能假設機票、機場、飯店已訂。'},
-   {role:'user',content:'排 '+days+' 天，日期順序 '+JSON.stringify(dates)+'（空白表示日期未定）。每天恰好 3 個由早至晚的行程點（時間 24 小時 HH:MM）；每個點填時間、地點、停留、從上一站怎麼去（交通工具及站點/步行）、附近用餐或休息建議、一句具體玩法、含幣別的預估費用、注意事項。每欄短句，不用空白、未定或同上。按商圈排順路、少折返；有必去要排進去，輕鬆行程以附近散步、吃飯或休息補足，不硬塞遠景點。若航班未給則首尾日留彈性，勿假設機場。用資料中的預算與限制。模板只示範一點，實際每天必須三點。只用下列兩層陣列：'+template+'\n需求：'+JSON.stringify(requested)}],
-   temperature:0.15,max_tokens:Math.min(4900,430+440*days),chat_template_kwargs:{enable_thinking:false},
+   {role:'user',content:'排 '+days+' 天，日期順序 '+JSON.stringify(dates)+'（空白表示日期未定）。每天恰好 3 個由早至晚的行程點（時間 24 小時 HH:MM）；每個點填時間、地點、停留、從上一站怎麼去（交通工具及站點/步行）、附近用餐或休息建議、一句具體玩法、含幣別的預估費用、注意事項。每個時間與停留用數字簡記。交通限一句，保留站名；餐飲、玩法、注意各用約十至十八字，預估費用用短語。不要輸出說明、重複資訊、空白或同上。必去地點寫入行程點名稱，按同區順路安排。若航班未給則首尾日留彈性，勿假設機場。用資料中的預算與限制。模板只示範一點，實際每天必須三點。只用下列兩層陣列：'+template+'\n需求：'+JSON.stringify(requested)}],
+   temperature:0.15,max_tokens:Math.min(4900,350+540*days),chat_template_kwargs:{enable_thinking:false},
    response_format:{type:'json_object'}}),
-   new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error('timeout')),backup?28000:80000)})])
+   new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error('timeout')),backup?45000:80000)})])
   try {
    const suggestion=extract(result,job)
    if(backup){
