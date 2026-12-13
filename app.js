@@ -1,3 +1,4 @@
+import {landmarkDrawing} from './guide-landmarks.js'
 import {zh as t} from './text.js'
 import {japanAreaOptions,japanLocationError,makeJapanPlan} from './japan-planner.js'
 import {makeItineraryPdf} from './itinerary-pdf.js'
@@ -987,7 +988,11 @@ async function addGuidePlace(place){
   modal.showModal()
 }
 function guideImage(place){
-  const fallback=()=>el('figure',{class:'guide-illustration'},guideIllustration(place.tags),el('figcaption',{},'類別示意圖'))
+  const fallback=()=>{
+    const drawn=landmarkDrawing(place.name)
+    return el('figure',{class:'guide-illustration'+(drawn?' guide-landmark-art':'')},
+      drawn||guideIllustration(place.tags),el('figcaption',{},drawn?'地標示意圖（非實景）':'類別示意圖'))
+  }
   if(!place.photo)return fallback()
   const {src,alt,credit,creditUrl,license,licenseUrl}=place.photo
   return el('figure',{class:'guide-figure'},

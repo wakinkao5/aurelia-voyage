@@ -734,3 +734,7 @@ body #nav:not(:empty)>button[aria-current=page]{
  .guide-results-single .guide-spot-with-photo{grid-template-columns:minmax(0,1fr) minmax(220px,40%)}
  .guide-results-single .guide-photo{aspect-ratio:4 / 3}
 }
+
+.guide-results .guide-illustration.guide-landmark-art{padding:.25rem;min-height:0;aspect-ratio:auto}
+.guide-results .guide-illustration .landmark-drawing{width:100%;aspect-ratio:16 / 10}
+.guide-results-single .guide-spot-with-illustration:has(.guide-landmark-art){grid-template-columns:minmax(0,1fr) minmax(98px,31%)}

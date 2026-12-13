@@ -1,3 +1,4 @@
+import {verifiedPhoto} from './guide-photo-index.js'
 import {japanIndex,japanRegions} from './japan-index.js'
 import {loadRegion} from './japan-planner.js'
 
@@ -15,7 +16,7 @@ const group={
 const remember=new Map()
 export function indexGuide(entry){
  const names=[entry.name,...entry.aliases].map(guideKey)
- return {...entry,names,searchable:[...names,...[entry.destination,entry.pref,entry.region,entry.city,...entry.tags].map(guideKey)]}
+ return {...entry,photo:entry.photo||verifiedPhoto(entry),names,searchable:[...names,...[entry.destination,entry.pref,entry.region,entry.city,...entry.tags].map(guideKey)]}
 }
 export async function loadGuide(curated){
  const regions=await Promise.allSettled(japanRegions.map(region=>{
@@ -32,7 +33,7 @@ export async function loadGuide(curated){
      const [pref,region]=japanIndex[code]
      for(const [id,name,city,lat,lon,type,weight,local] of items){
        if(blocked.test(name)||blocked.test(local)||!/^Q[1-9]\d*$/.test(id)||dedup.has(keyOf(code,city,name))||dedup.has(keyOf(code,city,local||name)))continue
-       basics.push(indexGuide({name,destination:'日本',pref,prefCode:code,region,city,aliases:local&&local!==name?[local]:[],
+       basics.push(indexGuide({id,name,destination:'日本',pref,prefCode:code,region,city,aliases:local&&local!==name?[local]:[],
          tags:[type,...(group[type]||[])].filter((v,i,a)=>a.indexOf(v)===i),basic:true,weight,
          source:'https://www.wikidata.org/wiki/'+id,
          map:Number.isFinite(lat)&&Number.isFinite(lon)?'https://www.google.com/maps/search/?api=1&query='+lat+','+lon:''}))
