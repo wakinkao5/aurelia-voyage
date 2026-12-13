@@ -575,3 +575,19 @@ nav button{flex:0 0 auto;min-height:44px;white-space:nowrap;overflow-wrap:normal
 @media(max-width:560px){
   .av-plan-interior #nav button{font-size:.9rem;padding-inline:.57rem}
 }
+
+/* Explore: span the image edge-to-edge with six equally sized navigation buttons. */
+.av-world-interior #nav{
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+}
+.av-world-interior #nav button{
+  justify-content:center;min-width:0;min-height:54px;padding:.4rem .2rem;
+  font-size:1.125rem;line-height:1.25;text-align:center;
+}
+@media(max-width:679px){
+  .av-world-interior #nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+  .av-world-interior #nav button{min-height:48px;font-size:.975rem}
+}
+@media(max-width:319px){
+  .av-world-interior #nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
