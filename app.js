@@ -62,7 +62,33 @@ const navItems = ['world','plan','encyclopedia','books','shared','toolbox']
 const publicNav = navItems.flatMap((key,index)=>key==='shared'?[]:[{key,index}])
 const homeArt=new Image()
 homeArt.addEventListener('load',()=>document.body.classList.add('av-home-art'),{once:true})
-homeArt.src='./av-spring-illustrations.webp'
+const referenceArt='./av-sakura-source.webp'
+homeArt.src=referenceArt
+// Render only decoration regions from the approved artwork. The controls and all UI text remain real HTML.
+let sceneSerial=0
+function sceneCrop(region,className){
+  const ns='http://www.w3.org/2000/svg'
+  const svg=document.createElementNS(ns,'svg')
+  svg.setAttribute('viewBox',region.join(' '))
+  svg.setAttribute('class',className)
+  svg.setAttribute('aria-hidden','true')
+  svg.setAttribute('focusable','false')
+  svg.setAttribute('preserveAspectRatio',className==='av-ref-header-right'?'xMaxYMid slice':'xMidYMid meet')
+  const clip=document.createElementNS(ns,'clipPath')
+  clip.id='av-scene-crop-'+(++sceneSerial)
+  const rect=document.createElementNS(ns,'rect')
+  for(const [i,key] of ['x','y','width','height'].entries())rect.setAttribute(key,region[i])
+  clip.append(rect)
+  const defs=document.createElementNS(ns,'defs')
+  defs.append(clip)
+  const art=document.createElementNS(ns,'image')
+  art.setAttribute('clip-path','url(#'+clip.id+')')
+  art.setAttribute('href',referenceArt)
+  art.setAttribute('width','1536')
+  art.setAttribute('height','864')
+  svg.append(defs,art)
+  return svg
+}
 
 function status(message) {
   const target = document.querySelector('#status')
@@ -138,7 +164,9 @@ function go(next,id,mode='working') {
 const brand = document.querySelector('#brand')
 brand.append(action(t.brand,() => go('home'),{class:'brand-home'}),
   el('div',{class:'brand-copy'},el('strong',{},t.brand),el('small',{},t.tagline)))
-brand.querySelector('button').replaceChildren(el('img',{src:'./logo.jpg',alt:t.brand}))
+brand.querySelector('button').replaceChildren(el('img',{src:'./logo.jpg',alt:t.brand}),
+  sceneCrop([151,11,126,112],'av-ref-mark'))
+brand.append(sceneCrop([0,0,150,130],'av-ref-header-left'),sceneCrop([820,0,716,131],'av-ref-header-right'))
 const footer = document.querySelector('#footer')
 footer.append(action(t.about,() => go('about')), action(t.settings,() => go('settings')),
   action(t.version,() => go('settings')))
@@ -190,20 +218,29 @@ async function render() {
 function home() {
   main.append(el('h1',{class:'sr-only'},t.brand))
   const descriptions={
-    world:'熱門目的地・旅遊靈感',
+    world:'熱門國家・旅遊靈感',
     plan:'一鍵排程・自訂行程',
-    encyclopedia:'景點介紹・交通資訊',
-    books:'管理行程・收藏旅遊書',
+    encyclopedia:'景點介紹・開放資訊',
+    books:'行程管理・回憶收藏',
     toolbox:'匯率換算・退稅指南・實用工具'
   }
+  const illustration={
+    world:[268,192,197,146],plan:[798,195,171,141],
+    encyclopedia:[263,393,186,150],books:[795,392,181,152],toolbox:[332,597,233,141]
+  }
   const grid=el('div',{class:'av-travel-grid'},publicNav.map(({key,index}) => {
-    const art=el('span',{'aria-hidden':'true',class:'av-tile-art tile-icon'},homeIcon(index))
+    const art=el('span',{'aria-hidden':'true',class:'av-tile-art tile-icon'},homeIcon(index),
+      sceneCrop(illustration[key],'av-ref-icon'))
     return action([art,el('span',{class:'av-tile-text'},el('strong',{},t[key]),el('span',{},descriptions[key])),
       el('span',{'aria-hidden':'true',class:'av-tile-arrow'},'→')],()=>go(key),
       {class:'av-travel-card tile-'+key,'aria-label':t[key],'data-icon':index})
   }))
-  main.append(el('section',{class:'av-travel-entrance','aria-label':'旅遊服務入口'},
-    el('p',{class:'av-entrance-kicker'},'旅遊服務入口'),grid))
+  main.append(el('div',{class:'av-ref-streets','aria-hidden':'true'},
+    sceneCrop([0,130,242,668],'av-ref-street-left'),
+    sceneCrop([1292,130,244,734],'av-ref-street-right'),
+    sceneCrop([1112,749,424,115],'av-ref-waves-right'),
+    sceneCrop([98,755,393,109],'av-ref-waves-left')),
+    el('section',{class:'av-travel-entrance','aria-label':'旅遊服務入口'},grid))
 }
 function countryScene() {
   return el('div',{class:'country-scene',hidden:true})
