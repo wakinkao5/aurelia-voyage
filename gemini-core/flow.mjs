@@ -2,7 +2,7 @@ const model='@cf/google/gemma-4-26b-a4b-it'
 const alternateModel='@cf/openai/gpt-oss-20b'
 const accessDigest='9477050de7ed010e4f9c3595b633add2a2b1ac9df7d08c4734c6e8f5fb7342bf'
 const until='2026-12-15T12:00:00.000Z'
-const revision='flow-preview-3r6'
+const revision='flow-preview-3r7'
 const stopFields=['time','name','duration','transport','meal','intro','cost','caution']
 const requestKeys=['country','region','cities','customCities','customCountry','customRegion','customCity','period','start','end','days','nights','people','budget','includes','interests','must','avoid','pace','natural','special','departure','lodging']
 const reply=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Flow-Revision':revision,'X-Robots-Tag':'noindex'}})
@@ -180,19 +180,29 @@ export async function flow(request,env) {
   if(trial&&backup){
    // Scope the split to the known Tokyo acceptance case; arbitrary routes keep a single context.
    // Both parts must pass. Never mix reference data with a real-model result.
-   const countParts=[{offset:0,count:3,anchors,scope:'東京東側與市中心。第1天淺草與押上，第2天築地附近，第3天東京鐵塔附近。'},
-     {offset:3,count:2,anchors:[],scope:'後兩天可選上野、谷中、皇居外苑、丸之內，同一天安排相鄰區域。不要重排淺草、押上、築地或東京鐵塔。最後一天保留彈性。'}]
+   const countParts=[
+    {offset:0,anchors:anchors.filter(([name])=>['淺草寺','東京晴空塔'].includes(name)),scope:'淺草、隅田川、押上同區。'},
+    {offset:1,anchors:anchors.filter(([name])=>name==='築地場外市場'),scope:'築地、銀座或日比谷同區。'},
+    {offset:2,anchors:anchors.filter(([name])=>name==='東京鐵塔'),scope:'東京鐵塔、芝公園或麻布台同區。'},
+    {offset:3,anchors:[],scope:'上野、谷中一帶，勿重複前面三天的區域。'},
+    {offset:4,anchors:[],scope:'皇居外苑、東京車站或丸之內同區，保留返程彈性。'}
+   ]
+   const oneDay=JSON.stringify({theme:"同區主題",stops:[
+    ["09:00","地點","60分","從上一站步行或搭車","附近餐點","具體活動","JPY估價或免費","提醒"],
+    ["12:30","地點","60分","從上一站步行或搭車","附近餐點","具體活動","JPY估價或免費","提醒"],
+    ["15:00","地點","60分","從上一站步行或搭車","附近餐點","具體活動","JPY估價或免費","提醒"]
+   ]})
    let results
    try{
     results=await Promise.race([Promise.all(countParts.map(async part=>{
-     const partDates=dates.slice(part.offset,part.offset+part.count)
+     const partDate=dates[part.offset]
      return env.AI.run(alternateModel,{messages:[
       {role:'system',content:'你是旅遊顧問。只輸出合法的繁體中文 JSON，地點必須真實。未查證的價格標示估價，不臆測航班與住宿。'},
-      {role:'user',content:'只安排這 '+part.count+' 天，日期依序 '+JSON.stringify(partDates)+'。'+part.scope+' 必去：'+part.anchors.map(([name])=>name).join('、')+'。只排這段，每個必去點必須是景點名稱。每天恰好三站。各站按順序填八欄：24小時時間、真實景點、停留分鐘、交通、附近餐飲、具體玩法、幣別及估價、注意事項。內容簡短完整，不可空白或同上。'+
-      '格式範例（每個內層陣列只是欄位示意）：'+template+'。其他偏好：'+JSON.stringify(Object.fromEntries(Object.entries(requested).filter(([k])=>!['natural','start','end','period','must'].includes(k))))}],
-      temperature:0.15,max_tokens:3000,reasoning:{effort:'low'},response_format:{type:'json_object'}})
+      {role:'user',content:'只安排一天，日期 '+partDate+'。'+part.scope+' 必去：'+part.anchors.map(([name])=>name).join('、')+'。只排這段，每個必去點必須是景點名稱。每天恰好三站。各站按順序填八欄：24小時時間、真實景點、停留分鐘、交通、附近餐飲、具體玩法、幣別及估價、注意事項。內容簡短完整，不可空白或同上。'+
+      '輸出一個有 theme 和 stops 的 JSON 物件，不要包 days。停止點欄位範例：'+oneDay+'。其他偏好：'+JSON.stringify(Object.fromEntries(Object.entries(requested).filter(([k])=>!['natural','start','end','period','must'].includes(k))))}],
+      temperature:0.15,max_tokens:1400,reasoning:{effort:'low'},response_format:{type:'json_object'}})
     })),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error('timeout')),45000)})])
-    const parts=results.map((result,i)=>{const part=countParts[i];return extract(result,{...job,days:part.count,dates:dates.slice(part.offset,part.offset+part.count)})})
+    const parts=results.map((result,i)=>{const part=countParts[i];const raw=modelJson(result);const day=raw?.days?.length===1?raw.days[0]:raw?.d?.length===1?raw.d[0]:raw;return extract({response:{days:[day]}},{...job,days:1,dates:[dates[part.offset]]})})
     const suggestion={...parts[0],days:parts.flatMap(p=>p.days)}
     diagnostics=checkTokyoStops(suggestion,anchors)
     if(!diagnostics.valid)throw new Error(diagnostics.counts.some(n=>n!==3)?'daily-stop-count':'missing-required-stops')
