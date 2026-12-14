@@ -9,6 +9,7 @@ export async function startSync(config,changed){
  const sdk=await import('./web-sdk.bundle.js')
  const app=sdk.initializeApp(config.firebase)
  const auth=sdk.initializeAuth(app,{persistence:[sdk.indexedDBLocalPersistence,sdk.browserLocalPersistence]})
+ auth.languageCode='zh-TW'
  const firestore=sdk.getFirestore(app)
  if(config.emulator){
    if(!['localhost','127.0.0.1'].includes(location.hostname))throw Error('emulator-local-only')
