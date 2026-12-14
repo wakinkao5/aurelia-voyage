@@ -1,3 +1,5 @@
+import {jointFirestore} from './joint-firestore.js'
+import {jointSession} from './joint-session.js'
 import {emailAuth} from './auth.js'
 import {emailLinkLogin} from './email-link.js'
 import {verifiedSession} from './verified-session.js'
@@ -52,6 +54,21 @@ export async function startSync(config,changed){
    }
    return store.api
  }
+ let joint
+ const jointIdentity=()=>{
+   const current=session.current()
+   const email=auth.currentUser?.email?.trim().toLowerCase()
+   return current&&email?{uid:current.uid,email}:null
+ }
+ const jointTransport=jointFirestore({sdk,db:firestore,session:jointIdentity})
+ function jointAccess(uid){
+   if(jointIdentity()?.uid!==uid)throw Error('verified-account-required')
+   if(joint?.uid!==uid){
+     const lock=navigator.locks?callback=>navigator.locks.request('av-joint:'+uid,callback):callback=>callback()
+     joint={uid,api:jointSession({uid,current:jointIdentity,online:()=>session.mode().canSync,transport:jointTransport,lock})}
+   }
+   return joint.api
+ }
  let retry
  return {
    link,refreshIdentity,
@@ -64,7 +81,7 @@ export async function startSync(config,changed){
    logout:()=>session.signOut(),
    mode:session.mode,current:session.current,
    get email(){return auth.currentUser?.email??''},
-   access:recordAccess,
+   access:recordAccess,joint:jointAccess,
    async init(){
      await auth.authStateReady()
      await link.tryComplete()

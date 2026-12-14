@@ -35,5 +35,103 @@ service cloud.firestore {
         validBook(uid,request.resource.data.book.id) &&
         getAfter(/databases/$(database)/documents/users/$(uid)/books/$(request.resource.data.book.id)).data == request.resource.data;
     }
+
+    function verified() {
+      return request.auth != null && request.auth.token.email_verified == true &&
+        request.auth.token.email is string;
+    }
+    function emailKey() { return request.auth.token.email.lower(); }
+    function jointPath(id) { return /databases/$(database)/documents/avJointBooks/$(id); }
+    function memberPath(id,uid) {
+      return /databases/$(database)/documents/avJointMembers/$(id + '_' + uid);
+    }
+    function invitePath(id,email) {
+      return /databases/$(database)/documents/avJointInvites/$(id + '_' + email);
+    }
+    function jointOwner(id) {
+      return verified() && get(jointPath(id)).data.ownerUid == request.auth.uid;
+    }
+    function activeJoint(id) { return get(jointPath(id)).data.deleted == false; }
+    function member(id) { return get(memberPath(id,request.auth.uid)).data.role in ['editor','viewer']; }
+    function memberRole(role) { return role in ['editor','viewer']; }
+    function validJoint(id,r) {
+      return id.matches('^joint-[a-f0-9-]{36}$') &&
+        r.keys().hasAll(['ownerUid','ownerEmail','book','revision','deleted','updatedAt','updatedBy','operation']) &&
+        r.keys().hasOnly(['ownerUid','ownerEmail','book','revision','deleted','updatedAt','updatedBy','operation']) &&
+        r.book is map && r.book.id == id && r.book.revision == r.revision &&
+        r.book.title is string && r.book.title.size() > 0 && r.book.title.size() <= 300 &&
+        r.book.notes is string && r.book.notes.size() <= 16000 &&
+        r.book.working is list && r.book.working.size() <= 366 &&
+        r.book.keys().hasOnly(['id','title','revision','updated','requestId','original','working','final','notes','request','received','suggestion','submitted']) &&
+        r.deleted is bool && r.revision is int && r.revision >= 1 &&
+        r.updatedBy == emailKey() && r.updatedAt == request.time && r.operation is string &&
+        r.operation.matches('^[a-f0-9-]{36}$');
+    }
+    match /avJointBooks/{id} {
+      allow get: if verified() && (resource.data.ownerUid == request.auth.uid ||
+        (resource.data.deleted == false && member(id)));
+      allow list: if verified() && resource.data.ownerUid == request.auth.uid;
+      allow create: if verified() && validJoint(id,request.resource.data) &&
+        request.resource.data.ownerUid == request.auth.uid &&
+        request.resource.data.ownerEmail == emailKey() &&
+        request.resource.data.revision == 1 && request.resource.data.deleted == false;
+      allow update: if verified() && resource.data.deleted == false &&
+        validJoint(id,request.resource.data) &&
+        request.resource.data.ownerUid == resource.data.ownerUid &&
+        request.resource.data.ownerEmail == resource.data.ownerEmail &&
+        request.resource.data.revision == resource.data.revision + 1 &&
+        ((resource.data.ownerUid == request.auth.uid &&
+          (request.resource.data.deleted == false ||
+            request.resource.data.book.keys().hasOnly(['id','title','revision','working','notes']) &&
+            request.resource.data.book.title == '已刪除的共同旅遊書' &&
+            request.resource.data.book.working.size() == 0 && request.resource.data.book.notes == '')) ||
+          (get(memberPath(id,request.auth.uid)).data.role == 'editor' &&
+           request.resource.data.deleted == false &&
+           request.resource.data.book.diff(resource.data.book).affectedKeys()
+             .hasOnly(['working','notes','revision','updated'])));
+      allow delete: if false;
+    }
+    match /avJointMembers/{key} {
+      allow get,list: if verified() && (resource.data.uid == request.auth.uid ||
+        jointOwner(resource.data.bookId) ||
+        (activeJoint(resource.data.bookId) && member(resource.data.bookId)));
+      allow create: if verified() && request.resource.data.keys().hasOnly(['bookId','uid','role']) &&
+        request.resource.data.uid == request.auth.uid &&
+        key == request.resource.data.bookId + '_' + request.auth.uid &&
+        activeJoint(request.resource.data.bookId) &&
+        get(jointPath(request.resource.data.bookId)).data.ownerUid != request.auth.uid &&
+        get(invitePath(request.resource.data.bookId,emailKey())).data.state == 'pending' &&
+        memberRole(request.resource.data.role) &&
+        request.resource.data.role == get(invitePath(request.resource.data.bookId,emailKey())).data.role &&
+        getAfter(invitePath(request.resource.data.bookId,emailKey())).data.acceptedUid == request.auth.uid &&
+        getAfter(invitePath(request.resource.data.bookId,emailKey())).data.state == 'accepted';
+      allow update: if jointOwner(resource.data.bookId) && activeJoint(resource.data.bookId) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role']) &&
+        memberRole(request.resource.data.role);
+      allow delete: if jointOwner(resource.data.bookId);
+    }
+    match /avJointInvites/{key} {
+      allow get,list: if verified() && (resource.data.email == emailKey() || resource.data.ownerUid == request.auth.uid);
+      allow create: if verified() && jointOwner(request.resource.data.bookId) && activeJoint(request.resource.data.bookId) &&
+        request.resource.data.keys().hasOnly(['bookId','ownerUid','ownerEmail','title','email','role','state','acceptedUid']) &&
+        request.resource.data.email is string && request.resource.data.email.size() <= 254 &&
+        request.resource.data.email.matches('^[^/@ ]+@[^/@ ]+$') &&
+        request.resource.data.email == request.resource.data.email.lower() &&
+        request.resource.data.email != emailKey() &&
+        key == request.resource.data.bookId + '_' + request.resource.data.email &&
+        request.resource.data.title == get(jointPath(request.resource.data.bookId)).data.book.title &&
+        request.resource.data.ownerUid == request.auth.uid && request.resource.data.ownerEmail == emailKey() &&
+        request.resource.data.state == 'pending' && request.resource.data.acceptedUid == '' &&
+        memberRole(request.resource.data.role);
+      allow update: if verified() && activeJoint(resource.data.bookId) && resource.data.state == 'pending' &&
+        ((jointOwner(resource.data.bookId) && memberRole(request.resource.data.role) &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role'])) ||
+         (resource.data.email == emailKey() && request.resource.data.state == 'accepted' &&
+          request.resource.data.acceptedUid == request.auth.uid &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state','acceptedUid']) &&
+          !exists(memberPath(resource.data.bookId,request.auth.uid)) &&
+          getAfter(memberPath(resource.data.bookId,request.auth.uid)).data.role == resource.data.role));
+      allow delete: if jointOwner(resource.data.bookId);
+    }
   }
 }

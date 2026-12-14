@@ -1,10 +1,10 @@
 // Separate database, keyed by verified UID. Never modifies the existing books store.
-export function localSyncStore(uid){
+export function localSyncStore(uid, databaseName='aurelia-sync-lab'){
  if(typeof uid!=='string'||!/^[A-Za-z0-9_-]{1,128}$/.test(uid))throw Error('invalid-uid')
  let conn
  function open(){
    if(!conn)conn=new Promise((resolve,reject)=>{
-     const req=indexedDB.open('aurelia-sync-lab',1)
+     const req=indexedDB.open(databaseName,1)
      req.onupgradeneeded=()=>req.result.createObjectStore('accounts')
      req.onsuccess=()=>resolve(req.result)
      req.onerror=()=>{conn=undefined;reject(req.error)}

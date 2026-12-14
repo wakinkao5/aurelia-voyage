@@ -667,7 +667,122 @@ async function plan() {
   }
   main.append(form)
 }
+let lastJointList=0
+const jointRole={owner:'擁有者',editor:'共同編輯者',viewer:'唯讀旅伴'}
+const isJoint=id=>typeof id==='string'&&/^joint-[a-f0-9-]{36}$/.test(id)
+function jointApi(account=owner()){
+  if(!account||account!==owner())throw Error('verified-account-required')
+  return accountRuntime.joint(account)
+}
+async function jointEntry(id){
+  return (await jointApi().snapshot()).records.find(r=>r.book.id===id)
+}
+const jointError=error=>({
+  'joint-online-required':'請連上網路後再管理旅伴。',
+  'joint-already-member':'對方已是旅伴，可在下方調整權限。',
+  'joint-revoked':'這份邀請或旅遊書已撤銷。'
+}[error?.message]??'操作未完成，請確認網路與旅伴權限。')
+function jointAction(label,task,attrs={}){
+  return action(label,async event=>{
+    const button=event.currentTarget
+    button.disabled=true
+    try{await task()}
+    catch(error){status(jointError(error))}
+    finally{button.disabled=false}
+  },attrs)
+}
+function jointCard(entry){
+  const {book,role,count,ownerEmail,updatedAt}=entry
+  return card(el('h3',{},book.title),
+    el('p',{class:'meta'},[ownerEmail,count+' 人',jointRole[role],dateText(updatedAt)].filter(Boolean).join(' · ')),
+    entry.waiting&&el('p',{class:'meta'},'有修改待同步'),
+    entry.conflicts.length&&el('p',{role:'status'},'有待核對的離線修改'),
+    row(action(t.open,()=>go('book',book.id,'summary'))))
+}
+function jointInvitations(invites){
+  if(!invites.length)return null
+  return el('section',{class:'card'},el('h2',{},'旅伴邀請'),
+    ...invites.map(i=>row(el('span',{},i.title+' · '+i.ownerEmail+' · '+jointRole[i.role]),
+      jointAction('接受邀請',async()=>{
+        await jointApi().accept(i.bookId)
+        await go('books')
+      }))))
+}
+function jointConflicts(item,entry){
+  return entry.conflicts.map(conflict=>el('details',{class:'card'},
+    el('summary',{},'檢視未同步的修改'),
+    el('p',{},'共同旅遊書已更新。下方是本機保留的版本，可比對後在編輯版逐項重填。'),
+    el('p',{},'原備註　'+(conflict.base.notes||'（空白）')),
+    el('p',{},'我的備註　'+(conflict.draft.notes||'（空白）')),
+    ...conflict.draft.working.map((day,index)=>renderDay(conflict.draft,day,index,false)),
+    jointAction('清除此筆本機保留版本',async()=>{
+      if(!confirm('確定清除此筆本機保留版本？'))return
+      await jointApi().clearConflict(item.id,conflict.token)
+      await render()
+    })))
+}
+function companions(item,entry){
+  const panel=el('details',{class:'card'},el('summary',{},'旅伴管理'))
+  const body=el('div')
+  panel.append(body)
+  if(!entry){
+    body.append(el('p',{},'建立共同旅遊書後，可邀請旅伴查看或編輯。原有旅遊書會保留在私人書庫。'),
+      jointAction('建立共同旅遊書',async()=>{
+        if(!confirm('將這本旅遊書（包含行程與備註）複製到共同書庫？建立後再選擇要邀請的旅伴。'))return
+        const id=await jointApi().create(item)
+        await go('book',id,'summary')
+      },{class:'primary'}))
+    return panel
+  }
+  body.append(el('p',{class:'meta'},[jointRole[entry.role],entry.count+' 人','最後修改 '+entry.updatedBy,dateText(entry.updatedAt)].join(' · ')),
+    jointAction('同步共同旅遊書',async()=>{await jointApi().refresh();await render()}))
+  if(entry.role!=='owner')return panel
+  const directory=el('div')
+  const email=input('joint-email','',{type:'email',required:true,maxlength:254})
+  const roleChoices=['editor','viewer']
+  const roleSelect=(name,current)=>{
+    const control=select(name,roleChoices,current)
+    for(const opt of control.options)opt.textContent=jointRole[opt.value]
+    return control
+  }
+  const role=roleSelect('joint-role','editor')
+  const form=el('form',{},field('旅伴 Email',email),field('邀請權限',role),
+    el('button',{type:'submit',class:'primary'},'發出系統內邀請'))
+  const refresh=async()=>{
+    if(!accountRuntime.mode().canSync){directory.textContent='連線後可管理邀請及旅伴。';return}
+    const {members,invites}=await jointApi().manage(item.id)
+    directory.replaceChildren(
+      el('h3',{},'旅伴'),...members.map(m=>{
+        const permission=roleSelect('joint-member-role',m.role)
+        return row(el('span',{},m.email),field('旅伴權限',permission),
+          jointAction('儲存權限',async()=>{await jointApi().access(item.id,m,permission.value);await refresh()}),
+          jointAction('移除旅伴',async()=>{
+            if(!confirm('移除 '+m.email+' 的共同旅遊書存取權限？'))return
+            await jointApi().access(item.id,m,null)
+            await refresh()
+          },{class:'danger'}))
+      }),
+      el('h3',{},'待接受邀請'),...invites.map(i=>row(el('span',{},i.email+' · '+jointRole[i.role]),
+        jointAction('撤銷邀請',async()=>{await jointApi().revoke(item.id,i.email);await refresh()}))))
+  }
+  form.onsubmit=async event=>{
+    event.preventDefault()
+    const button=form.querySelector('[type="submit"]')
+    button.disabled=true
+    try{
+      await jointApi().send(item.id,email.value.trim().toLowerCase(),role.value)
+      email.value=''
+      await refresh()
+      status('已發出系統內邀請。')
+    }catch(error){status(jointError(error))}
+    finally{button.disabled=false}
+  }
+  body.append(form,directory,el('p',{class:'meta'},'移除旅伴後會撤銷雲端存取。已下載的 PDF 或其他獨立副本仍由持有人保管。'))
+  panel.ontoggle=()=>{if(panel.open)void refresh().catch(error=>{directory.textContent=jointError(error)})}
+  return panel
+}
 async function currentBook(id=openId) {
+  if(avSyncConfig&&isJoint(id))return (await jointEntry(id))?.book
   const records = await db.list(owner())
   return records.find(item => item.id===id)
 }
@@ -677,16 +792,28 @@ async function books() {
   const account = owner()
   const records = await db.list(account)
   if (view!=='books'||owner()!==account||!currentHeading?.isConnected)return
+  if(avSyncConfig&&accountRuntime.mode().canSync&&Date.now()-lastJointList>=45000){
+    lastJointList=Date.now()
+    await jointApi(account).refresh().catch(()=>{lastJointList=0})
+  }
+  if(view!=='books'||owner()!==account||!currentHeading?.isConnected)return
   const syncPanel=avSyncConfig?await cloudBooksPanel(account):null
+  const joint=avSyncConfig?await jointApi(account).snapshot():{records:[],invites:[]}
+  const mine=joint.records.filter(r=>r.role==='owner')
+  const shared=joint.records.filter(r=>r.role!=='owner')
   if (view!=='books'||owner()!==account||!currentHeading?.isConnected)return
   main.append(row(action(t.plan,() => go('plan'),{class:'primary'})))
-  if (!records.length) main.append(el('p',{},t.noBooks))
+  if (!records.length&&!mine.length) main.append(el('p',{},t.noBooks))
   if(syncPanel)main.append(syncPanel)
+  if(joint.invites.length)main.append(jointInvitations(joint.invites))
   main.append(singleTripImport())
   main.append(el('div',{class:'grid'},records.sort((a,b)=>b.updated.localeCompare(a.updated)).map(item =>
     card(el('h2',{},item.title),el('p',{class:'meta'},metadata(item)),
       row(action(t.open,() => go('book',item.id,'summary')),
         action('刪除',()=>confirmBookRemoval(account,item),{class:'danger','aria-label':'刪除 '+item.title+' '+(item.request.start||'日期未定')}))))))
+  if(mine.length)main.append(el('div',{class:'grid'},mine.map(jointCard)))
+  if(avSyncConfig)main.append(el('section',{},el('h2',{},'共同旅遊書'),
+    shared.length?el('div',{class:'grid'},shared.map(jointCard)):el('p',{class:'meta'},'接受旅伴邀請後，旅遊書會出現在這裡。')))
 }
 async function cloudBooksPanel(account){
  const api=syncAccess(account), info=await api.status()
@@ -695,7 +822,7 @@ async function cloudBooksPanel(account){
    row(action('立即同步',async()=>{
     try{
       if(navigator.onLine&&!accountRuntime.mode().canSync)await accountRuntime.refreshIdentity()
-      await accountRuntime.refreshBooks()
+      await Promise.all([accountRuntime.refreshBooks(),jointApi(account).refresh()])
       if(view==='books'&&owner()===account)await render()
     }catch{status('暫時未同步，這台裝置的修改仍保留。')}
    }),
@@ -942,7 +1069,10 @@ function pendingDraftNotice(item) {
 async function bookPage() {
   const id = openId
   const account = owner()
-  const item = await currentBook(id)
+  const joint=avSyncConfig&&isJoint(id)?await jointEntry(id):null
+  const item=joint?.book??await currentBook(id)
+  const canEdit=!joint||joint.role!=='viewer'
+  const canManage=!joint||joint.role==='owner'
   if (view!=='book' || openId!==id || owner()!==account) return
   if (!item) return go('books')
   heading(item.title,metadata(item))
@@ -950,9 +1080,11 @@ async function bookPage() {
   main.append(row(action(t.previous,()=>mode==='summary'
     ? item.requestId ? go('plan',item.id) : go('books')
     : go('book',item.id,'summary')),
-    ...['summary','working','final'].map(key=>
+    ...(joint&&item.original.length?['summary','original','working','final']:['summary','working','final']).map(key=>
       action(t[key],()=>go('book',item.id,key),{'aria-current':mode===key ? 'page' : null})),
-    action(t.share,()=>go('share',item.id,mode))))
+    canManage?action(t.share,()=>go('share',item.id,mode)):null))
+  if(avSyncConfig&&mode==='summary')main.append(companions(item,joint))
+  if(joint?.conflicts.length)main.append(...jointConflicts(item,joint))
   main.append(requestSummary(item,mode==='summary'))
   const days = item[mode] ?? []
   if (item.requestId && (mode==='summary' || (!days.length && ['original','working'].includes(mode)))) {
@@ -973,32 +1105,36 @@ async function bookPage() {
       main.append(el('p',{class:'meta'},'本機草稿依景點位置分組，不查即時班次或營業資訊。景點底資料：',
         el('a',{href:'https://www.wikidata.org/wiki/Wikidata:Licensing',target:'_blank',rel:'noopener noreferrer'},'Wikidata（CC0）'),'。'))
     if (draftNotices.has(item.id)) main.append(el('p',{class:'meta',role:'status'},draftNotices.get(item.id)))
-    main.append(el('p',{class:'meta'},officialReference),...days.map((day,index)=>renderDay(item,day,index,mode==='working')))
+    main.append(el('p',{class:'meta'},officialReference),...days.map((day,index)=>renderDay(item,day,index,mode==='working'&&canEdit)))
   }
-  if (mode==='working') {
+  if (mode==='working'&&canEdit) {
     const note = area('notes',item.notes,{rows:3,placeholder:'例如：飯店先寄放行李、回程提早 3 小時到機場'})
     main.append(row(action(t.addDay,()=>persist(item,draft=>draft.working.push({date:'',theme:'',stops:[]}))),
-      days.some(day=>day.stops.length) ? action(t.saveFinal,()=>{
+      canManage&&days.some(day=>day.stops.length) ? action(t.saveFinal,()=>{
         if (confirm(t.finalConfirm)) return persist(item,draft=>{
           draft.notes=note.value
           draft.final=structuredClone(draft.working)
         },'final')
       },{class:'primary'}) : ''),
       el('section',{class:'card trip-note'},field(t.notes,note),row(action(t.save,()=>persist(item,draft=>{draft.notes=note.value})))))
-  } else if (mode==='final' && item.notes) main.append(card(el('h2',{},t.notes),el('p',{},item.notes)))
-  if (mode==='summary') main.append(row(action(t.delete,async()=>{
+  } else if (['working','final'].includes(mode) && item.notes) main.append(card(el('h2',{},t.notes),el('p',{},item.notes)))
+  if (mode==='summary'&&canManage) main.append(row(action(t.delete,async()=>{
     if (!confirm(t.deleteFirst+'\n'+item.title) || !confirm(t.deleteSecond)) return
-    if(await db.remove(account,item.id,item.revision)===false)return status(t.saveFailed)
+    if(joint)await jointApi(account).remove(item.id)
+    else if(await db.remove(account,item.id,item.revision)===false)return status(t.saveFailed)
     status(t.deleted)
     await go('books')
   },{class:'danger'})))
 }
 async function persist(item, mutate, next=currentVersion) {
   const account = owner()
-  const saved = await db.update(account,item.id,item.revision,mutate)
+  const joint=avSyncConfig&&isJoint(item.id)?jointApi(account):null
+  const saved=joint?await joint.update(item.id,item.revision,mutate):await db.update(account,item.id,item.revision,mutate)
+  if(saved&&joint&&accountRuntime.mode().canSync)await joint.refresh().catch(()=>{})
   if (!saved || owner() !== account) return status(t.saveFailed)
   await go('book',item.id,next)
-  status(t.saved)
+  const latest=joint&&await jointEntry(item.id)
+  status(latest?.conflicts.length?'共同旅遊書有待核對的修改。':latest?.waiting?'修改已保存在此裝置，連線後會同步。':t.saved)
 }
 function renderDay(item,day,index,editable) {
   const date = input('date',day.date,{type:'date'})
@@ -1007,7 +1143,11 @@ function renderDay(item,day,index,editable) {
   if (editable) section.append(el('div',{class:'grid'},field(t.date,date),field(t.theme,theme)),
     row(action(t.save,() => persist(item,draft => {
       Object.assign(draft.working[index],{date:date.value,theme:theme.value.trim()})
-    }))))
+    })),
+    ...(isJoint(item.id)?[[-1,'上移這一天'],[1,'下移這一天']].map(([delta,label])=>action(label,()=>persist(item,draft=>{
+      const days=draft.working;
+      [days[index],days[index+delta]]=[days[index+delta],days[index]]
+    }),{disabled:!item.working[index+delta]})):[])))
   if (!day.stops.length) section.append(el('p',{class:'meta'},t.noSpots))
   for (const [i,entry] of day.stops.entries()) {
     const panel = el('article',{class:'stop'},spotCard(entry,false,false,item.request.country))
@@ -1042,6 +1182,7 @@ function editSpot(parent,entry,save) {
   form.onsubmit = async event => {
     event.preventDefault()
     const values = spot(Object.fromEntries(new FormData(form)))
+    if(entry.jointKey)values.jointKey=entry.jointKey
     values.name=values.name.trim()
     if (!values.name) return
     button.disabled=true
@@ -1420,6 +1561,7 @@ async function sharePage() {
   const item = await currentBook(id)
   if (view!=='share' || openId!==id || owner()!==account) return
   if (!item) return go('books')
+  if(avSyncConfig&&isJoint(id)&&(await jointEntry(id))?.role!=='owner')return go('book',id,'summary')
   heading(t.share,item.title)
   main.append(row(action(t.previous,()=>go('book',item.id,currentVersion))))
   const hasStops = itinerary => itinerary?.some(day=>day.stops.length)
@@ -1621,6 +1763,7 @@ if(avSyncConfig){
       const uid=accountRuntime.current()?.uid??null
       // Offline and online are the same view for a verified device. Avoid
       // discarding unsaved form edits on a transient network transition.
+      if(uid!==renderedUid)lastJointList=0
       if(!mode.features || uid!==renderedUid)void render()
       renderedUid=uid
       const reconnect=mode.canSync&&!canSync
@@ -1630,10 +1773,25 @@ if(avSyncConfig){
       if(disconnected&&view==='books'&&uid)void render()
     })
     await accountRuntime.init()
+    let jointChecked=0
     const flush=async(updateStatus=false)=>{
       if(document.visibilityState!=='visible'||!accountRuntime.mode().canSync)return
       const before=view==='books'?JSON.stringify((await db.list(owner())).map(x=>[x.id,x.revision,x.updated])):null
-      await accountRuntime.refreshBooks()
+      const uid=owner()
+      const watchJoint=Boolean(uid&&(updateStatus||view==='books'||isJoint(openId)))
+      const currentJoint=watchJoint?await jointApi(uid).snapshot():null
+      const canRefreshJoint=watchJoint&&(updateStatus||Date.now()-jointChecked>=45000)
+      if(canRefreshJoint)jointChecked=Date.now()
+      await Promise.allSettled([accountRuntime.refreshBooks(),canRefreshJoint?jointApi(uid).refresh():null])
+      if(uid!==owner())return
+      if(canRefreshJoint){
+        const fresh=await jointApi(uid).snapshot()
+        if(isJoint(openId)&&['book','share'].includes(view)){
+          if(!fresh.records.some(r=>r.book.id===openId))return go('books')
+          if(JSON.stringify(currentJoint)!==JSON.stringify(fresh)&&!hasUnsavedContent())return render()
+        }
+        if(view==='books'&&JSON.stringify(currentJoint)!==JSON.stringify(fresh)&&!hasUnsavedContent())return render()
+      }
       if(before&&view==='books'&&!hasUnsavedContent()){
         const after=JSON.stringify((await db.list(owner())).map(x=>[x.id,x.revision,x.updated]))
         if(updateStatus||before!==after)await render()
