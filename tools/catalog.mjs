@@ -1,9 +1,10 @@
 import fs from 'node:fs'
+import {mergeKansaiGuide} from '../guide-kansai-experiences.js'
 import {spotGuide} from '../spot-guide.js'
 import {popularJapan} from '../guide-popular-japan.js'
 import {indexGuide,guideVisible,loadGuide} from '../japan-guide.js'
 globalThis.fetch=async path=>new Response(fs.readFileSync(path))
-const c=[...spotGuide,...popularJapan].filter(guideVisible).map(indexGuide)
+const c=mergeKansaiGuide([...spotGuide,...popularJapan]).filter(guideVisible).map(indexGuide)
 const data=await loadGuide(c)
 if(!data.complete)throw Error('missing region')
 for(const {id,name,destination,city,prefCode,tags,photo,weight,aliases} of [...c,...data.basics]){

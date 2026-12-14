@@ -1,3 +1,4 @@
+import {mergeKansaiGuide} from './guide-kansai-experiences.js'
 import {guideDayRoutes} from './guide-day-routes.js'
 import {verifiedPhoto} from './guide-photo-index.js'
 import {zh as t} from './text.js'
@@ -969,7 +970,7 @@ async function addGuidePlace(place){
       const itemName=current.title
       const stopRecord=spot({
         name:place.name,country:place.destination,region:place.pref||place.region,city:place.city,
-        intro:place.intro,transport:place.transport,source:url(place.source)
+        intro:place.intro,transport:place.transport,duration:place.duration,caution:place.caution,source:url(place.source)
       })
       saving=true
       confirm.disabled=true
@@ -1042,6 +1043,7 @@ function guideCard(s){
   const details=el('details',{class:'av-detail'},el('summary',{},'查看詳細介紹'),
     el('p',{},s.basic?location+' ・ '+s.tags.join('、')+'（Wikidata '+s.id+'）':s.intro),
     s.transport&&s.transport.length>46?el('p',{},s.transport):null,
+    s.local&&el('p',{},'日文名稱：'+s.local),s.duration&&el('p',{},'建議停留：'+s.duration),s.caution&&el('p',{},s.caution),
     el('div',{},link(s.source,s.basic?'資料來源':'官方資訊'),
       s.name==='尖沙咀海濱長廊'&&link('https://www.avenueofstars.com.hk/en/','沿線星光大道'),
       s.name==='國油雙峰塔'&&link('https://www.malaysia.travel/explore/petronas-twin-tower-orig','馬來西亞觀光局'),
@@ -1061,7 +1063,7 @@ function guideCard(s){
 let guideListener
 let guideData
 let guideLoad
-const curatedGuide=[...spotGuide,...popularJapan].filter(guideVisible).map(indexGuide)
+const curatedGuide=mergeKansaiGuide([...spotGuide,...popularJapan]).filter(guideVisible).map(indexGuide)
 function dayRoutePanel(){
   return el('details',{class:'guide-day-routes'},el('summary',{},'日本一日路線（'+guideDayRoutes.length+' 條）'),
     el('p',{},'自由行路線建議，並非平台販售行程。'),

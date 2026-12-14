@@ -135,6 +135,6 @@ export const zh = {
     culture:'文化背景',story:'景點故事',highlights:'觀賞特色',duration:'建議停留時間',time:'建議時間',transport:'交通方式',meal:'餐飲建議',cost:'預估費用',caution:'注意事項',hours:'參考營業時間',
     price:'參考門票',source:'資料來源 HTTPS 網址',photo:'代表照片 HTTPS 網址',photoCredit:'照片來源及授權',note:'個人備註'},
   progress:['尚未規劃','已有初步想法','已有行程草稿'],pace:['悠閒','適中','緊湊'],
-  interests:['歷史文化','自然風景','藝術展館','親子景點','攝影','城市散步'],includes:['機票','住宿','餐費','交通','景點門票'],
+  interests:['歷史文化','自然風景','藝術展館','親子景點','攝影','城市散步','特色體驗'],includes:['機票','住宿','餐費','交通','景點門票'],
   saveFailed:'儲存失敗，請保留目前頁面並重試。',requirements:'原始旅遊需求',usedLocal:'目前此裝置使用本機模式。'
 }

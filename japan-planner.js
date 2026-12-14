@@ -1,3 +1,4 @@
+import {kansaiExperiences} from './guide-kansai-experiences.js'
 import {japanIndex,japanRegions,japanFiles} from './japan-index.js'
 
 export const japanAreas=Object.entries(japanIndex).map(([code,[name,region]])=>({code,name,region}))
@@ -72,14 +73,15 @@ function dist(a,b){
 const pieces=x=>String(x??'').split(/[、,，;；\n]/).map(s=>s.trim()).filter(Boolean)
 const isDate=x=>/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x+'T00:00:00Z').toISOString().slice(0,10)===x
 const dayMs=86400000
-function sameName(spot,text){return [spot[1],spot[7],spot[1]==='金閣寺'?'鹿苑寺':''].filter(Boolean).some(n=>key(n)===key(text))}
+function sameName(spot,text){return [spot[1],spot[7],spot[1]==='金閣寺'?'鹿苑寺':'',...(spot[9]?.aliases??[])].filter(Boolean).some(n=>key(n)===key(text))}
 const interests={
  '歷史文化':['寺院','神社','古蹟','城郭','世界遺產'],
  '自然風景':['庭園','公園','瀑布','觀景點','國家公園'],
  '藝術展館':['美術館','博物館'],
- '親子景點':['動物園','水族館','遊樂園','公園'],
+ '親子景點':['動物園','水族館','遊樂園','公園','親子','觀光列車','遊船'],
  '攝影':['觀景點','庭園','世界遺產'],
- '城市散步':['公園','庭園','美術館','博物館']
+ '城市散步':['公園','庭園','美術館','博物館'],
+ '特色體驗':['特色體驗','遊船','觀光列車','纜車','溫泉','文化']
 }
 export async function makeJapanPlan(req,loader=loadRegion){
  if(req?.country!=='日本')return {error:'目前一鍵排程支援日本。'}
@@ -106,7 +108,10 @@ export async function makeJapanPlan(req,loader=loadRegion){
  try{
    copies=await Promise.all(selected.map(async d=>{
      const table=await loader(japanIndex[d.code][1])
-     const points=(table[d.code]??[]).filter(x=>!d.city||x[2]===d.city)
+     const raw=(table[d.code]??[]).filter(x=>!d.city||x[2]===d.city)
+     const curated=kansaiExperiences.filter(x=>x.prefCode===d.code&&(!d.city||x.city===d.city)&&x.pin)
+     const points=[...raw.filter(p=>!curated.some(x=>x.city===p[2]&&[x.name,x.local,...x.aliases].some(n=>sameName(p,n)))),
+       ...curated.map(x=>['av-'+x.key,x.name,x.city,...x.pin,x.tags[0],9,x.local,x.source,x])]
      return {...d,points}
    }))
  }catch{
@@ -131,15 +136,17 @@ export async function makeJapanPlan(req,loader=loadRegion){
  for(const [i,d] of copies.entries()){
    const desired=1+baseCount+(i<extra?1:0)
    let pool=d.points.filter(p=>!excluded.some(t=>sameName(p,t)))
-   const rank=(p)=>p[6]+(prefer.has(p[5])?3:0)+(required.some(t=>sameName(p,t))?70:0)
+   const rank=(p)=>p[6]+([p[5],...(p[9]?.tags??[])].some(t=>prefer.has(t))?3:0)+(required.some(t=>sameName(p,t))?70:0)
    for(let j=0;j<desired;j++){
      const count=dated.length===0&&h!=null?(h>=18?0:h>=14?1:cap):cap
      let spots=[]
+     const date=Number.isFinite(basis)?new Date(basis+dated.length*dayMs).toISOString().slice(0,10):''
+     const available=p=>!p[9]?.closed?.some(([a,b])=>date&&date>=a&&date<=b) && (!p[9]?.seasonal || (date && p[9].window && date>=p[9].window[0] && date<=p[9].window[1] && required.some(r=>sameName(p,r))))
      const uniqueName=p=>d.code+'|'+p[2]+'|'+key(p[1])
      pool=pool.filter(p=>!used.has(uid(p))&&!usedNames.has(uniqueName(p))).sort((a,b)=>rank(b)-rank(a))
      for(let k=0;k<count && pool.length;k++){
        const head=spots[0],last=spots.at(-1)
-       const candidate=(head ? pool.filter(p=>p[2]===head[2]&&dist(head,p)<(slow?5:8)&&dist(last,p)<(slow?5:8)) : pool).filter(p=>
+       const candidate=(head ? pool.filter(p=>p[2]===head[2]&&dist(head,p)<(slow?5:8)&&dist(last,p)<(slow?5:8)) : pool).filter(p=>available(p)&&
          !spots.some(x=>key(x[1])===key(p[1])||dist(x,p)<0.08))
        if(!candidate.length)break
        candidate.sort((a,b)=>(rank(b)-(last?dist(last,b)*0.85:0))-(rank(a)-(last?dist(last,a)*0.85:0)))
@@ -147,12 +154,12 @@ export async function makeJapanPlan(req,loader=loadRegion){
        for(const target of required)if(sameName(p,target))satisfied.add(target)
        pool=pool.filter(x=>x!==p&&!usedNames.has(uniqueName(x)))
      }
-     const date=Number.isFinite(basis)?new Date(basis+dated.length*dayMs).toISOString().slice(0,10):''
      const theme=spots.length?(spots[0][2]||d.label)+'散策':d.label+'・自由活動（未安排）'
      const [pref,region]=japanIndex[d.code]
      dated.push({date,theme,stops:spots.map(p=>({
        name:p[1],country:'日本',region:region+'・'+pref,city:p[2]||pref,
-       intro:'景點類型：'+p[5],
+       intro:p[9]?.intro||'景點類型：'+p[5],
+       transport:p[9]?.transport||'',duration:p[9]?.duration||'',caution:p[9]?.caution||'',
        source:p[8]||'https://www.wikidata.org/wiki/'+p[0]
      }))})
    }
