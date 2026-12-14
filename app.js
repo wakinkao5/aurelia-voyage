@@ -1,3 +1,4 @@
+import {applyWestJapanDelivery} from './west-japan-import.js'
 import {applyTohokuDelivery} from './tohoku-import.js'
 import {applyChubuDelivery} from './chubu-import.js'
 import {applyKyushuDelivery} from './kyushu-import.js'
@@ -62,7 +63,7 @@ const mainRegions = [...new Set(['關東','關西','北海道','中部','東北'
   ...Object.keys(japanCatalog)])]
 const draftNotices=new Map()
 const officialReference='以上資訊僅供參考，詳情以官方公告為準。'
-const cityHighlights = {關東:['東京','橫濱','鎌倉','江之島','箱根','日光'],關西:['大阪','京都','神戶'],東北:['青森','弘前','奧入瀨溪流','秋田','角館','田澤湖','乳頭溫泉','盛岡','平泉','仙台','松島','山形','銀山溫泉','藏王','福島','會津若松','大內宿'],中部:['名古屋','犬山','高山','白川鄉','富士山','河口湖','靜岡','松本','上高地','立山黑部','金澤','富山','福井','長野','新潟'],九州:['福岡','太宰府','長崎','熊本','由布','別府','鹿兒島','宮崎'],北海道:['札幌','小樽','函館','登別','洞爺湖','旭川','富良野','美瑛','釧路','網走','知床']}
+const cityHighlights = {關東:['東京','橫濱','鎌倉','江之島','箱根','日光'],關西:['大阪','京都','神戶'],東北:['青森','弘前','奧入瀨溪流','秋田','角館','田澤湖','乳頭溫泉','盛岡','平泉','仙台','松島','山形','銀山溫泉','藏王','福島','會津若松','大內宿'],中部:['名古屋','犬山','高山','白川鄉','富士山','河口湖','靜岡','松本','上高地','立山黑部','金澤','富山','福井','長野','新潟'],九州:['福岡','太宰府','長崎','熊本','由布','別府','鹿兒島','宮崎'],中國:['廣島','宮島','尾道','岡山','倉敷','鳥取','松江','出雲','山口','下關'],四國:['高松','小豆島','直島','德島','鳴門','祖谷','高知','松山','今治'],沖繩:['沖繩本島','那霸','石垣島','竹富島','西表島','宮古島'],北海道:['札幌','小樽','函館','登別','洞爺湖','旭川','富良野','美瑛','釧路','網走','知床']}
 const placeNames = value => value.split(/[、，,；;\n]/).map(part=>part.trim()).filter(Boolean)
 let pendingHash = shareHash(location.hash) ? location.hash : ''
 let view = pendingHash ? 'shared' : 'home'
@@ -323,7 +324,7 @@ function destinationFields({scope,countries,initial={},onChange,required=false})
     const region=regionValue()
     const catalog=destinations[country.value]?.[region] ?? []
     if (country.value!=='日本')return catalog.slice(0,3)
-    const macro=japanAreaOptions.filter(x=>x.label.startsWith(region+' · ')).flatMap(x=>x.cities.filter(c=>!c.includes('（全')))
+    const macro=japanAreaOptions.filter(x=>x.value===region||x.label.startsWith(region+' · ')).flatMap(x=>x.cities.filter(c=>!c.includes('（全')))
     return [...new Set([...(cityHighlights[region]??[]),...catalog,...macro])]
   }
   const clearCities = () => {
@@ -1208,12 +1209,13 @@ function enrich(card,s){
 function attachPhoto(card,p){
   const credit=el('footer',{class:'av-credit'},
     p.creditUrl?el('a',{href:p.creditUrl,target:'_blank',rel:'noopener noreferrer'},p.credit):p.credit,
-    ' · ',el('a',{href:p.licenseUrl||'https://creativecommons.org/publicdomain/zero/1.0/',target:'_blank',rel:'noopener noreferrer'},p.license||'CC0'),' · '+(p.changes||'裁切'))
+    ' · ',el('a',{href:p.licenseUrl||'https://creativecommons.org/publicdomain/zero/1.0/',target:'_blank',rel:'noopener noreferrer'},p.license||'CC0'),' · '+(p.changes||'裁切'),p.caption?' · '+p.caption:'')
   const img=el('img',{class:'guide-photo',alt:p.alt,loading:'lazy',decoding:'async',referrerpolicy:'no-referrer',
     sizes:p.small?'(max-width: 520px) 94vw, (max-width: 760px) 96vw, 580px':null,
     srcset:p.small?p.small+' '+(p.smallWidth||480)+'w, '+p.src+' '+p.width+'w':null,
     onerror:()=>{
       if(img.hasAttribute('srcset')){img.removeAttribute('srcset');img.src=p.src;return}
+      if(p.original&&img.getAttribute('src')!==p.original){img.src=p.original;return}
       img.remove();credit.remove()
     },src:p.src})
   if(p.focus!=null)img.style.objectPosition='50% '+p.focus+'%'
@@ -1232,7 +1234,8 @@ function guideCard(s){
     el('div',{},link(s.source,s.basic?'資料來源':'官方資訊'),
       s.name==='尖沙咀海濱長廊'&&link('https://www.avenueofstars.com.hk/en/','沿線星光大道'),
       s.name==='國油雙峰塔'&&link('https://www.malaysia.travel/explore/petronas-twin-tower-orig','馬來西亞觀光局'),
-      extra&&link(extra,'看官方照片'),s.map&&link(s.map,'地圖')))
+      extra&&link(extra,'看官方照片'),
+      s.officialSources?.map((href,index)=>link(href,'官方參考 '+(index+2))),s.map&&link(s.map,'地圖')))
   details.ontoggle=()=>{details.firstChild.textContent=details.open?'收合詳細介紹':'查看詳細介紹'}
   const card=el('article',{class:'guide-spot av-place'},el('div',{class:'guide-spot-copy'},
     el('p',{class:'guide-location'},location),el('h2',{tabindex:'-1'},s.name),
@@ -1248,14 +1251,17 @@ function guideCard(s){
 let guideListener
 let guideData
 let guideLoad
-const curatedGuide=applyTohokuDelivery(applyChubuDelivery(applyKyushuDelivery(applyHokkaidoDelivery(applyKantoDelivery(applyKansaiDelivery(mergeKansaiGuide([...spotGuide,...popularJapan]))))))).filter(guideVisible).map(indexGuide)
+const curatedGuide=applyWestJapanDelivery(applyTohokuDelivery(applyChubuDelivery(applyKyushuDelivery(applyHokkaidoDelivery(applyKantoDelivery(applyKansaiDelivery(mergeKansaiGuide([...spotGuide,...popularJapan])))))))).filter(guideVisible).map(indexGuide)
 function dayRoutePanel(){
   return el('details',{class:'guide-day-routes'},el('summary',{},'日本一日路線（'+guideDayRoutes.length+' 條）'),
     el('p',{},'自由行路線建議，並非平台販售行程。'),
-    el('div',{class:'guide-route-grid'},guideDayRoutes.map(([city,title,stops,note,refs])=>
-      el('article',{class:'guide-route'},el('p',{class:'guide-location'},city),el('h2',{},title),
+    el('div',{class:'guide-route-grid'},guideDayRoutes.map(([city,title,stops,note,refs,photo])=>{
+      const article=el('article',{class:'guide-route'},el('p',{class:'guide-location'},city),el('h2',{},title),
       el('ol',{},stops.map(stop=>el('li',{},stop))),el('p',{},note),
-      el('div',{class:'guide-route-links'},refs.map(([label,href])=>el('a',{href,target:'_blank',rel:'noopener noreferrer'},label+' ↗')))))))
+      el('div',{class:'guide-route-links'},refs.map(([label,href])=>el('a',{href,target:'_blank',rel:'noopener noreferrer'},label+' ↗'))))
+      if(photo)attachPhoto(article,photo)
+      return article
+    })))
 }
 function encyclopedia() {
   main.append(el('div',{class:'guide-intro'},

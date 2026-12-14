@@ -1,3 +1,5 @@
+import {westJapanPlaces,westJapanPlaceIds} from './west-japan-import.js'
+import {westJapanDestinations,westJapanDateAllows,westJapanTravelNote} from './west-japan-conditions.js'
 import {tohokuPlaces} from './tohoku-import.js'
 import {tohokuDestinations,tohokuDateAllows,tohokuTravelNote} from './tohoku-conditions.js'
 import {chubuPlaces} from './chubu-import.js'
@@ -11,7 +13,7 @@ import {kansaiPlaces} from './kansai-import.js'
 import {japanIndex,japanRegions,japanFiles} from './japan-index.js'
 
 export const japanAreas=Object.entries(japanIndex).map(([code,[name,region]])=>({code,name,region}))
-const jpName=x=>String(x??'').normalize('NFKC').trim().replaceAll('広','廣').replaceAll('静','靜').replaceAll('沢','澤').replaceAll('児','兒').replaceAll('浜','濱').replaceAll('横','橫').replaceAll('児','兒').replaceAll('覇','霸').replaceAll('龜','龜').replaceAll('徳','德').replaceAll('関','關').replace(/市$/,'').toLowerCase().replace(/[\s・_\-]/g,'')
+const jpName=x=>String(x??'').normalize('NFKC').trim().replaceAll('広','廣').replaceAll('静','靜').replaceAll('沢','澤').replaceAll('児','兒').replaceAll('浜','濱').replaceAll('横','橫').replaceAll('児','兒').replaceAll('覇','霸').replaceAll('亀','龜').replaceAll('観','觀').replaceAll('縄','繩').replaceAll('豊','豐').replaceAll('総','總').replaceAll('國','国').replaceAll('徳','德').replaceAll('関','關').replace(/市$/,'').toLowerCase().replace(/[\s・_\-]/g,'')
 const synonyms={
   tokyo:'東京','東京都':'東京',yokohama:'橫濱','橫浜':'橫濱',
   kyoto:'京都',osaka:'大阪',sapporo:'札幌',nagoya:'名古屋',naha:'那霸',
@@ -19,13 +21,15 @@ const synonyms={
   hakodate:'函館',otaru:'小樽',hakone:'箱根','箱根町':'箱根',enoshima:'江之島','江の島':'江之島','美瑛町':'美瑛','洞爺湖町':'洞爺湖','知床宇登呂':'知床',biei:'美瑛',shiretoko:'知床',toya:'洞爺湖',kobe:'神戶','神戸':'神戶',
   hiroshima:'廣島',nara:'奈良',kumamoto:'熊本',nagasaki:'長崎'
 }
+const subareas=[...tohokuDestinations,...westJapanDestinations]
+const westJapanRegions=new Set(['中國','四國','沖繩'])
 const key=x=>synonyms[jpName(x)]??jpName(x)
 const allName=(code,name)=>name+'（'+(code==='01'?'全道':code==='13'?'全都':['26','27'].includes(code)?'全府':'全縣')+'）'
 export const japanAreaOptions=japanAreas.map(({code,name,region})=>({value:name,label:name===region?name:region+' · '+name,
   cities:[...new Set([allName(code,name),...japanIndex[code][2],
-    ...[...kantoPlaces,...kyushuPlaces,...chubuPlaces,...tohokuPlaces].filter(place=>place.prefCode===code).map(place=>place.city),
+    ...[...kantoPlaces,...kyushuPlaces,...chubuPlaces,...tohokuPlaces,...westJapanPlaces].filter(place=>place.prefCode===code).map(place=>place.city),
     ...Object.keys(chubuAreas).filter(area=>chubuAreas[area].code===code),
-    ...tohokuDestinations.filter(area=>area.code===code).map(area=>area.label),
+    ...subareas.filter(area=>area.code===code).map(area=>area.label),
     ...(code==='01'?['洞爺湖','知床','美瑛',...hokkaidoPlaces.map(place=>place.city)]:[]),
     ...(code==='14'?['江之島']:[])])]}))
 const groupAliases={東海:'中部',北陸:'中部',近畿:'關西',中国:'中國',山陽:'中國',山陰:'中國',沖縄:'沖繩'}
@@ -40,9 +44,9 @@ function findCity(value,codes){
  const out=[]
  for(const code of codes){
    const [name]=japanIndex[code]
-   const tohokuArea=tohokuDestinations.find(area=>area.code===code&&key(area.label)===k)
-   if(tohokuArea){
-     out.push({code,city:tohokuArea.label,label:tohokuArea.label})
+   const regionalArea=subareas.find(area=>area.code===code&&key(area.label)===k)
+   if(regionalArea){
+     out.push({code,city:regionalArea.label,label:regionalArea.label})
      continue
    }
    if(Object.hasOwn(chubuAreas,k)&&chubuAreas[k].code===code){
@@ -163,9 +167,10 @@ export async function makeJapanPlan(req,loader=loadRegion){
      const table=await loader(japanIndex[d.code][1])
      const subarea=d.code==='01'&&Object.hasOwn(hokkaidoSubareas,d.city)?hokkaidoSubareas[d.city]:null
      const chubuArea=d.city&&Object.hasOwn(chubuAreas,d.city)?chubuAreas[d.city].includes:null
-     const tohokuArea=tohokuDestinations.find(a=>a.code===d.code&&a.label===d.city)
-     const areaMatch=(city,lat,lon)=>tohokuArea ? tohokuArea.includes(city,lat,lon) : subarea ? subarea(city,lat,lon) : chubuArea ? chubuArea(city,lat,lon) :
-       d.city==='江之島' ? city==='藤澤'&&lat>=35.29&&lat<=35.32&&lon>=139.472&&lon<=139.497 : !d.city||city===d.city
+     const inWestJapan=westJapanRegions.has(japanIndex[d.code][1])
+     const regionalArea=subareas.find(a=>a.code===d.code&&a.label===d.city)
+     const areaMatch=(city,lat,lon)=>regionalArea ? regionalArea.includes(city,lat,lon) : subarea ? subarea(city,lat,lon) : chubuArea ? chubuArea(city,lat,lon) :
+       d.city==='江之島' ? city==='藤澤'&&lat>=35.29&&lat<=35.32&&lon>=139.472&&lon<=139.497 : !d.city||(inWestJapan?key(city)===key(d.city):city===d.city)
      const includeChubuPin=(city,lat,lon)=>d.city!=='松本'||!chubuAreas.上高地.includes(city,lat,lon)
      const raw=(table[d.code]??[]).filter(x=>areaMatch(x[2],x[3],x[4])&&includeChubuPin(x[2],x[3],x[4]))
      const inArea = x => x.prefCode===d.code && x.pin && areaMatch(x.city,...x.pin)&&includeChubuPin(x.city,...x.pin)
@@ -174,7 +179,7 @@ export async function makeJapanPlan(req,loader=loadRegion){
      const inKyushu=japanIndex[d.code][1]==='九州'
      const inChubu=japanIndex[d.code][1]==='中部'
      const inTohoku=japanIndex[d.code][1]==='東北'
-     const delivery=(d.code==='01'?hokkaidoPlaces:inKanto?kantoPlaces:inKyushu?kyushuPlaces:inChubu?chubuPlaces:inTohoku?tohokuPlaces:kansaiPlaces).filter(inArea)
+     const delivery=(d.code==='01'?hokkaidoPlaces:inKanto?kantoPlaces:inKyushu?kyushuPlaces:inChubu?chubuPlaces:inTohoku?tohokuPlaces:inWestJapan?westJapanPlaces:kansaiPlaces).filter(inArea)
      const knownIds=new Set(delivery.flatMap(x=>x.id?[x.id]:[]))
      const curated=original.map(x=>{
        const extra=delivery.find(y=>y.key===x.key)
@@ -182,13 +187,13 @@ export async function makeJapanPlan(req,loader=loadRegion){
          caution:x.caution,closed:[...(x.closed??[]),...(extra.closed??[])],priority:9}:x
      })
      const originalKeys=new Set(original.map(x=>x.key))
-     const additions=delivery.filter(x=>!originalKeys.has(x.key)).map(x=>({...x,priority:inKanto||inKyushu||inChubu||inTohoku||d.code==='01'?10:7}))
+     const additions=delivery.filter(x=>!originalKeys.has(x.key)).map(x=>({...x,priority:inKanto||inKyushu||inChubu||inTohoku||inWestJapan||d.code==='01'?10:7}))
      const enriched=[...curated,...additions]
-     const points=[...raw.filter(p=>!knownIds.has(p[0])&&!enriched.some(x=>x.city===p[2]&&
+     const points=[...raw.filter(p=>!knownIds.has(p[0])&&!(inWestJapan&&westJapanPlaceIds.has(p[0]))&&!enriched.some(x=>x.city===p[2]&&
        Math.abs(x.pin[0]-p[3])<.002&&Math.abs(x.pin[1]-p[4])<.002&&
        [x.name,x.local,...x.aliases,...(x.rawNames??[])].some(n=>sameName(p,n)))),
        ...enriched.map(x=>[x.id||'av-'+x.key,x.name,x.city,...x.pin,x.tags[0],x.priority??9,x.local,x.source,x])]
-     return {...d,points,dayLimit:tohokuArea?.dayLimit,subarea:Boolean(subarea||chubuArea||tohokuArea)}
+     return {...d,points,dayLimit:regionalArea?.dayLimit,subarea:Boolean(subarea||chubuArea||regionalArea)}
    }))
  }catch{
    return {error:'暫時讀不到日本景點資料。已可保留需求，請連線後再儲存一次。'}
@@ -231,15 +236,16 @@ export async function makeJapanPlan(req,loader=loadRegion){
      const winterShiretoko=d.city==='知床'&&['11','12','01','02','03','04'].includes(date.slice(5,7))
      const onChubu=japanIndex[d.code][1]==='中部'
      const onTohoku=japanIndex[d.code][1]==='東北'
+     const onWestJapan=westJapanRegions.has(japanIndex[d.code][1])
      const available=p=>(!onTohoku||tohokuDateAllows(p,date,d.city))&&(!onChubu||chubuDateAllows(p,date,d.city))&&
-       (!winterShiretoko||Boolean(p[9]))&&
+       (!onWestJapan||westJapanDateAllows(p,date))&&(!winterShiretoko||Boolean(p[9]))&&
        (!osakaNewYear||osakaNewYearWalks.has(key(p[1])))&&
        !outsideHours(p[9],date,required.some(r=>sameName(p,r)))
      const uniqueName=p=>d.code+'|'+p[2]+'|'+key(p[1])
      pool=pool.filter(p=>!used.has(uid(p))&&!usedNames.has(uniqueName(p))).sort((a,b)=>rank(b)-rank(a))
      for(let k=0;k<count && pool.length;k++){
        const head=spots[0],last=spots.at(-1)
-       const candidate=(head ? pool.filter(p=>(p[2]===head[2]||d.city==='富良野')&&dist(head,p)<(slow?5:8)&&dist(last,p)<(slow?5:8)) : pool).filter(p=>available(p)&&
+       const candidate=(head ? pool.filter(p=>((onWestJapan?key(p[2])===key(head[2]):p[2]===head[2])||d.city==='富良野')&&dist(head,p)<(slow?5:8)&&dist(last,p)<(slow?5:8)) : pool).filter(p=>available(p)&&
          !spots.some(x=>key(x[1])===key(p[1])||dist(x,p)<0.08))
        if(!candidate.length)break
        candidate.sort((a,b)=>(rank(b)-(last?dist(last,b)*0.85:0))-(rank(a)-(last?dist(last,a)*0.85:0)))
@@ -257,7 +263,8 @@ export async function makeJapanPlan(req,loader=loadRegion){
        name:p[1],country:'日本',region:region+'・'+pref,city:p[2]||pref,
        intro:p[9]?.intro||'景點類型：'+p[5],
        transport:p[9]?.transport||'',duration:p[9]?.duration||'',caution:[p[9]?.caution,onChubu&&chubuTravelNote(p[9],date,d.city,index===0),
-       onTohoku&&tohokuTravelNote(p[9],date,d.city,index===0),index===0&&localNote,hokkaido&&['利尻富士町','利尻町','禮文町','礼文町','奥尻町'].includes(p[2])&&hokkaidoTransportNotes.islands,osakaNewYear?'以戶外散步或經業者公告的活動為主。商家、參拜設施與船班請另查當日公告。':''].filter(Boolean).join(' '),
+       onTohoku&&tohokuTravelNote(p[9],date,d.city,index===0),
+       onWestJapan&&westJapanTravelNote(p[9],d.code,d.label,p,index===0,j===0?copies[i-1]?.label:''),index===0&&localNote,hokkaido&&['利尻富士町','利尻町','禮文町','礼文町','奥尻町'].includes(p[2])&&hokkaidoTransportNotes.islands,osakaNewYear?'以戶外散步或經業者公告的活動為主。商家、參拜設施與船班請另查當日公告。':''].filter(Boolean).join(' '),
        hours:p[9]?.hours||'',
        source:p[8]||'https://www.wikidata.org/wiki/'+p[0]
      }))})
