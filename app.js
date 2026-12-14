@@ -448,12 +448,14 @@ function accountPage(){
     const errors={'auth/invalid-credential':'帳號或密碼不正確。舊用戶可使用忘記密碼設定密碼。','auth/email-already-in-use':'此 Email 已註冊，請登入或重設密碼。','auth/weak-password':'請使用至少六個字元的密碼。','auth/operation-not-allowed':'此登入方式尚未啟用。','auth/too-many-requests':'請稍後再試。'}
     let busy=false
     const run=async(fn)=>{if(busy)return;busy=true;hint.textContent='處理中…';try{await fn()}catch(e){hint.textContent=errors[e.code]||'操作未完成，請確認網路或帳號資料。'}finally{busy=false}}
-    const submit=el('button',{type:'submit',class:'primary'},'登入')
-    const form=el('form',{onsubmit:event=>{event.preventDefault();return run(async()=>{await accountRuntime.login(email.value,password.value);if(accountRuntime.current())await render();else hint.textContent='請先完成 Email 驗證，再登入。'})}},field('Email 帳號',email),field('密碼',password),submit)
-    const register=action('首次使用？註冊',()=>{if(!email.reportValidity()||!password.reportValidity())return;return run(async()=>{await accountRuntime.register(email.value,password.value);hint.textContent='請查收驗證信，完成驗證後再登入。'})})
-    const reset=action('忘記密碼／舊帳號設定密碼',()=>{if(!email.reportValidity())return;return run(async()=>{await accountRuntime.resetPassword(email.value);hint.textContent='如帳號存在，將收到密碼重設信。'})})
+    const submit=el('button',{type:'submit',class:'primary',style:'width:100%;margin-top:12px'},'登入')
+    const form=el('form',{onsubmit:event=>{event.preventDefault();return run(async()=>{await accountRuntime.login(email.value,password.value);if(accountRuntime.current())await render();else {resend.hidden=false;hint.textContent='請先完成 Email 驗證，再登入。'}})}},field('Email 帳號',email),field('密碼',password),submit)
+    const register=action('註冊帳號',()=>{if(!email.reportValidity()||!password.reportValidity())return;return run(async()=>{await accountRuntime.register(email.value,password.value);resend.hidden=false;hint.textContent='請查收驗證信，完成驗證後再登入。'})})
+    const reset=action('忘記密碼',()=>{if(!email.reportValidity())return;return run(async()=>{await accountRuntime.resetPassword(email.value);hint.textContent='如帳號存在，將收到密碼重設信。'})})
     const resend=action('重新寄送驗證信',()=>run(async()=>{await accountRuntime.resendVerification();hint.textContent='已寄送驗證信。'}))
+    resend.hidden=!accountRuntime.email
     main.append(card(form,row(register,reset),resend,hint))
+    return
   }
   const link=accountRuntime.link
   const finishing=link.pending
