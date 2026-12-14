@@ -55,6 +55,10 @@ export async function startSync(config,changed){
  let retry
  return {
    link,refreshIdentity,
+   login:(email,password)=>session.signIn(email,password),
+   register:(email,password)=>session.register(email,password),
+   resetPassword:email=>identity.reset(email),
+   resendVerification:()=>identity.resend(),
    async completeLink(email){await session.signInWithLink(()=>link.complete(email))},
    async completePastedLink(email,url){await session.signInWithLink(()=>link.completePasted(email,url))},
    logout:()=>session.signOut(),
