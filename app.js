@@ -443,6 +443,7 @@ function accountPage(){
   }
   const link=accountRuntime.link
   const finishing=link.pending
+  const installedEntry=!finishing && isInstalled()
   const email=input('account-email',finishing?'':link.email,{type:'email',required:true,autocomplete:'email',inputmode:'email',autocapitalize:'none'})
   const message=code=>({
     'auth/too-many-requests':'暫時無法寄信，請稍後再試。',
@@ -450,6 +451,7 @@ function accountPage(){
     'auth/invalid-action-code':'連結可能已使用、已過期，或 Email 不符。請確認收件地址，必要時重新寄送。',
     'auth/expired-action-code':'連結已過期，請重新寄送。',
     'auth/invalid-email':'請確認 Email 是否正確。',
+    'invalid-pasted-email-link':'這不是 AV 的登入連結。請在登入信中長按登入連結，再選「拷貝連結」。',
     'auth/operation-not-allowed':'目前無法寄送登入連結，請稍後再試。',
     'email-link-cooldown':'登入信剛寄出，請先查看收件匣或垃圾郵件。'
   })[code]??'這次未完成。請檢查 Email 及網路，再試一次。'
@@ -464,14 +466,35 @@ function accountPage(){
       if(finishing){await accountRuntime.completeLink(email.value);await render()}
       else{
         await link.send(email.value)
-        hint.textContent='已寄出。請在要登入的裝置上開信並點連結；沒看到請查垃圾郵件。'
+        hint.textContent=installedEntry
+          ?'已寄出。請到郵件長按登入連結並拷貝，回這裡按「貼上登入連結」。'
+          :'已寄出。請在要登入的裝置上開信並點連結；沒看到請查垃圾郵件。'
+        if(installedEntry)pasteDetails.open=true
       }
     }catch(e){hint.textContent=message(e?.code??e?.message)}
     finally{submit.disabled=false}
   }},field('Email',email),row(submit,finishing?action('返回重新寄送',()=>{
     link.cancel();return render()
   }):null),hint)
-  main.append(card(el('p',{},finishing?'請輸入收到這封登入信的 Email。':'輸入 Email 後，點信裡的一次性連結即可登入，不用設定密碼。'),form))
+  const pasted=input('pasted-email-link','',{type:'text',inputmode:'url',autocomplete:'off',autocapitalize:'none',spellcheck:'false',maxlength:8192,placeholder:'在這裡貼上連結'})
+  const pasteSubmit=action('用這個連結登入',async()=>{
+    if(pasteSubmit.disabled || !email.reportValidity())return
+    if(!pasted.value.trim()){hint.textContent='請先貼上登入信中的連結。';pasted.focus();return}
+    pasteSubmit.disabled=true
+    hint.textContent='正在確認登入連結…'
+    const value=pasted.value
+    pasted.value=''
+    try{await accountRuntime.completePastedLink(email.value,value);await render()}
+    catch(e){hint.textContent=message(e?.code??e?.message)}
+    finally{pasteSubmit.disabled=false}
+  },{class:'primary'})
+  const pasteDetails=el('details',{},el('summary',{},'貼上登入連結'),
+    el('p',{},'在信裡長按登入連結並選「拷貝連結」，不要先點開。回到 AV 貼在下方。'),
+    field('登入信連結',pasted),row(pasteSubmit))
+  if(!finishing)form.insertBefore(pasteDetails,hint)
+  main.append(card(el('p',{},finishing?'請輸入收到這封登入信的 Email。':installedEntry
+    ?'輸入 Email 寄信，將信裡的連結拷貝回這個 App。第一次才需要這樣做。'
+    :'輸入 Email 後，點信裡的一次性連結即可登入，不用設定密碼。'),form))
 }
 function settings() {
   heading(t.settings)

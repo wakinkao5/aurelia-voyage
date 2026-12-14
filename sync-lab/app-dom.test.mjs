@@ -27,8 +27,10 @@ async function getLink(){
  u.search=new URLSearchParams({mode:'signIn',oobCode:entry.oobCode,apiKey:'demo-key'})
  return u.href
 }
-const firstLink=await getLink()
-const {window}=new JSDOM(await readFile(new URL('index.html',root),'utf8'),{url:firstLink,pretendToBeVisual:true})
+const standalone=process.env.AV_TEST_STANDALONE==='1'
+const firstLink=standalone?null:await getLink()
+const {window}=new JSDOM(await readFile(new URL('index.html',root),'utf8'),{url:firstLink??base,pretendToBeVisual:true})
+if(standalone)Object.defineProperty(window.navigator,'standalone',{value:true})
 for(const name of ['window','document','location','history','localStorage','sessionStorage','navigator','Image','XMLHttpRequest','Event','CustomEvent']){
  Object.defineProperty(globalThis,name,{configurable:true,value:name==='window'?window:window[name]})
 }
@@ -57,7 +59,22 @@ assert.match(main(),/登入 AURELIA VOYAGE/)
 assert.ok(!main().includes('我的旅遊書'))
 assert.equal(document.querySelector('[name="account-password"]'),null)
 document.querySelector('[name="account-email"]').value=mail
-document.querySelector('form').dispatchEvent(new Event('submit',{cancelable:true}))
+if(standalone){
+ document.querySelector('form').dispatchEvent(new Event('submit',{cancelable:true}))
+ await until(()=>main().includes('已寄出'))
+ assert.equal(document.querySelector('details').open,true)
+ const codes=await (await realFetch(codesUrl)).json()
+ const entry=codes.oobCodes.find(x=>x.email===mail&&x.requestType==='EMAIL_SIGNIN')
+ assert.ok(entry?.oobCode)
+ const pasted=new URL(base)
+ pasted.search=new URLSearchParams({mode:'signIn',oobCode:entry.oobCode,apiKey:'demo-key'})
+ const node=document.querySelector('[name="pasted-email-link"]')
+ node.value=pasted.href
+ await click('用這個連結登入')
+ assert.equal(node.value,'')
+}else{
+ document.querySelector('form').dispatchEvent(new Event('submit',{cancelable:true}))
+}
 await until(()=>document.querySelector('[aria-label="我的旅遊書"]'))
 document.querySelector('[aria-label="我的旅遊書"]').click()
 await until(()=>main().includes('跨裝置同步'))
@@ -85,6 +102,6 @@ for(let i=0;!books.length&&i<10;i++){
 assert.equal(books.length,1)
 assert.equal(books[0].data().book.title,title)
 assert.equal(books[0].data().book.notes,'合成測試')
-console.log('PASS: actual PWA in DOM simulation: account gate, passwordless email link and verified email, signed-in library, synthetic import, persisted cloud read by another SDK client')
+console.log('PASS: actual PWA in DOM simulation: '+(standalone?'installed-app send + paste':'browser callback')+', verified login, synthetic import and cloud read by another device')
 window.close()
 process.exit(0)

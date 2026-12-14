@@ -49,3 +49,25 @@ test('does not auto-switch a signed-in different account, or use stale local ema
   assert.equal(f.app.pending,false)
  }
 })
+
+test('pasted login uses only AV domains, stays in the app, and does not trust an email in the link',async()=>{
+ const authOrigin='https://aurelia-voyage.firebaseapp.com'
+ const trusted=authOrigin+'/__/auth/action?mode=signIn&oobCode=sample&email=spoof@example.test'
+ const calls=[]
+ const f=emailLinkLogin({auth:{},continueUrl:base,authDomain:'aurelia-voyage.firebaseapp.com',
+   projectId:'aurelia-voyage',href:base,clearUrl:()=>{},storage:{clear:()=>{}},
+   sdk:{isSignInWithEmailLink:(_,u)=>u.includes('mode=signIn'),
+        signInWithEmailLink:async(_,email,link)=>calls.push([email,link])}
+ })
+ for(const unsafe of [
+   trusted.replace('https','http'),
+   trusted.replace('firebaseapp.com','firebaseapp.com.evil.test'),
+   trusted.replace('/__/auth/action','/other'),
+   trusted.replace(authOrigin, 'https://wakinkao5.github.io'),
+   trusted.replace('mode=signIn','mode=resetPassword'),
+   trusted.replace('https://','https://user@'),
+ ])await assert.rejects(()=>f.completePasted(recipient,unsafe),/invalid-pasted-email-link/)
+ assert.deepEqual(calls,[])
+ await f.completePasted(recipient,trusted)
+ assert.deepEqual(calls,[[recipient,trusted]])
+})

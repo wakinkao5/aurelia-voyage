@@ -3,7 +3,23 @@
 const tidy=value=>String(value??'').trim()
 const same=(a,b)=>a.toLowerCase()===b.toLowerCase()
 const lifetime=30*60*1000
-export function emailLinkLogin({sdk,auth,continueUrl,storage,href,clearUrl,now=Date.now}){
+export function supportedPastedLink(value,{continueUrl,authDomain,projectId,emulator=false}){
+  try{
+    const raw=tidy(value)
+    if(!raw||raw.length>8192)return null
+    const url=new URL(raw),dest=new URL(continueUrl)
+    if(url.username||url.password)return null
+    const canonical=path=>path.replace(/\/+$/,'')
+    const callback=url.origin===dest.origin&&canonical(url.pathname)===canonical(dest.pathname)
+    if(url.protocol!=='https:'){
+      return emulator&&callback&&url.protocol==='http:'&&['127.0.0.1','localhost'].includes(url.hostname)?url.href:null
+    }
+    const trusted=new Set([authDomain,projectId?projectId+'.web.app':null].filter(Boolean))
+    const firebase=trusted.has(url.host)&&['/__/auth/action','/__/auth/links','/__/auth/handler'].includes(url.pathname)
+    return callback||firebase?url.href:null
+  }catch{return null}
+}
+export function emailLinkLogin({sdk,auth,continueUrl,authDomain,projectId,emulator=false,storage,href,clearUrl,now=Date.now}){
   let pending=sdk.isSignInWithEmailLink(auth,href)?href:''
   let notice=''
   const saved=()=>{
@@ -39,6 +55,16 @@ export function emailLinkLogin({sdk,auth,continueUrl,storage,href,clearUrl,now=D
       try{storage.set({email,sentAt:now()})}catch{}
     },
     complete,
+    async completePasted(email,value){
+      const url=supportedPastedLink(value,{continueUrl,authDomain,projectId,emulator})
+      if(!url||!sdk.isSignInWithEmailLink(auth,url))throw Error('invalid-pasted-email-link')
+      const address=tidy(email)
+      if(!address)throw Error('email-required')
+      // Do not navigate to, store, or log the pasted bearer link.
+      await sdk.signInWithEmailLink(auth,address,url)
+      notice=''
+      clear()
+    },
     cancel(){notice='';clear()},
     async tryComplete(){
       const email=saved()?.email

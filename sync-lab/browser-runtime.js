@@ -19,6 +19,7 @@ export async function startSync(config,changed){
  const markerKey='aurelia-sync-verified-v1:'+config.firebase.projectId
  const linkKey='aurelia-sync-sign-in-link:'+config.firebase.projectId
  const link=emailLinkLogin({sdk,auth,continueUrl:config.continueUrl,
+   authDomain:config.firebase.authDomain,projectId:config.firebase.projectId,emulator:config.emulator,
    storage:{
      get:()=>JSON.parse(localStorage.getItem(linkKey)||'null'),
      set:value=>localStorage.setItem(linkKey,JSON.stringify(value)),
@@ -55,6 +56,7 @@ export async function startSync(config,changed){
  return {
    link,refreshIdentity,
    async completeLink(email){await session.signInWithLink(()=>link.complete(email))},
+   async completePastedLink(email,url){await session.signInWithLink(()=>link.completePasted(email,url))},
    logout:()=>session.signOut(),
    mode:session.mode,current:session.current,
    get email(){return auth.currentUser?.email??''},
