@@ -1,3 +1,4 @@
+import {kansaiDayRoutes} from './kansai-catalog.js'
 // Original self-guided suggestions. References are not AV products or endorsements.
 export const guideDayRoutes=[
  ['東京','淺草與押上一日散步',['淺草寺','隅田公園','東京晴空塔'],'上午逛淺草，下午沿河往押上；想登塔，先查開放與預約。',
@@ -17,5 +18,6 @@ export const guideDayRoutes=[
  ['京都北部','天橋立北岸與伊根一日',['天橋立纜車（傘松公園）','伊根灣遊船'],'兩點位於不同市町，先查天橋立北岸往伊根的巴士；纜車從府中站上山，末班車與出海狀況以公告為準。',
   [['天橋立纜車','https://www.tankai.jp/trip/cable/'],['伊根灣遊船','https://www.tankai.jp/trip/ineboat/']]],
  ['大阪','天保山港區親子一日',['大阪海遊館','天保山大摩天輪','聖瑪利亞大阪港觀光船'],'由大阪港站開始，三站在同一港區。若風浪停船，海遊館和港區散步可獨立安排。',
-  [['海遊館','https://www.kaiyukan.com/language/eng/'],['聖瑪利亞號','https://suijo-bus.osaka/cruiselist/santamaria/']]]
+  [['海遊館','https://www.kaiyukan.com/language/eng/'],['聖瑪利亞號','https://suijo-bus.osaka/cruiselist/santamaria/']]],
+ ...kansaiDayRoutes
 ]

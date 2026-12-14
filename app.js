@@ -1,3 +1,4 @@
+import {applyKansaiDelivery} from './kansai-import.js'
 import {mergeKansaiGuide} from './guide-kansai-experiences.js'
 import {guideDayRoutes} from './guide-day-routes.js'
 import {verifiedPhoto} from './guide-photo-index.js'
@@ -70,6 +71,7 @@ let currentPlanSeed
 let statusTimer
 let currentVersion = 'working'
 const navItems = ['world','plan','encyclopedia','books','shared','toolbox']
+const interiorPages = new Set(['world','plan','encyclopedia','books','toolbox','book'])
 const publicNav = navItems.flatMap((key,index)=>key==='shared'?[]:[{key,index}])
 const homeArt=new Image()
 homeArt.addEventListener('load',()=>document.body.classList.add('av-home-art'),{once:true})
@@ -163,7 +165,9 @@ function dateText(value) {
     date.toLocaleDateString('zh-TW',{timeZone:'Asia/Taipei'}) : ''
 }
 function heading(title,desc) {
-  main.append(el('h1',{},title),desc ? el('p',{class:'lead'},desc) : '')
+  const elements=[el('h1',{},title),desc ? el('p',{class:'lead'},desc) : '']
+  if (['books','book','toolbox'].includes(view)) main.append(el('div',{class:'av-interior-intro'},...elements))
+  else main.append(...elements)
 }
 function go(next,id,mode='working',planSeed) {
   currentPlanSeed = next==='plan' && !id ? planSeed : undefined
@@ -216,7 +220,7 @@ async function render() {
     nav.replaceChildren()
     document.querySelectorAll('dialog[open]').forEach(dialog=>{dialog.close();dialog.remove()})
     draftNotices.clear()
-    document.body.classList.remove('av-home-spring','av-world-interior','av-plan-interior','av-encyclopedia')
+    document.body.classList.remove('av-home-spring','av-world-interior','av-plan-interior','av-encyclopedia','av-interior','av-books-interior','av-tools-interior')
     main.dataset.page='account'
     main.replaceChildren()
     document.querySelector('footer')?.setAttribute('hidden','')
@@ -226,17 +230,20 @@ async function render() {
   document.querySelector('footer')?.removeAttribute('hidden')
   nav.replaceChildren(...(view==='home' ? [] : [
     action(t.home,() => go('home')), ...publicNav.map(({key,index}) => action(t[key],() => go(key),{
-      'data-winter-icon':index,'aria-current':view===key ? 'page' : null
+      'data-winter-icon':index,'aria-current':(view===key || key==='books' && view==='book') ? 'page' : null
     }))
   ]))
   themes.showCountry()
   main.dataset.page = view
   const illustratedHome=view==='home'
   document.body.classList.toggle('av-home-spring',illustratedHome)
+  document.body.classList.toggle('av-interior',interiorPages.has(view))
+  document.body.classList.toggle('av-books-interior',view==='books'||view==='book')
+  document.body.classList.toggle('av-tools-interior',view==='toolbox')
   document.body.classList.toggle('av-world-interior',view==='world')
   document.body.classList.toggle('av-plan-interior',view==='plan')
   document.body.classList.toggle('av-encyclopedia',view==='encyclopedia')
-  brand.querySelector('.brand-copy small').textContent=illustratedHome || ['world','plan','encyclopedia'].includes(view) ?'旅遊顧問 · Travel Concierge':t.tagline
+  brand.querySelector('.brand-copy small').textContent=illustratedHome || interiorPages.has(view) ?'旅遊顧問 · Travel Concierge':t.tagline
   removeEventListener('beforeunload',protectUnsavedContent)
   main.replaceChildren()
   const page = {home,world,plan,encyclopedia,books,shared,toolbox,about,settings,restore:backupRestore,book:bookPage,share:sharePage}[view]
@@ -1143,7 +1150,7 @@ async function addGuidePlace(place){
       const itemName=current.title
       const stopRecord=spot({
         name:place.name,country:place.destination,region:place.pref||place.region,city:place.city,
-        intro:place.intro,transport:place.transport,duration:place.duration,caution:place.caution,source:url(place.source)
+        intro:place.intro,hours:place.hours,transport:place.transport,duration:place.duration,caution:place.caution,source:url(place.source)
       })
       saving=true
       confirm.disabled=true
@@ -1196,10 +1203,10 @@ function enrich(card,s){
 function attachPhoto(card,p){
   const credit=el('footer',{class:'av-credit'},
     p.creditUrl?el('a',{href:p.creditUrl,target:'_blank',rel:'noopener noreferrer'},p.credit):p.credit,
-    ' · ',el('a',{href:p.licenseUrl||'https://creativecommons.org/publicdomain/zero/1.0/',target:'_blank',rel:'noopener noreferrer'},p.license||'CC0'),' · 裁切')
+    ' · ',el('a',{href:p.licenseUrl||'https://creativecommons.org/publicdomain/zero/1.0/',target:'_blank',rel:'noopener noreferrer'},p.license||'CC0'),' · '+(p.changes||'裁切'))
   const img=el('img',{class:'guide-photo',alt:p.alt,loading:'lazy',decoding:'async',referrerpolicy:'no-referrer',
     sizes:p.small?'(max-width: 520px) 94vw, (max-width: 760px) 96vw, 580px':null,
-    srcset:p.small?p.small+' 480w, '+p.src+' '+p.width+'w':null,
+    srcset:p.small?p.small+' '+(p.smallWidth||480)+'w, '+p.src+' '+p.width+'w':null,
     onerror:()=>{
       if(img.hasAttribute('srcset')){img.removeAttribute('srcset');img.src=p.src;return}
       img.remove();credit.remove()
@@ -1216,7 +1223,7 @@ function guideCard(s){
   const details=el('details',{class:'av-detail'},el('summary',{},'查看詳細介紹'),
     el('p',{},s.basic?location+' ・ '+s.tags.join('、')+'（Wikidata '+s.id+'）':s.intro),
     s.transport&&s.transport.length>46?el('p',{},s.transport):null,
-    s.local&&el('p',{},'日文名稱：'+s.local),s.duration&&el('p',{},'建議停留：'+s.duration),s.caution&&el('p',{},s.caution),
+    s.local&&el('p',{},'日文名稱：'+s.local),s.duration&&el('p',{},'建議停留：'+s.duration),s.hours&&el('p',{},'營業與休館：'+s.hours),s.caution&&el('p',{},s.caution),
     el('div',{},link(s.source,s.basic?'資料來源':'官方資訊'),
       s.name==='尖沙咀海濱長廊'&&link('https://www.avenueofstars.com.hk/en/','沿線星光大道'),
       s.name==='國油雙峰塔'&&link('https://www.malaysia.travel/explore/petronas-twin-tower-orig','馬來西亞觀光局'),
@@ -1236,7 +1243,7 @@ function guideCard(s){
 let guideListener
 let guideData
 let guideLoad
-const curatedGuide=mergeKansaiGuide([...spotGuide,...popularJapan]).filter(guideVisible).map(indexGuide)
+const curatedGuide=applyKansaiDelivery(mergeKansaiGuide([...spotGuide,...popularJapan])).filter(guideVisible).map(indexGuide)
 function dayRoutePanel(){
   return el('details',{class:'guide-day-routes'},el('summary',{},'日本一日路線（'+guideDayRoutes.length+' 條）'),
     el('p',{},'自由行路線建議，並非平台販售行程。'),

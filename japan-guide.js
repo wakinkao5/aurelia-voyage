@@ -23,7 +23,16 @@ export async function loadGuide(curated){
    if(!remember.has(region))remember.set(region,loadRegion(region).catch(error=>{remember.delete(region);throw error}))
    return remember.get(region)
  }))
- const dedup=new Set(curated.filter(x=>x.prefCode).flatMap(x=>[x.name,...x.aliases].map(n=>keyOf(x.prefCode,x.city,n))))
+ const dedup=new Set(curated.filter(x=>x.prefCode&&!x.pin).flatMap(x=>[x.name,...x.aliases].map(n=>keyOf(x.prefCode,x.city,n))))
+ const knownIds=new Set(curated.flatMap(x=>x.id?[x.id]:[]))
+ const mapped=new Map()
+ for(const place of curated.filter(x=>x.pin)){
+   for(const name of [place.name,...place.aliases]){
+     const key=keyOf(place.prefCode,place.city,name)
+     if(!mapped.has(key))mapped.set(key,[])
+     mapped.get(key).push(place.pin)
+   }
+ }
  const basics=[]
  const blocked=/風俗|成人|アダルト|ラブホテル|ソープランド|キャバクラ|ストリップ|ピンクサロン|デリヘル|性風俗|性用品|sex.shop|adult|brothel|host.club/iu
  for(const result of regions){
@@ -32,7 +41,8 @@ export async function loadGuide(curated){
      if(!Object.hasOwn(japanIndex,code))continue
      const [pref,region]=japanIndex[code]
      for(const [id,name,city,lat,lon,type,weight,local] of items){
-       if(blocked.test(name)||blocked.test(local)||!/^Q[1-9]\d*$/.test(id)||dedup.has(keyOf(code,city,name))||dedup.has(keyOf(code,city,local||name)))continue
+       const nearby=[...(mapped.get(keyOf(code,city,name))??[]),...(mapped.get(keyOf(code,city,local||name))??[])]
+       if(nearby.some(([y,x])=>Math.abs(y-lat)<.002&&Math.abs(x-lon)<.002)||knownIds.has(id)||blocked.test(name)||blocked.test(local)||!/^Q[1-9]\d*$/.test(id)||dedup.has(keyOf(code,city,name))||dedup.has(keyOf(code,city,local||name)))continue
        basics.push(indexGuide({id,name,destination:'日本',pref,prefCode:code,region,city,aliases:local&&local!==name?[local]:[],
          tags:[type,...(group[type]||[])].filter((v,i,a)=>a.indexOf(v)===i),basic:true,weight,
          source:'https://www.wikidata.org/wiki/'+id,

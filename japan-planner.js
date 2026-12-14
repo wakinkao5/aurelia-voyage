@@ -1,4 +1,5 @@
 import {kansaiExperiences} from './guide-kansai-experiences.js'
+import {kansaiPlaces} from './kansai-import.js'
 import {japanIndex,japanRegions,japanFiles} from './japan-index.js'
 
 export const japanAreas=Object.entries(japanIndex).map(([code,[name,region]])=>({code,name,region}))
@@ -70,6 +71,20 @@ function dist(a,b){
  const h=Math.sin(dLat/2)**2+Math.cos(a[3]*radians)*Math.cos(b[3]*radians)*Math.sin(dLon/2)**2
  return 12742*Math.asin(Math.min(1,Math.sqrt(h)))
 }
+function outsideHours(place,date,required){
+ if(place?.limited && (!date || new Date(date+'T00:00:00Z').getUTCDay()!==0 || Number(date.slice(-2))>7))return true
+ if (date && place?.closed?.some(([a,b])=>date>=a&&date<=b))return true
+ const monthDay=date.slice(5)
+ if (monthDay && place?.recurring) {
+   const [a,b]=place.recurring
+   if(a<=b ? monthDay>=a&&monthDay<=b : monthDay>=a||monthDay<=b)return true
+ }
+ return Boolean(place?.seasonal && !(date && place.window && date>=place.window[0] && date<=place.window[1] && required))
+}
+const osakaNewYearWalks=new Set([
+ '大阪城公園','道頓堀','道頓堀觀光船','難波八阪神社','住吉大社','四天王寺','中之島公園',
+ '心齋橋筋商店街','天王寺公園','靱公園','新世界','中之島緑道','中之島綠道'
+].map(key))
 const pieces=x=>String(x??'').split(/[、,，;；\n]/).map(s=>s.trim()).filter(Boolean)
 const isDate=x=>/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x+'T00:00:00Z').toISOString().slice(0,10)===x
 const dayMs=86400000
@@ -109,9 +124,22 @@ export async function makeJapanPlan(req,loader=loadRegion){
    copies=await Promise.all(selected.map(async d=>{
      const table=await loader(japanIndex[d.code][1])
      const raw=(table[d.code]??[]).filter(x=>!d.city||x[2]===d.city)
-     const curated=kansaiExperiences.filter(x=>x.prefCode===d.code&&(!d.city||x.city===d.city)&&x.pin)
-     const points=[...raw.filter(p=>!curated.some(x=>x.city===p[2]&&[x.name,x.local,...x.aliases].some(n=>sameName(p,n)))),
-       ...curated.map(x=>['av-'+x.key,x.name,x.city,...x.pin,x.tags[0],9,x.local,x.source,x])]
+     const inArea = x => x.prefCode===d.code && (!d.city||x.city===d.city) && x.pin
+     const original=kansaiExperiences.filter(inArea)
+     const delivery=kansaiPlaces.filter(inArea)
+     const knownIds=new Set(delivery.flatMap(x=>x.id?[x.id]:[]))
+     const curated=original.map(x=>{
+       const extra=delivery.find(y=>y.key===x.key)
+       return extra?{...x,...extra,aliases:[...new Set([...x.aliases,...extra.aliases])],
+         caution:x.caution,closed:[...(x.closed??[]),...(extra.closed??[])],priority:9}:x
+     })
+     const originalKeys=new Set(original.map(x=>x.key))
+     const additions=delivery.filter(x=>!originalKeys.has(x.key)).map(x=>({...x,priority:7}))
+     const enriched=[...curated,...additions]
+     const points=[...raw.filter(p=>!knownIds.has(p[0])&&!enriched.some(x=>x.city===p[2]&&
+       Math.abs(x.pin[0]-p[3])<.002&&Math.abs(x.pin[1]-p[4])<.002&&
+       [x.name,x.local,...x.aliases,...(x.rawNames??[])].some(n=>sameName(p,n)))),
+       ...enriched.map(x=>[x.id||'av-'+x.key,x.name,x.city,...x.pin,x.tags[0],x.priority??9,x.local,x.source,x])]
      return {...d,points}
    }))
  }catch{
@@ -136,12 +164,15 @@ export async function makeJapanPlan(req,loader=loadRegion){
  for(const [i,d] of copies.entries()){
    const desired=1+baseCount+(i<extra?1:0)
    let pool=d.points.filter(p=>!excluded.some(t=>sameName(p,t)))
+   if(d.code==='27')pool=pool.filter(p=>!sameName(p,'大阪人権博物館')&&!sameName(p,'大阪人權博物館'))
    const rank=(p)=>p[6]+([p[5],...(p[9]?.tags??[])].some(t=>prefer.has(t))?3:0)+(required.some(t=>sameName(p,t))?70:0)
    for(let j=0;j<desired;j++){
      const count=dated.length===0&&h!=null?(h>=18?0:h>=14?1:cap):cap
      let spots=[]
      const date=Number.isFinite(basis)?new Date(basis+dated.length*dayMs).toISOString().slice(0,10):''
-     const available=p=>!p[9]?.closed?.some(([a,b])=>date&&date>=a&&date<=b) && (!p[9]?.seasonal || (date && p[9].window && date>=p[9].window[0] && date<=p[9].window[1] && required.some(r=>sameName(p,r))))
+     const osakaNewYear=d.code==='27'&&['12-31','01-01'].includes(date.slice(5))
+     const available=p=>(!osakaNewYear||osakaNewYearWalks.has(key(p[1])))&&
+       !outsideHours(p[9],date,required.some(r=>sameName(p,r)))
      const uniqueName=p=>d.code+'|'+p[2]+'|'+key(p[1])
      pool=pool.filter(p=>!used.has(uid(p))&&!usedNames.has(uniqueName(p))).sort((a,b)=>rank(b)-rank(a))
      for(let k=0;k<count && pool.length;k++){
@@ -159,13 +190,16 @@ export async function makeJapanPlan(req,loader=loadRegion){
      dated.push({date,theme,stops:spots.map(p=>({
        name:p[1],country:'日本',region:region+'・'+pref,city:p[2]||pref,
        intro:p[9]?.intro||'景點類型：'+p[5],
-       transport:p[9]?.transport||'',duration:p[9]?.duration||'',caution:p[9]?.caution||'',
+       transport:p[9]?.transport||'',duration:p[9]?.duration||'',caution:[p[9]?.caution,osakaNewYear?'以戶外散步或經業者公告的活動為主。商家、參拜設施與船班請另查當日公告。':''].filter(Boolean).join(' '),
+       hours:p[9]?.hours||'',
        source:p[8]||'https://www.wikidata.org/wiki/'+p[0]
      }))})
    }
  }
  const unplaced=required.filter(x=>!satisfied.has(x)&&!missing.includes(x))
  if(unplaced.length)warning+=(warning?' ':'')+'下列必去景點未能排入這份草稿：'+unplaced.join('、')+'。'
+ if (copies.some(d=>japanIndex[d.code][1]==='關西') && dated.some(d=>['12-28','12-29','12-30','12-31','01-01','01-02','01-03'].includes(d.date.slice(5))))
+   warning+=(warning?' ':'')+'年末年初請核對景點開放、預約、商家營業與往返交通。跨年夜請先確認回住宿的末班或步行路線。'
  if(dated.some(d=>!d.stops.length))warning+=(warning?' ':'')+'未排滿的日期已留為自由活動。'
  return {days:dated,warning}
 }
