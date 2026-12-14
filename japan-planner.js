@@ -1,3 +1,5 @@
+import {chubuPlaces} from './chubu-import.js'
+import {chubuDateAllows,chubuAreas,chubuTravelNote} from './chubu-conditions.js'
 import {kyushuPlaces} from './kyushu-import.js'
 import {hokkaidoPlaces} from './hokkaido-import.js'
 import {hokkaidoSeasonAllows,hokkaidoTransportNotes} from './hokkaido-season.js'
@@ -19,7 +21,8 @@ const key=x=>synonyms[jpName(x)]??jpName(x)
 const allName=(code,name)=>name+'（'+(code==='01'?'全道':code==='13'?'全都':['26','27'].includes(code)?'全府':'全縣')+'）'
 export const japanAreaOptions=japanAreas.map(({code,name,region})=>({value:name,label:name===region?name:region+' · '+name,
   cities:[...new Set([allName(code,name),...japanIndex[code][2],
-    ...[...kantoPlaces,...kyushuPlaces].filter(place=>place.prefCode===code).map(place=>place.city),
+    ...[...kantoPlaces,...kyushuPlaces,...chubuPlaces].filter(place=>place.prefCode===code).map(place=>place.city),
+    ...Object.keys(chubuAreas).filter(area=>chubuAreas[area].code===code),
     ...(code==='01'?['洞爺湖','知床','美瑛',...hokkaidoPlaces.map(place=>place.city)]:[]),
     ...(code==='14'?['江之島']:[])])]}))
 const groupAliases={東海:'中部',北陸:'中部',近畿:'關西',中国:'中國',山陽:'中國',山陰:'中國',沖縄:'沖繩'}
@@ -34,6 +37,10 @@ function findCity(value,codes){
  const out=[]
  for(const code of codes){
    const [name]=japanIndex[code]
+   if(Object.hasOwn(chubuAreas,k)&&chubuAreas[k].code===code){
+     out.push({code,city:k,label:k})
+     continue
+   }
    if(code==='01'&&['洞爺湖','知床','美瑛'].includes(k)){
      out.push({code,city:k,label:k})
      continue
@@ -147,14 +154,17 @@ export async function makeJapanPlan(req,loader=loadRegion){
    copies=await Promise.all(selected.map(async d=>{
      const table=await loader(japanIndex[d.code][1])
      const subarea=d.code==='01'&&Object.hasOwn(hokkaidoSubareas,d.city)?hokkaidoSubareas[d.city]:null
-     const areaMatch=(city,lat,lon)=>subarea ? subarea(city,lat,lon) :
+     const chubuArea=d.city&&Object.hasOwn(chubuAreas,d.city)?chubuAreas[d.city].includes:null
+     const areaMatch=(city,lat,lon)=>subarea ? subarea(city,lat,lon) : chubuArea ? chubuArea(city,lat,lon) :
        d.city==='江之島' ? city==='藤澤'&&lat>=35.29&&lat<=35.32&&lon>=139.472&&lon<=139.497 : !d.city||city===d.city
-     const raw=(table[d.code]??[]).filter(x=>areaMatch(x[2],x[3],x[4]))
-     const inArea = x => x.prefCode===d.code && x.pin && areaMatch(x.city,...x.pin)
+     const includeChubuPin=(city,lat,lon)=>d.city!=='松本'||!chubuAreas.上高地.includes(city,lat,lon)
+     const raw=(table[d.code]??[]).filter(x=>areaMatch(x[2],x[3],x[4])&&includeChubuPin(x[2],x[3],x[4]))
+     const inArea = x => x.prefCode===d.code && x.pin && areaMatch(x.city,...x.pin)&&includeChubuPin(x.city,...x.pin)
      const original=kansaiExperiences.filter(inArea)
      const inKanto=japanIndex[d.code][1]==='關東'
      const inKyushu=japanIndex[d.code][1]==='九州'
-     const delivery=(d.code==='01'?hokkaidoPlaces:inKanto?kantoPlaces:inKyushu?kyushuPlaces:kansaiPlaces).filter(inArea)
+     const inChubu=japanIndex[d.code][1]==='中部'
+     const delivery=(d.code==='01'?hokkaidoPlaces:inKanto?kantoPlaces:inKyushu?kyushuPlaces:inChubu?chubuPlaces:kansaiPlaces).filter(inArea)
      const knownIds=new Set(delivery.flatMap(x=>x.id?[x.id]:[]))
      const curated=original.map(x=>{
        const extra=delivery.find(y=>y.key===x.key)
@@ -162,13 +172,13 @@ export async function makeJapanPlan(req,loader=loadRegion){
          caution:x.caution,closed:[...(x.closed??[]),...(extra.closed??[])],priority:9}:x
      })
      const originalKeys=new Set(original.map(x=>x.key))
-     const additions=delivery.filter(x=>!originalKeys.has(x.key)).map(x=>({...x,priority:inKanto||inKyushu||d.code==='01'?10:7}))
+     const additions=delivery.filter(x=>!originalKeys.has(x.key)).map(x=>({...x,priority:inKanto||inKyushu||inChubu||d.code==='01'?10:7}))
      const enriched=[...curated,...additions]
      const points=[...raw.filter(p=>!knownIds.has(p[0])&&!enriched.some(x=>x.city===p[2]&&
        Math.abs(x.pin[0]-p[3])<.002&&Math.abs(x.pin[1]-p[4])<.002&&
        [x.name,x.local,...x.aliases,...(x.rawNames??[])].some(n=>sameName(p,n)))),
        ...enriched.map(x=>[x.id||'av-'+x.key,x.name,x.city,...x.pin,x.tags[0],x.priority??9,x.local,x.source,x])]
-     return {...d,points,subarea:Boolean(subarea)}
+     return {...d,points,subarea:Boolean(subarea||chubuArea)}
    }))
  }catch{
    return {error:'暫時讀不到日本景點資料。已可保留需求，請連線後再儲存一次。'}
@@ -200,7 +210,9 @@ export async function makeJapanPlan(req,loader=loadRegion){
      const date=Number.isFinite(basis)?new Date(basis+dated.length*dayMs).toISOString().slice(0,10):''
      const osakaNewYear=d.code==='27'&&['12-31','01-01'].includes(date.slice(5))
      const winterShiretoko=d.city==='知床'&&['11','12','01','02','03','04'].includes(date.slice(5,7))
-     const available=p=>(!winterShiretoko||Boolean(p[9]))&&
+     const onChubu=japanIndex[d.code][1]==='中部'
+     const available=p=>(!onChubu||chubuDateAllows(p,date,d.city))&&
+       (!winterShiretoko||Boolean(p[9]))&&
        (!osakaNewYear||osakaNewYearWalks.has(key(p[1])))&&
        !outsideHours(p[9],date,required.some(r=>sameName(p,r)))
      const uniqueName=p=>d.code+'|'+p[2]+'|'+key(p[1])
@@ -224,7 +236,7 @@ export async function makeJapanPlan(req,loader=loadRegion){
      dated.push({date,theme,stops:spots.map((p,index)=>({
        name:p[1],country:'日本',region:region+'・'+pref,city:p[2]||pref,
        intro:p[9]?.intro||'景點類型：'+p[5],
-       transport:p[9]?.transport||'',duration:p[9]?.duration||'',caution:[p[9]?.caution,index===0&&localNote,hokkaido&&['利尻富士町','利尻町','禮文町','礼文町','奥尻町'].includes(p[2])&&hokkaidoTransportNotes.islands,osakaNewYear?'以戶外散步或經業者公告的活動為主。商家、參拜設施與船班請另查當日公告。':''].filter(Boolean).join(' '),
+       transport:p[9]?.transport||'',duration:p[9]?.duration||'',caution:[p[9]?.caution,onChubu&&chubuTravelNote(p[9],date,d.city,index===0),index===0&&localNote,hokkaido&&['利尻富士町','利尻町','禮文町','礼文町','奥尻町'].includes(p[2])&&hokkaidoTransportNotes.islands,osakaNewYear?'以戶外散步或經業者公告的活動為主。商家、參拜設施與船班請另查當日公告。':''].filter(Boolean).join(' '),
        hours:p[9]?.hours||'',
        source:p[8]||'https://www.wikidata.org/wiki/'+p[0]
      }))})
