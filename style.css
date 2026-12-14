@@ -788,6 +788,7 @@ body #nav:not(:empty)>button[aria-current=page]{
 .av-interior{--world-width:48rem;min-height:100vh}
 .av-interior :is(#main,#footer){width:min(calc(100% - 2rem),var(--world-width))}
 .av-interior #main{min-height:0;padding:clamp(1.1rem,2.4vw,1.8rem) 0 1.8rem}
+#main[data-page="account"]{max-width:480px}
 .av-books-interior{--section-ink:#674c26;--nav-active-bg:#f7e9c7;--nav-active-edge:#e2ca91;--nav-active-fg:#674c26;
   background:linear-gradient(145deg,#fcf3dd,#fffaf0 45%,#fcf8ed)}
 .av-tools-interior{--section-ink:#583b72;--nav-active-bg:#eee2fb;--nav-active-edge:#cdb6e4;--nav-active-fg:#583b72;

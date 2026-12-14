@@ -16,7 +16,7 @@ export function verifiedSession({identity,currentUser,online,marker,now=Date.now
    const m=marker.get()
    const elapsed=now()-m?.verifiedAt
    if(user.emailVerified===true&&m?.uid===user.uid&&m.verifiedOnDevice===true&&elapsed>=0&&elapsed<verifiedLifetime){
-     session={uid:user.uid,emailVerified:true}
+     session={uid:user.uid,emailVerified:true,signInProvider:m.signInProvider}
      localOnly=true
    }
  }
@@ -30,7 +30,7 @@ export function verifiedSession({identity,currentUser,online,marker,now=Date.now
      const result=await identity.refresh()
      if(!current())return null
      if(result?.uid===user.uid&&result.emailVerified===true){
-       marker.set({uid:user.uid,verifiedOnDevice:true,verifiedAt:now()})
+       marker.set({uid:user.uid,verifiedOnDevice:true,verifiedAt:now(),signInProvider:result.signInProvider})
        session=result
        localOnly=false
      }else session=null

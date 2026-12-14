@@ -9,7 +9,7 @@ export function emailAuth(sdk,auth,continueUrl){
     if(auth.currentUser?.uid!==u.uid)return null
     const token=await sdk.getIdTokenResult(u,true)
     if(auth.currentUser?.uid!==u.uid||!u.emailVerified||token.claims.email_verified!==true)return null
-    return {uid:u.uid,emailVerified:true}
+    return {uid:u.uid,emailVerified:true,signInProvider:token.signInProvider}
   }
   return {
     async register(address,password){

@@ -441,7 +441,7 @@ function about() {
   main.append(card(el('h2',{},t.company),el('p',{},t.aboutIntro),el('p',{},t.thirdParty)))
 }
 function accountPage(){
-  heading('登入 AURELIA VOYAGE','用同一個已驗證的 Email，手機和 Mac 就能看到同一本旅遊書。')
+  heading('登入 AURELIA VOYAGE')
   if(accountStartupError||!accountRuntime){
     main.append(card(el('p',{},'目前無法開啟登入，請確認網路後重試。'),action('重試',()=>location.reload())))
     return
@@ -519,8 +519,12 @@ function accountPage(){
 }
 function settings() {
   heading(t.settings)
-  if(avSyncConfig)main.append(card(el('h2',{},'我的帳號'),el('p',{},accountRuntime.email),
-     action('登出',accountRuntime.logout)))
+  if(avSyncConfig){
+    const signInProvider=accountRuntime.current()?.signInProvider
+    const signInMethod=signInProvider==='password'?'Email 帳號':'尚未取得'
+    main.append(card(el('h2',{},'我的帳號'),el('p',{},accountRuntime.email),
+      el('p',{},'登入方式：'+signInMethod),action('登出',accountRuntime.logout)))
+  }
   main.append(card(el('h2',{},t.install),
     isInstalled() ? el('p',{},t.installDone) : row(action(t.installNow,showInstall,{class:'primary'})),
     el('p',{},t.ios),el('p',{},t.android),el('p',{},t.offline)),
