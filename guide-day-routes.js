@@ -1,8 +1,7 @@
+import {kantoDayRoutes} from './kanto-catalog.js'
 import {kansaiDayRoutes} from './kansai-catalog.js'
 // Original self-guided suggestions. References are not AV products or endorsements.
 export const guideDayRoutes=[
- ['東京','淺草與押上一日散步',['淺草寺','隅田公園','東京晴空塔'],'上午逛淺草，下午沿河往押上；想登塔，先查開放與預約。',
-  [['Klook 東京景點','https://www.klook.com/zh-TW/blog/must-go-tokyo-japan/'],['KKday 東京景點','https://www.kkday.com/zh-tw/blog/3485/asia-japan-tokyo-must-go']]],
  ['京都','京都東山古街一日',['清水寺','三年坂','二年坂','高台寺','八坂神社','祇園花見小路'],'從東山坡道一路走到祇園。途中有石階，請留意私人巷道和拍攝規定。',
   [['Klook 京都一日遊','https://www.klook.com/zh-TW/blog/kyoto-day-tour/'],['KKday 京都一日遊','https://www.kkday.com/zh-tw/product/771321']]],
  ['大阪','大阪城、新世界與道頓堀一日',['大阪城公園','通天閣','黑門市場','道頓堀'],'先逛大阪城，再走新世界與黑門市場；晚餐留給難波。各點可搭地鐵銜接。',
@@ -19,5 +18,6 @@ export const guideDayRoutes=[
   [['天橋立纜車','https://www.tankai.jp/trip/cable/'],['伊根灣遊船','https://www.tankai.jp/trip/ineboat/']]],
  ['大阪','天保山港區親子一日',['大阪海遊館','天保山大摩天輪','聖瑪利亞大阪港觀光船'],'由大阪港站開始，三站在同一港區。若風浪停船，海遊館和港區散步可獨立安排。',
   [['海遊館','https://www.kaiyukan.com/language/eng/'],['聖瑪利亞號','https://suijo-bus.osaka/cruiselist/santamaria/']]],
+ ...kantoDayRoutes,
  ...kansaiDayRoutes
 ]

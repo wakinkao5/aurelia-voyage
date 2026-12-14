@@ -39,3 +39,35 @@ test('sign-out clears marker and ignores late verification results',async()=>{
  assert.equal(f.marker.get(),null)
  assert.equal(f.session.mode().features,false)
 })
+
+test('a transport failure restores only a verified cached account and delays sync until online revalidation',async()=>{
+ let unavailable=false
+ const f=fake({refresh:async()=>{
+   if(unavailable)throw Object.assign(new Error('transport'),{code:'auth/network-request-failed'})
+   return {uid:'a',emailVerified:true}
+ }})
+ await f.session.refresh()
+ unavailable=true
+ await f.session.refresh()
+ assert.equal(f.session.mode().view,'application-offline')
+ assert.equal(f.session.mode().canSync,false)
+ f.switchUser('other')
+ assert.equal(await f.session.refresh(),null)
+ assert.equal(f.session.mode().features,false)
+ f.switchUser('a')
+ unavailable=false
+ await f.session.refresh()
+ assert.equal(f.session.mode().canSync,true)
+})
+
+test('authentication errors cannot be replaced by an offline marker',async()=>{
+ let invalid=false
+ const f=fake({refresh:async()=>{
+   if(invalid)throw Object.assign(new Error('invalid token'),{code:'auth/invalid-user-token'})
+   return {uid:'a',emailVerified:true}
+ }})
+ await f.session.refresh()
+ invalid=true
+ await assert.rejects(f.session.refresh(),{code:'auth/invalid-user-token'})
+ assert.equal(f.session.mode().features,false)
+})

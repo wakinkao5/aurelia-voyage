@@ -48,7 +48,7 @@ export async function startSync(config,changed){
    if(store?.uid!==uid){
      const lock=navigator.locks ? callback=>navigator.locks.request('av-sync:'+uid,callback) : null
      store={uid,api:deviceSync({uid,session:session.current,store:localSyncStore(uid),transport,
-        online,uuid:()=>crypto.randomUUID(),lock})}
+        online:()=>session.mode().canSync,uuid:()=>crypto.randomUUID(),lock})}
    }
    return store.api
  }
@@ -75,7 +75,7 @@ export async function startSync(config,changed){
    },
    refreshBooks(){
      const s=session.current()
-     if(!s || !online())return Promise.resolve(null)
+     if(!s || !session.mode().canSync)return Promise.resolve(null)
      if(retry?.uid===s.uid)return retry.promise
      const promise=recordAccess(s.uid).refresh().finally(()=>{if(retry?.promise===promise)retry=null})
      retry={uid:s.uid,promise}

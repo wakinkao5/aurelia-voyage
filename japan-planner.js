@@ -1,3 +1,4 @@
+import {kantoPlaces} from './kanto-import.js'
 import {kansaiExperiences} from './guide-kansai-experiences.js'
 import {kansaiPlaces} from './kansai-import.js'
 import {japanIndex,japanRegions,japanFiles} from './japan-index.js'
@@ -8,13 +9,15 @@ const synonyms={
   tokyo:'東京','東京都':'東京',yokohama:'橫濱','橫浜':'橫濱',
   kyoto:'京都',osaka:'大阪',sapporo:'札幌',nagoya:'名古屋',naha:'那霸',
   fukuoka:'福岡',sendai:'仙台',kanazawa:'金澤',kamakura:'鎌倉',nikko:'日光',
-  hakodate:'函館',otaru:'小樽',hakone:'箱根',kobe:'神戶','神戸':'神戶',
+  hakodate:'函館',otaru:'小樽',hakone:'箱根','箱根町':'箱根',enoshima:'江之島','江の島':'江之島',kobe:'神戶','神戸':'神戶',
   hiroshima:'廣島',nara:'奈良',kumamoto:'熊本',nagasaki:'長崎'
 }
 const key=x=>synonyms[jpName(x)]??jpName(x)
 const allName=(code,name)=>name+'（'+(code==='01'?'全道':code==='13'?'全都':['26','27'].includes(code)?'全府':'全縣')+'）'
 export const japanAreaOptions=japanAreas.map(({code,name,region})=>({value:name,label:name===region?name:region+' · '+name,
-  cities:[allName(code,name),...japanIndex[code][2]]}))
+  cities:[...new Set([allName(code,name),...japanIndex[code][2],
+    ...kantoPlaces.filter(place=>place.prefCode===code).map(place=>place.city),
+    ...(code==='14'?['江之島']:[])])]}))
 const groupAliases={東海:'中部',北陸:'中部',近畿:'關西',中国:'中國',山陽:'中國',山陰:'中國',沖縄:'沖繩'}
 function scope(value){
  const plain=String(value??'').trim().replaceAll('関','關').replaceAll('中国','中國').replaceAll('沖縄','沖繩').replaceAll('静','靜').replaceAll('徳','德').replaceAll('広','廣').replaceAll('児','兒');
@@ -26,7 +29,12 @@ function findCity(value,codes){
  const k=key(value)
  const out=[]
  for(const code of codes){
-   const [name,_region,cities]=japanIndex[code]
+   const [name]=japanIndex[code]
+   if(code==='14'&&k==='江之島'){
+     out.push({code,city:'江之島',label:'江之島'})
+     continue
+   }
+   const cities=japanAreaOptions.find(area=>area.value===name).cities
    if(key(allName(code,name))===k)out.push({code,city:'',label:allName(code,name)})
    else {
      const selected=cities.find(c=>key(c)===k)
@@ -123,10 +131,12 @@ export async function makeJapanPlan(req,loader=loadRegion){
  try{
    copies=await Promise.all(selected.map(async d=>{
      const table=await loader(japanIndex[d.code][1])
-     const raw=(table[d.code]??[]).filter(x=>!d.city||x[2]===d.city)
-     const inArea = x => x.prefCode===d.code && (!d.city||x.city===d.city) && x.pin
+     const areaMatch=(city,lat,lon)=>d.city==='江之島' ? city==='藤澤'&&lat>=35.29&&lat<=35.32&&lon>=139.472&&lon<=139.497 : !d.city||city===d.city
+     const raw=(table[d.code]??[]).filter(x=>areaMatch(x[2],x[3],x[4]))
+     const inArea = x => x.prefCode===d.code && x.pin && areaMatch(x.city,...x.pin)
      const original=kansaiExperiences.filter(inArea)
-     const delivery=kansaiPlaces.filter(inArea)
+     const inKanto=japanIndex[d.code][1]==='關東'
+     const delivery=(inKanto?kantoPlaces:kansaiPlaces).filter(inArea)
      const knownIds=new Set(delivery.flatMap(x=>x.id?[x.id]:[]))
      const curated=original.map(x=>{
        const extra=delivery.find(y=>y.key===x.key)
@@ -134,7 +144,7 @@ export async function makeJapanPlan(req,loader=loadRegion){
          caution:x.caution,closed:[...(x.closed??[]),...(extra.closed??[])],priority:9}:x
      })
      const originalKeys=new Set(original.map(x=>x.key))
-     const additions=delivery.filter(x=>!originalKeys.has(x.key)).map(x=>({...x,priority:7}))
+     const additions=delivery.filter(x=>!originalKeys.has(x.key)).map(x=>({...x,priority:inKanto?10:7}))
      const enriched=[...curated,...additions]
      const points=[...raw.filter(p=>!knownIds.has(p[0])&&!enriched.some(x=>x.city===p[2]&&
        Math.abs(x.pin[0]-p[3])<.002&&Math.abs(x.pin[1]-p[4])<.002&&
@@ -185,7 +195,7 @@ export async function makeJapanPlan(req,loader=loadRegion){
        for(const target of required)if(sameName(p,target))satisfied.add(target)
        pool=pool.filter(x=>x!==p&&!usedNames.has(uniqueName(x)))
      }
-     const theme=spots.length?(spots[0][2]||d.label)+'散策':d.label+'・自由活動（未安排）'
+     const theme=spots.length?(d.city==='江之島'?d.label:spots[0][2]||d.label)+'散策':d.label+'・自由活動（未安排）'
      const [pref,region]=japanIndex[d.code]
      dated.push({date,theme,stops:spots.map(p=>({
        name:p[1],country:'日本',region:region+'・'+pref,city:p[2]||pref,

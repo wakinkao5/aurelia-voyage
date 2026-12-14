@@ -1,3 +1,4 @@
+import {applyKantoDelivery} from './kanto-import.js'
 import {applyKansaiDelivery} from './kansai-import.js'
 import {mergeKansaiGuide} from './guide-kansai-experiences.js'
 import {guideDayRoutes} from './guide-day-routes.js'
@@ -57,7 +58,7 @@ const mainRegions = [...new Set(['關東','關西','北海道','中部','東北'
   ...Object.keys(japanCatalog)])]
 const draftNotices=new Map()
 const officialReference='以上資訊僅供參考，詳情以官方公告為準。'
-const cityHighlights = {關東:['東京','橫濱','箱根'],關西:['大阪','京都','神戶']}
+const cityHighlights = {關東:['東京','橫濱','鎌倉','江之島','箱根','日光'],關西:['大阪','京都','神戶']}
 const placeNames = value => value.split(/[、，,；;\n]/).map(part=>part.trim()).filter(Boolean)
 let pendingHash = shareHash(location.hash) ? location.hash : ''
 let view = pendingHash ? 'shared' : 'home'
@@ -1243,7 +1244,7 @@ function guideCard(s){
 let guideListener
 let guideData
 let guideLoad
-const curatedGuide=applyKansaiDelivery(mergeKansaiGuide([...spotGuide,...popularJapan])).filter(guideVisible).map(indexGuide)
+const curatedGuide=applyKantoDelivery(applyKansaiDelivery(mergeKansaiGuide([...spotGuide,...popularJapan]))).filter(guideVisible).map(indexGuide)
 function dayRoutePanel(){
   return el('details',{class:'guide-day-routes'},el('summary',{},'日本一日路線（'+guideDayRoutes.length+' 條）'),
     el('p',{},'自由行路線建議，並非平台販售行程。'),
@@ -1598,6 +1599,8 @@ if(avSyncConfig){
   try{
     const {startSync}=await import('./sync-lab/browser-runtime.js')
     let renderedUid=null
+    let canSync=false
+    let tryFlush=()=>{}
     accountRuntime=await startSync(avSyncConfig,(mode)=>{
       if(!accountRuntime)return
       const uid=accountRuntime.current()?.uid??null
@@ -1605,6 +1608,9 @@ if(avSyncConfig){
       // discarding unsaved form edits on a transient network transition.
       if(!mode.features || uid!==renderedUid)void render()
       renderedUid=uid
+      const reconnect=mode.canSync&&!canSync
+      canSync=mode.canSync
+      if(reconnect)tryFlush()
     })
     await accountRuntime.init()
     const flush=async()=>{
@@ -1616,10 +1622,13 @@ if(avSyncConfig){
         if(before!==after)await render()
       }
     }
-    const tryFlush=()=>void flush().catch(()=>{})
+    tryFlush=()=>void flush().catch(()=>{})
     addEventListener('online',tryFlush)
     document.addEventListener('visibilitychange',tryFlush)
-    setInterval(tryFlush,60000)
+    setInterval(()=>{
+      if(navigator.onLine&&accountRuntime.mode().view==='application-offline')void accountRuntime.refreshIdentity()
+      else tryFlush()
+    },60000)
     tryFlush()
   }catch{accountStartupError=true}
 }
