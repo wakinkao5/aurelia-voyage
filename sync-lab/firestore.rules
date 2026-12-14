@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid &&
+             request.auth.token.email_verified == true;
+    }
+    function validBook(uid,id) {
+      let r = request.resource.data;
+      return r.keys().hasOnly(['uid','book','revision','operationId','base','deleted']) &&
+             r.uid == uid && r.book is map && r.book.id == id &&
+             (!('deleted' in r) || (r.deleted == true &&
+               r.book.title == '已刪除的旅遊書' && r.book.working.size() == 0 &&
+               r.book.original.size() == 0 && r.book.notes == '')) &&
+             r.book.title is string && r.book.title.size() > 0 && r.book.title.size() <= 300 &&
+             r.book.working is list && r.book.working.size() <= 366 &&
+             r.revision is int && r.base is int && r.base >= 0 && r.revision == r.base+1 &&
+             r.operationId is string && r.operationId.matches('^[A-Za-z0-9_-]{1,128}$');
+    }
+    function receiptAfter(uid,id) {
+      let r = request.resource.data;
+      let path = /databases/$(database)/documents/users/$(uid)/receipts/$(r.operationId);
+      return !exists(path) && getAfter(path).data == r && r.book.id == id;
+    }
+    match /users/{uid}/books/{id} {
+      allow read: if owner(uid);
+      allow create: if owner(uid) && validBook(uid,id) && request.resource.data.base == 0 && receiptAfter(uid,id);
+      allow update: if owner(uid) && validBook(uid,id) && request.resource.data.base == resource.data.revision && receiptAfter(uid,id);
+      allow delete: if false;
+    }
+    match /users/{uid}/receipts/{operationId} {
+      allow get: if owner(uid);
+      allow list, update, delete: if false;
+      allow create: if owner(uid) && request.resource.data.operationId == operationId &&
+        validBook(uid,request.resource.data.book.id) &&
+        getAfter(/databases/$(database)/documents/users/$(uid)/books/$(request.resource.data.book.id)).data == request.resource.data;
+    }
+  }
+}

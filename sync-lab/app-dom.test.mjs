@@ -1,0 +1,82 @@
+import assert from 'node:assert/strict'
+import {readFile} from 'node:fs/promises'
+import {createRequire} from 'node:module'
+import {pathToFileURL} from 'node:url'
+// Run ONLY in a disposable fixture configured for demo-av-sync-lab.
+const root=pathToFileURL(process.cwd()+'/')
+const require=createRequire(process.env.AV_TEST_SDK_PACKAGE||new URL('./package.json',import.meta.url))
+const {JSDOM}=require('jsdom')
+require('fake-indexeddb/auto')
+const {initializeApp}=require('firebase/app')
+const {getAuth,connectAuthEmulator,signInWithEmailAndPassword}=require('firebase/auth')
+const {getFirestore,connectFirestoreEmulator,collection,getDocsFromServer}=require('firebase/firestore')
+const {avSyncConfig}=await import(new URL('av-sync-config.js',root))
+assert.equal(avSyncConfig?.emulator,true)
+assert.equal(avSyncConfig?.firebase?.projectId,'demo-av-sync-lab')
+const {window}=new JSDOM(await readFile(new URL('index.html',root),'utf8'),{url:'http://127.0.0.1:8765/',pretendToBeVisual:true})
+for(const name of ['window','document','location','history','localStorage','sessionStorage','navigator','Image','XMLHttpRequest','Event','CustomEvent']){
+ Object.defineProperty(globalThis,name,{configurable:true,value:name==='window'?window:window[name]})
+}
+for(const name of ['addEventListener','removeEventListener'])globalThis[name]=window[name].bind(window)
+globalThis.self=globalThis
+window.scrollTo=()=>{}
+globalThis.matchMedia=()=>({matches:false,addEventListener(){},removeEventListener(){}})
+globalThis.requestAnimationFrame=window.requestAnimationFrame.bind(window)
+globalThis.confirm=()=>true
+const realFetch=globalThis.fetch
+globalThis.fetch=async (request,init)=>{
+ const u=typeof request==='string'?request:request instanceof URL?request.href:request.url
+ if(u.startsWith('./'))return new Response(await readFile(new URL(u,root)))
+ if(!/^http:\/\/(localhost|127\.0\.0\.1):/.test(u))throw Error('Restricted to synthetic localhost services')
+ return realFetch(request,init)
+}
+const main=()=>document.querySelector('main').textContent
+async function until(fn){
+ for(let i=0;i<120;i++){const r=fn();if(r)return r;await new Promise(r=>setTimeout(r,100))}
+ throw Error('time out: '+main().slice(0,600))
+}
+const textButton=txt=>[...document.querySelectorAll('button')].find(b=>b.textContent.trim()===txt)
+const click=async txt=>(await until(()=>textButton(txt))).click()
+await import(new URL('app.js',root))
+assert.match(main(),/登入 AURELIA VOYAGE/)
+assert.ok(!main().includes('我的旅遊書'))
+const mail='av-dom-'+Date.now()+'@example.test'
+document.querySelector('[name="account-email"]').value=mail
+document.querySelector('[name="account-password"]').value='AV-Synthetic-Only-2026!'
+await click('註冊')
+await until(()=>main().includes('先驗證 Email'))
+const codes=await (await realFetch('http://127.0.0.1:9099/emulator/v1/projects/demo-av-sync-lab/oobCodes')).json()
+const code=codes.oobCodes.find(x=>x.email===mail)?.oobCode
+assert.ok(code)
+const verified=await realFetch('http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:update?key=demo-key',{
+ method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oobCode:code})})
+assert.equal(verified.ok,true)
+await click('我已完成驗證')
+await until(()=>document.querySelector('[aria-label="我的旅遊書"]'))
+document.querySelector('[aria-label="我的旅遊書"]').click()
+await until(()=>main().includes('跨裝置同步'))
+assert.match(main(),/從這台裝置搬移舊旅遊書/)
+await click('立即同步')
+await until(()=>main().includes('跨裝置同步'))
+const title='同步驗收合成旅遊書'
+const sample={kind:'aurelia-trip',schema:1,book:{id:'sample',title,revision:1,working:[],original:[],notes:'合成測試'}}
+const importField=document.querySelector('#single-trip-file')
+Object.defineProperty(importField,'files',{value:[new File([JSON.stringify(sample)],'synthetic.json',{type:'application/json'})]})
+await click('檢查行程檔')
+await click('確認新增旅遊書')
+await until(()=>main().includes(title))
+const app=initializeApp({projectId:'demo-av-sync-lab',apiKey:'demo-key'},'second-device')
+const auth=getAuth(app);connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true})
+const {user}=await signInWithEmailAndPassword(auth,mail,'AV-Synthetic-Only-2026!')
+const db=getFirestore(app);connectFirestoreEmulator(db,'127.0.0.1',8089)
+let books=[]
+for(let i=0;!books.length&&i<10;i++){
+ books=(await getDocsFromServer(collection(db,'users',user.uid,'books'))).docs
+ if(!books.length)await new Promise(r=>setTimeout(r,250))
+}
+assert.equal(books.length,1)
+assert.equal(books[0].data().book.title,title)
+assert.equal(books[0].data().book.notes,'合成測試')
+console.log('PASS: actual PWA in DOM simulation: account gate, registration and verified email, signed-in library, synthetic import, persisted cloud read by another SDK client')
+window.close()
+process.exit(0)

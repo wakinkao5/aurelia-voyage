@@ -4,7 +4,8 @@ import {verifiedPhoto} from './guide-photo-index.js'
 import {zh as t} from './text.js'
 import {japanAreaOptions,japanLocationError,makeJapanPlan} from './japan-planner.js'
 import {makeItineraryPdf} from './itinerary-pdf.js'
-import * as db from './db.js'
+import * as legacyDb from './db.js'
+import {avSyncConfig} from './av-sync-config.js'
 import {VERSION,book as validateBook,parse,snapshot,spot,spotFields,requestFields,url} from './schema.js'
 
 import {decodeLink,drawQr,encodeLink,shareHash} from './share-link.js'
@@ -23,7 +24,29 @@ const nav = document.querySelector('#nav')
 const legacyOwner = 'local-v1'
 // Keep the locally selected storage key so this update won't hide existing books.
 const profileEmail = localStorage.getItem('aurelia-local-email') || ''
-const owner = () => profileEmail ? 'email:'+profileEmail.toLowerCase() : legacyOwner
+const localOwner = () => profileEmail ? 'email:'+profileEmail.toLowerCase() : legacyOwner
+let accountRuntime, accountStartupError=false
+const owner = () => avSyncConfig ? accountRuntime?.current()?.uid : localOwner()
+function syncAccess(account){
+  if(!account || account!==owner())throw Error('verified-account-required')
+  return accountRuntime.access(account)
+}
+function pushAfterWrite(){
+  if(navigator.onLine)void accountRuntime.refreshBooks().catch(()=>status('已保留在這台裝置，稍後再同步。'))
+}
+const syncWrite=async (account,method,...payload)=>{
+  const result=await syncAccess(account)[method](...payload)
+  if(result&&owner()===account)pushAfterWrite()
+  return result
+}
+const db=avSyncConfig ? {
+  list:account=>syncAccess(account).list(),
+  add:(account,value)=>syncWrite(account,'add',value),
+  save:(account,value)=>syncWrite(account,'add',value),
+  update:(account,id,revision,change)=>syncWrite(account,'update',id,revision,change),
+  remove:(account,id,revision)=>syncWrite(account,'remove',id,revision),
+  restore:(account,books)=>syncWrite(account,'restore',books)
+} : legacyDb
 const countries = Object.keys(destinations)
 const otherPlace = '__other__'
 const japanCatalog=destinations.日本
@@ -189,6 +212,18 @@ addEventListener('aurelia-installed', () => {
 })
 
 async function render() {
+  if(avSyncConfig && !accountRuntime?.mode().features){
+    nav.replaceChildren()
+    document.querySelectorAll('dialog[open]').forEach(dialog=>{dialog.close();dialog.remove()})
+    draftNotices.clear()
+    document.body.classList.remove('av-home-spring','av-world-interior','av-plan-interior','av-encyclopedia')
+    main.dataset.page='account'
+    main.replaceChildren()
+    document.querySelector('footer')?.setAttribute('hidden','')
+    accountPage()
+    return
+  }
+  document.querySelector('footer')?.removeAttribute('hidden')
   nav.replaceChildren(...(view==='home' ? [] : [
     action(t.home,() => go('home')), ...publicNav.map(({key,index}) => action(t[key],() => go(key),{
       'data-winter-icon':index,'aria-current':view===key ? 'page' : null
@@ -400,8 +435,52 @@ function about() {
   heading(t.about)
   main.append(card(el('h2',{},t.company),el('p',{},t.aboutIntro),el('p',{},t.thirdParty)))
 }
+function accountPage(){
+  heading('登入 AURELIA VOYAGE','用同一個已驗證的 Email，手機和 Mac 就能看到同一本旅遊書。')
+  if(accountStartupError||!accountRuntime){
+    main.append(card(el('p',{},'目前無法開啟登入，請確認網路後重試。'),action('重試',()=>location.reload())))
+    return
+  }
+  const email=input('account-email',accountRuntime.email,{type:'email',required:true,autocomplete:'email',inputmode:'email'})
+  const password=input('account-password','',{type:'password',required:true,autocomplete:'current-password'})
+  const hint=el('p',{class:'meta',role:'status'})
+  let busy=false
+  const attempt=async(fn,ok)=>{
+    if(busy)return
+    busy=true
+    try{await fn(); if(hint.isConnected)hint.textContent=ok}
+    catch(e){if(hint.isConnected)hint.textContent=e?.code==='auth/too-many-requests'
+      ?'嘗試太多次，請稍後再試。':'這次未完成。請檢查 Email、AV 專用密碼或網路。'}
+    finally{busy=false;password.value=''}
+  }
+  if(accountRuntime.needsVerification){
+    main.append(card(el('h2',{},'先驗證 Email'),
+      el('p',{},'請到信箱打開 AV 驗證連結，再回這裡。若收件匣沒有，請看垃圾郵件。'),
+      row(action('我已完成驗證',()=>attempt(async()=>{
+        if(!await accountRuntime.refreshIdentity())throw Error('not-yet-verified')
+      },''),{class:'primary'}),
+      action('重寄驗證信',()=>attempt(accountRuntime.resend,'驗證信已寄出。')),
+      action('換帳號',accountRuntime.logout)),hint))
+    return
+  }
+  const submit=el('button',{type:'submit',class:'primary'},'登入')
+  const form=el('form',{onsubmit:event=>{
+    event.preventDefault()
+    return attempt(()=>accountRuntime.login(email.value,password.value),'如尚未驗證，請先查看驗證信。')
+  }},field('Email',email),field('AV 專用密碼',password),row(submit,
+    action('註冊',()=>{
+      if(!email.reportValidity()||!password.reportValidity())return
+      return attempt(()=>accountRuntime.register(email.value,password.value),'請查看 Email 驗證信。')
+    }),action('忘記密碼',()=>{
+      if(!email.reportValidity())return
+      return attempt(()=>accountRuntime.reset(email.value),'若這個 Email 已註冊，請到信箱查看重設連結。')
+    })),hint)
+  main.append(card(el('p',{},'用現有的 Email 註冊；請另外設定 AV 密碼，不要用信箱密碼。'),form))
+}
 function settings() {
   heading(t.settings)
+  if(avSyncConfig)main.append(card(el('h2',{},'我的帳號'),el('p',{},accountRuntime.email),
+     action('登出',accountRuntime.logout)))
   main.append(card(el('h2',{},t.install),
     isInstalled() ? el('p',{},t.installDone) : row(action(t.installNow,showInstall,{class:'primary'})),
     el('p',{},t.ios),el('p',{},t.android),el('p',{},t.offline)),
@@ -559,11 +638,70 @@ async function books() {
   if (view !== 'books' || owner() !== account) return
   main.append(row(action(t.plan,() => go('plan'),{class:'primary'})))
   if (!records.length) main.append(el('p',{},t.noBooks))
+  if(avSyncConfig)main.append(await cloudBooksPanel(account))
+  if(view !== 'books' || owner() !== account)return
   main.append(singleTripImport())
   main.append(el('div',{class:'grid'},records.sort((a,b)=>b.updated.localeCompare(a.updated)).map(item =>
     card(el('h2',{},item.title),el('p',{class:'meta'},metadata(item)),
       row(action(t.open,() => go('book',item.id,'summary')),
         action('刪除',()=>confirmBookRemoval(account,item),{class:'danger','aria-label':'刪除 '+item.title+' '+(item.request.start||'日期未定')}))))))
+}
+async function cloudBooksPanel(account){
+ const api=syncAccess(account), info=await api.status()
+ const label=!info.online?'離線：修改會在連線後同步。':info.pending.length?'有修改待同步。':'已連線，可以同步旅遊書。'
+ const panel=card(el('h2',{},'跨裝置同步'),el('p',{role:'status'},label),
+   row(action('立即同步',async()=>{try{await accountRuntime.refreshBooks();await go('books')}
+    catch{status('暫時未同步，這台裝置的修改仍保留。')}}),
+    info.online&&action('從這台裝置搬移舊旅遊書',()=>legacyMigration(account,panel))))
+ if(info.conflicts.length)panel.append(el('h3',{},'保留的離線修改'),
+   el('p',{},'兩台裝置在不同時間修改，沒有覆蓋。你可以下載離線版本後比對。'),
+   info.conflicts.map(c=>row(el('span',{},c.local?.title??'離線刪除與其他裝置編輯衝突'),
+     c.local&&action('下載離線版本',()=>download(fileOf('aurelia-conflict.json',
+       {kind:'aurelia-trip',schema:VERSION,book:snapshot(c.local,true)}))))))
+ return panel
+}
+async function legacyMigration(account,panel){
+ if(account!==owner()||!navigator.onLine)return
+ // An Email-labeled local library can only be considered for the same
+ // verified email. Old unlabeled libraries are never opened automatically.
+ const source=localOwner()
+ if(source!==legacyOwner&&source!=='email:'+accountRuntime.email.toLowerCase()){
+   panel.append(el('p',{role:'status'},'這台裝置上選用的舊書庫屬於另一個 Email。'));return
+ }
+ if(!confirm('要查看這台裝置的舊旅遊書清單嗎？現在不會上傳。'))return
+ const options=await legacyDb.list(source)
+ if(!panel.isConnected||owner()!==account)return
+ const api=syncAccess(account)
+ const feedback=el('p',{role:'status'})
+ let prepared
+ const checks=options.map(b=>[b,input('legacy-book',b.id,{type:'checkbox'})])
+ const saved=input('saved-backup','yes',{type:'checkbox',disabled:true})
+ const submit=action('同步勾選的旅遊書',async()=>{
+   if(!prepared||!saved.checked||account!==owner())return
+   if(!confirm('只將勾選的旅遊書上傳到目前帳號。原始旅遊書不會刪除。'))return
+   submit.disabled=true
+   try{
+     await api.stageMigration({prepared,localBooks:await legacyDb.list(source),confirmed:true,backupDownloaded:true})
+     await accountRuntime.refreshBooks()
+     await go('books')
+   }catch{feedback.textContent='沒有完成同步。請保留備份，重新核對勾選項目及網路。';submit.disabled=false}
+ },{class:'primary',disabled:true})
+ saved.onchange=()=>{submit.disabled=!saved.checked}
+ for(const [,control] of checks)control.onchange=()=>{
+   prepared=undefined;saved.checked=false;saved.disabled=true;submit.disabled=true
+ }
+ panel.replaceChildren(el('h2',{},'選擇要同步的舊旅遊書'),
+   el('p',{},options.length?'先勾選，再下載 JSON 備份；不會上傳未勾選的旅遊書。':'這台裝置沒有舊旅遊書。'),
+   checks.map(([b,c])=>field(b.title+' '+(b.request?.start||''),c)),
+   options.length&&row(action('下載勾選的備份',()=>{
+     const selected=checks.filter(([,c])=>c.checked).map(([b])=>b.id)
+     if(!selected.length){feedback.textContent='請先勾選要搬移的旅遊書。';return}
+     prepared=api.prepareMigration(options,selected)
+     download(new File([prepared.backup],'aurelia-selected-backup.json',{type:'application/json'}))
+     feedback.textContent='請確認檔案已儲存，再同步。'
+     saved.disabled=false
+   }),action('返回',()=>go('books'))),
+   options.length&&field('備份檔已儲存',saved),options.length&&submit,feedback)
 }
 function singleTripImport() {
   const inputId='single-trip-file'
@@ -572,7 +710,7 @@ function singleTripImport() {
   const preview=el('div',{class:'single-trip-preview',hidden:true})
   const fileHelp='有 AV 單本行程檔（.json）可直接選取。只有 PDF、Word、Excel 或文字？把原始行程傳給棉花糖轉成 AV 檔，再回這裡匯入。'
   const form=el('form',{class:'single-trip-form'},
-    el('p',{id:'single-trip-help'},fileHelp),el('p',{class:'meta'},'只新增到這台裝置，不覆蓋既有旅遊書，也不會公開。'),
+    el('p',{id:'single-trip-help'},fileHelp),el('p',{class:'meta'},avSyncConfig?'新增到登入帳號，不會覆蓋既有旅遊書，也不會公開。':'只新增到這台裝置，不覆蓋既有旅遊書，也不會公開。'),
     field('選擇 AV 單本行程檔',file),row(el('button',{type:'submit',class:'primary'},'檢查行程檔')),feedback,preview)
   let gate=0
   file.onchange=()=>{gate++;preview.hidden=true;preview.replaceChildren();feedback.textContent=''}
@@ -636,10 +774,10 @@ function singleTripImport() {
 function confirmBookRemoval(account,item) {
   const title='刪除旅遊書？'
   const label=item.title+' · '+(item.request.start||'出發日期未定')
-  const warning='刪除後無法復原，這台裝置上的這本旅遊書及各版本都會移除。'
+  const warning=avSyncConfig?'這本旅遊書會從同一帳號的已同步書庫移除。原先匯出的備份不受影響。':'刪除後無法復原，這台裝置上的這本旅遊書及各版本都會移除。'
   const remove=async()=>{
     if(account!==owner())return
-    await db.remove(account,item.id)
+    if(await db.remove(account,item.id,item.revision)===false)return status(t.saveFailed)
     await go('books')
     status(t.deleted)
   }
@@ -803,7 +941,7 @@ async function bookPage() {
   } else if (mode==='final' && item.notes) main.append(card(el('h2',{},t.notes),el('p',{},item.notes)))
   if (mode==='summary') main.append(row(action(t.delete,async()=>{
     if (!confirm(t.deleteFirst+'\n'+item.title) || !confirm(t.deleteSecond)) return
-    await db.remove(account,item.id)
+    if(await db.remove(account,item.id,item.revision)===false)return status(t.saveFailed)
     status(t.deleted)
     await go('books')
   },{class:'danger'})))
@@ -1413,5 +1551,34 @@ if ('serviceWorker' in navigator) {
     if (document.visibilityState==='visible') void checkUpdate()
   })
   addEventListener('online',() => {lastCheck=0;void checkUpdate()})
+}
+if(avSyncConfig){
+  try{
+    const {startSync}=await import('./sync-lab/browser-runtime.js')
+    let renderedUid=null
+    accountRuntime=await startSync(avSyncConfig,(mode)=>{
+      if(!accountRuntime)return
+      const uid=accountRuntime.current()?.uid??null
+      // Offline and online are the same view for a verified device. Avoid
+      // discarding unsaved form edits on a transient network transition.
+      if(!mode.features || uid!==renderedUid)void render()
+      renderedUid=uid
+    })
+    await accountRuntime.init()
+    const flush=async()=>{
+      if(document.visibilityState!=='visible'||!accountRuntime.mode().canSync)return
+      const before=view==='books'?JSON.stringify((await db.list(owner())).map(x=>[x.id,x.revision,x.updated])):null
+      await accountRuntime.refreshBooks()
+      if(before&&view==='books'&&!hasUnsavedContent()){
+        const after=JSON.stringify((await db.list(owner())).map(x=>[x.id,x.revision,x.updated]))
+        if(before!==after)await render()
+      }
+    }
+    const tryFlush=()=>void flush().catch(()=>{})
+    addEventListener('online',tryFlush)
+    document.addEventListener('visibilitychange',tryFlush)
+    setInterval(tryFlush,60000)
+    tryFlush()
+  }catch{accountStartupError=true}
 }
 await render()
