@@ -667,7 +667,7 @@ async function currentBook(id=openId) {
   return records.find(item => item.id===id)
 }
 async function books() {
-  heading(t.books,t.bookIntro)
+  heading(t.books,avSyncConfig?'旅遊書儲存在登入帳號，連線時可跨裝置同步；離線修改會保留在本機。':t.bookIntro)
   const account = owner()
   const records = await db.list(account)
   if (view !== 'books' || owner() !== account) return
@@ -727,7 +727,7 @@ async function legacyMigration(account,panel){
  }
  panel.replaceChildren(el('h2',{},'選擇要同步的舊旅遊書'),
    el('p',{},options.length?'先勾選，再下載 JSON 備份；不會上傳未勾選的旅遊書。':'這台裝置沒有舊旅遊書。'),
-   checks.map(([b,c])=>field(b.title+' '+(b.request?.start||''),c)),
+   ...checks.map(([b,c])=>field(b.title+' '+(b.request?.start||''),c)),
    options.length&&row(action('下載勾選的備份',()=>{
      const selected=checks.filter(([,c])=>c.checked).map(([b])=>b.id)
      if(!selected.length){feedback.textContent='請先勾選要搬移的旅遊書。';return}
