@@ -1,3 +1,5 @@
+import {hokkaidoPlaces} from './hokkaido-import.js'
+import {hokkaidoSeasonAllows,hokkaidoTransportNotes} from './hokkaido-season.js'
 import {kantoPlaces} from './kanto-import.js'
 import {kansaiExperiences} from './guide-kansai-experiences.js'
 import {kansaiPlaces} from './kansai-import.js'
@@ -9,7 +11,7 @@ const synonyms={
   tokyo:'東京','東京都':'東京',yokohama:'橫濱','橫浜':'橫濱',
   kyoto:'京都',osaka:'大阪',sapporo:'札幌',nagoya:'名古屋',naha:'那霸',
   fukuoka:'福岡',sendai:'仙台',kanazawa:'金澤',kamakura:'鎌倉',nikko:'日光',
-  hakodate:'函館',otaru:'小樽',hakone:'箱根','箱根町':'箱根',enoshima:'江之島','江の島':'江之島',kobe:'神戶','神戸':'神戶',
+  hakodate:'函館',otaru:'小樽',hakone:'箱根','箱根町':'箱根',enoshima:'江之島','江の島':'江之島','美瑛町':'美瑛','洞爺湖町':'洞爺湖','知床宇登呂':'知床',biei:'美瑛',shiretoko:'知床',toya:'洞爺湖',kobe:'神戶','神戸':'神戶',
   hiroshima:'廣島',nara:'奈良',kumamoto:'熊本',nagasaki:'長崎'
 }
 const key=x=>synonyms[jpName(x)]??jpName(x)
@@ -17,6 +19,7 @@ const allName=(code,name)=>name+'（'+(code==='01'?'全道':code==='13'?'全都'
 export const japanAreaOptions=japanAreas.map(({code,name,region})=>({value:name,label:name===region?name:region+' · '+name,
   cities:[...new Set([allName(code,name),...japanIndex[code][2],
     ...kantoPlaces.filter(place=>place.prefCode===code).map(place=>place.city),
+    ...(code==='01'?['洞爺湖','知床','美瑛',...hokkaidoPlaces.map(place=>place.city)]:[]),
     ...(code==='14'?['江之島']:[])])]}))
 const groupAliases={東海:'中部',北陸:'中部',近畿:'關西',中国:'中國',山陽:'中國',山陰:'中國',沖縄:'沖繩'}
 function scope(value){
@@ -30,6 +33,10 @@ function findCity(value,codes){
  const out=[]
  for(const code of codes){
    const [name]=japanIndex[code]
+   if(code==='01'&&['洞爺湖','知床','美瑛'].includes(k)){
+     out.push({code,city:k,label:k})
+     continue
+   }
    if(code==='14'&&k==='江之島'){
      out.push({code,city:'江之島',label:'江之島'})
      continue
@@ -79,7 +86,14 @@ function dist(a,b){
  const h=Math.sin(dLat/2)**2+Math.cos(a[3]*radians)*Math.cos(b[3]*radians)*Math.sin(dLon/2)**2
  return 12742*Math.asin(Math.min(1,Math.sqrt(h)))
 }
+const hokkaidoSubareas = {
+  洞爺湖: city=>['洞爺湖町','壮瞥町','壯瞥町'].includes(city),
+  富良野: city=>['富良野','中富良野町','上富良野町'].includes(city),
+  美瑛: city=>city==='美瑛町',
+  知床: (city,_lat,lon)=>city==='斜里町'&&lon>=144.9
+}
 function outsideHours(place,date,required){
+ if(place?.prefCode==='01'&&!hokkaidoSeasonAllows(place.key,date))return true
  if(place?.limited && (!date || new Date(date+'T00:00:00Z').getUTCDay()!==0 || Number(date.slice(-2))>7))return true
  if (date && place?.closed?.some(([a,b])=>date>=a&&date<=b))return true
  const monthDay=date.slice(5)
@@ -131,12 +145,14 @@ export async function makeJapanPlan(req,loader=loadRegion){
  try{
    copies=await Promise.all(selected.map(async d=>{
      const table=await loader(japanIndex[d.code][1])
-     const areaMatch=(city,lat,lon)=>d.city==='江之島' ? city==='藤澤'&&lat>=35.29&&lat<=35.32&&lon>=139.472&&lon<=139.497 : !d.city||city===d.city
+     const subarea=d.code==='01'&&Object.hasOwn(hokkaidoSubareas,d.city)?hokkaidoSubareas[d.city]:null
+     const areaMatch=(city,lat,lon)=>subarea ? subarea(city,lat,lon) :
+       d.city==='江之島' ? city==='藤澤'&&lat>=35.29&&lat<=35.32&&lon>=139.472&&lon<=139.497 : !d.city||city===d.city
      const raw=(table[d.code]??[]).filter(x=>areaMatch(x[2],x[3],x[4]))
      const inArea = x => x.prefCode===d.code && x.pin && areaMatch(x.city,...x.pin)
      const original=kansaiExperiences.filter(inArea)
      const inKanto=japanIndex[d.code][1]==='關東'
-     const delivery=(inKanto?kantoPlaces:kansaiPlaces).filter(inArea)
+     const delivery=(d.code==='01'?hokkaidoPlaces:inKanto?kantoPlaces:kansaiPlaces).filter(inArea)
      const knownIds=new Set(delivery.flatMap(x=>x.id?[x.id]:[]))
      const curated=original.map(x=>{
        const extra=delivery.find(y=>y.key===x.key)
@@ -144,13 +160,13 @@ export async function makeJapanPlan(req,loader=loadRegion){
          caution:x.caution,closed:[...(x.closed??[]),...(extra.closed??[])],priority:9}:x
      })
      const originalKeys=new Set(original.map(x=>x.key))
-     const additions=delivery.filter(x=>!originalKeys.has(x.key)).map(x=>({...x,priority:inKanto?10:7}))
+     const additions=delivery.filter(x=>!originalKeys.has(x.key)).map(x=>({...x,priority:inKanto||d.code==='01'?10:7}))
      const enriched=[...curated,...additions]
      const points=[...raw.filter(p=>!knownIds.has(p[0])&&!enriched.some(x=>x.city===p[2]&&
        Math.abs(x.pin[0]-p[3])<.002&&Math.abs(x.pin[1]-p[4])<.002&&
        [x.name,x.local,...x.aliases,...(x.rawNames??[])].some(n=>sameName(p,n)))),
        ...enriched.map(x=>[x.id||'av-'+x.key,x.name,x.city,...x.pin,x.tags[0],x.priority??9,x.local,x.source,x])]
-     return {...d,points}
+     return {...d,points,subarea:Boolean(subarea)}
    }))
  }catch{
    return {error:'暫時讀不到日本景點資料。已可保留需求，請連線後再儲存一次。'}
@@ -181,13 +197,15 @@ export async function makeJapanPlan(req,loader=loadRegion){
      let spots=[]
      const date=Number.isFinite(basis)?new Date(basis+dated.length*dayMs).toISOString().slice(0,10):''
      const osakaNewYear=d.code==='27'&&['12-31','01-01'].includes(date.slice(5))
-     const available=p=>(!osakaNewYear||osakaNewYearWalks.has(key(p[1])))&&
+     const winterShiretoko=d.city==='知床'&&['11','12','01','02','03','04'].includes(date.slice(5,7))
+     const available=p=>(!winterShiretoko||Boolean(p[9]))&&
+       (!osakaNewYear||osakaNewYearWalks.has(key(p[1])))&&
        !outsideHours(p[9],date,required.some(r=>sameName(p,r)))
      const uniqueName=p=>d.code+'|'+p[2]+'|'+key(p[1])
      pool=pool.filter(p=>!used.has(uid(p))&&!usedNames.has(uniqueName(p))).sort((a,b)=>rank(b)-rank(a))
      for(let k=0;k<count && pool.length;k++){
        const head=spots[0],last=spots.at(-1)
-       const candidate=(head ? pool.filter(p=>p[2]===head[2]&&dist(head,p)<(slow?5:8)&&dist(last,p)<(slow?5:8)) : pool).filter(p=>available(p)&&
+       const candidate=(head ? pool.filter(p=>(p[2]===head[2]||d.city==='富良野')&&dist(head,p)<(slow?5:8)&&dist(last,p)<(slow?5:8)) : pool).filter(p=>available(p)&&
          !spots.some(x=>key(x[1])===key(p[1])||dist(x,p)<0.08))
        if(!candidate.length)break
        candidate.sort((a,b)=>(rank(b)-(last?dist(last,b)*0.85:0))-(rank(a)-(last?dist(last,a)*0.85:0)))
@@ -195,12 +213,16 @@ export async function makeJapanPlan(req,loader=loadRegion){
        for(const target of required)if(sameName(p,target))satisfied.add(target)
        pool=pool.filter(x=>x!==p&&!usedNames.has(uniqueName(x)))
      }
-     const theme=spots.length?(d.city==='江之島'?d.label:spots[0][2]||d.label)+'散策':d.label+'・自由活動（未安排）'
+     const theme=spots.length?(d.subarea||d.city==='江之島'?d.label:spots[0][2]||d.label)+'散策':d.label+'・自由活動（未安排）'
+     const hokkaido=d.code==='01'
+     const winter=hokkaido&&date&&['11','12','01','02','03'].includes(date.slice(5,7))
+     const localNote=hokkaido&&j===0?[i>0&&'先安排由'+copies[i-1].label+'前往'+d.label+'，抵達後再依序走訪。',hokkaidoTransportNotes.rail,
+       winter&&hokkaidoTransportNotes.winter,winter&&d.city==='知床'&&hokkaidoTransportNotes.shiretoko].filter(Boolean).join(' '):''
      const [pref,region]=japanIndex[d.code]
-     dated.push({date,theme,stops:spots.map(p=>({
+     dated.push({date,theme,stops:spots.map((p,index)=>({
        name:p[1],country:'日本',region:region+'・'+pref,city:p[2]||pref,
        intro:p[9]?.intro||'景點類型：'+p[5],
-       transport:p[9]?.transport||'',duration:p[9]?.duration||'',caution:[p[9]?.caution,osakaNewYear?'以戶外散步或經業者公告的活動為主。商家、參拜設施與船班請另查當日公告。':''].filter(Boolean).join(' '),
+       transport:p[9]?.transport||'',duration:p[9]?.duration||'',caution:[p[9]?.caution,index===0&&localNote,hokkaido&&['利尻富士町','利尻町','禮文町','礼文町','奥尻町'].includes(p[2])&&hokkaidoTransportNotes.islands,osakaNewYear?'以戶外散步或經業者公告的活動為主。商家、參拜設施與船班請另查當日公告。':''].filter(Boolean).join(' '),
        hours:p[9]?.hours||'',
        source:p[8]||'https://www.wikidata.org/wiki/'+p[0]
      }))})
@@ -210,6 +232,8 @@ export async function makeJapanPlan(req,loader=loadRegion){
  if(unplaced.length)warning+=(warning?' ':'')+'下列必去景點未能排入這份草稿：'+unplaced.join('、')+'。'
  if (copies.some(d=>japanIndex[d.code][1]==='關西') && dated.some(d=>['12-28','12-29','12-30','12-31','01-01','01-02','01-03'].includes(d.date.slice(5))))
    warning+=(warning?' ':'')+'年末年初請核對景點開放、預約、商家營業與往返交通。跨年夜請先確認回住宿的末班或步行路線。'
+ if(copies.some(d=>d.code==='01')&&!Number.isFinite(basis))
+   warning+=(warning?' ':'')+'請先填寫日期才會安排有季節限制的北海道景點或活動。'
  if(dated.some(d=>!d.stops.length))warning+=(warning?' ':'')+'未排滿的日期已留為自由活動。'
  return {days:dated,warning}
 }
