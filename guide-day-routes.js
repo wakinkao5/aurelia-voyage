@@ -1,3 +1,4 @@
+import {tohokuDayRoutes} from './tohoku-catalog.js'
 import {chubuDayRoutes} from './chubu-catalog.js'
 import {kyushuDayRoutes} from './kyushu-catalog.js'
 import {hokkaidoDayRoutes} from './hokkaido-catalog.js'
@@ -15,6 +16,7 @@ export const guideDayRoutes=[
   [['天橋立纜車','https://www.tankai.jp/trip/cable/'],['伊根灣遊船','https://www.tankai.jp/trip/ineboat/']]],
  ['大阪','天保山港區親子一日',['大阪海遊館','天保山大摩天輪','聖瑪利亞大阪港觀光船'],'由大阪港站開始，三站在同一港區。若風浪停船，海遊館和港區散步可獨立安排。',
   [['海遊館','https://www.kaiyukan.com/language/eng/'],['聖瑪利亞號','https://suijo-bus.osaka/cruiselist/santamaria/']]],
+ ...tohokuDayRoutes,
  ...chubuDayRoutes,
  ...kyushuDayRoutes,
  ...hokkaidoDayRoutes,
