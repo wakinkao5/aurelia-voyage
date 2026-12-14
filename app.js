@@ -1,3 +1,4 @@
+import {applyKyushuDelivery} from './kyushu-import.js'
 import {applyHokkaidoDelivery} from './hokkaido-import.js'
 import {applyKantoDelivery} from './kanto-import.js'
 import {applyKansaiDelivery} from './kansai-import.js'
@@ -59,7 +60,7 @@ const mainRegions = [...new Set(['關東','關西','北海道','中部','東北'
   ...Object.keys(japanCatalog)])]
 const draftNotices=new Map()
 const officialReference='以上資訊僅供參考，詳情以官方公告為準。'
-const cityHighlights = {關東:['東京','橫濱','鎌倉','江之島','箱根','日光'],關西:['大阪','京都','神戶'],北海道:['札幌','小樽','函館','登別','洞爺湖','旭川','富良野','美瑛','釧路','網走','知床']}
+const cityHighlights = {關東:['東京','橫濱','鎌倉','江之島','箱根','日光'],關西:['大阪','京都','神戶'],九州:['福岡','太宰府','長崎','熊本','由布','別府','鹿兒島','宮崎'],北海道:['札幌','小樽','函館','登別','洞爺湖','旭川','富良野','美瑛','釧路','網走','知床']}
 const placeNames = value => value.split(/[、，,；;\n]/).map(part=>part.trim()).filter(Boolean)
 let pendingHash = shareHash(location.hash) ? location.hash : ''
 let view = pendingHash ? 'shared' : 'home'
@@ -1245,7 +1246,7 @@ function guideCard(s){
 let guideListener
 let guideData
 let guideLoad
-const curatedGuide=applyHokkaidoDelivery(applyKantoDelivery(applyKansaiDelivery(mergeKansaiGuide([...spotGuide,...popularJapan])))).filter(guideVisible).map(indexGuide)
+const curatedGuide=applyKyushuDelivery(applyHokkaidoDelivery(applyKantoDelivery(applyKansaiDelivery(mergeKansaiGuide([...spotGuide,...popularJapan]))))).filter(guideVisible).map(indexGuide)
 function dayRoutePanel(){
   return el('details',{class:'guide-day-routes'},el('summary',{},'日本一日路線（'+guideDayRoutes.length+' 條）'),
     el('p',{},'自由行路線建議，並非平台販售行程。'),

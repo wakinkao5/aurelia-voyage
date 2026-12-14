@@ -1,3 +1,4 @@
+import {kyushuPlaces} from './kyushu-import.js'
 import {hokkaidoPlaces} from './hokkaido-import.js'
 import {hokkaidoSeasonAllows,hokkaidoTransportNotes} from './hokkaido-season.js'
 import {kantoPlaces} from './kanto-import.js'
@@ -18,7 +19,7 @@ const key=x=>synonyms[jpName(x)]??jpName(x)
 const allName=(code,name)=>name+'（'+(code==='01'?'全道':code==='13'?'全都':['26','27'].includes(code)?'全府':'全縣')+'）'
 export const japanAreaOptions=japanAreas.map(({code,name,region})=>({value:name,label:name===region?name:region+' · '+name,
   cities:[...new Set([allName(code,name),...japanIndex[code][2],
-    ...kantoPlaces.filter(place=>place.prefCode===code).map(place=>place.city),
+    ...[...kantoPlaces,...kyushuPlaces].filter(place=>place.prefCode===code).map(place=>place.city),
     ...(code==='01'?['洞爺湖','知床','美瑛',...hokkaidoPlaces.map(place=>place.city)]:[]),
     ...(code==='14'?['江之島']:[])])]}))
 const groupAliases={東海:'中部',北陸:'中部',近畿:'關西',中国:'中國',山陽:'中國',山陰:'中國',沖縄:'沖繩'}
@@ -152,7 +153,8 @@ export async function makeJapanPlan(req,loader=loadRegion){
      const inArea = x => x.prefCode===d.code && x.pin && areaMatch(x.city,...x.pin)
      const original=kansaiExperiences.filter(inArea)
      const inKanto=japanIndex[d.code][1]==='關東'
-     const delivery=(d.code==='01'?hokkaidoPlaces:inKanto?kantoPlaces:kansaiPlaces).filter(inArea)
+     const inKyushu=japanIndex[d.code][1]==='九州'
+     const delivery=(d.code==='01'?hokkaidoPlaces:inKanto?kantoPlaces:inKyushu?kyushuPlaces:kansaiPlaces).filter(inArea)
      const knownIds=new Set(delivery.flatMap(x=>x.id?[x.id]:[]))
      const curated=original.map(x=>{
        const extra=delivery.find(y=>y.key===x.key)
@@ -160,7 +162,7 @@ export async function makeJapanPlan(req,loader=loadRegion){
          caution:x.caution,closed:[...(x.closed??[]),...(extra.closed??[])],priority:9}:x
      })
      const originalKeys=new Set(original.map(x=>x.key))
-     const additions=delivery.filter(x=>!originalKeys.has(x.key)).map(x=>({...x,priority:inKanto||d.code==='01'?10:7}))
+     const additions=delivery.filter(x=>!originalKeys.has(x.key)).map(x=>({...x,priority:inKanto||inKyushu||d.code==='01'?10:7}))
      const enriched=[...curated,...additions]
      const points=[...raw.filter(p=>!knownIds.has(p[0])&&!enriched.some(x=>x.city===p[2]&&
        Math.abs(x.pin[0]-p[3])<.002&&Math.abs(x.pin[1]-p[4])<.002&&
