@@ -690,8 +690,13 @@ async function cloudBooksPanel(account){
  const api=syncAccess(account), info=await api.status()
  const label=!info.online?'離線：修改會在連線後同步。':info.pending.length?'有修改待同步。':'已連線，可以同步旅遊書。'
  const panel=card(el('h2',{},'跨裝置同步'),el('p',{role:'status'},label),
-   row(action('立即同步',async()=>{try{await accountRuntime.refreshBooks();await go('books')}
-    catch{status('暫時未同步，這台裝置的修改仍保留。')}}),
+   row(action('立即同步',async()=>{
+    try{
+      if(navigator.onLine&&!accountRuntime.mode().canSync)await accountRuntime.refreshIdentity()
+      await accountRuntime.refreshBooks()
+      if(view==='books'&&owner()===account)await render()
+    }catch{status('暫時未同步，這台裝置的修改仍保留。')}
+   }),
     info.online&&action('從這台裝置搬移舊旅遊書',()=>legacyMigration(account,panel))))
  if(info.conflicts.length)panel.append(el('h3',{},'保留的離線修改'),
    el('p',{},'兩台裝置在不同時間修改，沒有覆蓋。你可以下載離線版本後比對。'),
@@ -1617,20 +1622,22 @@ if(avSyncConfig){
       if(!mode.features || uid!==renderedUid)void render()
       renderedUid=uid
       const reconnect=mode.canSync&&!canSync
+      const disconnected=!mode.canSync&&canSync
       canSync=mode.canSync
-      if(reconnect)tryFlush()
+      if(reconnect)tryFlush(true)
+      if(disconnected&&view==='books'&&uid)void render()
     })
     await accountRuntime.init()
-    const flush=async()=>{
+    const flush=async(updateStatus=false)=>{
       if(document.visibilityState!=='visible'||!accountRuntime.mode().canSync)return
       const before=view==='books'?JSON.stringify((await db.list(owner())).map(x=>[x.id,x.revision,x.updated])):null
       await accountRuntime.refreshBooks()
       if(before&&view==='books'&&!hasUnsavedContent()){
         const after=JSON.stringify((await db.list(owner())).map(x=>[x.id,x.revision,x.updated]))
-        if(before!==after)await render()
+        if(updateStatus||before!==after)await render()
       }
     }
-    tryFlush=()=>void flush().catch(()=>{})
+    tryFlush=(updateStatus=false)=>void flush(updateStatus===true).catch(()=>{})
     addEventListener('online',tryFlush)
     document.addEventListener('visibilitychange',tryFlush)
     setInterval(()=>{
