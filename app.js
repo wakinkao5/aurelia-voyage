@@ -673,13 +673,15 @@ async function currentBook(id=openId) {
 }
 async function books() {
   heading(t.books,avSyncConfig?'旅遊書儲存在登入帳號，連線時可跨裝置同步；離線修改會保留在本機。':t.bookIntro)
+  const currentHeading=main.firstElementChild
   const account = owner()
   const records = await db.list(account)
-  if (view !== 'books' || owner() !== account) return
+  if (view!=='books'||owner()!==account||!currentHeading?.isConnected)return
+  const syncPanel=avSyncConfig?await cloudBooksPanel(account):null
+  if (view!=='books'||owner()!==account||!currentHeading?.isConnected)return
   main.append(row(action(t.plan,() => go('plan'),{class:'primary'})))
   if (!records.length) main.append(el('p',{},t.noBooks))
-  if(avSyncConfig)main.append(await cloudBooksPanel(account))
-  if(view !== 'books' || owner() !== account)return
+  if(syncPanel)main.append(syncPanel)
   main.append(singleTripImport())
   main.append(el('div',{class:'grid'},records.sort((a,b)=>b.updated.localeCompare(a.updated)).map(item =>
     card(el('h2',{},item.title),el('p',{class:'meta'},metadata(item)),
