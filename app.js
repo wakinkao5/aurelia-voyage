@@ -1,11 +1,4 @@
-import {applyWestJapanDelivery} from './west-japan-import.js'
-import {applyTohokuDelivery} from './tohoku-import.js'
-import {applyChubuDelivery} from './chubu-import.js'
-import {applyKyushuDelivery} from './kyushu-import.js'
-import {applyHokkaidoDelivery} from './hokkaido-import.js'
-import {applyKantoDelivery} from './kanto-import.js'
-import {applyKansaiDelivery} from './kansai-import.js'
-import {mergeKansaiGuide} from './guide-kansai-experiences.js'
+import {curatedCatalogue} from './japan-catalog.js'
 import {guideDayRoutes} from './guide-day-routes.js'
 import {verifiedPhoto} from './guide-photo-index.js'
 import {zh as t} from './text.js'
@@ -22,8 +15,7 @@ import {install,isInstalled,platform} from './install.js'
 import * as themes from './themes.js'
 import {homeIcon} from './home-icons.js'
 import {spotGuide} from './spot-guide.js'
-import {popularJapan} from './guide-popular-japan.js'
-import {guideKey,guideVisible,indexGuide,loadGuide,prefectures} from './japan-guide.js'
+import {guideKey,indexGuide,loadGuide,prefectures} from './japan-guide.js'
 
 const destinations = await fetch('./destinations.json').then(response => response.json())
 const main = document.querySelector('#main')
@@ -1251,7 +1243,7 @@ function guideCard(s){
 let guideListener
 let guideData
 let guideLoad
-const curatedGuide=applyWestJapanDelivery(applyTohokuDelivery(applyChubuDelivery(applyKyushuDelivery(applyHokkaidoDelivery(applyKantoDelivery(applyKansaiDelivery(mergeKansaiGuide([...spotGuide,...popularJapan])))))))).filter(guideVisible).map(indexGuide)
+const curatedGuide=curatedCatalogue.map(indexGuide)
 function dayRoutePanel(){
   return el('details',{class:'guide-day-routes'},el('summary',{},'日本一日路線（'+guideDayRoutes.length+' 條）'),
     el('p',{},'自由行路線建議，並非平台販售行程。'),

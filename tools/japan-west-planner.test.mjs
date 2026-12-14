@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import test from 'node:test'
+import {westJapanDayRoutes} from '../west-japan-catalog.js'
 import {guideDayRoutes} from '../guide-day-routes.js'
 import {indexGuide,loadGuide} from '../japan-guide.js'
 import {makeJapanPlan} from '../japan-planner.js'
@@ -46,7 +47,7 @@ test('west Japan cards, source attributions and routes keep distinct identities'
   const {basics,complete}=await loadGuide(curated)
   assert.ok(complete)
   assert.ok(!basics.some(p=>p.id==='Q191763'||p.id==='Q11442033'))
-  const routes=guideDayRoutes.filter(route=>route.length===6)
+  const routes=guideDayRoutes.filter(route=>westJapanDayRoutes.some(west=>west[1]===route[1]))
   assert.equal(routes.length,9)
   assert.equal(guideDayRoutes.filter(route=>route[1].includes('島波海道')).length,1)
   assert.ok([...westJapanPlaces.map(p=>p.photo),...routes.map(r=>r[5])].filter(Boolean)

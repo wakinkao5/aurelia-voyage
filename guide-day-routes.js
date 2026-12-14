@@ -1,3 +1,5 @@
+import {curatedCatalogue} from './japan-catalog.js'
+import {verifiedPhoto} from './guide-photo-index.js'
 import {westJapanDayRoutes} from './west-japan-catalog.js'
 import {tohokuDayRoutes} from './tohoku-catalog.js'
 import {chubuDayRoutes} from './chubu-catalog.js'
@@ -6,7 +8,7 @@ import {hokkaidoDayRoutes} from './hokkaido-catalog.js'
 import {kantoDayRoutes} from './kanto-catalog.js'
 import {kansaiDayRoutes} from './kansai-catalog.js'
 // Original self-guided suggestions. References are not AV products or endorsements.
-export const guideDayRoutes=[
+const routes=[
  ['京都','京都東山古街一日',['清水寺','三年坂','二年坂','高台寺','八坂神社','祇園花見小路'],'從東山坡道一路走到祇園。途中有石階，請留意私人巷道和拍攝規定。',
   [['Klook 京都一日遊','https://www.klook.com/zh-TW/blog/kyoto-day-tour/'],['KKday 京都一日遊','https://www.kkday.com/zh-tw/product/771321']]],
  ['大阪','大阪城、新世界與道頓堀一日',['大阪城公園','通天閣','黑門市場','道頓堀'],'先逛大阪城，再走新世界與黑門市場；晚餐留給難波。各點可搭地鐵銜接。',
@@ -25,3 +27,19 @@ export const guideDayRoutes=[
  ...kantoDayRoutes,
  ...kansaiDayRoutes
 ]
+
+
+const keyPhotoByRoute = {
+  '京都東山古街一日':'26-清水寺',
+  '大阪城、新世界與道頓堀一日':'27-大阪城公園',
+  '嵐山與保津峽一日':'hozu-boat',
+  '名古屋城、榮與大須一日遊':'23-nagoya-castle',
+  '札幌市中心一日散步':'01-sapporo-susukino',
+  '仙台青葉山與伊達歷史半日':'04-sendai-castle'
+}
+export const guideDayRoutes=routes.map(route=>{
+  if(route[5]||!Object.hasOwn(keyPhotoByRoute,route[1]))return route
+  const place=curatedCatalogue.find(p=>p.key===keyPhotoByRoute[route[1]])
+  const photo=place&&(place.photo||verifiedPhoto(place))
+  return photo?[...route,{...photo,caption:'路線景點・'+place.name}]:route
+})

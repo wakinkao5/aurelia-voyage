@@ -1,15 +1,11 @@
-import {westJapanPlaces,westJapanPlaceIds} from './west-japan-import.js'
+import {curatedCatalogue,rawPointAllowed,catalogueMatcher,japanPinNeedsReview} from './japan-catalog.js'
+import {japanDateAllocations,japanDayWindow,japanNewYearNote,japanNextSlot,japanScheduleSummary,japanSlotTime,
+  japanTransportMode,japanTravelLabel,japanTravelMinutes,japanVisitRules,osakaHolidayWalkDate,osakaNewYearTransportSource} from './japan-schedule.js'
 import {westJapanDestinations,westJapanDateAllows,westJapanTravelNote} from './west-japan-conditions.js'
-import {tohokuPlaces} from './tohoku-import.js'
 import {tohokuDestinations,tohokuDateAllows,tohokuTravelNote} from './tohoku-conditions.js'
-import {chubuPlaces} from './chubu-import.js'
 import {chubuDateAllows,chubuAreas,chubuTravelNote} from './chubu-conditions.js'
-import {kyushuPlaces} from './kyushu-import.js'
 import {hokkaidoPlaces} from './hokkaido-import.js'
 import {hokkaidoSeasonAllows,hokkaidoTransportNotes} from './hokkaido-season.js'
-import {kantoPlaces} from './kanto-import.js'
-import {kansaiExperiences} from './guide-kansai-experiences.js'
-import {kansaiPlaces} from './kansai-import.js'
 import {japanIndex,japanRegions,japanFiles} from './japan-index.js'
 
 export const japanAreas=Object.entries(japanIndex).map(([code,[name,region]])=>({code,name,region}))
@@ -22,12 +18,13 @@ const synonyms={
   hiroshima:'廣島',nara:'奈良',kumamoto:'熊本',nagasaki:'長崎'
 }
 const subareas=[...tohokuDestinations,...westJapanDestinations]
+const matchesCatalogue=catalogueMatcher(curatedCatalogue)
 const westJapanRegions=new Set(['中國','四國','沖繩'])
 const key=x=>synonyms[jpName(x)]??jpName(x)
 const allName=(code,name)=>name+'（'+(code==='01'?'全道':code==='13'?'全都':['26','27'].includes(code)?'全府':'全縣')+'）'
 export const japanAreaOptions=japanAreas.map(({code,name,region})=>({value:name,label:name===region?name:region+' · '+name,
   cities:[...new Set([allName(code,name),...japanIndex[code][2],
-    ...[...kantoPlaces,...kyushuPlaces,...chubuPlaces,...tohokuPlaces,...westJapanPlaces].filter(place=>place.prefCode===code).map(place=>place.city),
+    ...[...curatedCatalogue].filter(place=>place.prefCode===code).map(place=>place.city),
     ...Object.keys(chubuAreas).filter(area=>chubuAreas[area].code===code),
     ...subareas.filter(area=>area.code===code).map(area=>area.label),
     ...(code==='01'?['洞爺湖','知床','美瑛',...hokkaidoPlaces.map(place=>place.city)]:[]),
@@ -123,10 +120,6 @@ function outsideHours(place,date,required){
  }
  return Boolean(place?.seasonal && !(date && place.window && date>=place.window[0] && date<=place.window[1] && required))
 }
-const osakaNewYearWalks=new Set([
- '大阪城公園','道頓堀','道頓堀觀光船','難波八阪神社','住吉大社','四天王寺','中之島公園',
- '心齋橋筋商店街','天王寺公園','靱公園','新世界','中之島緑道','中之島綠道'
-].map(key))
 const pieces=x=>String(x??'').split(/[、,，;；\n]/).map(s=>s.trim()).filter(Boolean)
 const isDate=x=>/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x+'T00:00:00Z').toISOString().slice(0,10)===x
 const dayMs=86400000
@@ -172,27 +165,11 @@ export async function makeJapanPlan(req,loader=loadRegion){
      const areaMatch=(city,lat,lon)=>regionalArea ? regionalArea.includes(city,lat,lon) : subarea ? subarea(city,lat,lon) : chubuArea ? chubuArea(city,lat,lon) :
        d.city==='江之島' ? city==='藤澤'&&lat>=35.29&&lat<=35.32&&lon>=139.472&&lon<=139.497 : !d.city||(inWestJapan?key(city)===key(d.city):city===d.city)
      const includeChubuPin=(city,lat,lon)=>d.city!=='松本'||!chubuAreas.上高地.includes(city,lat,lon)
-     const raw=(table[d.code]??[]).filter(x=>areaMatch(x[2],x[3],x[4])&&includeChubuPin(x[2],x[3],x[4]))
+     const raw=(table[d.code]??[]).filter(x=>rawPointAllowed(x)&&!japanPinNeedsReview(x[0])&&!matchesCatalogue(d.code,x)&&areaMatch(x[2],x[3],x[4])&&includeChubuPin(x[2],x[3],x[4]))
      const inArea = x => x.prefCode===d.code && x.pin && areaMatch(x.city,...x.pin)&&includeChubuPin(x.city,...x.pin)
-     const original=kansaiExperiences.filter(inArea)
-     const inKanto=japanIndex[d.code][1]==='關東'
-     const inKyushu=japanIndex[d.code][1]==='九州'
-     const inChubu=japanIndex[d.code][1]==='中部'
-     const inTohoku=japanIndex[d.code][1]==='東北'
-     const delivery=(d.code==='01'?hokkaidoPlaces:inKanto?kantoPlaces:inKyushu?kyushuPlaces:inChubu?chubuPlaces:inTohoku?tohokuPlaces:inWestJapan?westJapanPlaces:kansaiPlaces).filter(inArea)
-     const knownIds=new Set(delivery.flatMap(x=>x.id?[x.id]:[]))
-     const curated=original.map(x=>{
-       const extra=delivery.find(y=>y.key===x.key)
-       return extra?{...x,...extra,aliases:[...new Set([...x.aliases,...extra.aliases])],
-         caution:x.caution,closed:[...(x.closed??[]),...(extra.closed??[])],priority:9}:x
-     })
-     const originalKeys=new Set(original.map(x=>x.key))
-     const additions=delivery.filter(x=>!originalKeys.has(x.key)).map(x=>({...x,priority:inKanto||inKyushu||inChubu||inTohoku||inWestJapan||d.code==='01'?10:7}))
-     const enriched=[...curated,...additions]
-     const points=[...raw.filter(p=>!knownIds.has(p[0])&&!(inWestJapan&&westJapanPlaceIds.has(p[0]))&&!enriched.some(x=>x.city===p[2]&&
-       Math.abs(x.pin[0]-p[3])<.002&&Math.abs(x.pin[1]-p[4])<.002&&
-       [x.name,x.local,...x.aliases,...(x.rawNames??[])].some(n=>sameName(p,n)))),
-       ...enriched.map(x=>[x.id||'av-'+x.key,x.name,x.city,...x.pin,x.tags[0],x.priority??9,x.local,x.source,x])]
+     const priority=12
+     const enriched=curatedCatalogue.filter(inArea).map(place=>({...place,priority}))
+     const points=[...raw,...enriched.map(x=>[x.id||'av-'+x.key,x.name,x.city,...x.pin,x.tags[0],x.priority,x.local,x.source,x])]
      return {...d,points,dayLimit:regionalArea?.dayLimit,subarea:Boolean(subarea||chubuArea||regionalArea)}
    }))
  }catch{
@@ -209,13 +186,16 @@ export async function makeJapanPlan(req,loader=loadRegion){
  if(missing.length)warning='尚未核對必去景點：'+missing.join('、')+'。請在編輯版本補上。'
  if(required.some(n=>excluded.includes(n)))return {error:'有景點同時列為必去和避開，請先修改需求。'}
  const arrival=String(req.arrivalTime??'')
- const h=/^\d\d:\d\d$/.test(arrival)?Number(arrival.split(':')[0]):null
+ const h=/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(arrival)?Number(arrival.slice(0,2))*60+Number(arrival.slice(3)):null
+ const mode=japanTransportMode(req)
  const remaining=days-copies.length
  const baseCount=Math.floor(remaining/copies.length), extra=remaining%copies.length
  const basis=start?Date.parse(start):end?Date.parse(end)-(days-1)*dayMs:NaN
- const dayCounts=copies.map((_,i)=>1+baseCount+(i<extra?1:0))
+ const defaults=copies.map((_,i)=>1+baseCount+(i<extra?1:0))
+ const dayCounts=japanDateAllocations(req,copies,start,end,defaults)
+ if(!dayCounts)return {error:'分段日期須依目的地順序連續，並涵蓋整段旅行。請用「京都：2026-12-24 至 2026-12-27」格式。'}
  const flexible=copies.findIndex(d=>!d.dayLimit)
- if(flexible!==-1){
+ if(dayCounts===defaults&&flexible!==-1){
    copies.forEach(({dayLimit},i)=>{
      if(!dayLimit||dayCounts[i]<=dayLimit)return
      dayCounts[flexible]+=dayCounts[i]-dayLimit
@@ -227,57 +207,91 @@ export async function makeJapanPlan(req,loader=loadRegion){
    const desired=dayCounts[i]
    let pool=d.points.filter(p=>!excluded.some(t=>sameName(p,t)))
    if(d.code==='27')pool=pool.filter(p=>!sameName(p,'大阪人権博物館')&&!sameName(p,'大阪人權博物館'))
-   const rank=(p)=>p[6]+([p[5],...(p[9]?.tags??[])].some(t=>prefer.has(t))?3:0)+(required.some(t=>sameName(p,t))?70:0)
+   const rank=(p)=>p[6]+([p[5],...(p[9]?.tags??[])].some(t=>prefer.has(t))?3:0)+(required.some(t=>!satisfied.has(t)&&sameName(p,t))?70:0)
+   const firstDate=Number.isFinite(basis)?new Date(basis+dated.length*dayMs).toISOString().slice(0,10):''
+   const lastDate=Number.isFinite(basis)?new Date(basis+(dated.length+desired-1)*dayMs).toISOString().slice(0,10):''
    for(let j=0;j<desired;j++){
-     const count=dated.length===0&&h!=null?(h>=18?0:h>=14?1:cap):cap
-     let spots=[]
+     const count=dated.length===0&&h!=null?(h>=1080?0:h>=840?1:cap):cap
+     const itinerary=[]
      const date=Number.isFinite(basis)?new Date(basis+dated.length*dayMs).toISOString().slice(0,10):''
-     const osakaNewYear=d.code==='27'&&['12-31','01-01'].includes(date.slice(5))
+     const newYearNote=japanNewYearNote(date,d.code)
      const winterShiretoko=d.city==='知床'&&['11','12','01','02','03','04'].includes(date.slice(5,7))
      const onChubu=japanIndex[d.code][1]==='中部'
      const onTohoku=japanIndex[d.code][1]==='東北'
      const onWestJapan=westJapanRegions.has(japanIndex[d.code][1])
-     const available=p=>(!onTohoku||tohokuDateAllows(p,date,d.city))&&(!onChubu||chubuDateAllows(p,date,d.city))&&
-       (!onWestJapan||westJapanDateAllows(p,date))&&(!winterShiretoko||Boolean(p[9]))&&
-       (!osakaNewYear||osakaNewYearWalks.has(key(p[1])))&&
-       !outsideHours(p[9],date,required.some(r=>sameName(p,r)))
-     const uniqueName=p=>d.code+'|'+p[2]+'|'+key(p[1])
-     pool=pool.filter(p=>!used.has(uid(p))&&!usedNames.has(uniqueName(p))).sort((a,b)=>rank(b)-rank(a))
-     for(let k=0;k<count && pool.length;k++){
-       const head=spots[0],last=spots.at(-1)
-       const candidate=(head ? pool.filter(p=>((onWestJapan?key(p[2])===key(head[2]):p[2]===head[2])||d.city==='富良野')&&dist(head,p)<(slow?5:8)&&dist(last,p)<(slow?5:8)) : pool).filter(p=>available(p)&&
-         !spots.some(x=>key(x[1])===key(p[1])||dist(x,p)<0.08))
-       if(!candidate.length)break
-       candidate.sort((a,b)=>(rank(b)-(last?dist(last,b)*0.85:0))-(rank(a)-(last?dist(last,a)*0.85:0)))
-       const p=candidate[0];spots.push(p);used.add(uid(p));usedNames.add(uniqueName(p))
-       for(const target of required)if(sameName(p,target))satisfied.add(target)
-       pool=pool.filter(x=>x!==p&&!usedNames.has(uniqueName(x)))
+     const transfer=japanTravelLabel(j===0?copies[i-1]:null,d,mode)
+     const window=japanDayWindow(dated.length===0?h:null,transfer.minutes,req.pace)
+     const reservedWalk=p=>{
+       const plannedDate=d.code==='27'?osakaHolidayWalkDate(p):''
+       return plannedDate&&plannedDate>=firstDate&&plannedDate<=lastDate
+         &&!(plannedDate===firstDate&&h!=null&&h>=1020)
+         &&!excluded.some(t=>sameName(p,t))?plannedDate:''
      }
-     const theme=spots.length?(d.subarea||d.city==='江之島'?d.label:spots[0][2]||d.label)+'散策':d.label+'・自由活動（未安排）'
+     const available=p=>(!reservedWalk(p)||reservedWalk(p)===date)&&(!onTohoku||tohokuDateAllows(p,date,d.city))&&(!onChubu||chubuDateAllows(p,date,d.city))&&
+       (!onWestJapan||westJapanDateAllows(p,date))&&(!winterShiretoko||Boolean(p[9]))&&
+       !outsideHours(p[9],date,required.some(r=>sameName(p,r)))
+     const uniqueName=p=>d.code+'|'+key(p[2])+'|'+key(p[1])
+     pool=pool.filter(p=>!used.has(uid(p))&&!usedNames.has(uniqueName(p)))
+     const options=pool.filter(available).map(point=>({point,rule:japanVisitRules(point,date,d.code)})).filter(x=>!x.rule.closed)
+     for(let k=0;k<count;k++){
+       const head=itinerary[0]?.point,last=itinerary.at(-1)
+       const limit=mode==='car'?12:8
+       const candidates=options.flatMap(({point,rule})=>{
+         if(used.has(uid(point))||usedNames.has(uniqueName(point))||
+           itinerary.some(x=>key(x.point[1])===key(point[1])||dist(x.point,point)<0.08))return []
+         const km=last?dist(last.point,point):0
+         if(head&&((key(point[2])!==key(head[2])&&d.city!=='富良野')||
+           dist(head,point)>limit||km>limit))return []
+         const travel=last?japanTravelMinutes(km,mode):0
+         const slot=japanNextSlot(point,rule,window,last?.slot,travel)
+         if(!slot)return []
+         const backtrack=itinerary.length>1?Math.max(0,dist(head,last.point)-dist(head,point)):0
+         const score=rank(point)*8+(reservedWalk(point)?900:0)-travel-3*backtrack-(rule.tentative?8:0)-(rule.sensitive?4:0)
+         return [{point,slot,score}]
+       }).sort((a,b)=>b.score-a.score)
+       const chosen=candidates[0]
+       if(!chosen)break
+       const {point}=chosen
+       itinerary.push(chosen)
+       used.add(uid(point));usedNames.add(uniqueName(point))
+       for(const target of required)if(sameName(point,target))satisfied.add(target)
+     }
+     const first=itinerary[0]?.point
+     const theme=first?(d.subarea||d.city==='江之島'?d.label:first[2]||d.label)+'散策':d.label+'・自由活動（未安排）'
      const hokkaido=d.code==='01'
      const winter=hokkaido&&date&&['11','12','01','02','03'].includes(date.slice(5,7))
      const localNote=hokkaido&&j===0?[i>0&&'先安排由'+copies[i-1].label+'前往'+d.label+'，抵達後再依序走訪。',hokkaidoTransportNotes.rail,
        winter&&hokkaidoTransportNotes.winter,winter&&d.city==='知床'&&hokkaidoTransportNotes.shiretoko].filter(Boolean).join(' '):''
      const [pref,region]=japanIndex[d.code]
-     dated.push({date,theme,stops:spots.map((p,index)=>({
+     dated.push({date,theme,stops:itinerary.map(({point:p,slot},index)=>({
        name:p[1],country:'日本',region:region+'・'+pref,city:p[2]||pref,
        intro:p[9]?.intro||'景點類型：'+p[5],
-       transport:p[9]?.transport||'',duration:p[9]?.duration||'',caution:[p[9]?.caution,onChubu&&chubuTravelNote(p[9],date,d.city,index===0),
+       time:japanSlotTime(slot),
+       transport:[p[9]?.transport,index>0?'從上一站'+(mode==='car'?'（自駕／步行）':'（大眾運輸／步行）')+'估約 '+slot.travel+' 分鐘，請查實際路線與班次。':''].filter(Boolean).join(' '),
+       duration:(slot.visit.estimated?'暫估 ':'排程預留 ')+slot.visit.minutes+' 分鐘'+(p[9]?.duration?'（景點建議 '+p[9].duration+'）':''),
+       caution:[p[9]?.caution,slot.rule.note,
+       onChubu&&chubuTravelNote(p[9],date,d.city,index===0),
        onTohoku&&tohokuTravelNote(p[9],date,d.city,index===0),
-       onWestJapan&&westJapanTravelNote(p[9],d.code,d.label,p,index===0,j===0?copies[i-1]?.label:''),index===0&&localNote,hokkaido&&['利尻富士町','利尻町','禮文町','礼文町','奥尻町'].includes(p[2])&&hokkaidoTransportNotes.islands,osakaNewYear?'以戶外散步或經業者公告的活動為主。商家、參拜設施與船班請另查當日公告。':''].filter(Boolean).join(' '),
-       hours:p[9]?.hours||'',
-       source:p[8]||'https://www.wikidata.org/wiki/'+p[0]
+       onWestJapan&&westJapanTravelNote(p[9],d.code,d.label,p,index===0,j===0?copies[i-1]?.label:''),index===0&&localNote,
+       hokkaido&&['利尻富士町','利尻町','禮文町','礼文町','奥尻町'].includes(p[2])&&hokkaidoTransportNotes.islands,
+       index===0&&japanScheduleSummary(itinerary),
+       index===0&&transfer.minutes&&transfer.note+' 本日跨區移動另預留 '+transfer.minutes+' 分鐘（估算）。',
+       index===0&&newYearNote].filter(Boolean).join(' '),
+       hours:p[9]?.hours||'當日開放時間待查',
+       source:slot.rule.source||p[8]||'https://www.wikidata.org/wiki/'+p[0],
+       ...(index===0&&newYearNote?{highlights:'跨年交通公告 '+osakaNewYearTransportSource}:{})
      }))})
+
    }
  }
  if(copies.some(d=>d.city==='奧入瀨溪流')&&dated.some(day=>day.theme.startsWith('奧入瀨溪流')&&!day.stops.length))
    warning+=(warning?' ':'')+'奧入瀨／十和田湖雪季須先核對道路與預約巴士，未確認的戶外步道不自動排入。'
  const unplaced=required.filter(x=>!satisfied.has(x)&&!missing.includes(x))
- if(unplaced.length)warning+=(warning?' ':'')+'下列必去景點未能排入這份草稿：'+unplaced.join('、')+'。'
+ if(unplaced.length)warning+=(warning?' ':'')+'下列必去景點因開放條件或行程時間未能排入：'+unplaced.join('、')+'。可改選同區已排景點、調整日期或增加一天。'
  if (copies.some(d=>japanIndex[d.code][1]==='關西') && dated.some(d=>['12-28','12-29','12-30','12-31','01-01','01-02','01-03'].includes(d.date.slice(5))))
    warning+=(warning?' ':'')+'年末年初請核對景點開放、預約、商家營業與往返交通。跨年夜請先確認回住宿的末班或步行路線。'
  if(copies.some(d=>d.code==='01')&&!Number.isFinite(basis))
    warning+=(warning?' ':'')+'請先填寫日期才會安排有季節限制的北海道景點或活動。'
- if(dated.some(d=>!d.stops.length))warning+=(warning?' ':'')+'未排滿的日期已留為自由活動。'
+ if(dated.some(d=>!d.stops.length))warning+=(warning?' ':'')+'未排滿的日期已留為自由活動，可改選同區步行景點或調整日期。'
  return {days:dated,warning}
 }

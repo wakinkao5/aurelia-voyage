@@ -1,13 +1,10 @@
+import {guideKey,guideVisible,rawPointAllowed,catalogueMatcher,japanPinNeedsReview} from './japan-catalog.js'
+export {guideKey,guideVisible}
 import {verifiedPhoto} from './guide-photo-index.js'
 import {japanIndex,japanRegions} from './japan-index.js'
 import {loadRegion} from './japan-planner.js'
 
 export const prefectures=Object.entries(japanIndex).map(([code,[name,region,cities]])=>({code,name,region,cities}))
-const variants={'稲':'稻','厳':'嚴','満':'滿','浅':'淺','寧':'寧','広':'廣','横':'橫','浜':'濱','沢':'澤','覇':'霸','関':'關','縄':'繩','児':'兒','徳':'德','戸':'戶','観':'觀','鉄':'鐵','国':'國','気':'氣','鎌':'鐮','楽':'樂','県':'縣','園':'園','静':'靜','台':'臺','辺':'邊','渓':'溪','竜':'龍','龍':'龍','稻':'稻','区':'區','図':'圖'}
-export function guideKey(s){
-  return String(s??'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'').replace(/[稲厳満浅広横浜沢覇関縄児徳戸観鉄国気鎌楽県静台辺渓竜区図]/g,c=>variants[c])
-}
-const keyOf=(code,city,name)=>code+'|'+guideKey(city)+'|'+guideKey(name)
 const group={
  寺院:['文化'],神社:['文化'],城郭:['古蹟'],古蹟:['古蹟'],世界遺產:['古蹟','文化'],
  庭園:['自然景觀'],公園:['自然景觀'],瀑布:['自然景觀'],觀景點:['自然景觀'],
@@ -23,43 +20,27 @@ export async function loadGuide(curated){
    if(!remember.has(region))remember.set(region,loadRegion(region).catch(error=>{remember.delete(region);throw error}))
    return remember.get(region)
  }))
- const dedup=new Set(curated.filter(x=>x.prefCode&&!x.pin).flatMap(x=>[x.name,...x.aliases].map(n=>keyOf(x.prefCode,x.city,n))))
- const knownIds=new Set(curated.flatMap(x=>x.id?[x.id]:[]))
- const mapped=new Map()
- for(const place of curated.filter(x=>x.pin)){
-   for(const name of [place.name,...place.aliases]){
-     const key=keyOf(place.prefCode,place.city,name)
-     if(!mapped.has(key))mapped.set(key,[])
-     mapped.get(key).push(place.pin)
-   }
- }
+ const matchesCatalogue=catalogueMatcher(curated)
  const basics=[]
- const blocked=/風俗|成人|アダルト|ラブホテル|ソープランド|キャバクラ|ストリップ|ピンクサロン|デリヘル|性風俗|性用品|sex.shop|adult|brothel|host.club/iu
+
  for(const result of regions){
    if(result.status!=='fulfilled')continue
    for(const [code,items] of Object.entries(result.value)){
      if(!Object.hasOwn(japanIndex,code))continue
      const [pref,region]=japanIndex[code]
-     for(const [id,name,city,lat,lon,type,weight,local] of items){
-       const nearby=[...(mapped.get(keyOf(code,city,name))??[]),...(mapped.get(keyOf(code,city,local||name))??[])]
-       if(nearby.some(([y,x])=>Math.abs(y-lat)<.002&&Math.abs(x-lon)<.002)||knownIds.has(id)||blocked.test(name)||blocked.test(local)||!/^Q[1-9]\d*$/.test(id)||dedup.has(keyOf(code,city,name))||dedup.has(keyOf(code,city,local||name)))continue
+     for(const point of items){
+       if(!rawPointAllowed(point))continue
+       const [id,name,city,lat,lon,type,weight,local]=point
+       if(matchesCatalogue(code,point))continue
+       const pendingPin=japanPinNeedsReview(id)
        basics.push(indexGuide({id,name,destination:'日本',pref,prefCode:code,region,city,aliases:local&&local!==name?[local]:[],
          tags:[type,...(group[type]||[])].filter((v,i,a)=>a.indexOf(v)===i),basic:true,weight,
-         source:'https://www.wikidata.org/wiki/'+id,
-         map:Number.isFinite(lat)&&Number.isFinite(lon)?'https://www.google.com/maps/search/?api=1&query='+lat+','+lon:''}))
+         source:'https://www.wikidata.org/wiki/'+id,caution:pendingPin?'同名地點座標待核對，請依官方地址確認。':'',
+         map:!pendingPin?'https://www.google.com/maps/search/?api=1&query='+lat+','+lon:''}))
      }
    }
  }
  return {basics,complete:regions.every(r=>r.status==='fulfilled')}
-}
-
-const retailAllowed=['電器店','唐吉訶德','小吃','美食','藥妝','鞋店']
-export function guideVisible(place){
- const name=guideKey(place.name)
- if(place.destination!=='日本'||!place.tags.includes('商店'))return true
- if(/^(gu|uniqlo|優衣庫|無印良品|muji)/.test(name))return false
- if(name.startsWith('globalwork'))return true
- return place.tags.some(tag=>retailAllowed.includes(tag)) && (!place.internationalChain||place.japanExclusive===true||place.tags.includes('唐吉訶德'))
 }
 
 export function guideIllustration(tags){

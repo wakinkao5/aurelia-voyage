@@ -80,7 +80,7 @@ export const zh = {
   guest:'訪客模式',guestNotice:'訪客可以瀏覽公開旅遊資料。登入後可使用旅遊書與分享功能。',
   legacy:'本機舊版旅遊書',legacyNotice:'沿用這台裝置既有的旅遊書，可閱讀或下載備份。',
   mustExample:'例如：賞櫻、卡丁車、銀座名店；固定預約請附日期與時間。',
-  planningHint:'地點、日期和遊玩偏好越清楚，我們越能把行程排得順路、貼近你的期待。也可以先填大方向，待確認的項目會標在建議行程裡。',
+  planningHint:'日本行程可在需求寫「自駕」或「大眾運輸」。要指定各城市日期，請在需求逐行填寫，例如「京都：2026-12-24 至 2026-12-27」。',
   crowdLevels:{low:'預估人潮較少',medium:'預估人潮偏多',high:'預估人潮較多',unknown:'人潮待確認'},
   brand:'AURELIA VOYAGE',tagline:'BESPOKE TRAVEL CONCIERGE',company:'金曜國際旅遊顧問',version:release.label,
   plan:'行程規劃',encyclopedia:'景點百科',books:'我的旅遊書',shared:'匯入旅伴的行程',about:'關於我們',
