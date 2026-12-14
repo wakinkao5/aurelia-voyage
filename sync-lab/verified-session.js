@@ -49,6 +49,11 @@ export function verifiedSession({identity,currentUser,online,marker,now=Date.now
      await identity.register(email,password)
      return refresh()
    },
+   async signInWithLink(complete){
+     await complete()
+     locked=false
+     return refresh()
+   },
    async signOut(){
      locked=true
      ++generation

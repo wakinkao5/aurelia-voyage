@@ -8,12 +8,27 @@ const require=createRequire(process.env.AV_TEST_SDK_PACKAGE||new URL('./package.
 const {JSDOM}=require('jsdom')
 require('fake-indexeddb/auto')
 const {initializeApp}=require('firebase/app')
-const {getAuth,connectAuthEmulator,signInWithEmailAndPassword}=require('firebase/auth')
+const {getAuth,connectAuthEmulator,sendSignInLinkToEmail,signInWithEmailLink}=require('firebase/auth')
 const {getFirestore,connectFirestoreEmulator,collection,getDocsFromServer}=require('firebase/firestore')
 const {avSyncConfig}=await import(new URL('av-sync-config.js',root))
 assert.equal(avSyncConfig?.emulator,true)
 assert.equal(avSyncConfig?.firebase?.projectId,'demo-av-sync-lab')
-const {window}=new JSDOM(await readFile(new URL('index.html',root),'utf8'),{url:'http://127.0.0.1:8765/',pretendToBeVisual:true})
+const mail='av-dom-'+Date.now()+'@example.test'
+const base='http://127.0.0.1:8765/'
+const sendApp=initializeApp({projectId:'demo-av-sync-lab',apiKey:'demo-key'},'mail-link-request')
+const sendAuth=getAuth(sendApp);connectAuthEmulator(sendAuth,'http://127.0.0.1:9099',{disableWarnings:true})
+const codesUrl='http://127.0.0.1:9099/emulator/v1/projects/demo-av-sync-lab/oobCodes'
+async function getLink(){
+ await sendSignInLinkToEmail(sendAuth,mail,{url:base,handleCodeInApp:true})
+ const codes=await (await fetch(codesUrl)).json()
+ const entry=codes.oobCodes.find(x=>x.email===mail&&x.requestType==='EMAIL_SIGNIN')
+ assert.ok(entry?.oobCode)
+ const u=new URL(base)
+ u.search=new URLSearchParams({mode:'signIn',oobCode:entry.oobCode,apiKey:'demo-key'})
+ return u.href
+}
+const firstLink=await getLink()
+const {window}=new JSDOM(await readFile(new URL('index.html',root),'utf8'),{url:firstLink,pretendToBeVisual:true})
 for(const name of ['window','document','location','history','localStorage','sessionStorage','navigator','Image','XMLHttpRequest','Event','CustomEvent']){
  Object.defineProperty(globalThis,name,{configurable:true,value:name==='window'?window:window[name]})
 }
@@ -40,18 +55,9 @@ const click=async txt=>(await until(()=>textButton(txt))).click()
 await import(new URL('app.js',root))
 assert.match(main(),/登入 AURELIA VOYAGE/)
 assert.ok(!main().includes('我的旅遊書'))
-const mail='av-dom-'+Date.now()+'@example.test'
+assert.equal(document.querySelector('[name="account-password"]'),null)
 document.querySelector('[name="account-email"]').value=mail
-document.querySelector('[name="account-password"]').value='AV-Synthetic-Only-2026!'
-await click('註冊')
-await until(()=>main().includes('先驗證 Email'))
-const codes=await (await realFetch('http://127.0.0.1:9099/emulator/v1/projects/demo-av-sync-lab/oobCodes')).json()
-const code=codes.oobCodes.find(x=>x.email===mail)?.oobCode
-assert.ok(code)
-const verified=await realFetch('http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:update?key=demo-key',{
- method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oobCode:code})})
-assert.equal(verified.ok,true)
-await click('我已完成驗證')
+document.querySelector('form').dispatchEvent(new Event('submit',{cancelable:true}))
 await until(()=>document.querySelector('[aria-label="我的旅遊書"]'))
 document.querySelector('[aria-label="我的旅遊書"]').click()
 await until(()=>main().includes('跨裝置同步'))
@@ -67,7 +73,9 @@ await click('確認新增旅遊書')
 await until(()=>main().includes(title))
 const app=initializeApp({projectId:'demo-av-sync-lab',apiKey:'demo-key'},'second-device')
 const auth=getAuth(app);connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true})
-const {user}=await signInWithEmailAndPassword(auth,mail,'AV-Synthetic-Only-2026!')
+const {user}=await signInWithEmailLink(auth,mail,await getLink())
+assert.equal(user.emailVerified,true)
+assert.equal(location.search,'')
 const db=getFirestore(app);connectFirestoreEmulator(db,'127.0.0.1',8089)
 let books=[]
 for(let i=0;!books.length&&i<10;i++){
@@ -77,6 +85,6 @@ for(let i=0;!books.length&&i<10;i++){
 assert.equal(books.length,1)
 assert.equal(books[0].data().book.title,title)
 assert.equal(books[0].data().book.notes,'合成測試')
-console.log('PASS: actual PWA in DOM simulation: account gate, registration and verified email, signed-in library, synthetic import, persisted cloud read by another SDK client')
+console.log('PASS: actual PWA in DOM simulation: account gate, passwordless email link and verified email, signed-in library, synthetic import, persisted cloud read by another SDK client')
 window.close()
 process.exit(0)

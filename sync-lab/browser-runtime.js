@@ -1,4 +1,5 @@
 import {emailAuth} from './auth.js'
+import {emailLinkLogin} from './email-link.js'
 import {verifiedSession} from './verified-session.js'
 import {localSyncStore} from './local-state.js'
 import {firestoreTransport} from './firestore-adapter.js'
@@ -15,6 +16,16 @@ export async function startSync(config,changed){
    sdk.connectFirestoreEmulator(firestore,'127.0.0.1',8089)
  }
  const markerKey='aurelia-sync-verified-v1:'+config.firebase.projectId
+ const linkKey='aurelia-sync-sign-in-link:'+config.firebase.projectId
+ const link=emailLinkLogin({sdk,auth,continueUrl:config.continueUrl,
+   storage:{
+     get:()=>JSON.parse(localStorage.getItem(linkKey)||'null'),
+     set:value=>localStorage.setItem(linkKey,JSON.stringify(value)),
+     clear:()=>localStorage.removeItem(linkKey)
+   },
+   href:location.href,
+   clearUrl:()=>{try{history.replaceState(history.state,'',new URL(config.continueUrl).pathname+location.hash)}catch{}}
+ })
  const marker={
    get:()=>{try{return JSON.parse(localStorage.getItem(markerKey)||'null')}catch{return null}},
    set:value=>{try{localStorage.setItem(markerKey,JSON.stringify(value))}catch{}},
@@ -41,14 +52,15 @@ export async function startSync(config,changed){
  }
  let retry
  return {
-   register:session.register,login:session.signIn,refreshIdentity,
+   link,refreshIdentity,
+   async completeLink(email){await session.signInWithLink(()=>link.complete(email))},
    logout:()=>session.signOut(),
-   resend:identity.resend,reset:identity.reset,mode:session.mode,current:session.current,
+   mode:session.mode,current:session.current,
    get email(){return auth.currentUser?.email??''},
-   get needsVerification(){return !!auth.currentUser&&!auth.currentUser.emailVerified},
    access:recordAccess,
    async init(){
      await auth.authStateReady()
+     await link.tryComplete()
      await refreshIdentity()
      sdk.onAuthStateChanged(auth,()=>void refreshIdentity())
      addEventListener('online',()=>void refreshIdentity())

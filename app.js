@@ -212,7 +212,7 @@ addEventListener('aurelia-installed', () => {
 })
 
 async function render() {
-  if(avSyncConfig && !accountRuntime?.mode().features){
+  if(avSyncConfig && (!accountRuntime?.mode().features || accountRuntime?.link.pending)){
     nav.replaceChildren()
     document.querySelectorAll('dialog[open]').forEach(dialog=>{dialog.close();dialog.remove()})
     draftNotices.clear()
@@ -441,41 +441,37 @@ function accountPage(){
     main.append(card(el('p',{},'目前無法開啟登入，請確認網路後重試。'),action('重試',()=>location.reload())))
     return
   }
-  const email=input('account-email',accountRuntime.email,{type:'email',required:true,autocomplete:'email',inputmode:'email'})
-  const password=input('account-password','',{type:'password',required:true,autocomplete:'current-password'})
-  const hint=el('p',{class:'meta',role:'status'})
-  let busy=false
-  const attempt=async(fn,ok)=>{
-    if(busy)return
-    busy=true
-    try{await fn(); if(hint.isConnected)hint.textContent=ok}
-    catch(e){if(hint.isConnected)hint.textContent=e?.code==='auth/too-many-requests'
-      ?'嘗試太多次，請稍後再試。':'這次未完成。請檢查 Email、AV 專用密碼或網路。'}
-    finally{busy=false;password.value=''}
-  }
-  if(accountRuntime.needsVerification){
-    main.append(card(el('h2',{},'先驗證 Email'),
-      el('p',{},'請到信箱打開 AV 驗證連結，再回這裡。若收件匣沒有，請看垃圾郵件。'),
-      row(action('我已完成驗證',()=>attempt(async()=>{
-        if(!await accountRuntime.refreshIdentity())throw Error('not-yet-verified')
-      },''),{class:'primary'}),
-      action('重寄驗證信',()=>attempt(accountRuntime.resend,'驗證信已寄出。')),
-      action('換帳號',accountRuntime.logout)),hint))
-    return
-  }
-  const submit=el('button',{type:'submit',class:'primary'},'登入')
-  const form=el('form',{onsubmit:event=>{
+  const link=accountRuntime.link
+  const finishing=link.pending
+  const email=input('account-email',finishing?'':link.email,{type:'email',required:true,autocomplete:'email',inputmode:'email',autocapitalize:'none'})
+  const message=code=>({
+    'auth/too-many-requests':'暫時無法寄信，請稍後再試。',
+    'auth/quota-exceeded':'今天的登入信額度已用完，請明天再試。',
+    'auth/invalid-action-code':'連結可能已使用、已過期，或 Email 不符。請確認收件地址，必要時重新寄送。',
+    'auth/expired-action-code':'連結已過期，請重新寄送。',
+    'auth/invalid-email':'請確認 Email 是否正確。',
+    'auth/operation-not-allowed':'目前無法寄送登入連結，請稍後再試。',
+    'email-link-cooldown':'登入信剛寄出，請先查看收件匣或垃圾郵件。'
+  })[code]??'這次未完成。請檢查 Email 及網路，再試一次。'
+  const hint=el('p',{class:'meta',role:'status'},link.notice?message(link.notice):'')
+  const submit=el('button',{type:'submit',class:'primary'},finishing?'確認並登入':'寄出登入連結')
+  const form=el('form',{onsubmit:async event=>{
     event.preventDefault()
-    return attempt(()=>accountRuntime.login(email.value,password.value),'如尚未驗證，請先查看驗證信。')
-  }},field('Email',email),field('AV 專用密碼',password),row(submit,
-    action('註冊',()=>{
-      if(!email.reportValidity()||!password.reportValidity())return
-      return attempt(()=>accountRuntime.register(email.value,password.value),'請查看 Email 驗證信。')
-    }),action('忘記密碼',()=>{
-      if(!email.reportValidity())return
-      return attempt(()=>accountRuntime.reset(email.value),'若這個 Email 已註冊，請到信箱查看重設連結。')
-    })),hint)
-  main.append(card(el('p',{},'用現有的 Email 註冊；請另外設定 AV 密碼，不要用信箱密碼。'),form))
+    if(submit.disabled)return
+    submit.disabled=true
+    hint.textContent=finishing?'正在確認登入連結…':'正在寄信…'
+    try{
+      if(finishing){await accountRuntime.completeLink(email.value);await render()}
+      else{
+        await link.send(email.value)
+        hint.textContent='已寄出。請在要登入的裝置上開信並點連結；沒看到請查垃圾郵件。'
+      }
+    }catch(e){hint.textContent=message(e?.code??e?.message)}
+    finally{submit.disabled=false}
+  }},field('Email',email),row(submit,finishing?action('返回重新寄送',()=>{
+    link.cancel();return render()
+  }):null),hint)
+  main.append(card(el('p',{},finishing?'請輸入收到這封登入信的 Email。':'輸入 Email 後，點信裡的一次性連結即可登入，不用設定密碼。'),form))
 }
 function settings() {
   heading(t.settings)
