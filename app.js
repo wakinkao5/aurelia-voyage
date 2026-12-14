@@ -1435,7 +1435,7 @@ async function sharePage() {
   const shared = snapshot({...item,final:hasStops(item.final)?item.final:null})
   const payload = {kind:'aurelia-trip',schema:VERSION,book:shared}
   const exportStatus=el('p',{class:'av-export-status',role:'status'})
-  const emailPanel=el('div',{class:'av-share-output'})
+  const pdfPanel=el('div',{class:'av-share-output'})
   const output=el('div',{class:'av-share-output'})
   const shareButtons=[]
   let shareSelection=0
@@ -1446,7 +1446,7 @@ async function sharePage() {
       choice.setAttribute('aria-pressed',String(choice===button))
     }
     exportStatus.textContent=''
-    emailPanel.replaceChildren()
+    pdfPanel.replaceChildren()
     output.replaceChildren()
   }
   let pdfPromise
@@ -1464,11 +1464,11 @@ async function sharePage() {
       const pdf=await getPdf()
       if(selection!==shareSelection)return
       download(pdf)
-      exportStatus.textContent='若瀏覽器詢問是否允許下載，請選「允許」，再到下載項目查看 PDF。'
+      exportStatus.textContent='請到「檔案」App 或下載資料夾分享這份 PDF，不要用預覽頁的分享按鈕。'
     }catch{if(selection===shareSelection)exportStatus.textContent='PDF 產生失敗，請再試一次。你的行程仍保留。'}
     finally{button.disabled=false}
   }
-  const emailPdf=async event=>{
+  const sharePdf=async event=>{
     const button=event.currentTarget
     const selection=shareSelection
     button.disabled=true
@@ -1478,19 +1478,25 @@ async function sharePage() {
       if(selection!==shareSelection)return
       const draft='mailto:?subject='+encodeURIComponent(item.title+'｜旅遊行程')+
         '&body='+encodeURIComponent('分享這次的旅遊行程。')
-      const manual=el('div',{},el('p',{},'先下載 PDF，再開啟郵件草稿，把下載的 PDF 加為附件。網站不會代寄。'),
-        row(action('下載 PDF 附件',pdfDownload),link('開啟郵件草稿',draft)))
+      const saveOnly=action('下載 PDF',pdfDownload)
+      const manual=el('div',{},el('p',{},'先下載 PDF，再從「檔案」App 或下載資料夾分享檔案。不要從 PDF 預覽畫面分享，以免帶入臨時網址。'),
+        row(saveOnly,link('開啟郵件草稿',draft)))
+      // Only pass the PDF File to the share sheet; no title, text or preview URL.
+      const shareData={files:[pdf]}
       let canShare=false
-      try{canShare=Boolean(navigator.share&&navigator.canShare?.({files:[pdf]}))}catch{}
-      if(!canShare){emailPanel.replaceChildren(manual);exportStatus.textContent='';return}
+      try{canShare=Boolean(navigator.share&&navigator.canShare?.(shareData))}catch{}
+      if(!canShare){pdfPanel.replaceChildren(manual);exportStatus.textContent='';return}
       const open=action('開啟分享選單',async()=>{
-        try{await navigator.share({files:[pdf],title:item.title})}
-        catch(error){if(error.name!=='AbortError'&&selection===shareSelection)emailPanel.replaceChildren(manual)}
+        if(selection!==shareSelection||!open.isConnected)return
+        open.disabled=true
+        try{await navigator.share(shareData)}
+        catch(error){if(error?.name!=='AbortError'&&selection===shareSelection)pdfPanel.replaceChildren(manual)}
+        finally{open.disabled=false}
       },{class:'primary'})
-      emailPanel.replaceChildren(el('p',{},'開啟分享選單後，選 Mail 或你的郵件 App。'),
-        row(open,action('手動附加 PDF',()=>emailPanel.replaceChildren(manual))))
+      pdfPanel.replaceChildren(el('p',{},'PDF 已準備好。請用下方的分享選單選 LINE、Mail 或「儲存到檔案」，只會分享 PDF 檔案。'),
+        row(open,action('改用下載',()=>pdfPanel.replaceChildren(manual))))
       exportStatus.textContent=''
-    }catch{if(selection===shareSelection)exportStatus.textContent='PDF 產生失敗，未開啟郵件。請再試一次。'}
+    }catch{if(selection===shareSelection)exportStatus.textContent='PDF 產生失敗，請再試一次。你的行程仍保留。'}
     finally{button.disabled=false}
   }
   const supportsLink=shared.working.length&&'CompressionStream' in globalThis&&'DecompressionStream' in globalThis
@@ -1525,14 +1531,14 @@ async function sharePage() {
     },{class:'primary'})
     output.replaceChildren(el('p',{},warning),row(confirmLink,action('取消',()=>output.replaceChildren())))
   },{'aria-pressed':'false'})
-  const pdfOption=action('下載 PDF',event=>{chooseShare(event.currentTarget);return pdfDownload(event)},
+  const sharePdfOption=action('分享 PDF',event=>{chooseShare(event.currentTarget);return sharePdf(event)},
     {class:'primary','aria-pressed':'true'})
-  const emailOption=action('用 Email 分享 PDF',event=>{chooseShare(event.currentTarget);return emailPdf(event)},
+  const pdfOption=action('下載 PDF',event=>{chooseShare(event.currentTarget);return pdfDownload(event)},
     {'aria-pressed':'false'})
-  shareButtons.push(pdfOption,emailOption,makeLink)
+  shareButtons.push(sharePdfOption,pdfOption,makeLink)
   main.append(card(el('p',{},'PDF 和分享連結只包含行程副本，不含原始需求或私人備註。'),
-    el('p',{class:'meta'},'第一次下載時，Safari 等瀏覽器可能會先詢問是否允許下載。這是下載許可，不會上傳或寄出行程。'),
-    row(pdfOption,emailOption,supportsLink&&makeLink),exportStatus,emailPanel,output))
+    el('p',{class:'meta'},'傳給老師或旅伴時，請選「分享 PDF」。要傳可開啟的行程網頁，再另外選「分享行程連結」。'),
+    row(sharePdfOption,pdfOption,supportsLink&&makeLink),exportStatus,pdfPanel,output))
   main.append(el('article',{id:'print'},el('h1',{},item.title),el('p',{},metadata(item)),
     shared.working.map((day,index)=>el('section',{class:'print-day'},
       el('h2',{},t.day+' '+(index+1)+' · '+day.date+' '+day.theme),
