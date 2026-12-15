@@ -60,7 +60,7 @@ service cloud.firestore {
         request.resource.data.firstSeen == request.time;
       allow update, delete: if false;
     }
-    match /avOperationsMembers/{uid}/days/{day} {
+    match /avOperationsMembers/{uid}/avOperationsDays/{day} {
       allow get: if owner(uid) || operationsAdmin();
       allow list: if operationsAdmin();
       allow create, update: if owner(uid) &&
@@ -209,9 +209,8 @@ service cloud.firestore {
         request.resource.data.features.values().hasOnly([true]);
       allow delete: if false;
     }
-    match /{path=**}/days/{day} {
-      allow list: if operationsAdmin() && resource.data.uid is string &&
-        resource.data.day is string;
+    match /{path=**}/avOperationsDays/{day} {
+      allow list: if operationsAdmin();
     }
 
     function emailKey() { return request.auth.token.email.lower(); }
