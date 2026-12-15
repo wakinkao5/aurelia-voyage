@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {taipeiDay,summarizeActivity} from './operations-metrics.js';
+assert.equal(taipeiDay(new Date('2026-12-14T16:00:00Z')),'2026-12-15');
+const rows=[{uid:'a',day:'2026-12-15',features:{home:true}},{uid:'a',day:'2026-12-15',features:{home:true}},{uid:'b',day:'2026-11-16',features:{plan:true}},{uid:'c',day:'2026-11-15'},{uid:'d',day:'2026-12-16'}];
+const r=summarizeActivity(rows,'2026-12-15');
+assert.equal(r.dailyActive,1);
+assert.equal(r.active30Days,2);
+assert.equal(r.featureUsers30Days.home,1);
+assert.equal(r.featureUsers30Days.plan,1);
+assert.equal(summarizeActivity([],'2026-12-15').dailyActive,0);
+console.log('Operations metrics tests passed');
