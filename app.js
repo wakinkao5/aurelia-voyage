@@ -567,36 +567,96 @@ async function operationsPage(){
   }
   const uid=owner()
   const panel=card(el('p',{role:'status'},'正在讀取營運統計…'))
+  panel.classList.add('av-ops-board')
   main.append(panel)
   try{
     const r=await accountRuntime.operations.report()
     if(view!=='operations'||owner()!==uid||!operationsAllowed())return
-    const names={home:'首頁',explore:'探索世界',plan:'行程規劃',guide:'景點百科',books:'旅遊書',favorites:'收藏',today:'今日行程',share:'分享與邀請',tools:'工具箱'}
-    const metric=(label,n)=>el('div',{class:'av-ops-metric'},el('span',{},label),el('strong',{},r.partial?'—':String(n)))
-    const peak=Math.max(1,...r.trend.map(d=>Math.max(d.active,d.newMembers)))
-    const trace=el('div',{class:'av-ops-trend','aria-label':'近 30 日活躍與新觀測人數'},
-      r.trend.map(d=>el('div',{class:'av-ops-day',title:d.day+'：活躍 '+d.active+' 人、新觀測 '+d.newMembers+' 人'},
-        el('i',{style:'height:'+Math.round(100*d.active/peak)+'%'}),el('i',{style:'height:'+Math.round(100*d.newMembers/peak)+'%'}))))
-    const list=(arr)=>arr.length?el('ol',{},arr.map(x=>el('li',{},x.label+' · '+x.count+' 人'))):el('p',{},'目前沒有紀錄。')
-    const trendTable=el('details',{},el('summary',{},'查看每日數字'),el('ul',{},
-      r.trend.map(d=>el('li',{},d.day+'：活躍 '+d.active+' 人、新觀測 '+d.newMembers+' 人'))))
-    panel.replaceChildren(el('p',{class:'meta'},'統計日期（台灣時間）：'+r.today),
-      r.partial?el('p',{role:'alert'},'資料已超過本次查詢上限，暫不顯示不完整的統計。'):null,
-      el('div',{class:'av-ops-grid'},
-        metric('已觀測會員總數',r.observedMembers),metric('今日新觀測會員',r.newToday),
-        metric('本月新觀測會員',r.newThisMonth),metric('今日活躍會員（DAU）',r.dailyActive),
-        metric('近 30 日活躍會員（MAU）',r.active30Days),metric('近 30 日規劃新建旅遊書',r.booksCreated)),
-      el('p',{},'不含啟用前或未觀測的會員與旅遊書。Firebase 全部註冊帳號不由這裡估算。'),
-      el('p',{class:'meta'},'站長身分：'+accountRuntime.email+'。會員帳號管理請使用 Firebase Authentication，本站不批次讀取會員 Email。'),
-      r.partial?null:el('div',{},el('h2',{},'30 日會員成長與活躍'),el('p',{class:'meta'},'綠色：每日活躍　橙色：新觀測會員'),
-        trace,trendTable,
-        el('h2',{},'熱門旅遊目的地'),
-        el('p',{class:'meta'},'近 30 日按各會員每日最後一次有紀錄的新建行程選項，去重計算；不讀旅遊書。'),
-        el('div',{class:'av-ops-grid'},el('section',{},el('h3',{},'國家'),list(r.topCountries)),
-          el('section',{},el('h3',{},'城市'),list(r.topCities))),
-        el('h2',{},'近 30 日各功能使用人數'),
-        el('ul',{},Object.entries(r.featureUsers30Days).map(([key,n])=>el('li',{},names[key]+'：'+n+' 人')))),
-      row(action('重新整理',()=>go('operations')),action('返回設定',()=>go('settings'))))
+    const number=n=>Number.isFinite(n)?n.toLocaleString('zh-TW'):'—'
+    const dayLabel=day=>day.slice(5).split('-').map(Number).join('/')
+    const flag={日本:'🇯🇵',香港:'🇭🇰',韓國:'🇰🇷',泰國:'🇹🇭',新加坡:'🇸🇬',馬來西亞:'🇲🇾',台灣:'🇹🇼',臺灣:'🇹🇼',中國:'🇨🇳',澳門:'🇲🇴'}
+    const features=[
+      ['home','首頁','⌂','green'],['explore','探索世界',0,'rose'],['plan','行程規劃',1,'blue'],
+      ['guide','景點百科',2,'green'],['books','我的旅遊書',3,'gold'],['favorites','收藏','♡','rose'],
+      ['today','今日行程','◷','gold'],['share','分享與邀請',4,'blue'],['tools','旅遊工具箱',5,'violet']
+    ]
+    const metric=(label,n,tone)=>el('div',{class:'av-ops-metric tone-'+tone},
+      el('dt',{},label),el('dd',{},r.partial?'—':number(n)))
+    const header=el('div',{class:'av-ops-head'},
+      el('p',{class:'av-ops-date'},'統計日期（台灣時間）：'+(r.today||'—')),
+      el('p',{class:'av-ops-owner'},'站長身分：'+accountRuntime.email),
+      el('p',{class:'av-ops-range'},'統計自2026/12/15起，不含此前未觀測資料'))
+    const metrics=el('dl',{class:'av-ops-grid'},
+      metric('累計使用會員',r.observedMembers,'green'),metric('今日首次使用會員',r.newToday,'rose'),
+      metric('本月首次使用會員',r.newThisMonth,'gold'),metric('今日活躍會員（DAU）',r.dailyActive,'green'),
+      metric('近30日活躍會員（MAU）',r.active30Days,'blue'),metric('近30日新建旅遊書',r.booksCreated,'violet'))
+    const parts=[header,metrics]
+    if(r.partial){
+      parts.push(el('p',{role:'alert',class:'av-ops-empty'},'資料已超過本次查詢上限，暫不顯示不完整的統計。'))
+    }else{
+      const days=r.trend.filter(d=>d.day>='2026-12-15')
+      const chart=el('section',{class:'av-ops-section','aria-labelledby':'av-ops-trend-title'},
+        el('h2',{id:'av-ops-trend-title'},'30日會員成長與活躍'))
+      if(days.length){
+        const peek=Math.max(1,...days.flatMap(d=>[d.active,d.newMembers]))
+        const step=Math.max(1,Math.ceil(peek/4))
+        const levels=Array.from({length:Math.ceil(peek/step)+1},(_,i)=>i*step).reverse()
+        const max=levels[0], n=days.length
+        const sampledLabels=new Set([0,n-1,...(n>4?[Math.round((n-1)/3),Math.round((n-1)*2/3)]:days.map((_,i)=>i))])
+        const legend=el('div',{class:'av-ops-legend'},
+          el('span',{class:'is-active'},'每日活躍會員'),el('span',{class:'is-new'},'首次使用會員'))
+        const bars=el('div',{class:'av-ops-bars'},days.map(d=>el('div',{class:'av-ops-day',
+          title:d.day+'｜活躍 '+number(d.active)+' 人；首次 '+number(d.newMembers)+' 人'},
+          el('i',{class:'is-active',style:'height:'+(d.active/max*100)+'%'}),
+          el('i',{class:'is-new',style:'height:'+(d.newMembers/max*100)+'%'}))))
+        const area=el('div',{class:'av-ops-chart','aria-hidden':'true'},
+          el('span',{class:'av-ops-axis-unit'},'人'),
+          el('div',{class:'av-ops-axis'},levels.map(level=>el('span',{},number(level)))),
+          el('div',{class:'av-ops-plot'},el('div',{class:'av-ops-gridlines'},levels.map(()=>el('i',{}))),bars),
+          el('div',{class:'av-ops-dates'},days.map((d,i)=>el('span',{class:sampledLabels.has(i)?'has-date':''},sampledLabels.has(i)?dayLabel(d.day):''))))
+        if(n===1)area.classList.add('av-ops-single-day')
+        const trendTable=el('details',{class:'av-ops-details'},
+          el('summary',{},'展開每日詳細數字'),
+          el('table',{class:'av-ops-table'},
+            el('thead',{},el('tr',{},['統計日期','活躍會員','首次使用會員'].map(t=>el('th',{scope:'col'},t)))),
+            el('tbody',{},[...days].reverse().map(d=>el('tr',{},
+              el('th',{scope:'row'},d.day),el('td',{},number(d.active)),el('td',{},number(d.newMembers)))))))
+        chart.append(legend,area,trendTable)
+      }else{
+        chart.append(el('p',{class:'av-ops-empty'},'目前尚無統計資料'))
+      }
+      const ranking=(entries,isCountry)=>{
+        if(!entries.length)return el('p',{class:'av-ops-empty'},'目前尚無統計資料')
+        const values=[...entries].sort((a,b)=>b.count-a.count)
+        const max=Math.max(1,...values.map(v=>v.count))
+        return el('ol',{class:'av-ops-rank'},values.map((v,i)=>el('li',{class:'av-ops-rank-row tone-'+
+          (isCountry?['green','blue','gold','violet','rose'][i%5]:['blue','violet','green','gold','rose'][i%5])},
+          el('div',{class:'av-ops-rank-caption'},
+            el('span',{class:'av-ops-rank-index','aria-hidden':'true'},String(i+1).padStart(2,'0')),
+            isCountry?el('span',{class:'av-ops-flag','aria-hidden':'true'},flag[v.label]||'🌐'):'',
+            el('span',{class:'av-ops-row-label'},!isCountry&&v.label.split(' · ').length===2&&v.label.split(' · ')[0]===v.label.split(' · ')[1]?v.label.split(' · ')[0]:v.label),el('strong',{},number(v.count)+' 人')),
+          el('div',{class:'av-ops-track','aria-hidden':'true'},el('i',{style:'width:'+(v.count/max*100)+'%'})))))
+      }
+      const destinationsPanel=el('section',{class:'av-ops-section'},el('h2',{},'熱門旅遊目的地'),
+        el('p',{class:'av-ops-section-note'},'近30日依新建行程選擇的目的地統計'),
+        el('div',{class:'av-ops-rank-grid'},
+          el('section',{class:'av-ops-subpanel'},el('h3',{},'熱門國家'),ranking(r.topCountries,true)),
+          el('section',{class:'av-ops-subpanel'},el('h3',{},'熱門城市'),ranking(r.topCities,false))))
+      const featurePeak=Math.max(1,...Object.values(r.featureUsers30Days))
+      const featurePanel=el('section',{class:'av-ops-section'},el('h2',{},'各功能使用人數'),
+        el('p',{class:'av-ops-section-note'},'近30日不重複使用人數'),
+        el('ul',{class:'av-ops-features'},features.map(([key,label,icon,tone])=>{
+          const n=r.featureUsers30Days[key]
+          return el('li',{class:'av-ops-feature tone-'+tone},
+            el('span',{class:'av-ops-feature-icon','aria-hidden':'true'},typeof icon==='number'?homeIcon(icon):icon),
+            el('div',{class:'av-ops-feature-info'},el('span',{class:'av-ops-row-label'},label),
+              el('div',{class:'av-ops-track','aria-hidden':'true'},el('i',{style:'width:'+(Number.isFinite(n)?n/featurePeak*100:0)+'%'}))),
+            el('strong',{},number(n)+' 人'))
+        })))
+      parts.push(chart,destinationsPanel,featurePanel)
+    }
+    parts.push(row(action('重新整理',()=>go('operations')),action('返回設定',()=>go('settings'))))
+    panel.replaceChildren(...parts)
   }catch{
     if(view==='operations'&&owner()===uid)panel.replaceChildren(el('p',{role:'alert'},'目前無法取得營運統計，請確認網路與站長權限。'),action('重試',()=>go('operations')))
   }
