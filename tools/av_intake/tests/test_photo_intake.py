@@ -7,6 +7,11 @@ class MatchTests(unittest.TestCase):
   self.assertTrue(x.entity_match(row,e('喫茶A',35.0001)))
   self.assertFalse(x.entity_match(row,e('喫茶B',35.0001)))
   self.assertFalse(x.entity_match(row,e('喫茶A',35.001)))
+ def test_address_conflict(self):
+  r={'address':'１２丁目３番地４号'}
+  def e(v):return {'claims':{'P6375':[{'mainsnak':{'datavalue':{'value':{'text':v}}}}]}}
+  self.assertTrue(x.address_conflict(r,e('１２丁目５番地６号')))
+  self.assertFalse(x.address_conflict(r,e('12-3-4')))
  def test_branch_id(self):
   self.assertIsNone(x.entity_id({'wikidata':'Q10','sourceTags':{'brand:wikidata':'Q10'}}))
  def test_sampler(self):
