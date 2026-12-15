@@ -1,0 +1,47 @@
+{
+  "run_id": 49661834508,
+  "artifact_id": 16939303335,
+  "artifact_sha256": "523b7f0793aa80a1401f779916332e357d9801895aa02e9adf7b8ba01690d554",
+  "artifact_url": "https://github.com/wakinkao5/aurelia-voyage/actions/runs/49661834508/artifacts/16939303335",
+  "artifact_files": [
+    "pilot-report.json",
+    "report.json",
+    "checkpoint.sqlite",
+    "patch.json"
+  ],
+  "candidate_count": 33052,
+  "initial_photos": 101,
+  "initial_coverage_percent": 0.3056,
+  "pilot": {
+    "checked": 900,
+    "accepted": 37,
+    "hit_percent": 4.1111,
+    "elapsed_seconds": 110.23,
+    "per_category": 180,
+    "per_region": 100
+  },
+  "bulk_including_pilot": {
+    "checked": 32951,
+    "new_photos": 365,
+    "total_photos": 466,
+    "coverage_percent": 1.4099,
+    "missing": 32586,
+    "retryable": 0,
+    "elapsed_seconds": 2047.78,
+    "source_acceptance": {
+      "wikidata_existing_id": {
+        "accepted": 318,
+        "submitted": 398
+      },
+      "wikidata_local_title": {
+        "accepted": 47,
+        "submitted": 54
+      }
+    }
+  },
+  "visual_review_pending": 365,
+  "job_elapsed_seconds": 2192,
+  "finished_at": "2026-12-15T22:56:12Z",
+  "cost_ntd": 0,
+  "production_changed": false
+}
