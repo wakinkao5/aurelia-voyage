@@ -798,5 +798,82 @@ export const japanPhotoAdditions = {
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "changes": "網頁縮放及裁切顯示",
     "alt": "丸金醬油紀念館實景"
+  },
+  "28-kobe-anpanman-museum": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Kobe_Anpanman_Children%27s_Museum_%26_Mall_in_2014-2-22_No%2C2.JPG/330px-Kobe_Anpanman_Children%27s_Museum_%26_Mall_in_2014-2-22_No%2C2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Kobe_Anpanman_Children%27s_Museum_%26_Mall_in_2014-2-22_No%2C2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Mti／Wikimedia Commons",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Kobe_Anpanman_Children%27s_Museum_%26_Mall_in_2014-2-22_No,2.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "網頁縮放及裁切顯示",
+    "alt": "神戶麵包超人兒童博物館與商場建築外觀",
+    "caption": "神戶麵包超人兒童博物館與商場建築外觀"
+  },
+  "13-toyokawa": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Toyokawa_Inari_Shrine_%40_Akasaka_%2812589810423%29.jpg/330px-Toyokawa_Inari_Shrine_%40_Akasaka_%2812589810423%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/3/36/Toyokawa_Inari_Shrine_%40_Akasaka_%2812589810423%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Guilhem Vellut from Annecy, France／Wikimedia Commons",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Toyokawa_Inari_Shrine_@_Akasaka_(12589810423).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "網頁縮放及裁切顯示",
+    "alt": "豐川稻荷東京別院境內步道",
+    "caption": "豐川稻荷東京別院境內步道"
+  },
+  "14-yokohama-anpanman-museum": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Yokohama_Anpanman_Children%27s_Museum_2019_-_07.jpg/330px-Yokohama_Anpanman_Children%27s_Museum_2019_-_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Yokohama_Anpanman_Children%27s_Museum_2019_-_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Thirteen-fri／Wikimedia Commons",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Yokohama_Anpanman_Children%27s_Museum_2019_-_07.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "網頁縮放及裁切顯示",
+    "alt": "橫濱麵包超人兒童博物館現址建築外觀",
+    "caption": "橫濱麵包超人兒童博物館現址建築外觀"
+  },
+  "41-ureshino-toyotama": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Toyotamahime-jinja_Honden.jpg/330px-Toyotamahime-jinja_Honden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Toyotamahime-jinja_Honden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "STA3816／Wikimedia Commons",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Toyotamahime-jinja_Honden.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "網頁縮放及裁切顯示",
+    "alt": "嬉野豐玉姬神社本殿",
+    "caption": "嬉野豐玉姬神社本殿"
+  },
+  "04-kesennuma-shark": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Kesennuma_uminoiti.jpg/330px-Kesennuma_uminoiti.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Kesennuma_uminoiti.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Ty19080914／Wikimedia Commons",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Kesennuma_uminoiti.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "網頁縮放及裁切顯示",
+    "alt": "氣仙沼鯊魚博物館所在的「海之市」建築外觀，博物館位於二樓",
+    "caption": "氣仙沼鯊魚博物館所在的「海之市」建築外觀，博物館位於二樓"
+  },
+  "kasamatsu-cable": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Amanohashidate_Cable_Car04s5s3000.jpg/330px-Amanohashidate_Cable_Car04s5s3000.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/6/62/Amanohashidate_Cable_Car04s5s3000.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "663highland／Wikimedia Commons",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Amanohashidate_Cable_Car04s5s3000.jpg",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "changes": "網頁縮放及裁切顯示",
+    "alt": "天橋立北岸傘松公園纜車實景",
+    "caption": "天橋立北岸傘松公園纜車實景"
+  },
+  "route-amanohashidate-ine": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/View_of_Amano-Hashidate_at_Kasamatsu_Park.JPG/330px-View_of_Amano-Hashidate_at_Kasamatsu_Park.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/5/5a/View_of_Amano-Hashidate_at_Kasamatsu_Park.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Kamigata0／Wikimedia Commons",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:View_of_Amano-Hashidate_at_Kasamatsu_Park.JPG",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "網頁縮放及裁切顯示",
+    "alt": "自傘松公園遠眺天橋立沙洲",
+    "caption": "自傘松公園遠眺天橋立沙洲"
   }
 }

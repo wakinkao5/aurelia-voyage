@@ -19,6 +19,8 @@ import {guideKey,indexGuide,loadGuide,prefectures} from './japan-guide.js'
 import {favoriteDayIssue,placeFavorite,routeFavorite,saveFavorite,savedFavorite} from './favorite-items.js'
 import {mapPin,navigationUrl} from './travel-map.js'
 import {bindStopReorder,moveStop,orderWarning} from './stop-order.js'
+import {shiftDate,tripToday} from './today-trip.js'
+import {matchesRouteCity,routeGeography} from './day-route-cities.js'
 
 const destinations = await fetch('./destinations.json').then(response => response.json())
 const main = document.querySelector('#main')
@@ -72,7 +74,7 @@ let currentPlanSeed
 let statusTimer
 let currentVersion = 'working'
 const navItems = ['world','plan','encyclopedia','books','shared','toolbox']
-const interiorPages = new Set(['world','plan','encyclopedia','favorites','books','toolbox','book'])
+const interiorPages = new Set(['world','plan','encyclopedia','favorites','books','today','toolbox','book'])
 const publicNav = navItems.flatMap((key,index)=>key==='shared'?[]:[{key,index}])
 const homeArt=new Image()
 homeArt.addEventListener('load',()=>document.body.classList.add('av-home-art'),{once:true})
@@ -237,7 +239,7 @@ async function render() {
   document.querySelector('footer')?.removeAttribute('hidden')
   nav.replaceChildren(...(view==='home' ? [] : [
     action(t.home,() => go('home')), ...publicNav.map(({key,index}) => action(t[key],() => go(key),{
-      'data-winter-icon':index,'aria-current':(view===key || key==='books' && view==='book') ? 'page' : null
+      'data-winter-icon':index,'aria-current':(view===key || key==='books' && ['book','today'].includes(view)) ? 'page' : null
     }))
   ]))
   themes.showCountry()
@@ -245,7 +247,7 @@ async function render() {
   const illustratedHome=view==='home'
   document.body.classList.toggle('av-home-spring',illustratedHome)
   document.body.classList.toggle('av-interior',interiorPages.has(view))
-  document.body.classList.toggle('av-books-interior',view==='books'||view==='book')
+  document.body.classList.toggle('av-books-interior',['books','book','today'].includes(view))
   document.body.classList.toggle('av-tools-interior',view==='toolbox')
   document.body.classList.toggle('av-world-interior',view==='world')
   document.body.classList.toggle('av-plan-interior',view==='plan')
@@ -253,7 +255,7 @@ async function render() {
   brand.querySelector('.brand-copy small').textContent=illustratedHome || interiorPages.has(view) ?'旅遊顧問 · Travel Concierge':t.tagline
   removeEventListener('beforeunload',protectUnsavedContent)
   main.replaceChildren()
-  const page = {home,world,plan,encyclopedia,favorites:favoritesPage,books,shared,toolbox,about,settings,restore:backupRestore,book:bookPage,share:sharePage}[view]
+  const page = {home,world,plan,encyclopedia,favorites:favoritesPage,books,today:todayPage,shared,toolbox,about,settings,restore:backupRestore,book:bookPage,share:sharePage}[view]
   await page()
   if(['world','encyclopedia','favorites','plan'].includes(view))void refreshFavorites().catch(()=>{})
 }
@@ -421,6 +423,7 @@ function world() {
   const heroImage = el('img',{width:720,height:358,decoding:'async'})
   const scene = el('div',{class:'country-scene'},heroImage)
   const discoveries=el('section',{class:'world-discoveries'})
+  const routes=dayRoutePanel()
   const next = action(['開始行程規劃',el('span',{'aria-hidden':'true'},'→')],() => {
     if(destinationsForm.valid())return go('plan',undefined,'working',destinationsForm.get())
   },
@@ -434,6 +437,8 @@ function world() {
     }
     next.disabled=!valid
     discoveries.replaceChildren()
+    routes.node.hidden=!selection.country
+    routes.update(selection)
     if(selection.country){
       const places=curatedGuide.filter(p=>p.destination===selection.country&&
         (!selection.region||[p.region,p.pref].includes(selection.region)||selection.cities.includes(p.city))&&
@@ -442,7 +447,7 @@ function world() {
     }
   }})
   main.append(scene,el('section',{class:'card world-pickers','aria-labelledby':'world-picker-title'},
-    el('h2',{id:'world-picker-title'},'選擇旅遊目的地'),destinationsForm.node,row(next)),discoveries)
+    el('h2',{id:'world-picker-title'},'選擇旅遊目的地'),destinationsForm.node,row(next)),discoveries,routes.node)
 }
 function toolbox() {
   heading(t.toolbox)
@@ -843,7 +848,7 @@ async function books() {
   const mine=joint.records.filter(r=>r.role==='owner')
   const shared=joint.records.filter(r=>r.role!=='owner')
   if (view!=='books'||owner()!==account||!currentHeading?.isConnected)return
-  main.append(row(action(t.plan,() => go('plan'),{class:'primary'})))
+  main.append(row(action('今日行程',()=>go('today'),{class:'primary'}),action(t.plan,() => go('plan'))))
   if (!records.length&&!mine.length) main.append(el('p',{},t.noBooks))
   if(syncPanel)main.append(syncPanel)
   if(joint.invites.length)main.append(jointInvitations(joint.invites))
@@ -855,6 +860,55 @@ async function books() {
   if(mine.length)main.append(el('div',{class:'grid'},mine.map(jointCard)))
   if(avSyncConfig)main.append(el('section',{},el('h2',{},'共同旅遊書'),
     shared.length?el('div',{class:'grid'},shared.map(jointCard)):el('p',{class:'meta'},'接受旅伴邀請後，旅遊書會出現在這裡。')))
+}
+async function todayPage(){
+  heading('今日行程')
+  const marker=main.firstElementChild
+  const account=owner()
+  const privateBooks=await db.list(account)
+  const shared=avSyncConfig?(await jointApi(account).snapshot()).records.map(record=>record.book):[]
+  if(!marker?.isConnected||view!=='today'||owner()!==account)return
+  const trips=[...privateBooks,...shared]
+  main.append(row(action('返回我的旅遊書',()=>go('books'))))
+  if(!trips.length){
+    main.append(card(el('p',{},'還沒有可查看的旅遊書。')))
+    return
+  }
+  const priority={active:0,upcoming:1,past:2,undated:3}
+  const available=trips.map(book=>({book,...tripToday(book)})).sort((a,b)=>
+    priority[a.state]-priority[b.state]||
+    (a.state==='upcoming'?a.countdown-b.countdown:a.state==='past'?b.last.localeCompare(a.last):0)||
+    String(b.book.updated).localeCompare(String(a.book.updated)))
+  const chooser=select('today-book',available.map(item=>item.book.id),available[0].book.id)
+  available.forEach((item,index)=>{chooser.options[index].textContent=item.book.title})
+  const panel=el('div',{class:'today-itinerary'})
+  let picked=''
+  function draw(){
+    const book=available.find(item=>item.book.id===chooser.value).book
+    const overview=tripToday(book)
+    const {state,days,first,last,date,zone,version,countdown}=overview
+    const chosen=picked||overview.selected
+    const move=delta=>{picked=shiftDate(chosen,delta);draw()}
+    const message=state==='upcoming'?'距離出發還有 '+countdown+' 天。':
+      state==='past'?'旅遊已結束，可回顧完整行程。':
+      state==='undated'?'這本旅遊書尚未設定旅遊日期。':'旅遊進行中。'
+    const back=action(state==='past'?'回顧完整行程':'查看完整行程',()=>go('book',book.id,version))
+    const info=card(el('p',{class:'meta'},(zone?(overview.country+'當地日期'):'裝置日期')+' · '+date),
+      el('p',{},message),row(back))
+    if(state==='undated'){panel.replaceChildren(info);return}
+    const controls=row(action('前一天',()=>move(-1),{disabled:chosen<=first}),
+      el('strong',{'aria-live':'polite'},chosen),action('隔天',()=>move(1),{disabled:chosen>=last}),
+      state==='active'&&chosen!==date?action('回到今天',()=>{picked='';draw()}):null)
+    const matches=days.filter(day=>day.date===chosen)
+    const itinerary=matches.some(day=>day.stops.length)?matches.map(day=>
+      card(day.theme&&el('h2',{},day.theme),day.stops.map(entry=>el('article',{class:'stop'},
+        spotCard(entry,false,false,overview.country))))):[card(el('p',{},'這一天尚未安排景點。'))]
+    panel.replaceChildren(info,controls,...itinerary)
+    if(book.notes)panel.append(card(el('h2',{},t.notes),el('p',{},book.notes)))
+  }
+  chooser.onchange=()=>{picked='';draw()}
+  main.append(card(field('旅遊書',chooser)),panel)
+  draw()
 }
 async function cloudBooksPanel(account){
  const api=syncAccess(account), info=await api.status()
@@ -1486,10 +1540,9 @@ let guideData
 let guideLoad
 const curatedGuide=curatedCatalogue.map(indexGuide)
 const favoriteRoutes=guideDayRoutes.map(route=>{
-  const [city,,stops]=route
-  const place=curatedGuide.find(p=>p.destination==='日本'&&p.city===city)||
-    curatedGuide.find(p=>p.destination==='日本'&&stops.includes(p.name))
-  return routeFavorite(route,place?.region??'')
+  const geography=routeGeography(route,curatedGuide)
+  const item=routeFavorite(route,geography.region??'')
+  return {...item,geography,place:{...item.place,city:geography.city}}
 })
 const favoriteGuideItems=new Map([...curatedGuide.map(placeFavorite),...favoriteRoutes].map(item=>[item.id,item]))
 let favoriteEntries={}, favoriteEntriesUid, drawFavorites,drawPlanFavorites
@@ -1542,7 +1595,9 @@ function favoriteButton(item){
 }
 function routeCard(item){
   const {place,stops,refs}=item
-  const article=el('article',{class:'guide-route'},el('p',{class:'guide-location'},place.city),
+  const geo=item.geography
+  const routeLabel=geo?['出發：'+geo.city,geo.destinations.length?'前往：'+geo.destinations.join('、'):'目的地：'+geo.city].join(' · '):place.city
+  const article=el('article',{class:'guide-route'},el('p',{class:'guide-location'},routeLabel),
     el('h2',{},place.name),el('ol',{},stops.map(stop=>el('li',{},stop))),el('p',{},place.intro),
     el('div',{class:'guide-route-links'},refs.map(([label,href])=>el('a',{href,target:'_blank',rel:'noopener noreferrer'},label+' ↗'))),
     favoriteButton(item))
@@ -1579,9 +1634,26 @@ function favoritesPage(){
   drawFavorites()
 }
 function dayRoutePanel(){
-  return el('details',{class:'guide-day-routes'},el('summary',{},'日本一日路線（'+guideDayRoutes.length+' 條）'),
+  const summary=el('summary')
+  const results=el('div',{class:'guide-route-grid'})
+  const node=el('details',{class:'guide-day-routes'},summary,
     el('p',{},'自由行路線建議，並非平台販售行程。'),
-    el('div',{class:'guide-route-grid'},favoriteRoutes.map(routeCard)))
+    results)
+  let previous,previousCity
+  function update(selection={}){
+    const items=favoriteRoutes.filter(item=>matchesRouteCity(item.geography,selection))
+    const identity=items.map(item=>item.id).join('|')
+    if(identity!==previous){
+      results.replaceChildren(...(items.length?items.map(routeCard):[el('p',{class:'meta'},'這個地區沒有符合的一日遊路線。')]))
+      summary.textContent='一日遊路線（'+items.length+' 條）'
+      previous=identity
+    }
+    const selectedCity=selection.cities?.join('|')
+    if(selectedCity&&selectedCity!==previousCity)node.open=true
+    previousCity=selectedCity
+    for(const button of results.querySelectorAll('[data-favorite-id]'))paintHeart(button)
+  }
+  return {node,update}
 }
 function encyclopedia() {
   main.append(el('div',{class:'guide-intro'},
@@ -1602,6 +1674,7 @@ function encyclopedia() {
   const facets=el('div',{class:'guide-tags','aria-label':'景點類別',role:'group'})
   const summary=el('p',{class:'guide-count',role:'status','aria-live':'polite'})
   const results=el('div',{class:'guide-results'})
+  const routes=dayRoutePanel()
   const pageSize=24
   let category='',showAll=false,limit=pageSize,loading=false,loadError=false,timer
   const clear=action('清除篩選',()=>{
@@ -1686,6 +1759,8 @@ function encyclopedia() {
     refresh()
   }
   function refresh(){
+    const [code,cityName]=city.value.includes('|')?city.value.split('|'):['',city.value]
+    routes.update({country:destination.value,prefCode:pref.value||code,cities:cityName?[cityName]:[]})
     const terms=getTerms()
     const featured=!isFiltering()&&!showAll
     const index=featured?curatedGuide:[...curatedGuide,...(guideData?.basics??[])]
@@ -1720,7 +1795,7 @@ function encyclopedia() {
   const form=el('form',{class:'guide-controls',onsubmit:event=>{event.preventDefault();clearTimeout(timer);update()}},
     el('div',{class:'guide-search'},field('搜尋景點',search),el('button',{type:'submit',class:'primary'},'搜尋')),
     filters,facets,extraTags)
-  main.append(form,dayRoutePanel(),el('div',{class:'guide-result-head'},summary,clear,retry),results,row(more),
+  main.append(form,routes.node,el('div',{class:'guide-result-head'},summary,clear,retry),results,row(more),
     el('p',{class:'guide-footnote'},'精選介紹和日本景點索引持續擴充。索引資料來自 Wikidata。'+officialReference))
   const onLoaded=()=>{
     if(!form.isConnected)return
@@ -1958,9 +2033,10 @@ if(avSyncConfig){
     let jointChecked=0
     const flush=async(updateStatus=false)=>{
       if(document.visibilityState!=='visible'||!accountRuntime.mode().canSync)return
-      const before=view==='books'?JSON.stringify((await db.list(owner())).map(x=>[x.id,x.revision,x.updated])):null
+      const listView=['books','today'].includes(view)
       const uid=owner()
-      const watchJoint=Boolean(uid&&(updateStatus||view==='books'||isJoint(openId)))
+      const before=listView?JSON.stringify((await db.list(uid)).map(x=>[x.id,x.revision,x.updated])):null
+      const watchJoint=Boolean(uid&&(updateStatus||listView||isJoint(openId)))
       const currentJoint=watchJoint?await jointApi(uid).snapshot():null
       const canRefreshJoint=watchJoint&&(updateStatus||Date.now()-jointChecked>=45000)
       if(canRefreshJoint)jointChecked=Date.now()
@@ -1973,11 +2049,11 @@ if(avSyncConfig){
           if(!fresh.records.some(r=>r.book.id===openId))return go('books')
           if(JSON.stringify(currentJoint)!==JSON.stringify(fresh)&&!hasUnsavedContent())return render()
         }
-        if(view==='books'&&JSON.stringify(currentJoint)!==JSON.stringify(fresh)&&!hasUnsavedContent())return render()
+        if(['books','today'].includes(view)&&JSON.stringify(currentJoint)!==JSON.stringify(fresh)&&!hasUnsavedContent())return render()
       }
-      if(before&&view==='books'&&!hasUnsavedContent()){
+      if(before&&['books','today'].includes(view)&&!hasUnsavedContent()){
         const after=JSON.stringify((await db.list(owner())).map(x=>[x.id,x.revision,x.updated]))
-        if(updateStatus||before!==after)await render()
+        if((updateStatus&&view==='books')||before!==after)await render()
       }
     }
     tryFlush=(updateStatus=false)=>void flush(updateStatus===true).catch(()=>{})

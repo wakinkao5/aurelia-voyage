@@ -1,5 +1,6 @@
 import {curatedCatalogue} from './japan-catalog.js'
 import {verifiedPhoto} from './guide-photo-index.js'
+import {japanPhotoAdditions} from './japan-photo-additions.js'
 import {westJapanDayRoutes} from './west-japan-catalog.js'
 import {tohokuDayRoutes} from './tohoku-catalog.js'
 import {chubuDayRoutes} from './chubu-catalog.js'
@@ -38,6 +39,7 @@ const keyPhotoByRoute = {
   '仙台青葉山與伊達歷史半日':'04-sendai-castle'
 }
 export const guideDayRoutes=routes.map(route=>{
+  if(route[1]==='天橋立北岸與伊根一日')return [...route,japanPhotoAdditions['route-amanohashidate-ine']]
   if(route[5]||!Object.hasOwn(keyPhotoByRoute,route[1]))return route
   const place=curatedCatalogue.find(p=>p.key===keyPhotoByRoute[route[1]])
   const photo=place&&(place.photo||verifiedPhoto(place))
