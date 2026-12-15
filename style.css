@@ -925,3 +925,23 @@ html:has(body.av-interior){scrollbar-gutter:stable both-edges}
 .av-day-summary{padding:.3rem 0;min-height:44px;color:var(--ink)}
 .av-day-summary h2{display:inline;margin:0;font-size:1.16rem}
 .av-day-disclosure[open]>.av-day-summary{margin-bottom:.5rem;border-bottom:1px solid var(--border)}
+
+/* V2.2 encyclopedia category controls only. Existing travel book and home styles unchanged. */
+.guide-categories{margin-top:.7rem;border-top:1px solid #e0e9e0;padding-top:.85rem}
+.guide-cat-title{display:flex;justify-content:space-between;align-items:baseline;gap:.4rem;color:#214c3b;font-weight:740;margin:0 0 .55rem}
+.guide-cat-grid button{border:1px solid #d6e5db;background:#f6faf6;color:#244b3b;cursor:pointer}
+.guide-cat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.48rem}
+.guide-cat-grid .guide-cat-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;min-height:64px;border-radius:12px;padding:.5rem .18rem;font-size:clamp(.80rem,3.6vw,1rem);font-weight:720;line-height:1.24;min-width:0}
+.guide-cat-tile svg{display:block;width:21px;height:21px;flex:none}
+.guide-cat-tile span{text-align:center}
+.guide-cat-grid button:hover{border-color:#6e9c80}
+.guide-cat-grid button[aria-pressed=true]{background:#174e3d;color:#fff;border-color:#174e3d}
+.guide-cat-grid button:focus-visible,.guide-subcategory-panel summary:focus-visible{outline:2px solid #2f7958;outline-offset:3px}
+.guide-subcategory-panel{margin:.7rem 0 0;padding:.5rem .72rem;border:1px solid #dae7dc;border-radius:10px;background:#f7faf7;color:#2a5944}
+.guide-subcategory-panel[hidden]{display:none}
+.guide-subcategory-panel summary{cursor:pointer;font-size:.89rem;font-weight:700;min-height:34px;line-height:34px}
+.guide-subcategory-panel label{display:block;margin:.3rem 0 .1rem}
+.guide-subcategory-panel select{display:block;max-width:100%}
+@media(min-width:920px){.guide-cat-grid{gap:.62rem}.guide-cat-grid .guide-cat-tile{min-height:64px;font-size:.96rem;flex-direction:row;gap:.65rem}}
+
+.guide-cat-title small{font-size:.76rem;font-weight:500;color:#536c5a}

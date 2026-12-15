@@ -1,3 +1,4 @@
+import {guideCategories,classifyPlace,isAdultPlace,originalTags} from './guide-categories.js'
 import {ADMIN_EMAIL,taipeiDay,operationPlace} from './sync-lab/operations-metrics.js'
 import {credentialTypes,credentialAttachment,dayCredentials,tripVault} from './trip-vault.js'
 import {rainyPlaces,rainStop,rainSignature} from './rain-plan.js'
@@ -1901,7 +1902,7 @@ function attachPhoto(card,p){
   card.prepend(img)
   card.append(credit)
 }
-function guideCard(s,item=placeFavorite(s)){
+function guideCard(s,item=placeFavorite(s),mainCategoryLabel){
   const location=[s.destination,s.pref,s.city].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' ・ ')
   const link=(href,label)=>el('a',{href,target:'_blank',rel:'noopener noreferrer'},label+' ↗')
   const extra={'26|京都|清水寺':'https://www.kiyomizudera.or.jp/','27|箕面|勝尾寺':'https://katsuo-ji-temple.or.jp/seasons/map.php','26|京都|伏見稻荷大社':'https://inari.jp/trip/map01/'}[[s.prefCode,s.city,s.name].join('|')]
@@ -1909,7 +1910,7 @@ function guideCard(s,item=placeFavorite(s)){
   const details=el('details',{class:'av-detail'},el('summary',{},'查看詳細介紹'),
     el('p',{},s.basic?location+' ・ '+s.tags.join('、')+'（Wikidata '+s.id+'）':s.intro),
     s.transport&&s.transport.length>46?el('p',{},s.transport):null,
-    s.local&&el('p',{},'日文名稱：'+s.local),s.duration&&el('p',{},'建議停留：'+s.duration),s.hours&&el('p',{},'營業與休館：'+s.hours),s.caution&&el('p',{},s.caution),
+    s.local&&el('p',{},'日文名稱：'+s.local),mainCategoryLabel&&s.tags.length&&el('p',{class:'meta'},'原始標籤：'+s.tags.join('、')),s.duration&&el('p',{},'建議停留：'+s.duration),s.hours&&el('p',{},'營業與休館：'+s.hours),s.caution&&el('p',{},s.caution),
     el('div',{},link(s.source,s.basic?'資料來源':'官方資訊'),
       s.name==='尖沙咀海濱長廊'&&link('https://www.avenueofstars.com.hk/en/','沿線星光大道'),
       s.name==='國油雙峰塔'&&link('https://www.malaysia.travel/explore/petronas-twin-tower-orig','馬來西亞觀光局'),
@@ -1918,7 +1919,7 @@ function guideCard(s,item=placeFavorite(s)){
   details.ontoggle=()=>{details.firstChild.textContent=details.open?'收合詳細介紹':'查看詳細介紹'}
   const card=el('article',{class:'guide-spot av-place'},el('div',{class:'guide-spot-copy'},
     el('p',{class:'guide-location'},location),el('h2',{tabindex:'-1'},s.name),
-    el('div',{class:'guide-labels'},s.tags.map(tag=>el('span',{},tag))),
+    el('div',{class:'guide-labels'},(mainCategoryLabel?[mainCategoryLabel]:s.tags).map(tag=>el('span',{},tag))),
     summary&&el('p',{class:'guide-desc'},summary),
     s.transport?el('p',{class:'guide-transit'},el('strong',{},'交通　'),s.transport.length>46?s.transport.slice(0,43)+'…':s.transport):null,
     navigationButton(s),
@@ -2052,8 +2053,7 @@ function encyclopedia() {
     el('p',{class:'guide-kicker',lang:'en'},'Attraction Guide'),
     el('h1',{},t.encyclopedia),el('p',{class:'lead'},'依關鍵字、地區或類別找景點，不用先建立行程。'),
     avSyncConfig&&action('❤️ 我的最愛',()=>go('favorites'),{class:'favorite-entry'})))
-  const places=[...new Set(spotGuide.map(x=>x.destination))]
-  const tags=[...new Set([...curatedGuide.flatMap(x=>x.tags),'寺院','神社','商店','市場','博物館','美術館'])]
+  const places=[...new Set(curatedGuide.filter(place=>!isAdultPlace(place)).map(place=>place.destination).filter(Boolean))]
   const destination=select('guide-destination',['',...places])
   const pref=select('guide-pref',['',...prefectures.map(p=>p.code)])
   pref.firstElementChild.textContent='全部都道府縣'
@@ -2063,29 +2063,27 @@ function encyclopedia() {
   const search=input('guide-search','',{type:'search',placeholder:'例如：二年坂、神社、維多利亞港'})
   search.maxLength=96
   const filters=el('div',{class:'guide-filters'},field('目的地',destination),prefField,field('城市或地區',city))
-  const facets=el('div',{class:'guide-tags','aria-label':'景點類別',role:'group'})
+  const facets=el('div',{class:'guide-categories','aria-label':'景點主分類',role:'group'})
   const summary=el('p',{class:'guide-count',role:'status','aria-live':'polite'})
   const results=el('div',{class:'guide-results'})
   const routes=dayRoutePanel()
   const pageSize=24
-  let category='',showAll=false,limit=pageSize,loading=false,loadError=false,timer
+  let category='',subCategory='',limit=pageSize,loading=false,loadError=false,timer
   const clear=action('清除篩選',()=>{
     destination.value=''
     pref.value=''
     search.value=''
     category=''
-    showAll=false
+    subCategory=''
+    subfilters.open=false
     cities(true)
     update()
   })
-  const more=action('瀏覽全部景點',()=>{
-    if(!isFiltering()&&!showAll){showAll=true;update()}
-    else {
-      const target=limit
-      limit+=pageSize
-      refresh()
-      results.children[target]?.querySelector('h2')?.focus()
-    }
+  const more=action('顯示更多景點',()=>{
+    const target=limit
+    limit+=pageSize
+    refresh()
+    results.children[target]?.querySelector('h2')?.focus()
   })
   const retry=action('重新載入索引',()=>update())
   const requestGuide=()=>{
@@ -2098,26 +2096,73 @@ function encyclopedia() {
       dispatchEvent(new Event('aurelia-guide-loaded'))
     })
   }
-  const quick=['','神社','寺院','古蹟','自然景觀','美食','購物']
-  const byTag=new Map(['',...tags].map(tag=>[tag,action(tag || '全部類別',()=>{
-    category=tag
-    update()
-  },{'aria-pressed':String(!tag)})]))
-  const extraTags=el('div',{id:'guide-extra-tags',class:'guide-tags guide-extra-tags','aria-label':'其他景點類別',role:'group',hidden:true},
-    tags.filter(tag=>!quick.includes(tag)).map(tag=>byTag.get(tag)))
-  const toggleLabel=el('span',{},'全部展開')
-  const selectedExtra=el('span',{class:'guide-current-category',hidden:true})
-  const toggle=action([toggleLabel,el('span',{class:'guide-toggle-chevron','aria-hidden':'true'})],()=>{
-    extraTags.hidden=!extraTags.hidden
-    toggle.setAttribute('aria-expanded',String(!extraTags.hidden))
-    toggleLabel.textContent=extraTags.hidden?'全部展開':'收起類別'
-    updateExtraBadge()
-  },{class:'guide-category-toggle','aria-controls':'guide-extra-tags','aria-expanded':'false'})
-  function updateExtraBadge(){
-    selectedExtra.hidden=!extraTags.hidden||!category||quick.includes(category)
-    selectedExtra.textContent='已選：'+category
+  const marks={
+    sightseeing:'M12 22s7-5.2 7-12a7 7 0 1 0-14 0c0 6.8 7 12 7 12Z M14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z',
+    religion:'M3 7c5 2 13 2 18 0M4 11h16M7 8v13m10-13v13M7 15h10',
+    nature:'M3 20 10 7l4 7 3-5 4 11H3Zm5-10 2 2 2-1',
+    leisure:'M8 21h8m-4-4v4m-7-9V9a7 7 0 0 1 14 0v3M5 12a7 7 0 0 0 14 0m-10 0h6m-3-3v6',
+    food:'M4 4v6a2 2 0 0 0 2 2h1v8m3-16v6a2 2 0 0 1-2 2H7V4m12 16V4c-3 1-5 4-5 8h5',
+    cafe:'M5 8h12v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8Zm12 1h2a2 2 0 0 1 0 4h-2M3 21h17M8 3v2m5-2v2',
+    shop:'M5 9h14l1 12H4L5 9Zm4 1V7a3 3 0 0 1 6 0v3',
+    shopping:'M3 9h18l-2-5H5L3 9Zm1 0v12h16V9M9 21v-7h6v7M3 9c0 3 4 3 4 0 0 3 5 3 5 0 0 3 5 3 5 0 0 3 4 3 4 0',
+    experience:'M12 3v4m0 10v4m9-9h-4M7 12H3m15-6-2.5 2.5m-7 7L6 18m12 0-2.5-2.5m-7-7L6 6m6 3 1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2Z'
   }
-  facets.append(...quick.map(tag=>byTag.get(tag)).filter(Boolean),toggle,selectedExtra)
+  function categoryIcon(id){
+    const ns='http://www.w3.org/2000/svg'
+    const graphic=document.createElementNS(ns,'svg')
+    for(const [key,value] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.65','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',focusable:'false'}))graphic.setAttribute(key,value)
+    const glyph=document.createElementNS(ns,'path')
+    glyph.setAttribute('d',marks[id])
+    graphic.append(glyph)
+    return graphic
+  }
+  const categoryLabels=new Map(guideCategories.map(item=>[item.id,item.label]))
+  const subselect=select('guide-subcategory',[''])
+  const subfield=field('細項（選填）',subselect)
+  const subfilters=el('details',{class:'guide-subcategory-panel',hidden:true},el('summary',{},'細項篩選'),subfield)
+  subselect.setAttribute('data-testid','guide-subcategory')
+  subselect.onchange=()=>{subCategory=subselect.value;update()}
+  const byTag=new Map()
+  function choose(id){
+    category=category===id?'':id
+    subCategory=''
+    subfilters.open=false
+    update()
+  }
+  for(const item of guideCategories)byTag.set(item.id,
+    action([categoryIcon(item.id),el('span',{},item.label)],()=>choose(item.id),
+      {class:'guide-cat-tile','data-guide-category':item.id,'aria-pressed':'false'}))
+  facets.append(el('p',{class:'guide-cat-title'},el('span',{},'景點分類'),el('small',{},'再點同一類可取消')),
+    el('div',{class:'guide-cat-grid'},...guideCategories.map(item=>byTag.get(item.id))))
+  const classifications=new WeakMap()
+  function meta(spot){
+    if(classifications.has(spot))return classifications.get(spot)
+    const result={blocked:isAdultPlace(spot),primary:classifyPlace(spot),original:originalTags(spot)}
+    classifications.set(spot,result)
+    return result
+  }
+  let facetKey
+  function updateSubcategories(scope){
+    const choices=new Set()
+    if(category)for(const spot of scope){
+      const item=meta(spot)
+      if(item.primary!==category)continue
+      for(const tag of item.original){
+        if(tag===categoryLabels.get(category))continue
+        if(classifyPlace({tags:[tag]})===category)choices.add(tag)
+      }
+    }
+    const names=[...choices].sort((a,b)=>a.localeCompare(b,'zh-Hant'))
+    if(!choices.has(subCategory))subCategory=''
+    const key=JSON.stringify([category,names])
+    if(key!==facetKey){
+      subselect.replaceChildren(el('option',{value:''},'全部細項'),...names.map(tag=>el('option',{value:tag},tag)))
+      facetKey=key
+    }
+    subselect.value=subCategory
+    subfilters.hidden=!category||!names.length
+    if(subfilters.hidden)subfilters.open=false
+  }
   const extraCities=(code)=>[...new Set(guideData?.basics.filter(x=>x.prefCode===code&&x.city).map(x=>x.city))]
   function cities(reset=false){
     const current=reset?'':city.value
@@ -2134,16 +2179,17 @@ function encyclopedia() {
     city.value=unique.some(x=>x[0]===current)?current:''
   }
   destination.firstElementChild.textContent='全部目的地'
-  destination.onchange=()=>{pref.value='';cities(true);update()}
-  pref.onchange=()=>{cities(true);update()}
-  city.onchange=()=>update()
+  const changeScope=()=>{subCategory='';subfilters.open=false;update()}
+  destination.onchange=()=>{pref.value='';cities(true);changeScope()}
+  pref.onchange=()=>{cities(true);changeScope()}
+  city.onchange=changeScope
   search.oninput=()=>{clearTimeout(timer);timer=setTimeout(update,125)}
   const getTerms=()=>search.value.trim().split(/[\s、，,]+/).map(guideKey).filter(Boolean)
   const isFiltering=()=>Boolean(getTerms().length||destination.value||city.value||category)
   const needJapan=()=>!destination.value||destination.value==='日本'
   function update(){
     limit=pageSize
-    const pending=needJapan()&&(isFiltering()||showAll)&&!guideData?.complete
+    const pending=needJapan()&&!guideData?.complete
     if(pending){
       if(!guideLoad)requestGuide()
       else loading=true
@@ -2154,39 +2200,44 @@ function encyclopedia() {
     const [code,cityName]=city.value.includes('|')?city.value.split('|'):['',city.value]
     routes.update({country:destination.value,prefCode:pref.value||code,cities:cityName?[cityName]:[]})
     const terms=getTerms()
-    const featured=!isFiltering()&&!showAll
-    const index=featured?curatedGuide:[...curatedGuide,...(guideData?.basics??[])]
+    const index=needJapan()?[...curatedGuide,...(guideData?.basics??[])]:curatedGuide
     const geoTerms=terms.length>1?terms.filter(term=>['名古屋','東京','京都','大阪','札幌','那霸','金澤','仙台'].some(city=>guideKey(city)===term)):[]
-    const matching=index.filter(spot=>
+    const scope=index.filter(spot=>
       (!destination.value || spot.destination===destination.value) &&
       (!pref.value || spot.prefCode===pref.value) &&
       (!city.value || (city.value.includes('|') ? spot.prefCode+'|'+spot.city===city.value : spot.city===city.value)) &&
-      (!category || spot.tags.includes(category)) &&
-      terms.every(term=>geoTerms.includes(term) ? [spot.city,spot.pref].some(loc=>guideKey(loc)===term) : spot.searchable.some(item=>item.includes(term))))
+      !meta(spot).blocked)
+    updateSubcategories(scope)
+    const matching=scope.filter(spot=>{
+      const kind=meta(spot)
+      if(category&&kind.primary!==category)return false
+      if(subCategory&&!kind.original.includes(subCategory))return false
+      const primary=guideKey(categoryLabels.get(kind.primary)||'')
+      return terms.every(term=>geoTerms.includes(term)?[spot.city,spot.pref].some(loc=>guideKey(loc)===term):
+        spot.searchable.some(item=>item.includes(term))||primary.includes(term))
+    })
     if(terms.length){
       const rank=spot=>terms.reduce((score,term)=>score+(spot.names.includes(term)?6:
         spot.names.some(n=>n.startsWith(term))?4:spot.names.some(n=>n.includes(term))?2:0),0)
       matching.sort((a,b)=> (rank(b)-rank(a)) || (Number(!!a.basic)-Number(!!b.basic)) || ((b.weight||0)-(a.weight||0)))
     }
-    const visible=matching.slice(0,featured ? 6 : limit)
+    const visible=matching.slice(0,limit)
     for(const [tag,button] of byTag)button.setAttribute('aria-pressed',String(tag===category))
-    updateExtraBadge()
-    clear.hidden=featured
-    more.hidden=!featured&&visible.length>=matching.length
-    more.textContent=featured?'瀏覽全部景點':'顯示更多景點（還有 '+(matching.length-visible.length).toLocaleString('zh-TW')+' 個）'
-    retry.hidden=featured||!needJapan()||!loadError
-    const waiting=!featured&&needJapan()&&loading
-    const incomplete=!featured&&needJapan()&&loadError
-    summary.textContent=featured ? '精選景點 '+visible.length+' 個。可切換地區或搜尋日本景點索引。' :
-      (matching.length?'找到 '+matching.length.toLocaleString('zh-TW')+' 個景點'+(matching.length>visible.length?'，目前顯示 '+visible.length+' 個':''):
+    clear.hidden=!isFiltering()
+    more.hidden=visible.length>=matching.length
+    more.textContent='顯示更多景點（還有 '+(matching.length-visible.length).toLocaleString('zh-TW')+' 個）'
+    retry.hidden=!needJapan()||!loadError
+    const waiting=needJapan()&&loading
+    const incomplete=needJapan()&&loadError
+    summary.textContent=(matching.length?'找到 '+matching.length.toLocaleString('zh-TW')+' 個景點'+(matching.length>visible.length?'，目前顯示 '+visible.length+' 個':''):
         waiting||incomplete?'':'找不到符合的景點，試試其他關鍵字或清除篩選。')+
       (waiting?' 正在載入日本景點索引…':incomplete?' 部分日本景點資料未載入，請重試。':'')
     results.classList.toggle('guide-results-single',visible.length===1)
-    results.replaceChildren(...visible.map(place=>guideCard(place)))
+    results.replaceChildren(...visible.map(place=>guideCard(place,undefined,categoryLabels.get(meta(place).primary)||'分類待確認')))
   }
   const form=el('form',{class:'guide-controls',onsubmit:event=>{event.preventDefault();clearTimeout(timer);update()}},
     el('div',{class:'guide-search'},field('搜尋景點',search),el('button',{type:'submit',class:'primary'},'搜尋')),
-    filters,facets,extraTags)
+    filters,facets,subfilters)
   main.append(form,routes.node,el('div',{class:'guide-result-head'},summary,clear,retry),results,row(more),
     el('p',{class:'guide-footnote'},'精選介紹和日本景點索引持續擴充。索引資料來自 Wikidata。'+officialReference))
   const onLoaded=()=>{
@@ -2201,7 +2252,7 @@ function encyclopedia() {
   guideListener=onLoaded
   window.addEventListener('aurelia-guide-loaded',guideListener)
   cities()
-  refresh()
+  update()
 }
 async function invitePage(){
   const account=owner()

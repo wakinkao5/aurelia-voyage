@@ -1,0 +1,3343 @@
+{
+  "base": "afb48f1b7546e9b7d85226a10a759056758d262d",
+  "notes": "分類僅供顯示／篩選，原始資料與標籤維持不變。一日遊路線未混入。未分類保留在全部及關鍵字搜尋。地區以既有 AV 索引為準，不補任何新國家資料。",
+  "categories": [
+    {
+      "id": "sightseeing",
+      "label": "觀光景點"
+    },
+    {
+      "id": "religion",
+      "label": "宗教文化"
+    },
+    {
+      "id": "nature",
+      "label": "自然景觀"
+    },
+    {
+      "id": "leisure",
+      "label": "休閒娛樂"
+    },
+    {
+      "id": "food",
+      "label": "特色美食"
+    },
+    {
+      "id": "cafe",
+      "label": "咖啡甜點"
+    },
+    {
+      "id": "shop",
+      "label": "特色商店"
+    },
+    {
+      "id": "shopping",
+      "label": "購物商圈"
+    },
+    {
+      "id": "experience",
+      "label": "旅遊體驗"
+    }
+  ],
+  "curated": {
+    "total": 2000,
+    "category": {
+      "sightseeing": 327,
+      "religion": 350,
+      "nature": 435,
+      "leisure": 420,
+      "food": 11,
+      "cafe": 0,
+      "shop": 20,
+      "shopping": 97,
+      "experience": 273,
+      "pending": 67,
+      "blocked": 0
+    },
+    "countries": {
+      "日本": {
+        "total": 1985,
+        "category": {
+          "sightseeing": 321,
+          "religion": 349,
+          "nature": 431,
+          "leisure": 419,
+          "food": 10,
+          "cafe": 0,
+          "shop": 19,
+          "shopping": 96,
+          "experience": 273,
+          "pending": 67,
+          "blocked": 0
+        }
+      },
+      "韓國": {
+        "total": 3,
+        "category": {
+          "sightseeing": 3,
+          "religion": 0,
+          "nature": 0,
+          "leisure": 0,
+          "food": 0,
+          "cafe": 0,
+          "shop": 0,
+          "shopping": 0,
+          "experience": 0,
+          "pending": 0,
+          "blocked": 0
+        }
+      },
+      "香港": {
+        "total": 3,
+        "category": {
+          "sightseeing": 0,
+          "religion": 0,
+          "nature": 2,
+          "leisure": 0,
+          "food": 0,
+          "cafe": 0,
+          "shop": 0,
+          "shopping": 1,
+          "experience": 0,
+          "pending": 0,
+          "blocked": 0
+        }
+      },
+      "新加坡": {
+        "total": 3,
+        "category": {
+          "sightseeing": 1,
+          "religion": 0,
+          "nature": 1,
+          "leisure": 1,
+          "food": 0,
+          "cafe": 0,
+          "shop": 0,
+          "shopping": 0,
+          "experience": 0,
+          "pending": 0,
+          "blocked": 0
+        }
+      },
+      "泰國": {
+        "total": 3,
+        "category": {
+          "sightseeing": 1,
+          "religion": 1,
+          "nature": 0,
+          "leisure": 0,
+          "food": 1,
+          "cafe": 0,
+          "shop": 0,
+          "shopping": 0,
+          "experience": 0,
+          "pending": 0,
+          "blocked": 0
+        }
+      },
+      "馬來西亞": {
+        "total": 3,
+        "category": {
+          "sightseeing": 1,
+          "religion": 0,
+          "nature": 1,
+          "leisure": 0,
+          "food": 0,
+          "cafe": 0,
+          "shop": 1,
+          "shopping": 0,
+          "experience": 0,
+          "pending": 0,
+          "blocked": 0
+        }
+      }
+    },
+    "unclassified": [
+      {
+        "key": "27-jo-terrace",
+        "name": "大阪城公園 JO-TERRACE",
+        "country": "日本",
+        "region": "大阪",
+        "city": "大阪",
+        "tags": [
+          "休憩街區"
+        ],
+        "source": "https://jo-terrace.jp/"
+      },
+      {
+        "key": "28-ako-kirakira-slope",
+        "name": "赤穗閃閃坡",
+        "country": "日本",
+        "region": "兵庫",
+        "city": "赤穂",
+        "tags": [
+          "街區"
+        ],
+        "source": "https://www.hyogo-tourism.jp/spot/detail_1087.html"
+      },
+      {
+        "key": "28-nankinmachi",
+        "name": "神戶南京町",
+        "country": "日本",
+        "region": "兵庫",
+        "city": "神戸",
+        "tags": [
+          "街區"
+        ],
+        "source": "https://www.hyogo-tourism.jp/spot/detail_1021.html"
+      },
+      {
+        "key": "28-kobe-harborland",
+        "name": "神戶臨海樂園",
+        "country": "日本",
+        "region": "兵庫",
+        "city": "神戸",
+        "tags": [
+          "街區"
+        ],
+        "source": "https://www.hyogo-tourism.jp/spot/detail_1007.html"
+      },
+      {
+        "key": "13-sumida-river-walk",
+        "name": "墨田河步道橋",
+        "country": "日本",
+        "region": "東京",
+        "city": "東京",
+        "tags": [
+          "步行景觀"
+        ],
+        "source": "https://www.gotokyo.org/jp/spot/1795/index.html"
+      },
+      {
+        "key": "13-rainbow-bridge",
+        "name": "彩虹大橋散步道",
+        "country": "日本",
+        "region": "東京",
+        "city": "東京",
+        "tags": [
+          "步行景觀"
+        ],
+        "source": "https://www.kouwan.metro.tokyo.lg.jp/kanko/road/rainbowbridge"
+      },
+      {
+        "key": "14-hakone-old-road-cedar",
+        "name": "箱根古道杉林",
+        "country": "日本",
+        "region": "神奈川",
+        "city": "箱根町",
+        "tags": [
+          "歷史步道"
+        ],
+        "source": "https://www.kanagawa-kankou.or.jp/spot/71"
+      },
+      {
+        "key": "12-NEW:sakura-no-yama",
+        "name": "成田市櫻之山公園",
+        "country": "日本",
+        "region": "千葉",
+        "city": "成田",
+        "tags": [
+          "飛機觀景"
+        ],
+        "source": "https://www.city.narita.chiba.jp/kanko/page151300.html"
+      },
+      {
+        "key": "12-NEW:umihotaru",
+        "name": "海螢休息站",
+        "country": "日本",
+        "region": "千葉",
+        "city": "木更津",
+        "tags": [
+          "休息站與展望"
+        ],
+        "source": "https://www.umihotaru.com/guide/"
+      },
+      {
+        "key": "11-tokorozawa-sakura",
+        "name": "所澤櫻花城",
+        "country": "日本",
+        "region": "埼玉",
+        "city": "所澤",
+        "tags": [
+          "文化複合設施"
+        ],
+        "source": "https://tokorozawa-sakuratown.com/guide/hours.html"
+      },
+      {
+        "key": "09-irohazaka",
+        "name": "伊呂波坂",
+        "country": "日本",
+        "region": "栃木",
+        "city": "日光",
+        "tags": [
+          "景觀公路"
+        ],
+        "source": "https://www.nikko-kankou.org/spot/9"
+      },
+      {
+        "key": "10-doai-station",
+        "name": "土合站",
+        "country": "日本",
+        "region": "群馬",
+        "city": "みなかみ町",
+        "tags": [
+          "鐵道景觀"
+        ],
+        "source": "https://gunma-kanko.jp/spots/128"
+      },
+      {
+        "key": "08-hitachi-station",
+        "name": "日立車站",
+        "country": "日本",
+        "region": "茨城",
+        "city": "日立",
+        "tags": [
+          "海景車站"
+        ],
+        "source": "https://www.city.hitachi.lg.jp/citypromotion/1018000/1018003/1018012/1018013.html"
+      },
+      {
+        "key": "01-sapporo-hokudai",
+        "name": "北海道大學札幌校園",
+        "country": "日本",
+        "region": "北海道",
+        "city": "札幌",
+        "tags": [
+          "校園散策"
+        ],
+        "source": "https://www.sapporo.travel/en/spot/facility/hokkaido_university/"
+      },
+      {
+        "key": "01-otaru-temiya-track",
+        "name": "舊手宮線步道",
+        "country": "日本",
+        "region": "北海道",
+        "city": "小樽",
+        "tags": [
+          "鐵道歷史步道"
+        ],
+        "source": "https://otaru.gr.jp/shop/temiya-line"
+      },
+      {
+        "key": "01-hachiman-zaka",
+        "name": "八幡坂",
+        "country": "日本",
+        "region": "北海道",
+        "city": "函館",
+        "tags": [
+          "城市散步"
+        ],
+        "source": "https://www.hakobura.jp/spots/478"
+      },
+      {
+        "key": "01-nanairo-nanae",
+        "name": "七色七飯道路休息站",
+        "country": "日本",
+        "region": "北海道",
+        "city": "七飯町",
+        "tags": [
+          "道之驛"
+        ],
+        "source": "https://nanairo-nanae.jp/"
+      },
+      {
+        "key": "01-otokoyama-museum",
+        "name": "男山酒造資料館",
+        "country": "日本",
+        "region": "北海道",
+        "city": "旭川",
+        "tags": [
+          "酒造文化展示"
+        ],
+        "source": "https://www.otokoyama.com/museum/"
+      },
+      {
+        "key": "01-ningle-terrace",
+        "name": "森林精靈露台",
+        "country": "日本",
+        "region": "北海道",
+        "city": "富良野",
+        "tags": [
+          "森林工藝聚落"
+        ],
+        "source": "https://www.visit-hokkaido.jp/spot/detail_11270.html"
+      },
+      {
+        "key": "01-biei-senka",
+        "name": "美瑛選果",
+        "country": "日本",
+        "region": "北海道",
+        "city": "美瑛町",
+        "tags": [
+          "農產直賣與飲食"
+        ],
+        "source": "https://www.biei-hokkaido.jp/ja/facility/biei-vegetable-market"
+      },
+      {
+        "key": "01-akan-kotan",
+        "name": "阿寒湖愛努村",
+        "country": "日本",
+        "region": "北海道",
+        "city": "釧路",
+        "tags": [
+          "原住民族文化"
+        ],
+        "source": "https://www.visit-hokkaido.jp/spot/detail_10122.html"
+      },
+      {
+        "key": "01-shiretoko-pass",
+        "name": "知床峠",
+        "country": "日本",
+        "region": "北海道",
+        "city": "斜里町",
+        "tags": [
+          "景觀山口"
+        ],
+        "source": "https://www.visit-hokkaido.jp/spot/detail_10401.html"
+      },
+      {
+        "key": "01-shiretoko-nature",
+        "name": "知床自然中心",
+        "country": "日本",
+        "region": "北海道",
+        "city": "斜里町",
+        "tags": [
+          "自然遊客中心"
+        ],
+        "source": "https://www.visit-hokkaido.jp/spot/detail_10403.html"
+      },
+      {
+        "key": "40-bluewing-moji",
+        "name": "藍翼門司步行橋",
+        "country": "日本",
+        "region": "福岡",
+        "city": "北九州",
+        "tags": [
+          "步行橋與港景"
+        ],
+        "source": "https://www.crossroadfukuoka.jp/spot/13074"
+      },
+      {
+        "key": "40-hiraodai",
+        "name": "平尾台喀斯特高原",
+        "country": "日本",
+        "region": "福岡",
+        "city": "北九州",
+        "tags": [
+          "地質景觀與健行"
+        ],
+        "source": "https://kitakyushucity.guide/spots/detail/fec9589e-73bb-4ce4-bc97-511436693487"
+      },
+      {
+        "key": "44-choujabaru",
+        "name": "長者原遊客中心",
+        "country": "日本",
+        "region": "大分",
+        "city": "九重町",
+        "tags": [
+          "自然遊客中心"
+        ],
+        "source": "https://kujufanclub.com/chojabaru/"
+      },
+      {
+        "key": "44-makinoto",
+        "name": "牧之戶峠",
+        "country": "日本",
+        "region": "大分",
+        "city": "九重町",
+        "tags": [
+          "山岳登山口"
+        ],
+        "source": "https://www.qsr.mlit.go.jp/n-michi/torupa/area/oitaken/kokonoemati03.html"
+      },
+      {
+        "key": "43-aso-sanjo-terminal",
+        "name": "阿蘇山上交通站（火口站）",
+        "country": "日本",
+        "region": "熊本",
+        "city": "阿蘇",
+        "tags": [
+          "山區交通站"
+        ],
+        "source": "https://www.sankobus.jp/bus/asosen/"
+      },
+      {
+        "key": "43-michinoeki-aso",
+        "name": "阿蘇道路休息站",
+        "country": "日本",
+        "region": "熊本",
+        "city": "阿蘇",
+        "tags": [
+          "道之驛"
+        ],
+        "source": "https://kumamoto.guide/spots/detail/3241"
+      },
+      {
+        "key": "43-amakusa-five-bridges",
+        "name": "天草五橋",
+        "country": "日本",
+        "region": "熊本",
+        "city": "上天草",
+        "tags": [
+          "海灣交通景觀"
+        ],
+        "source": "https://kumamoto.guide/spots/detail/11519"
+      },
+      {
+        "key": "42-nita-pass",
+        "name": "仁田峠",
+        "country": "日本",
+        "region": "長崎",
+        "city": "雲仙",
+        "tags": [
+          "山口展望"
+        ],
+        "source": "https://www.nagasaki-tabinet.com/guide/528"
+      },
+      {
+        "key": "42-koi-town-shimabara",
+        "name": "鯉魚悠游之街",
+        "country": "日本",
+        "region": "長崎",
+        "city": "島原",
+        "tags": [
+          "湧水街區"
+        ],
+        "source": "https://www.shimakanren.com/spot/detail_10061.html"
+      },
+      {
+        "key": "41-arita-porcelain",
+        "name": "有田陶瓷公園",
+        "country": "日本",
+        "region": "佐賀",
+        "city": "有田町",
+        "tags": [
+          "陶瓷文化園區"
+        ],
+        "source": "https://www.asobo-saga.jp/spots/detail/3c8bde7e-a473-43f0-aca8-b46586da7b01"
+      },
+      {
+        "key": "41-imari-okawachi",
+        "name": "大川內山秘窯之里",
+        "country": "日本",
+        "region": "佐賀",
+        "city": "伊万里",
+        "tags": [
+          "陶瓷聚落"
+        ],
+        "source": "https://www.asobo-saga.jp/spots/detail/6f1d92bf-01fe-44ed-aaf9-59a1c55b40d7"
+      },
+      {
+        "key": "41-takeo-library",
+        "name": "武雄市圖書館",
+        "country": "日本",
+        "region": "佐賀",
+        "city": "武雄",
+        "tags": [
+          "圖書館與建築"
+        ],
+        "source": "https://www.asobo-saga.jp/experiences/detail/dfe18e6b-3f36-46b2-9bdc-cbda775e4b37"
+      },
+      {
+        "key": "45-cape-toi",
+        "name": "都井岬",
+        "country": "日本",
+        "region": "宮崎",
+        "city": "串間",
+        "tags": [
+          "海崖與野生動物"
+        ],
+        "source": "https://www.kanko-miyazaki.jp/spot/1002"
+      },
+      {
+        "key": "23-nagoya-noritake",
+        "name": "則武之森",
+        "country": "日本",
+        "region": "愛知",
+        "city": "名古屋",
+        "tags": [
+          "陶瓷文化園區"
+        ],
+        "source": "https://www.nagoya-info.jp/spot/detail/172/"
+      },
+      {
+        "key": "23-tokoname-pottery",
+        "name": "常滑陶器散步道",
+        "country": "日本",
+        "region": "愛知",
+        "city": "常滑",
+        "tags": [
+          "工藝街區"
+        ],
+        "source": "https://www.tokoname-kankou.net/spot/detail/1/"
+      },
+      {
+        "key": "19-fuji-subaru-fifth",
+        "name": "富士斯巴魯線五合目",
+        "country": "日本",
+        "region": "山梨",
+        "city": "富士河口湖町",
+        "tags": [
+          "登山口與展望"
+        ],
+        "source": "https://www.fujiyama5.jp/"
+      },
+      {
+        "key": "20-kami-visitor",
+        "name": "上高地遊客中心",
+        "country": "日本",
+        "region": "長野",
+        "city": "松本",
+        "tags": [
+          "自然教育中心"
+        ],
+        "source": "https://www.kamikochi-vc.or.jp/"
+      },
+      {
+        "key": "20-yamanouchi-monkey",
+        "name": "地獄谷野猿公苑",
+        "country": "日本",
+        "region": "長野",
+        "city": "山ノ内町",
+        "tags": [
+          "野生動物觀察"
+        ],
+        "source": "https://jigokudani-yaenkoen.co.jp/"
+      },
+      {
+        "key": "20-azumi-daio",
+        "name": "大王山葵農場",
+        "country": "日本",
+        "region": "長野",
+        "city": "安曇野",
+        "tags": [
+          "農場景點"
+        ],
+        "source": "https://www.daiowasabi.co.jp/"
+      },
+      {
+        "key": "15-toki-messe",
+        "name": "朱鷺展覽館",
+        "country": "日本",
+        "region": "新潟",
+        "city": "新潟",
+        "tags": [
+          "港景展望"
+        ],
+        "source": "https://www.tokimesse.com/"
+      },
+      {
+        "key": "16-kurobe-dam",
+        "name": "黑部水壩",
+        "country": "日本",
+        "region": "富山",
+        "city": "立山町",
+        "tags": [
+          "水壩與山景"
+        ],
+        "source": "https://www.info-toyama.com/attractions/31038"
+      },
+      {
+        "key": "02-aomori-factory",
+        "name": "A-FACTORY 蘋果工房",
+        "country": "日本",
+        "region": "青森",
+        "city": "青森",
+        "tags": [
+          "地方物產與工房"
+        ],
+        "source": "https://afactory-abc.com/"
+      },
+      {
+        "key": "02-aomori-aspam",
+        "name": "青森縣觀光物產館 ASPAM",
+        "country": "日本",
+        "region": "青森",
+        "city": "青森",
+        "tags": [
+          "地方物產與展望"
+        ],
+        "source": "https://aomori-tourism.com/spot/detail_4.html"
+      },
+      {
+        "key": "02-aomori-oirasekan",
+        "name": "奧入瀨溪流館",
+        "country": "日本",
+        "region": "青森",
+        "city": "十和田",
+        "tags": [
+          "遊客中心"
+        ],
+        "source": "https://aomori-tourism.com/spot/detail_341.html"
+      },
+      {
+        "key": "05-hinokinai",
+        "name": "檜木內川堤櫻花道",
+        "country": "日本",
+        "region": "秋田",
+        "city": "仙北",
+        "tags": [
+          "河畔散步"
+        ],
+        "source": "https://www.city.semboku.akita.jp/sightseeing/spot/07_someiyoshino.html"
+      },
+      {
+        "key": "03-koiwai",
+        "name": "小岩井農場牧場園",
+        "country": "日本",
+        "region": "岩手",
+        "city": "雫石町",
+        "tags": [
+          "農場"
+        ],
+        "source": "https://iwatetabi.jp/spots/5705/"
+      },
+      {
+        "key": "03-hachimantai-aspite",
+        "name": "八幡平 Aspite Line",
+        "country": "日本",
+        "region": "岩手",
+        "city": "八幡平",
+        "tags": [
+          "景觀公路"
+        ],
+        "source": "https://iwatetabi.jp/spots/5597/"
+      },
+      {
+        "key": "04-jozenji",
+        "name": "定禪寺通",
+        "country": "日本",
+        "region": "宮城",
+        "city": "仙台",
+        "tags": [
+          "林蔭街區"
+        ],
+        "source": "https://www.city.sendai.jp/ryokuchihozen/kurashi/shizen/midori/reiwa100sen/aoba/jozenjidori.html"
+      },
+      {
+        "key": "04-mediateque",
+        "name": "仙台媒體中心",
+        "country": "日本",
+        "region": "宮城",
+        "city": "仙台",
+        "tags": [
+          "建築與文化設施"
+        ],
+        "source": "https://www.smt.jp/info/visit/"
+      },
+      {
+        "key": "06-takahata",
+        "name": "高畠葡萄酒莊",
+        "country": "日本",
+        "region": "山形",
+        "city": "高畠町",
+        "tags": [
+          "產業及酒莊"
+        ],
+        "source": "https://www.takahata-winery.jp/"
+      },
+      {
+        "key": "33-jeans",
+        "name": "兒島牛仔街",
+        "country": "日本",
+        "region": "岡山",
+        "city": "倉敷",
+        "tags": [
+          "在地產業街區"
+        ],
+        "source": "https://www.okayama-kanko.jp/business/spot/detail_10326.html"
+      },
+      {
+        "key": "33-washuzan",
+        "name": "鷲羽山展望",
+        "country": "日本",
+        "region": "岡山",
+        "city": "倉敷",
+        "tags": [
+          "海灣山景"
+        ],
+        "source": "https://www.okayama-kanko.jp/feature/detail_1758.html"
+      },
+      {
+        "key": "33-ushimado",
+        "name": "牛窗橄欖園",
+        "country": "日本",
+        "region": "岡山",
+        "city": "瀬戸内",
+        "tags": [
+          "海景農園"
+        ],
+        "source": "https://www.okayama-kanko.jp/spot/detail_12996.html"
+      },
+      {
+        "key": "33-uno",
+        "name": "宇野港",
+        "country": "日本",
+        "region": "岡山",
+        "city": "玉野",
+        "tags": [
+          "港灣藝術"
+        ],
+        "source": "https://www.okayama-kanko.jp/feature/seto2025/01"
+      },
+      {
+        "key": "31-tottori-conan-road",
+        "name": "由良柯南通",
+        "country": "日本",
+        "region": "鳥取",
+        "city": "北榮町",
+        "tags": [
+          "文化散步"
+        ],
+        "source": "https://www.e-hokuei.net/site/kankou-event/1712.html"
+      },
+      {
+        "key": "31-tottori-mizuki-road",
+        "name": "水木茂之路",
+        "country": "日本",
+        "region": "鳥取",
+        "city": "境港",
+        "tags": [
+          "文化散步"
+        ],
+        "source": "https://mizuki.sakaiminato.net/road/"
+      },
+      {
+        "key": "32-vogel",
+        "name": "松江花鳥園",
+        "country": "日本",
+        "region": "島根",
+        "city": "松江",
+        "tags": [
+          "花卉與鳥類園"
+        ],
+        "source": "https://www.ichibata.co.jp/vogelpark/info"
+      },
+      {
+        "key": "47-tsuboya",
+        "name": "壺屋陶器街",
+        "country": "日本",
+        "region": "沖繩",
+        "city": "那霸",
+        "tags": [
+          "工藝街區"
+        ],
+        "source": "https://www.okinawastory.jp/spot/1020"
+      },
+      {
+        "key": "47-kouri",
+        "name": "古宇利島",
+        "country": "日本",
+        "region": "沖繩",
+        "city": "今帰仁村",
+        "tags": [
+          "橋接島嶼與海岸"
+        ],
+        "source": "https://www.okinawastory.jp/spot/1267"
+      },
+      {
+        "key": "47-bise",
+        "name": "備瀨福木林道",
+        "country": "日本",
+        "region": "沖繩",
+        "city": "本部町",
+        "tags": [
+          "聚落散步道"
+        ],
+        "source": "https://www.okinawastory.jp/spot/1348"
+      },
+      {
+        "key": "47-outer-yaima",
+        "name": "石垣八重山民俗村",
+        "country": "日本",
+        "region": "沖繩",
+        "city": "石垣",
+        "tags": [
+          "民俗文化園區"
+        ],
+        "source": "https://www.okinawastory.jp/spot/1079"
+      },
+      {
+        "key": "37-kitahama-alley",
+        "name": "北濱 Alley",
+        "country": "日本",
+        "region": "香川",
+        "city": "高松",
+        "tags": [
+          "港區散步"
+        ],
+        "source": "https://www.my-kagawa.jp/point/493/"
+      },
+      {
+        "key": "37-dobuchi",
+        "name": "土淵海峽",
+        "country": "日本",
+        "region": "香川",
+        "city": "土庄町",
+        "tags": [
+          "地理景觀"
+        ],
+        "source": "https://www.my-kagawa.jp/point/310/"
+      },
+      {
+        "key": "36-uzu-no-michi",
+        "name": "渦之道",
+        "country": "日本",
+        "region": "德島",
+        "city": "鳴門",
+        "tags": [
+          "海峽觀景步道"
+        ],
+        "source": "https://www.uzunomichi.jp/"
+      }
+    ],
+    "originalLabelCounts": {
+      "古蹟": {
+        "sightseeing": 10,
+        "religion": 12,
+        "nature": 3
+      },
+      "文化": {
+        "sightseeing": 9,
+        "religion": 15,
+        "nature": 2,
+        "leisure": 6,
+        "shop": 1,
+        "shopping": 1,
+        "experience": 7
+      },
+      "寺院": {
+        "religion": 134
+      },
+      "自然景觀": {
+        "sightseeing": 2,
+        "religion": 1,
+        "nature": 41,
+        "leisure": 1,
+        "experience": 3
+      },
+      "親子": {
+        "sightseeing": 4,
+        "nature": 7,
+        "leisure": 12,
+        "experience": 11
+      },
+      "城市地標": {
+        "sightseeing": 14,
+        "nature": 8,
+        "shopping": 1
+      },
+      "購物": {
+        "sightseeing": 1,
+        "food": 1,
+        "shop": 16,
+        "shopping": 9
+      },
+      "展望台": {
+        "sightseeing": 13,
+        "nature": 7
+      },
+      "公園": {
+        "nature": 38
+      },
+      "神社": {
+        "religion": 150
+      },
+      "美食": {
+        "food": 4,
+        "shopping": 10
+      },
+      "歷史街道": {
+        "sightseeing": 5
+      },
+      "歷史街區": {
+        "sightseeing": 34
+      },
+      "市場": {
+        "shopping": 12
+      },
+      "海鮮市場": {
+        "shopping": 6
+      },
+      "食品市場": {
+        "shopping": 3
+      },
+      "商店街": {
+        "shopping": 11
+      },
+      "商圈": {
+        "shopping": 7
+      },
+      "商店": {
+        "food": 3,
+        "shop": 14
+      },
+      "唐吉訶德": {
+        "shop": 3
+      },
+      "美食市場": {
+        "shopping": 2
+      },
+      "海濱公園": {
+        "nature": 6
+      },
+      "觀景點": {
+        "nature": 17,
+        "experience": 1
+      },
+      "遊樂園": {
+        "leisure": 11
+      },
+      "主題樂園": {
+        "leisure": 14
+      },
+      "街區": {
+        "shopping": 1,
+        "pending": 3
+      },
+      "水族館": {
+        "leisure": 33
+      },
+      "博物館": {
+        "leisure": 66,
+        "experience": 3
+      },
+      "景觀地標": {
+        "sightseeing": 1
+      },
+      "庭園": {
+        "nature": 28,
+        "leisure": 1
+      },
+      "歷史景觀": {
+        "sightseeing": 2
+      },
+      "水域地景": {
+        "nature": 1
+      },
+      "動物園": {
+        "leisure": 19
+      },
+      "火山景觀": {
+        "nature": 5
+      },
+      "商圈與溫泉": {
+        "shopping": 1
+      },
+      "特色體驗": {
+        "shopping": 1,
+        "experience": 211
+      },
+      "美術館": {
+        "leisure": 75,
+        "experience": 2
+      },
+      "數位藝術體驗": {
+        "experience": 1
+      },
+      "沉浸式體驗": {
+        "experience": 1
+      },
+      "動畫美術館": {
+        "leisure": 1
+      },
+      "電影幕後體驗": {
+        "experience": 1
+      },
+      "薰衣草花園": {
+        "nature": 1
+      },
+      "展望花園": {
+        "nature": 1
+      },
+      "溫泉": {
+        "experience": 8
+      },
+      "溫泉街": {
+        "experience": 20
+      },
+      "火山湖景觀": {
+        "nature": 1
+      },
+      "文化園區": {
+        "leisure": 1
+      },
+      "電器店": {
+        "shop": 4
+      },
+      "藥妝": {
+        "shop": 1
+      },
+      "小吃": {
+        "food": 3
+      },
+      "服飾": {
+        "shop": 4
+      },
+      "鞋店": {
+        "shop": 2
+      },
+      "旅遊體驗": {
+        "experience": 2
+      },
+      "公園庭園": {
+        "nature": 6
+      },
+      "展望設施": {
+        "sightseeing": 2,
+        "nature": 2
+      },
+      "瀑布": {
+        "nature": 16
+      },
+      "世界遺產": {
+        "sightseeing": 5,
+        "religion": 2,
+        "nature": 1
+      },
+      "泉池聚落": {
+        "nature": 1
+      },
+      "公園展望": {
+        "nature": 1
+      },
+      "公園花景": {
+        "nature": 2
+      },
+      "購物商圈": {
+        "shopping": 5
+      },
+      "文化體驗": {
+        "experience": 6
+      },
+      "城郭公園": {
+        "sightseeing": 1,
+        "nature": 1
+      },
+      "自然湖泊": {
+        "nature": 1
+      },
+      "河岸公園": {
+        "nature": 2
+      },
+      "歷史建築": {
+        "sightseeing": 29
+      },
+      "遊船": {
+        "experience": 8
+      },
+      "觀光列車": {
+        "experience": 9
+      },
+      "纜車": {
+        "experience": 8
+      },
+      "滑雪": {
+        "experience": 1
+      },
+      "季節體驗": {
+        "experience": 5
+      },
+      "溫泉體驗": {
+        "experience": 13
+      },
+      "城郭": {
+        "sightseeing": 23
+      },
+      "寺院庭園": {
+        "religion": 1
+      },
+      "親子體驗": {
+        "experience": 6
+      },
+      "植物園": {
+        "nature": 8
+      },
+      "美食體驗": {
+        "experience": 1
+      },
+      "城郭博物館": {
+        "leisure": 3
+      },
+      "展覽設施": {
+        "leisure": 1
+      },
+      "水族與動物展示": {
+        "leisure": 1
+      },
+      "觀景設施": {
+        "sightseeing": 1
+      },
+      "表演場館": {
+        "leisure": 1
+      },
+      "工廠參觀": {
+        "experience": 1
+      },
+      "健行景點": {
+        "nature": 1
+      },
+      "戶外博物館": {
+        "leisure": 4
+      },
+      "遺址展示館": {
+        "leisure": 1
+      },
+      "休憩街區": {
+        "pending": 1
+      },
+      "遺址公園": {
+        "sightseeing": 1
+      },
+      "城跡": {
+        "sightseeing": 6
+      },
+      "牧場": {
+        "nature": 2
+      },
+      "建築庭園": {
+        "nature": 1
+      },
+      "球場": {
+        "leisure": 1
+      },
+      "山景健行": {
+        "nature": 2
+      },
+      "庭園與美術館": {
+        "leisure": 1
+      },
+      "歷史公園": {
+        "nature": 4
+      },
+      "古墳遺址": {
+        "sightseeing": 1
+      },
+      "自然健行": {
+        "nature": 1
+      },
+      "橋梁地標": {
+        "sightseeing": 1
+      },
+      "歷史水道": {
+        "sightseeing": 2
+      },
+      "纜車景觀": {
+        "experience": 3
+      },
+      "遊船體驗": {
+        "experience": 11
+      },
+      "離島散策": {
+        "nature": 1
+      },
+      "城郭古蹟": {
+        "sightseeing": 5
+      },
+      "庭園古蹟": {
+        "sightseeing": 1
+      },
+      "建築古蹟": {
+        "sightseeing": 1
+      },
+      "甜點文化體驗": {
+        "experience": 1
+      },
+      "鐵道體驗": {
+        "experience": 3
+      },
+      "動物園與親子體驗": {
+        "experience": 2
+      },
+      "海灘": {
+        "nature": 5
+      },
+      "島嶼地景": {
+        "nature": 1
+      },
+      "海蝕地形": {
+        "nature": 2
+      },
+      "海蝕洞穴": {
+        "nature": 1
+      },
+      "寺院建築群": {
+        "religion": 1
+      },
+      "宗教參道": {
+        "religion": 1
+      },
+      "海岸地景": {
+        "nature": 2
+      },
+      "水族館與海中觀景": {
+        "leisure": 1
+      },
+      "購物商場": {
+        "shopping": 7
+      },
+      "建築景點": {
+        "sightseeing": 2
+      },
+      "歷史庭園": {
+        "nature": 5
+      },
+      "賞櫻步道": {
+        "nature": 2
+      },
+      "表演會場": {
+        "leisure": 1
+      },
+      "親子展館": {
+        "leisure": 1
+      },
+      "導覽體驗": {
+        "experience": 1
+      },
+      "購物街區": {
+        "shopping": 2
+      },
+      "表演劇場": {
+        "leisure": 1
+      },
+      "日式庭園": {
+        "nature": 5
+      },
+      "歷史地標": {
+        "sightseeing": 2
+      },
+      "歷史百貨": {
+        "shopping": 1
+      },
+      "商場街區": {
+        "shopping": 4
+      },
+      "文具體驗": {
+        "experience": 1
+      },
+      "設計展館": {
+        "leisure": 1
+      },
+      "表演體驗": {
+        "experience": 1
+      },
+      "展望與旅遊服務": {
+        "sightseeing": 1
+      },
+      "科學博物館": {
+        "leisure": 3
+      },
+      "寺堂": {
+        "religion": 1
+      },
+      "步行景觀": {
+        "pending": 2
+      },
+      "體育與文化場館": {
+        "leisure": 1
+      },
+      "展覽場館": {
+        "leisure": 1
+      },
+      "史蹟公園": {
+        "sightseeing": 1
+      },
+      "展望與媒體": {
+        "sightseeing": 1
+      },
+      "室內主題樂園": {
+        "leisure": 1
+      },
+      "室內親子體驗": {
+        "experience": 1
+      },
+      "商場與地標": {
+        "shopping": 1
+      },
+      "電影博物館": {
+        "leisure": 1
+      },
+      "美食街區": {
+        "food": 4
+      },
+      "娛樂複合設施": {
+        "leisure": 1
+      },
+      "親子博物館": {
+        "leisure": 3
+      },
+      "文學博物館": {
+        "leisure": 5
+      },
+      "文化商場": {
+        "shopping": 1
+      },
+      "建築地標": {
+        "sightseeing": 1
+      },
+      "動漫商圈": {
+        "shopping": 1
+      },
+      "自然步道": {
+        "nature": 2
+      },
+      "觀光交通": {
+        "experience": 1
+      },
+      "鐵道博物館": {
+        "leisure": 6
+      },
+      "港灣地標": {
+        "sightseeing": 1
+      },
+      "纜車體驗": {
+        "experience": 14
+      },
+      "博物館體驗": {
+        "experience": 1
+      },
+      "港灣博物館": {
+        "leisure": 1
+      },
+      "美食文化體驗": {
+        "experience": 1
+      },
+      "水族館樂園": {
+        "leisure": 1
+      },
+      "歷史博物館": {
+        "leisure": 19
+      },
+      "漫畫博物館": {
+        "leisure": 3
+      },
+      "動物公園": {
+        "leisure": 1
+      },
+      "海濱": {
+        "nature": 2
+      },
+      "海濱景區": {
+        "nature": 1
+      },
+      "自然洞穴": {
+        "nature": 1
+      },
+      "湖泊景觀": {
+        "nature": 2
+      },
+      "歷史設施": {
+        "sightseeing": 1
+      },
+      "歷史步道": {
+        "pending": 1
+      },
+      "自然博物館": {
+        "leisure": 1
+      },
+      "藝術園區": {
+        "leisure": 1
+      },
+      "歷史船館": {
+        "leisure": 1
+      },
+      "離島景觀": {
+        "nature": 1
+      },
+      "健行路線": {
+        "experience": 1
+      },
+      "庭園公園": {
+        "nature": 2
+      },
+      "飛機觀景": {
+        "pending": 1
+      },
+      "花卉公園": {
+        "nature": 5
+      },
+      "城跡公園": {
+        "sightseeing": 4
+      },
+      "武家建築": {
+        "sightseeing": 1
+      },
+      "展望塔": {
+        "sightseeing": 3
+      },
+      "科學館": {
+        "leisure": 5
+      },
+      "球場與賽事體驗": {
+        "experience": 1
+      },
+      "親子公園": {
+        "nature": 3
+      },
+      "濕地公園": {
+        "nature": 1
+      },
+      "動植物園": {
+        "leisure": 6
+      },
+      "公園與戶外體驗": {
+        "experience": 1
+      },
+      "休息站與展望": {
+        "pending": 1
+      },
+      "遊樂園與摩天輪": {
+        "leisure": 1
+      },
+      "主題花園": {
+        "nature": 1
+      },
+      "牧場體驗": {
+        "experience": 2
+      },
+      "山岳寺院": {
+        "religion": 2
+      },
+      "離島與渡船體驗": {
+        "experience": 1
+      },
+      "道之驛與歷史建築": {
+        "sightseeing": 1
+      },
+      "城址公園與展館": {
+        "leisure": 1
+      },
+      "燈塔地景": {
+        "sightseeing": 1
+      },
+      "燈塔與海岸": {
+        "sightseeing": 2
+      },
+      "觀光鐵道": {
+        "experience": 3
+      },
+      "展望館": {
+        "sightseeing": 1
+      },
+      "海蝕地層": {
+        "nature": 1
+      },
+      "海產市場與展館": {
+        "shopping": 1
+      },
+      "市集": {
+        "shopping": 1
+      },
+      "海中展望塔": {
+        "sightseeing": 1
+      },
+      "海岸紀念地標": {
+        "sightseeing": 1
+      },
+      "溪谷健行": {
+        "nature": 1
+      },
+      "民俗博物館": {
+        "leisure": 4
+      },
+      "文化街區": {
+        "sightseeing": 1
+      },
+      "文化複合設施": {
+        "pending": 1
+      },
+      "古蹟神社": {
+        "religion": 1
+      },
+      "古蹟寺院": {
+        "religion": 4
+      },
+      "歷史橋梁": {
+        "sightseeing": 4
+      },
+      "湖泊": {
+        "nature": 9
+      },
+      "景觀公路": {
+        "pending": 2
+      },
+      "濕地步道": {
+        "nature": 3
+      },
+      "溪谷步道": {
+        "nature": 5
+      },
+      "自然史跡": {
+        "sightseeing": 1
+      },
+      "景觀吊橋": {
+        "sightseeing": 3
+      },
+      "花園": {
+        "nature": 4
+      },
+      "歷史文化": {
+        "sightseeing": 1
+      },
+      "溫泉地標": {
+        "experience": 1
+      },
+      "文化表演": {
+        "experience": 1
+      },
+      "滑雪場": {
+        "experience": 2
+      },
+      "溫泉街區": {
+        "experience": 3
+      },
+      "橋梁景觀": {
+        "sightseeing": 2
+      },
+      "鐵道景觀": {
+        "pending": 1
+      },
+      "河谷步道": {
+        "nature": 2
+      },
+      "鄉村體驗": {
+        "experience": 1
+      },
+      "產業遺產": {
+        "sightseeing": 1
+      },
+      "食品工廠體驗": {
+        "experience": 2
+      },
+      "宗教地標": {
+        "religion": 1
+      },
+      "瀑布步道": {
+        "nature": 1
+      },
+      "建築體驗": {
+        "experience": 1
+      },
+      "國營公園": {
+        "nature": 2
+      },
+      "海產市場": {
+        "shopping": 1
+      },
+      "藩校古蹟": {
+        "sightseeing": 1
+      },
+      "湖畔公園": {
+        "nature": 1
+      },
+      "藝文中心": {
+        "leisure": 1
+      },
+      "山岳健行": {
+        "nature": 2
+      },
+      "科學展覽": {
+        "leisure": 1
+      },
+      "寺院地標": {
+        "religion": 3
+      },
+      "山林神社": {
+        "religion": 2
+      },
+      "海景車站": {
+        "pending": 1
+      },
+      "美食商圈": {
+        "shopping": 2
+      },
+      "校園散策": {
+        "pending": 1
+      },
+      "點心主題體驗": {
+        "experience": 1
+      },
+      "公園建築": {
+        "nature": 1
+      },
+      "運動地標": {
+        "sightseeing": 1
+      },
+      "運動博物館": {
+        "leisure": 1
+      },
+      "景觀公園": {
+        "nature": 1
+      },
+      "展望地標": {
+        "sightseeing": 1
+      },
+      "自然公園": {
+        "nature": 3
+      },
+      "都市公園": {
+        "nature": 5
+      },
+      "美術園區": {
+        "leisure": 1
+      },
+      "滑雪體驗": {
+        "experience": 10
+      },
+      "冬季節慶": {
+        "experience": 2
+      },
+      "景觀步道": {
+        "nature": 1
+      },
+      "日歸溫泉": {
+        "experience": 5
+      },
+      "足湯體驗": {
+        "experience": 3
+      },
+      "觀光遊船": {
+        "experience": 4
+      },
+      "纜車展望": {
+        "experience": 2
+      },
+      "歷史商圈": {
+        "shopping": 2
+      },
+      "工藝商店": {
+        "shop": 1
+      },
+      "玻璃工藝與商店": {
+        "shop": 1
+      },
+      "金融史博物館": {
+        "leisure": 1
+      },
+      "鐵道歷史步道": {
+        "pending": 1
+      },
+      "美術館與歷史建築": {
+        "leisure": 1
+      },
+      "火山湖與湖畔": {
+        "nature": 1
+      },
+      "自然教育館": {
+        "leisure": 2
+      },
+      "湖畔溫泉": {
+        "experience": 2
+      },
+      "冬季活動": {
+        "experience": 1
+      },
+      "道之驛與購物": {
+        "shopping": 1
+      },
+      "鐵道史跡步道": {
+        "sightseeing": 1
+      },
+      "火山湖沼": {
+        "nature": 1
+      },
+      "動物園與纜車體驗": {
+        "experience": 1
+      },
+      "文化主題樂園": {
+        "leisure": 2
+      },
+      "展望景點": {
+        "sightseeing": 5
+      },
+      "火山步道": {
+        "nature": 1
+      },
+      "牧場與甜點體驗": {
+        "experience": 1
+      },
+      "山岳景觀": {
+        "nature": 1
+      },
+      "道之驛與農產市集": {
+        "shopping": 1
+      },
+      "美食市集": {
+        "shopping": 1
+      },
+      "城市散步": {
+        "pending": 1
+      },
+      "宗教建築": {
+        "religion": 5
+      },
+      "歷史館": {
+        "leisure": 2
+      },
+      "船舶博物館": {
+        "leisure": 1
+      },
+      "海岬": {
+        "nature": 5
+      },
+      "考古博物館": {
+        "leisure": 4
+      },
+      "考古遺址": {
+        "sightseeing": 1
+      },
+      "湖泊公園": {
+        "nature": 2
+      },
+      "自然展望台": {
+        "sightseeing": 6
+      },
+      "道之驛": {
+        "pending": 2
+      },
+      "城郭史館": {
+        "sightseeing": 1
+      },
+      "歷史體驗館": {
+        "experience": 1
+      },
+      "自然海岬": {
+        "nature": 1
+      },
+      "海濱步道": {
+        "nature": 1
+      },
+      "歷史民宅": {
+        "sightseeing": 1
+      },
+      "城市公園": {
+        "nature": 1
+      },
+      "酒造文化展示": {
+        "pending": 1
+      },
+      "地方美食": {
+        "food": 1
+      },
+      "設計展示": {
+        "leisure": 1
+      },
+      "文化紀念館": {
+        "leisure": 2
+      },
+      "乳製品工房": {
+        "shop": 1
+      },
+      "產業觀光": {
+        "experience": 2
+      },
+      "森林工藝聚落": {
+        "pending": 1
+      },
+      "季節花園": {
+        "nature": 2
+      },
+      "季節花園與纜椅": {
+        "nature": 1
+      },
+      "高山觀景": {
+        "nature": 1
+      },
+      "丘陵展望公園": {
+        "nature": 2
+      },
+      "農地景觀": {
+        "nature": 1
+      },
+      "農產直賣與飲食": {
+        "pending": 1
+      },
+      "海岬地標": {
+        "nature": 1
+      },
+      "港灣歷史建築": {
+        "sightseeing": 1
+      },
+      "山丘公園": {
+        "nature": 1
+      },
+      "海岬與夕景": {
+        "nature": 1
+      },
+      "市場與地方展示": {
+        "shopping": 1
+      },
+      "丘陵步行路線": {
+        "nature": 1
+      },
+      "湖沼步道": {
+        "nature": 4
+      },
+      "海岸展望台": {
+        "sightseeing": 1
+      },
+      "海岬健行": {
+        "nature": 1
+      },
+      "海岬展望": {
+        "nature": 3
+      },
+      "海岸健行": {
+        "nature": 2
+      },
+      "高山植物園": {
+        "nature": 1
+      },
+      "鐵道遺跡": {
+        "sightseeing": 1
+      },
+      "植物庭園": {
+        "nature": 1
+      },
+      "親子動物園": {
+        "leisure": 1
+      },
+      "溫泉聚落": {
+        "experience": 3
+      },
+      "庭園美術館": {
+        "leisure": 1
+      },
+      "高原牧場": {
+        "nature": 1
+      },
+      "國立公園": {
+        "nature": 1
+      },
+      "市場購物": {
+        "shopping": 1
+      },
+      "動物自然公園": {
+        "leisure": 1
+      },
+      "原住民族文化": {
+        "pending": 1
+      },
+      "地質步道": {
+        "nature": 1
+      },
+      "火山地景": {
+        "nature": 1
+      },
+      "自然科學館": {
+        "leisure": 1
+      },
+      "文化博物館": {
+        "leisure": 1
+      },
+      "觀光破冰船": {
+        "experience": 1
+      },
+      "自然花原": {
+        "nature": 1
+      },
+      "濕地賞景": {
+        "nature": 1
+      },
+      "自然保護步道": {
+        "nature": 1
+      },
+      "景觀山口": {
+        "pending": 1
+      },
+      "自然遊客中心": {
+        "pending": 2
+      },
+      "森林步道": {
+        "nature": 1
+      },
+      "野生動物船遊": {
+        "experience": 1
+      },
+      "文化館": {
+        "leisure": 1
+      },
+      "工藝館": {
+        "leisure": 2
+      },
+      "日本庭園": {
+        "nature": 9
+      },
+      "購物與文化複合設施": {
+        "shopping": 1
+      },
+      "鐵道站城與購物": {
+        "shopping": 1
+      },
+      "屋頂花園": {
+        "nature": 1
+      },
+      "食材市場": {
+        "shopping": 2
+      },
+      "食材市場與展示": {
+        "shopping": 1
+      },
+      "屋台飲食體驗": {
+        "experience": 1
+      },
+      "港灣市集": {
+        "shopping": 1
+      },
+      "城跡與公園": {
+        "sightseeing": 1
+      },
+      "運動場館": {
+        "leisure": 1
+      },
+      "互動藝術體驗": {
+        "experience": 1
+      },
+      "島嶼花卉公園": {
+        "nature": 1
+      },
+      "神社與展望": {
+        "religion": 1
+      },
+      "寺院與古蹟": {
+        "religion": 2
+      },
+      "歷史遺跡": {
+        "sightseeing": 1
+      },
+      "海岸景觀": {
+        "nature": 4
+      },
+      "瀑布與山景": {
+        "nature": 1
+      },
+      "寺院與紅葉": {
+        "religion": 1
+      },
+      "地方工藝與海濱商店": {
+        "shop": 1
+      },
+      "歷史車站": {
+        "sightseeing": 2
+      },
+      "港區商圈": {
+        "shopping": 1
+      },
+      "步行橋與港景": {
+        "pending": 1
+      },
+      "城郭與博物展示": {
+        "sightseeing": 1
+      },
+      "商場與文化設施": {
+        "shopping": 1
+      },
+      "地質景觀與健行": {
+        "pending": 1
+      },
+      "歷史庭園與建築": {
+        "nature": 1
+      },
+      "文學故居": {
+        "sightseeing": 1
+      },
+      "神社與山景": {
+        "religion": 1
+      },
+      "文化園區與庭園": {
+        "nature": 1
+      },
+      "城郭遺址": {
+        "sightseeing": 5
+      },
+      "世界遺產神社": {
+        "religion": 1
+      },
+      "世界遺產展示館": {
+        "leisure": 1
+      },
+      "神社與海景": {
+        "religion": 1
+      },
+      "地熱景觀": {
+        "nature": 7
+      },
+      "間歇泉": {
+        "nature": 1
+      },
+      "空中纜車": {
+        "experience": 1
+      },
+      "歷史溫泉": {
+        "experience": 1
+      },
+      "溫泉浴場": {
+        "experience": 4
+      },
+      "料理體驗": {
+        "experience": 1
+      },
+      "景觀展望台": {
+        "sightseeing": 2
+      },
+      "野生動物園": {
+        "leisure": 1
+      },
+      "自然湖景": {
+        "nature": 1
+      },
+      "主題商街": {
+        "shopping": 1
+      },
+      "當代美術館": {
+        "leisure": 4
+      },
+      "鐵道建築": {
+        "sightseeing": 1
+      },
+      "山岳登山口": {
+        "pending": 1
+      },
+      "地熱步道": {
+        "nature": 1
+      },
+      "產業文化博物館": {
+        "leisure": 1
+      },
+      "河川景觀": {
+        "nature": 1
+      },
+      "歷史神社": {
+        "religion": 1
+      },
+      "特色博物館": {
+        "leisure": 1
+      },
+      "歷史商街": {
+        "shopping": 2
+      },
+      "石佛古蹟": {
+        "sightseeing": 1
+      },
+      "山地寺院": {
+        "religion": 1
+      },
+      "歷史隧道": {
+        "sightseeing": 1
+      },
+      "寺院洞窟": {
+        "religion": 1
+      },
+      "山區交通站": {
+        "pending": 1
+      },
+      "火山草原": {
+        "nature": 1
+      },
+      "火山地貌": {
+        "nature": 1
+      },
+      "觀景台": {
+        "sightseeing": 2
+      },
+      "湧水景觀": {
+        "nature": 1
+      },
+      "水源體驗": {
+        "experience": 1
+      },
+      "瀑布公園": {
+        "nature": 1
+      },
+      "海灣交通景觀": {
+        "pending": 1
+      },
+      "海上體驗": {
+        "experience": 2
+      },
+      "世界遺產聚落": {
+        "sightseeing": 4
+      },
+      "河川體驗": {
+        "experience": 1
+      },
+      "歷史園區": {
+        "sightseeing": 1
+      },
+      "教堂與歷史建築": {
+        "religion": 1
+      },
+      "歷史遺址": {
+        "sightseeing": 2
+      },
+      "石橋地標": {
+        "sightseeing": 1
+      },
+      "祠廟與博物館": {
+        "leisure": 1
+      },
+      "歷史紀念館": {
+        "leisure": 1
+      },
+      "紀念公園": {
+        "nature": 3
+      },
+      "濱水公園": {
+        "nature": 1
+      },
+      "山頂展望": {
+        "sightseeing": 3
+      },
+      "公園與展望": {
+        "nature": 1
+      },
+      "離島歷史導覽": {
+        "experience": 1
+      },
+      "港灣遊憩與巡航": {
+        "experience": 1
+      },
+      "丘陵展望": {
+        "nature": 1
+      },
+      "港灣街區商場": {
+        "shopping": 1
+      },
+      "歷史史料館": {
+        "leisure": 1
+      },
+      "山岳纜車": {
+        "experience": 1
+      },
+      "山口展望": {
+        "pending": 1
+      },
+      "城郭與史料館": {
+        "leisure": 1
+      },
+      "湧水街區": {
+        "pending": 1
+      },
+      "火山災害博物館": {
+        "leisure": 1
+      },
+      "湧水庭園": {
+        "nature": 1
+      },
+      "地方歷史博物館": {
+        "leisure": 1
+      },
+      "教堂與史料展示": {
+        "religion": 1
+      },
+      "海角燈塔": {
+        "sightseeing": 1
+      },
+      "火山丘與健行": {
+        "nature": 1
+      },
+      "城址與歷史庭園": {
+        "sightseeing": 1
+      },
+      "博物館與美術館": {
+        "leisure": 2
+      },
+      "歷史建築群": {
+        "sightseeing": 2
+      },
+      "考古公園": {
+        "nature": 1
+      },
+      "海岸林景觀": {
+        "nature": 1
+      },
+      "傳統市場": {
+        "shopping": 2
+      },
+      "史跡與博物館": {
+        "leisure": 1
+      },
+      "陶瓷博物館": {
+        "leisure": 1
+      },
+      "陶瓷文化園區": {
+        "pending": 2
+      },
+      "陶瓷美術館": {
+        "leisure": 2
+      },
+      "陶瓷聚落": {
+        "pending": 1
+      },
+      "陶瓷展館": {
+        "leisure": 1
+      },
+      "陶瓷公共藝術": {
+        "sightseeing": 1
+      },
+      "天然紀念物": {
+        "nature": 1
+      },
+      "圖書館與建築": {
+        "pending": 1
+      },
+      "公共浴場": {
+        "experience": 3
+      },
+      "瀑布景觀": {
+        "nature": 1
+      },
+      "近代產業博物館": {
+        "leisure": 1
+      },
+      "渡輪體驗": {
+        "experience": 1
+      },
+      "火山解說館": {
+        "leisure": 1
+      },
+      "溫泉足湯": {
+        "experience": 1
+      },
+      "火山觀景台": {
+        "sightseeing": 1
+      },
+      "火山遺跡": {
+        "sightseeing": 1
+      },
+      "砂浴體驗": {
+        "experience": 1
+      },
+      "潮間帶自然景觀": {
+        "nature": 1
+      },
+      "火山湖": {
+        "nature": 2
+      },
+      "海角與燈塔": {
+        "sightseeing": 1
+      },
+      "地方市場": {
+        "shopping": 1
+      },
+      "戶外美術館": {
+        "leisure": 1
+      },
+      "森林健行": {
+        "nature": 2
+      },
+      "健行體驗": {
+        "experience": 1
+      },
+      "獨木舟體驗": {
+        "experience": 1
+      },
+      "海灘公園": {
+        "nature": 1
+      },
+      "海景公園": {
+        "nature": 1
+      },
+      "峽谷景觀": {
+        "nature": 2
+      },
+      "划船體驗": {
+        "experience": 1
+      },
+      "洞窟與神話地景": {
+        "nature": 1
+      },
+      "海岸地質景觀": {
+        "nature": 1
+      },
+      "海蝕洞神社": {
+        "religion": 1
+      },
+      "海景主題園區": {
+        "leisure": 1
+      },
+      "海岸觀景台": {
+        "sightseeing": 1
+      },
+      "海崖與野生動物": {
+        "pending": 1
+      },
+      "火山高原": {
+        "nature": 2
+      },
+      "森林吊橋": {
+        "sightseeing": 1
+      },
+      "飲食街區": {
+        "food": 1
+      },
+      "市立公園": {
+        "nature": 1
+      },
+      "都市地標": {
+        "sightseeing": 1
+      },
+      "歷史美術館": {
+        "leisure": 1
+      },
+      "產業博物館": {
+        "leisure": 3
+      },
+      "高樓展望": {
+        "sightseeing": 1
+      },
+      "博物館船": {
+        "leisure": 2
+      },
+      "農作主題公園": {
+        "nature": 2
+      },
+      "露天博物館": {
+        "leisure": 2
+      },
+      "工藝街區": {
+        "pending": 2
+      },
+      "工藝博物館": {
+        "leisure": 4
+      },
+      "航空展館": {
+        "leisure": 1
+      },
+      "食品工廠參觀": {
+        "experience": 1
+      },
+      "溪谷": {
+        "nature": 3
+      },
+      "民俗體驗": {
+        "experience": 2
+      },
+      "產業展示館": {
+        "leisure": 1
+      },
+      "地方博物館": {
+        "leisure": 1
+      },
+      "主題園區": {
+        "leisure": 3
+      },
+      "汽車博物館": {
+        "leisure": 1
+      },
+      "工藝美術館": {
+        "leisure": 2
+      },
+      "早市": {
+        "shopping": 1
+      },
+      "露天民俗博物館": {
+        "leisure": 2
+      },
+      "祭典博物館": {
+        "leisure": 2
+      },
+      "高山纜車體驗": {
+        "experience": 1
+      },
+      "自然瀑布": {
+        "nature": 2
+      },
+      "動物園區": {
+        "leisure": 1,
+        "experience": 1
+      },
+      "合掌造古宅": {
+        "sightseeing": 2
+      },
+      "聚落觀景台": {
+        "sightseeing": 1
+      },
+      "寺院與民俗館": {
+        "religion": 1
+      },
+      "歷史水岸街區": {
+        "sightseeing": 1
+      },
+      "歷史民俗園區": {
+        "experience": 1
+      },
+      "溫泉博物館": {
+        "leisure": 1
+      },
+      "露天足湯": {
+        "experience": 1
+      },
+      "山城與展望": {
+        "sightseeing": 1
+      },
+      "名水與歷史水道": {
+        "sightseeing": 1
+      },
+      "地方文化博物館": {
+        "leisure": 1
+      },
+      "中山道宿場町": {
+        "sightseeing": 1
+      },
+      "山城遺址": {
+        "sightseeing": 1
+      },
+      "工藝體驗": {
+        "experience": 2
+      },
+      "刀匠工藝博物館": {
+        "leisure": 1
+      },
+      "泉水自然景觀": {
+        "nature": 1
+      },
+      "城郭與展望": {
+        "sightseeing": 1
+      },
+      "觀景纜車體驗": {
+        "experience": 1
+      },
+      "城市歷史公園": {
+        "nature": 1
+      },
+      "季節文化體驗": {
+        "experience": 1
+      },
+      "河川文化博物館": {
+        "leisure": 1
+      },
+      "海岸": {
+        "nature": 8
+      },
+      "火山地形": {
+        "nature": 1
+      },
+      "海蝕洞": {
+        "nature": 2
+      },
+      "吊橋": {
+        "sightseeing": 1
+      },
+      "休閒園區": {
+        "leisure": 1
+      },
+      "山岳": {
+        "nature": 2
+      },
+      "登山口與展望": {
+        "pending": 1
+      },
+      "熔岩洞穴": {
+        "nature": 2
+      },
+      "歷史聚落": {
+        "sightseeing": 3
+      },
+      "觀光纜車": {
+        "experience": 1
+      },
+      "公園與展示館": {
+        "leisure": 1
+      },
+      "交通博物館": {
+        "leisure": 1
+      },
+      "河畔商場": {
+        "shopping": 1
+      },
+      "教會建築": {
+        "religion": 1
+      },
+      "歷史商店街": {
+        "shopping": 1
+      },
+      "河畔商店街": {
+        "shopping": 1
+      },
+      "湖沼景觀": {
+        "nature": 2
+      },
+      "吊橋景觀": {
+        "sightseeing": 1
+      },
+      "山林湖沼": {
+        "nature": 1
+      },
+      "濕地景觀": {
+        "nature": 1
+      },
+      "自然教育中心": {
+        "pending": 1
+      },
+      "高山健行": {
+        "nature": 1
+      },
+      "纜車與展望體驗": {
+        "experience": 1
+      },
+      "高山濕地": {
+        "nature": 1
+      },
+      "體育景點": {
+        "experience": 1
+      },
+      "神社與杉林步道": {
+        "religion": 1
+      },
+      "野生動物觀察": {
+        "pending": 1
+      },
+      "展望公園": {
+        "nature": 4
+      },
+      "農場景點": {
+        "pending": 1
+      },
+      "港景展望": {
+        "pending": 1
+      },
+      "宅邸博物館": {
+        "leisure": 1
+      },
+      "濕地與賞鳥": {
+        "nature": 1
+      },
+      "地方物產體驗": {
+        "experience": 1
+      },
+      "峽谷與地景": {
+        "nature": 1
+      },
+      "礦業史蹟": {
+        "sightseeing": 1
+      },
+      "傳統街區": {
+        "sightseeing": 1
+      },
+      "盆舟體驗": {
+        "experience": 1
+      },
+      "動物保育": {
+        "leisure": 1
+      },
+      "海岸地形": {
+        "nature": 2
+      },
+      "海岬展望與遊船": {
+        "experience": 1
+      },
+      "工業遺產": {
+        "sightseeing": 2
+      },
+      "淘金體驗": {
+        "experience": 1
+      },
+      "城郭與公園": {
+        "sightseeing": 2
+      },
+      "歷史宅邸": {
+        "sightseeing": 4
+      },
+      "寺院與導覽": {
+        "religion": 1
+      },
+      "城市門戶建築": {
+        "sightseeing": 1
+      },
+      "寺院與自然景觀": {
+        "religion": 1
+      },
+      "海岸自駕體驗": {
+        "experience": 1
+      },
+      "梯田景觀": {
+        "nature": 1
+      },
+      "海岸觀景": {
+        "nature": 1
+      },
+      "晨間市集": {
+        "shopping": 1
+      },
+      "高山台地": {
+        "nature": 1
+      },
+      "高山湖泊": {
+        "nature": 1
+      },
+      "高山濕原": {
+        "nature": 1
+      },
+      "山岳展望": {
+        "nature": 1
+      },
+      "水壩與山景": {
+        "pending": 1
+      },
+      "海岸地貌": {
+        "nature": 2
+      },
+      "港區歷史建築": {
+        "sightseeing": 1
+      },
+      "海岸島嶼": {
+        "nature": 1
+      },
+      "祭典文化館": {
+        "leisure": 1
+      },
+      "地方物產與工房": {
+        "pending": 1
+      },
+      "地方物產與展望": {
+        "pending": 1
+      },
+      "史前遺跡": {
+        "sightseeing": 1
+      },
+      "節慶工藝中心": {
+        "experience": 1
+      },
+      "寺院與古建築": {
+        "religion": 1
+      },
+      "季節市集": {
+        "shopping": 1
+      },
+      "海岸神社": {
+        "religion": 1
+      },
+      "山溪步道": {
+        "nature": 1
+      },
+      "遊客中心": {
+        "pending": 1
+      },
+      "祭典展示館": {
+        "leisure": 1
+      },
+      "季節觀光列車": {
+        "experience": 1
+      },
+      "木橋景觀": {
+        "sightseeing": 1
+      },
+      "海岬景觀": {
+        "nature": 1
+      },
+      "海蝕岩岸": {
+        "nature": 1
+      },
+      "城郭展望": {
+        "sightseeing": 1
+      },
+      "武家宅邸": {
+        "sightseeing": 2
+      },
+      "河畔散步": {
+        "pending": 1
+      },
+      "傳統食品工藝": {
+        "experience": 1
+      },
+      "湖畔地標": {
+        "sightseeing": 1
+      },
+      "觀光船": {
+        "experience": 3
+      },
+      "溫泉鄉": {
+        "experience": 1
+      },
+      "山景展望台": {
+        "sightseeing": 1
+      },
+      "農場": {
+        "pending": 1
+      },
+      "高原度假": {
+        "experience": 1
+      },
+      "民俗村": {
+        "leisure": 2
+      },
+      "溪流": {
+        "nature": 1
+      },
+      "鐘乳洞": {
+        "nature": 2
+      },
+      "歷史陵寢": {
+        "sightseeing": 1
+      },
+      "林蔭街區": {
+        "pending": 1
+      },
+      "建築與文化設施": {
+        "pending": 1
+      },
+      "震災遺構與防災教育": {
+        "sightseeing": 2
+      },
+      "寺院與庭園": {
+        "religion": 1
+      },
+      "歷史佛堂": {
+        "religion": 1
+      },
+      "島嶼步道": {
+        "nature": 1
+      },
+      "歷史茶室": {
+        "sightseeing": 1
+      },
+      "海灣遊船體驗": {
+        "experience": 1
+      },
+      "工藝體驗聚落": {
+        "experience": 1
+      },
+      "產業參觀": {
+        "experience": 1
+      },
+      "海鮮批發市場": {
+        "shopping": 1
+      },
+      "歷史住宅": {
+        "sightseeing": 1
+      },
+      "復興紀念公園": {
+        "nature": 1
+      },
+      "防災教育館": {
+        "leisure": 1
+      },
+      "復興市場": {
+        "shopping": 1
+      },
+      "港灣物產市場": {
+        "shopping": 1
+      },
+      "海洋博物館": {
+        "leisure": 1
+      },
+      "纜車及冬季體驗": {
+        "experience": 1
+      },
+      "佛寺及步道": {
+        "religion": 1
+      },
+      "文學館": {
+        "leisure": 1
+      },
+      "城址公園": {
+        "sightseeing": 3
+      },
+      "城址及資料館": {
+        "sightseeing": 1
+      },
+      "工藝與博物館": {
+        "leisure": 1
+      },
+      "公園及展望": {
+        "nature": 2
+      },
+      "歷史建築博物館": {
+        "leisure": 1
+      },
+      "神社與山林步道": {
+        "religion": 1
+      },
+      "山岳神社": {
+        "religion": 2
+      },
+      "美術館及庭園": {
+        "leisure": 1
+      },
+      "歷史建築及表演": {
+        "sightseeing": 1
+      },
+      "神社及城址": {
+        "religion": 1
+      },
+      "歷史墓所": {
+        "sightseeing": 1
+      },
+      "溪谷及乘船體驗": {
+        "experience": 1
+      },
+      "產業及酒莊": {
+        "pending": 1
+      },
+      "佛寺": {
+        "religion": 2
+      },
+      "歷史水道與街區": {
+        "sightseeing": 1
+      },
+      "宗教歷史建築": {
+        "religion": 1
+      },
+      "歷史地景": {
+        "sightseeing": 1
+      },
+      "歷史建築園區": {
+        "sightseeing": 2
+      },
+      "酒藏見學": {
+        "experience": 1
+      },
+      "傳統聚落": {
+        "sightseeing": 1
+      },
+      "河谷地形": {
+        "nature": 1
+      },
+      "紀念館": {
+        "leisure": 2
+      },
+      "西式歷史建築": {
+        "sightseeing": 1
+      },
+      "淡水水族館": {
+        "leisure": 1
+      },
+      "季節花景": {
+        "nature": 2
+      },
+      "公共溫泉": {
+        "experience": 2
+      },
+      "神社歷史建築": {
+        "religion": 1
+      },
+      "展望與文化體驗": {
+        "experience": 1
+      },
+      "在地飲食街": {
+        "food": 1
+      },
+      "體育場館": {
+        "leisure": 1
+      },
+      "文化地標與潮汐觀景": {
+        "religion": 1
+      },
+      "歷史木造建築": {
+        "religion": 1
+      },
+      "登山步道與展望": {
+        "nature": 1
+      },
+      "山林公園": {
+        "nature": 1
+      },
+      "海事歷史館": {
+        "leisure": 1
+      },
+      "海事史料館": {
+        "leisure": 1
+      },
+      "港灣遊船": {
+        "experience": 1
+      },
+      "山坡寺院": {
+        "religion": 1
+      },
+      "都市公園與展望": {
+        "nature": 1
+      },
+      "山坡歷史巷道": {
+        "sightseeing": 1
+      },
+      "歷史寺院": {
+        "religion": 1
+      },
+      "寺院藝術園區": {
+        "religion": 1
+      },
+      "歷史港口街區": {
+        "sightseeing": 1
+      },
+      "古寺與港灣展望": {
+        "religion": 1
+      },
+      "離島自然景觀": {
+        "nature": 1
+      },
+      "考古美術館": {
+        "leisure": 1
+      },
+      "城市歷史博物館": {
+        "leisure": 2
+      },
+      "離島美術館": {
+        "leisure": 1
+      },
+      "民俗工藝館": {
+        "leisure": 1
+      },
+      "商家古宅": {
+        "sightseeing": 1
+      },
+      "在地產業街區": {
+        "pending": 1
+      },
+      "海灣山景": {
+        "pending": 1
+      },
+      "產業歷史宅邸": {
+        "sightseeing": 1
+      },
+      "古墳史蹟": {
+        "sightseeing": 1
+      },
+      "古代山城": {
+        "sightseeing": 1
+      },
+      "海景農園": {
+        "pending": 1
+      },
+      "港灣藝術": {
+        "pending": 1
+      },
+      "湖景": {
+        "nature": 1
+      },
+      "文化散步": {
+        "pending": 2
+      },
+      "溫泉海岸": {
+        "experience": 1
+      },
+      "海濱地景": {
+        "nature": 1
+      },
+      "歷史參道": {
+        "sightseeing": 1
+      },
+      "海岬燈塔": {
+        "sightseeing": 1
+      },
+      "鐵道歷史建築": {
+        "sightseeing": 1
+      },
+      "湖畔景觀": {
+        "nature": 1
+      },
+      "花卉與鳥類園": {
+        "pending": 1
+      },
+      "日本庭園美術館": {
+        "leisure": 1
+      },
+      "世界遺產博物館": {
+        "leisure": 1
+      },
+      "世界遺產街區": {
+        "sightseeing": 1
+      },
+      "礦坑世界遺產": {
+        "sightseeing": 1
+      },
+      "步道": {
+        "nature": 1
+      },
+      "展望": {
+        "sightseeing": 4
+      },
+      "燈塔": {
+        "sightseeing": 1
+      },
+      "喀斯特地形": {
+        "nature": 1
+      },
+      "湧泉": {
+        "nature": 1
+      },
+      "橋梁": {
+        "sightseeing": 1
+      },
+      "國寶": {
+        "sightseeing": 1
+      },
+      "城郭與世界遺產": {
+        "sightseeing": 1
+      },
+      "王陵與世界遺產": {
+        "sightseeing": 1
+      },
+      "庭園與世界遺產": {
+        "sightseeing": 1
+      },
+      "中式庭園": {
+        "nature": 1
+      },
+      "海景商業區": {
+        "shopping": 1
+      },
+      "商業街區": {
+        "shopping": 1
+      },
+      "聖地與世界遺產": {
+        "sightseeing": 1
+      },
+      "文化園區與鐘乳洞": {
+        "nature": 1
+      },
+      "自然導覽體驗": {
+        "experience": 1
+      },
+      "紀念博物館": {
+        "leisure": 1
+      },
+      "地下戰爭遺址": {
+        "sightseeing": 1
+      },
+      "橋接島嶼與海岸": {
+        "pending": 1
+      },
+      "城跡與世界遺產": {
+        "sightseeing": 1
+      },
+      "聚落散步道": {
+        "pending": 1
+      },
+      "主題植物園": {
+        "nature": 1
+      },
+      "喀斯特步道": {
+        "nature": 1
+      },
+      "橋梁地景": {
+        "sightseeing": 1
+      },
+      "海岸展望": {
+        "nature": 1
+      },
+      "浮潛及潛水體驗": {
+        "experience": 1
+      },
+      "玻璃底船體驗": {
+        "experience": 1
+      },
+      "海景展望台": {
+        "sightseeing": 1
+      },
+      "森林公園": {
+        "nature": 1
+      },
+      "民俗文化園區": {
+        "pending": 1
+      },
+      "遊船與雨林體驗": {
+        "experience": 1
+      },
+      "水牛車體驗": {
+        "experience": 1
+      },
+      "划艇與健行體驗": {
+        "experience": 1
+      },
+      "海灘與浮潛": {
+        "experience": 2
+      },
+      "季節賞鯨體驗": {
+        "experience": 1
+      },
+      "文學與歷史館": {
+        "leisure": 1
+      },
+      "歷史劇場": {
+        "leisure": 1
+      },
+      "產業與歷史宅邸": {
+        "sightseeing": 1
+      },
+      "歷史建築及庭園": {
+        "sightseeing": 1
+      },
+      "農業地景": {
+        "nature": 1
+      },
+      "纜車及登山入口": {
+        "experience": 1
+      },
+      "礦業博物館及觀光列車": {
+        "experience": 1
+      },
+      "海岸公園": {
+        "nature": 2
+      },
+      "植物園與植物研究": {
+        "nature": 1
+      },
+      "四國遍路寺院": {
+        "religion": 4
+      },
+      "河川橋梁": {
+        "sightseeing": 2
+      },
+      "河川遊船": {
+        "experience": 1
+      },
+      "海岬與展望步道": {
+        "nature": 1
+      },
+      "峽谷水潭": {
+        "nature": 1
+      },
+      "溪谷景觀": {
+        "nature": 1
+      },
+      "地質海岸": {
+        "nature": 1
+      },
+      "石灰岩洞穴": {
+        "nature": 1
+      },
+      "展望與文化設施": {
+        "sightseeing": 1
+      },
+      "港區散步": {
+        "pending": 1
+      },
+      "劇場": {
+        "leisure": 1
+      },
+      "峽谷": {
+        "nature": 1
+      },
+      "潮汐步道": {
+        "nature": 1
+      },
+      "地理景觀": {
+        "pending": 1
+      },
+      "藝術體驗": {
+        "experience": 1
+      },
+      "潮汐遊船": {
+        "experience": 1
+      },
+      "海峽觀景步道": {
+        "pending": 1
+      },
+      "表演文化館": {
+        "experience": 1
+      },
+      "觀景纜車": {
+        "experience": 1
+      },
+      "眺景公園": {
+        "nature": 1
+      },
+      "人形淨瑠璃表演館": {
+        "leisure": 1
+      },
+      "地方史博物館": {
+        "leisure": 1
+      },
+      "山地橋梁體驗": {
+        "experience": 2
+      },
+      "河谷遊船": {
+        "experience": 1
+      },
+      "峽谷展望": {
+        "nature": 1
+      },
+      "海龜生態館": {
+        "leisure": 1
+      }
+    }
+  },
+  "baselineIndex": {
+    "total": 14985,
+    "category": {
+      "sightseeing": 467,
+      "religion": 12257,
+      "nature": 1068,
+      "leisure": 1193,
+      "food": 0,
+      "cafe": 0,
+      "shop": 0,
+      "shopping": 0,
+      "experience": 0,
+      "pending": 0,
+      "blocked": 0
+    },
+    "countries": {
+      "日本": {
+        "total": 14985,
+        "category": {
+          "sightseeing": 467,
+          "religion": 12257,
+          "nature": 1068,
+          "leisure": 1193,
+          "food": 0,
+          "cafe": 0,
+          "shop": 0,
+          "shopping": 0,
+          "experience": 0,
+          "pending": 0,
+          "blocked": 0
+        }
+      }
+    },
+    "unclassified": [],
+    "originalLabelCounts": {
+      "城郭": {
+        "sightseeing": 22
+      },
+      "古蹟": {
+        "sightseeing": 467,
+        "religion": 1
+      },
+      "遊樂園": {
+        "leisure": 49
+      },
+      "親子": {
+        "leisure": 159
+      },
+      "美術館": {
+        "leisure": 407
+      },
+      "文化": {
+        "religion": 12256,
+        "leisure": 1034
+      },
+      "水族館": {
+        "leisure": 51
+      },
+      "博物館": {
+        "leisure": 627
+      },
+      "寺院": {
+        "religion": 7157
+      },
+      "庭園": {
+        "nature": 40
+      },
+      "自然景觀": {
+        "nature": 1068
+      },
+      "神社": {
+        "religion": 5099
+      },
+      "動物園": {
+        "leisure": 59
+      },
+      "公園": {
+        "nature": 837
+      },
+      "瀑布": {
+        "nature": 185
+      },
+      "觀景點": {
+        "nature": 6
+      }
+    }
+  }
+}
