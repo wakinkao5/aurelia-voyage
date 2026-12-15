@@ -84,10 +84,26 @@ jobs:
           if [ -f "$dir/ready.sha256" ] && (cd "$dir" && sha256sum -c ready.sha256); then exit 0; fi
           cd "$dir"
           url="https://download.geofabrik.de/asia/japan/$SNAPSHOT"
-          curl --fail --location --retry 3 --retry-max-time 600 --max-time 3300 -o "$SNAPSHOT.download" "$url"
-          curl --fail --location --retry 3 --max-time 90 -o "$SNAPSHOT.md5" "$url.md5"
-          hash=$(cut -d' ' -f1 "$SNAPSHOT.md5" | head -1)
-          test "${#hash}" -eq 32
+          curl --fail --location --retry 3 --retry-connrefused --retry-max-time 120 --max-time 60 -o "$SNAPSHOT.md5" "$url.md5"
+          read -r hash _ < "$SNAPSHOT.md5"
+          [[ "$hash" =~ ^[a-fA-F0-9]{32}$ ]]
+          # Keep the partial file between calls and resume from its actual size.
+          deadline=$((SECONDS + 12000))
+          ok=0
+          for attempt in 1 2 3 4 5 6; do
+            remaining=$((deadline - SECONDS))
+            (( remaining > 20 )) || break
+            (( remaining <= 7500 )) || remaining=7500
+            bytes=0
+            if [[ -f "$SNAPSHOT.download" ]]; then bytes=$(stat -c '%s' "$SNAPSHOT.download"); fi
+            printf 'Download attempt %s, resuming at %s bytes (limit %s seconds)\n' "$attempt" "$bytes" "$remaining"
+            if curl --fail --location --connect-timeout 30 --max-time "$remaining" --speed-limit 1024 --speed-time 120 --continue-at - --no-progress-meter -o "$SNAPSHOT.download" "$url"; then
+              ok=1
+              break
+            fi
+            sleep "$((15 * attempt))"
+          done
+          test "$ok" -eq 1
           printf '%s  %s\n' "$hash" "$SNAPSHOT.download" | md5sum -c -
           sha256sum "$SNAPSHOT.download" > source.sha256
           osmium tags-filter --input-format=pbf --overwrite "$SNAPSHOT.download" r/admin_level=4,7 wr/shop=mall,department_store,shopping_centre,outlet wr/landuse=retail wr/building=mall,retail,department_store -o polygons.pbf
