@@ -1117,5 +1117,159 @@ export const japanPhotoAdditions = {
     "changes": "AV 等比例縮放及轉 WebP；未裁切。照片維持來源授權。",
     "alt": "松江武家屋敷外觀（舊照）",
     "caption": "松江武家屋敷外觀（舊照）"
+  },
+  "44-comico": {
+    "src": "./spot-media/av-photo2-7774d32cc372.webp",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/d3/%E6%B9%AF%E5%B8%83%E9%99%A2,_Oita_Prefecture,_Kyushu,_Japan_%F0%9F%87%AF%F0%9F%87%B5_-_55117300973.jpg",
+    "credit": "Sharon Hahn Darlin／Wikimedia Commons",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:%E6%B9%AF%E5%B8%83%E9%99%A2,_Oita_Prefecture,_Kyushu,_Japan_%F0%9F%87%AF%F0%9F%87%B5_-_55117300973.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "縮放並轉為 WebP，無裁切",
+    "alt": "湯布院 COMICO ART MUSEUM 館舍外觀與旁邊的兒童公園",
+    "caption": "湯布院 COMICO ART MUSEUM 館舍外觀與旁邊的兒童公園"
+  },
+  "43-kurokawa-nyuto-tegata": {
+    "src": "./spot-media/av-photo2-eb7d57329d62.webp",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/9/9d/%E5%85%A5%E6%B9%AF%E6%89%8B%E5%BD%A2_-_flickr_4114375901_52b8e4aec0_o.jpg",
+    "credit": "Tzuhsun Hsu／Wikimedia Commons",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:%E5%85%A5%E6%B9%AF%E6%89%8B%E5%BD%A2_-_flickr_4114375901_52b8e4aec0_o.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "changes": "縮放並轉為 WebP，無裁切",
+    "alt": "黑川溫泉露天風呂巡禮舊版入湯手形實物",
+    "caption": "黑川溫泉露天風呂巡禮舊版入湯手形實物"
+  },
+  "01-sapporo-gensen-park": {
+    "src": "./spot-media/av-photo2-dbe9275e875c.webp",
+    "original": "https://jozankei.jp/wp-content/uploads/2022/03/landsclaape_04_06.jpg",
+    "credit": "一般社団法人 定山渓観光協会（提供，攝影者未署名）",
+    "creditUrl": "https://jozankei.jp/photo/?category=135",
+    "license": "定山溪觀光協會圖庫使用許可（非 CC）",
+    "licenseUrl": "https://jozankei.jp/photo/?category=135",
+    "changes": "縮放並轉為 WebP，無裁切",
+    "alt": "定山源泉公園入口與步道實景",
+    "caption": "定山源泉公園入口與步道實景"
+  },
+  "09-kinugawa-boat": {
+    "src": "./spot-media/av-photo2-011e6fab0717.webp",
+    "original": "https://www.nikko-kankou.org/public/storage/photo_picture/20231018141413_144.jpg",
+    "credit": "一般社団法人日光市観光協会（提供，攝影者未署名）",
+    "creditUrl": "https://www.nikko-kankou.org/public/houjin/photo/144",
+    "license": "日光市觀光協會圖庫使用許可（介紹日光觀光）",
+    "licenseUrl": "https://www.nikko-kankou.org/public/houjin/photo/144",
+    "changes": "縮放並轉為 WebP，無裁切",
+    "alt": "鬼怒川峽谷中的鬼怒川遊船實景",
+    "caption": "鬼怒川峽谷中的鬼怒川遊船實景"
+  },
+  "44-choujabaru": {
+    "src": "./spot-media/av-photo2-030691cf5ad3.webp",
+    "original": "https://www.env.go.jp/nature/nationalparks/list/aso-kuju/images/spot/spot_modal_024.jpg",
+    "credit": "日本環境省",
+    "creditUrl": "https://www.env.go.jp/nature/nationalparks/list/aso-kuju/spot/",
+    "license": "日本公共資料使用規約 PDL 1.0",
+    "licenseUrl": "https://www.env.go.jp/nature/nationalparks/terms/",
+    "changes": "縮放並轉為 WebP，無裁切",
+    "alt": "長者原遊客中心有館名招牌的入口實景",
+    "caption": "長者原遊客中心有館名招牌的入口實景"
+  },
+  "01-akan-cruise": {
+    "src": "./spot-media/av-photo2-04c5fcfdd7d2.webp",
+    "original": "https://www.env.go.jp/nature/nationalparks/list/akan-mashu/images/course/07/01_course_07_main.jpg",
+    "credit": "日本環境省（提供，攝影者未署名）",
+    "creditUrl": "https://www.env.go.jp/nature/nationalparks/list/akan-mashu/course/07/",
+    "license": "日本公共資料使用規約 PDL 1.0",
+    "licenseUrl": "https://www.env.go.jp/nature/nationalparks/terms/",
+    "changes": "縮放並轉為 WebP，無裁切",
+    "alt": "阿寒湖上行駛的觀光遊船實景",
+    "caption": "阿寒湖上行駛的觀光遊船實景"
+  },
+  "44-yukemuri-view": {
+    "src": "./spot-media/av-photo2-0b4d621b00fa.webp",
+    "original": "https://www.qsr.mlit.go.jp/n-michi/torupa/area/img/oita_beppusi/spot_beppusi03_01.jpg",
+    "credit": "日本國土交通省九州地方整備局道路部（提供）",
+    "creditUrl": "https://www.qsr.mlit.go.jp/n-michi/torupa/area/oitaken/beppusi03.html",
+    "license": "日本公共資料使用規約 PDL 1.0",
+    "licenseUrl": "https://www.qsr.mlit.go.jp/pp/index.html",
+    "changes": "縮放並轉為 WebP，無裁切",
+    "alt": "別府湯煙展望台所見的溫泉蒸氣景觀（2006–2008 年間攝）",
+    "caption": "別府湯煙展望台所見的溫泉蒸氣景觀（2006–2008 年間攝）"
+  },
+  "45-obi-matsuo": {
+    "src": "./spot-media/av-photo2-310c49a9161a.webp",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Obi_castle_Ruins_%2C_%E9%A3%AB%E8%82%A5%E5%9F%8E%E5%9D%80_-_panoramio_%2815%29.jpg",
+    "credit": "z tanuki／Wikimedia Commons",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Obi_castle_Ruins_,_%E9%A3%AB%E8%82%A5%E5%9F%8E%E5%9D%80_-_panoramio_(15).jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "changes": "縮放並轉為 WebP，無裁切",
+    "alt": "飫肥松尾之丸復原御殿外觀（2011 年攝）",
+    "caption": "飫肥松尾之丸復原御殿外觀（2011 年攝）"
+  },
+  "44-komatsu-jigoku": {
+    "src": "./spot-media/av-photo2-8e7d1e11bcbf.webp",
+    "original": "https://www.env.go.jp/nature/nationalparks/list/aso-kuju/images/course/09/18_course_09_highlights_02.png",
+    "credit": "日本環境省（提供，攝影者未署名）",
+    "creditUrl": "https://www.env.go.jp/nature/nationalparks/list/aso-kuju/course/09/",
+    "license": "日本公共資料使用規約 PDL 1.0",
+    "licenseUrl": "https://www.env.go.jp/nature/nationalparks/terms/",
+    "changes": "縮放並轉為 WebP，無裁切",
+    "alt": "小松地獄步道與蒸氣源實景",
+    "caption": "小松地獄步道與蒸氣源實景"
+  },
+  "44-jigoku-steam": {
+    "src": "./spot-media/av-photo2-bdc3833b1783.webp",
+    "original": "https://live.staticflickr.com/65535/53082989701_d717fb34e0_b.jpg",
+    "credit": "bryan…（Flickr：bryansjs）",
+    "creditUrl": "https://flickr.com/photos/bryansjs/53082989701/",
+    "license": "CC BY-NC-SA 4.0（限非商業）",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "changes": "縮放並轉為 WebP，無裁切",
+    "alt": "地獄蒸工房鐵輪的地獄蒸料理實景（非館舍外觀）",
+    "caption": "地獄蒸工房鐵輪的地獄蒸料理實景（非館舍外觀）"
+  },
+  "46-kirishima-art-forest": {
+    "src": "./spot-media/av-photo2-2b7da33e25b7.webp",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Kirishima_Open-Air_Museum_2008.jpg",
+    "credit": "Sanjo／Wikimedia Commons",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Kirishima_Open-Air_Museum_2008.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "自原圖裁切，僅呈現館舍外觀，轉為 WebP",
+    "alt": "霧島藝術之森館舍外觀（2008 年攝；裁切顯示）",
+    "caption": "霧島藝術之森館舍外觀（2008 年攝；裁切顯示）"
+  },
+  "45-sun-messe-nichinan": {
+    "src": "./spot-media/av-photo2-58571a5e750a.webp",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Sunmesse_nichinan_%2C_%E3%82%B5%E3%83%B3%E3%83%A1%E3%83%83%E3%82%BB%E6%97%A5%E5%8D%97_-_panoramio_-_z_tanuki.jpg",
+    "credit": "z tanuki／Wikimedia Commons",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Sunmesse_nichinan_,_%E3%82%B5%E3%83%B3%E3%83%A1%E3%83%83%E3%82%BB%E6%97%A5%E5%8D%97_-_panoramio_-_z_tanuki.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "changes": "自原圖裁切，保留園景與涼亭，轉為 WebP",
+    "alt": "日南太陽花園園內草坡與涼亭（2009 年攝；不含摩艾像）",
+    "caption": "日南太陽花園園內草坡與涼亭（2009 年攝；不含摩艾像）"
+  },
+  "01-tokachi-ecology": {
+    "src": "./spot-media/av-photo2-108699a7b85b.webp",
+    "original": "https://www.hkd.mlit.go.jp/ob/tisui/kds/chiyodashinsuiro/ctll1r0000002y60-img/ctll1r0000003a7o.jpg",
+    "credit": "日本國土交通省北海道開發局帶廣開發建設部（提供）",
+    "creditUrl": "https://www.hkd.mlit.go.jp/ob/tisui/kds/chiyodashinsuiro/ctll1r0000002y60.html",
+    "license": "日本公共資料使用規約 PDL 1.0",
+    "licenseUrl": "https://www.hkd.mlit.go.jp/ob/info/u23dsn00000000gv.html",
+    "changes": "縮放並轉為 WebP，無裁切",
+    "alt": "十勝生態公園道立公園區的遊客中心與草地實景",
+    "caption": "十勝生態公園道立公園區的遊客中心與草地實景"
+  },
+  "01-rebun-alpine-botanical-garden": {
+    "src": "./spot-media/av-photo2-f51d1845385a.webp",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Cypripedium_macranthum_var._rebunense_%287763469244%29.jpg",
+    "credit": "hoge asdf／Wikimedia Commons",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Cypripedium_macranthum_var._rebunense_(7763469244).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "changes": "縮放並轉為 WebP，無裁切",
+    "alt": "禮文島高山植物園展出的禮文敦盛草（植株特寫）",
+    "caption": "禮文島高山植物園展出的禮文敦盛草（植株特寫）"
   }
 }

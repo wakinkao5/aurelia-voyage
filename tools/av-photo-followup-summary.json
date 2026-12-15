@@ -1,0 +1,141 @@
+{
+  "baseline": "662967d3a58cf2d9cce11ee5cfcc182a0bb48c28",
+  "cohort": "日本精選景點與體驗，與 V2.0 稽核相同，不含一日遊及基礎索引",
+  "total": 1952,
+  "initialPhotos": 1900,
+  "newPhotos": 14,
+  "photoFieldsAfter": 1914,
+  "photoFieldCoveragePercent": 98.05,
+  "stillMissingRealPhotos": 38,
+  "oldLinksChecked": 59,
+  "oldLinksDisplayVerified": 59,
+  "oldLinksUnconfirmed": 0,
+  "missingReviewBatches": [
+    {
+      "batch": 1,
+      "inputCount": 10,
+      "newPhotos": 1,
+      "keys": [
+        "27-kinutani-tenku",
+        "27-kamigata-ukiyoe",
+        "27-duskin-museum",
+        "27-konpeito-yao",
+        "solaniwa",
+        "27-Q3275446",
+        "28-nijigen-no-mori",
+        "13-nihonbashi-cruise",
+        "12-NEW:onjuku-moon-desert-statue",
+        "09-kinugawa-boat"
+      ]
+    },
+    {
+      "batch": 2,
+      "inputCount": 10,
+      "newPhotos": 3,
+      "keys": [
+        "10-ikaho-kajika-bridge",
+        "10-konnyaku-park",
+        "01-sapporo-gensen-park",
+        "01-higurashiyama-lookout",
+        "01-matsumae-han-yashiki",
+        "01-asahikawa-design-center",
+        "01-kawamura-ainu-museum",
+        "01-yuhigaoka-lookout",
+        "01-rebun-alpine-botanical-garden",
+        "01-tokachi-ecology"
+      ]
+    },
+    {
+      "batch": 3,
+      "inputCount": 10,
+      "newPhotos": 7,
+      "keys": [
+        "01-akan-cruise",
+        "40-fukuoka-city-craft",
+        "40-mataichi-salt",
+        "44-jigoku-steam",
+        "44-yukemuri-view",
+        "44-comico",
+        "44-choujabaru",
+        "44-komatsu-jigoku",
+        "43-kioku-earthquake-museum",
+        "43-kurokawa-nyuto-tegata"
+      ]
+    },
+    {
+      "batch": 4,
+      "inputCount": 10,
+      "newPhotos": 3,
+      "keys": [
+        "43-seacruise-matsushima",
+        "43-kumagawa-river-cruise",
+        "43-mozo-ca-868",
+        "41-arita-imaemon",
+        "41-imari-center",
+        "41-imari-bridge",
+        "46-kirishima-market",
+        "46-kirishima-art-forest",
+        "45-sun-messe-nichinan",
+        "45-obi-matsuo"
+      ]
+    },
+    {
+      "batch": 5,
+      "inputCount": 10,
+      "newPhotos": 0,
+      "keys": [
+        "22-acao-forest",
+        "16-shinminato-market",
+        "02-aomori-apple",
+        "05-tatsuko",
+        "05-taenoyu",
+        "03-gosho",
+        "03-kenji-museum",
+        "04-akiu-crafts",
+        "04-shiogama-market",
+        "35-chofu-garden"
+      ]
+    },
+    {
+      "batch": 6,
+      "inputCount": 2,
+      "newPhotos": 0,
+      "keys": [
+        "47-outer-zamami-whale",
+        "39-shimanto-cruise"
+      ]
+    }
+  ],
+  "remoteRecheckBatches": [
+    {
+      "batch": 1,
+      "inputCount": 10,
+      "valid": 10
+    },
+    {
+      "batch": 2,
+      "inputCount": 10,
+      "valid": 10
+    },
+    {
+      "batch": 3,
+      "inputCount": 10,
+      "valid": 10
+    },
+    {
+      "batch": 4,
+      "inputCount": 10,
+      "valid": 10
+    },
+    {
+      "batch": 5,
+      "inputCount": 10,
+      "valid": 10
+    },
+    {
+      "batch": 6,
+      "inputCount": 9,
+      "valid": 9
+    }
+  ]
+}
