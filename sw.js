@@ -22,7 +22,7 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || !url.href.startsWith(scope)) return
   const relative=url.pathname.slice(new URL(scope).pathname.length)
   const index=/^photos\/(?:jp(?:-\d)?|th|kr|my|hk|sg)\.json$/.test(relative)
-  const photo=/^(?:spot-media\/(?:av17[89]-\d{3}|Q[1-9]\d{0,12})|spot-[a-z-]+|photos\/[0-9a-f]{16}(?:-sm)?)\.webp$/.test(relative)
+  const photo=/^(?:spot-media\/(?:av17[89]-\d{3}|av-photo2-[a-f0-9]{12}|Q[1-9]\d{0,12})|spot-[a-z-]+|photos\/[0-9a-f]{16}(?:-sm)?)\.webp$/.test(relative)
   if ((index||photo)&&!url.search) {
     event.respondWith(caches.open(version).then(async cache=>{
       const hit=await cache.match(event.request)
