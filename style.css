@@ -831,3 +831,22 @@ html:has(body.av-interior){scrollbar-gutter:stable both-edges}
 .stop-dragging{opacity:.65}
 .stop-drop-target{outline:2px solid #285c7e;outline-offset:2px;border-radius:.35rem}
 .stop-order-warning{color:#794214;font-size:.9rem;font-weight:650}
+
+.credential-form,
+.credential-list,
+.rain-options,
+.rain-candidates {
+  display: grid;
+  gap: .75rem;
+}
+.credential-form,
+.credential-list,
+.rain-options { margin-top: .85rem; }
+.rain-option {
+  padding: .75rem;
+  border: 1px solid var(--guide-edge, #dfd4c2);
+  border-radius: .6rem;
+}
+.rain-option label { display: flex; align-items: center; gap: .55rem; cursor: pointer; }
+.rain-option input { width: auto; margin: 0; }
+.rain-option p { margin: .35rem 0; }

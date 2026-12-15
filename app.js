@@ -1,3 +1,5 @@
+import {credentialTypes,credentialAttachment,dayCredentials,tripVault} from './trip-vault.js'
+import {rainyPlaces,rainStop,rainSignature} from './rain-plan.js'
 import {inviteHash,inviteLink,inviteMessage,lineInvite} from './short-invite.js'
 import {curatedCatalogue} from './japan-catalog.js'
 import {guideDayRoutes} from './guide-day-routes.js'
@@ -867,6 +869,101 @@ async function books() {
   if(avSyncConfig)main.append(el('section',{},el('h2',{},'共同旅遊書'),
     shared.length?el('div',{class:'grid'},shared.map(jointCard)):el('p',{class:'meta'},'接受旅伴邀請後，旅遊書會出現在這裡。')))
 }
+function credentialActions(record){
+  return row(action('開啟附件',()=>{
+    const src=URL.createObjectURL(record.file)
+    window.open(src,'_blank','noopener,noreferrer')
+    setTimeout(()=>URL.revokeObjectURL(src),60000)
+  }),action('分享附件',async()=>{
+    if(!confirm('將這份私人憑證的附件交給你選取的收件人？'))return
+    const files=[record.file]
+    if(navigator.share&&navigator.canShare?.({files})){
+      try{await navigator.share({files});return}
+      catch(error){if(error.name==='AbortError')return}
+    }
+    download(record.file)
+    status('附件已交給下載功能，可自行選擇傳送對象。')
+  }))
+}
+function credentialDayLabels(book){
+  const days=(book.working.length?book.working:book.final??book.original)
+  return [...new Set(days.map(day=>day.date).filter(Boolean))]
+}
+function credentialPanel(book){
+  const account=owner()
+  const storage=tripVault(account,book.id)
+  const list=el('div',{class:'credential-list'})
+  const editor=el('div')
+  const info=el('p',{role:'status'})
+  const container=el('section',{class:'card'},el('h2',{},'旅遊憑證'),
+    el('p',{class:'meta'},'憑證屬於目前帳號，保存在這台裝置，可離線查看。分享附件時由你選擇收件人。'),
+    row(action('新增憑證',()=>form(),{class:'primary'})),info,editor,list)
+  const current=()=>container.isConnected&&owner()===account
+  function form(record){
+    if(!current())return
+    const title=input('credential-title',record?.title??'',{required:true,maxlength:120})
+    const type=select('credential-type',credentialTypes,record?.type??credentialTypes[0])
+    const date=input('credential-date',record?.date??'',{type:'date'})
+    const time=input('credential-time',record?.time??'',{type:'time'})
+    const number=input('credential-number',record?.number??'',{maxlength:120})
+    const notes=area('credential-notes',record?.notes??'',{rows:3,maxlength:1200})
+    const itinerary=input('credential-itinerary',record?.itineraryDate??'',{type:'date',list:'av-credential-days'})
+    const allDays=[...book.working,...(book.final??[]),...book.original]
+    const places=select('credential-stop',[])
+    const setStops=selected=>{
+      const names=[...new Set(allDays.filter(day=>!itinerary.value||day.date===itinerary.value)
+        .flatMap(day=>day.stops.map(stop=>stop.name)).filter(Boolean))]
+      if(selected&&!names.includes(selected))names.unshift(selected)
+      places.replaceChildren(el('option',{value:''},'不指定景點'),...names.map(name=>el('option',{value:name},name)))
+      places.value=selected||''
+    }
+    itinerary.onchange=()=>setStops('')
+    setStops(record?.stop)
+    const file=input('credential-file','',{type:'file',accept:'image/jpeg,image/png,image/webp,image/gif,application/pdf',required:!record})
+    const submit=el('button',{type:'submit',class:'primary'},'儲存憑證')
+    const fields=el('form',{class:'credential-form'},
+      el('div',{class:'grid'},field('憑證名稱',title),field('分類',type),field('預約日期',date),field('預約時間',time),
+        field('預約編號',number),field('關聯行程日期',itinerary),field('關聯景點',places),
+        field(record?'更換附件':'附件（JPG、PNG、WebP、GIF、PDF，最多 15 MB）',file)),
+      el('datalist',{id:'av-credential-days'},credentialDayLabels(book).map(value=>el('option',{value}))),
+      field('備註',notes),row(submit,action('取消',()=>editor.replaceChildren())))
+    fields.onsubmit=async event=>{
+      event.preventDefault()
+      if(!current())return
+      submit.disabled=true
+      try{
+        if(!title.value.trim()){info.textContent='請輸入憑證名稱。';return}
+        const attachment=file.files[0]?await credentialAttachment(file.files[0]):record?.file
+        if(!attachment||!current())return
+        await storage.putCredential({id:record?.id??uuid(),title:title.value.trim(),type:type.value,
+          date:date.value,time:time.value,number:number.value.trim(),notes:notes.value.trim(),
+          itineraryDate:itinerary.value,stop:places.value,file:attachment})
+        if(current()){editor.replaceChildren();info.textContent='憑證已儲存。';await refresh()}
+      }catch(error){
+        const messages={'credential-file-size':'附件不能為空白或超過 15 MB。','credential-file-type':'請選擇支援的照片、截圖或 PDF。'}
+        info.textContent=messages[error.message]??'裝置無法儲存憑證，請確認儲存空間。'
+      }finally{submit.disabled=false}
+    }
+    editor.replaceChildren(fields)
+    title.focus()
+  }
+  async function refresh(){
+    const records=await storage.credentials()
+    if(!current())return
+    list.replaceChildren(...(records.length?records.sort((a,b)=>a.date.localeCompare(b.date)||a.title.localeCompare(b.title)).map(record=>
+      el('article',{class:'card'},el('h3',{},record.title),
+        el('p',{class:'meta'},[record.type,record.date,record.time,record.itineraryDate&&'行程 '+record.itineraryDate,record.stop].filter(Boolean).join(' · ')),
+        record.number&&el('p',{},'預約編號 '+record.number),record.notes&&el('p',{},record.notes),
+        credentialActions(record),row(action('修改憑證',()=>form(record)),action('刪除憑證',async()=>{
+          if(!current()||!confirm('刪除這台裝置上的「'+record.title+'」？'))return
+          try{await storage.removeCredential(record.id);info.textContent='憑證已刪除。';await refresh()}
+          catch{info.textContent='無法刪除憑證，請再試一次。'}
+        },{class:'danger'})))):[el('p',{},'這本旅遊書還沒有憑證。')]))
+  }
+  void refresh().catch(()=>{info.textContent='這台裝置目前無法讀取憑證。'})
+  return container
+}
+
 async function todayPage(){
   heading('今日行程')
   const marker=main.firstElementChild
@@ -888,8 +985,9 @@ async function todayPage(){
   const chooser=select('today-book',available.map(item=>item.book.id),available[0].book.id)
   available.forEach((item,index)=>{chooser.options[index].textContent=item.book.title})
   const panel=el('div',{class:'today-itinerary'})
-  let picked=''
+  let picked='',drawId=0
   function draw(){
+    const token=++drawId
     const book=available.find(item=>item.book.id===chooser.value).book
     const overview=tripToday(book)
     const {state,days,first,last,date,zone,version,countdown}=overview
@@ -911,6 +1009,12 @@ async function todayPage(){
         spotCard(entry,false,false,overview.country))))):[card(el('p',{},'這一天尚未安排景點。'))]
     panel.replaceChildren(info,controls,...itinerary)
     if(book.notes)panel.append(card(el('h2',{},t.notes),el('p',{},book.notes)))
+    if(account)void tripVault(account,book.id).credentials().then(records=>{
+      if(!panel.isConnected||token!==drawId||owner()!==account)return
+      const related=dayCredentials(records,{date:chosen,stops:matches.flatMap(day=>day.stops)})
+      if(related.length)panel.append(card(el('h2',{},'今日相關憑證'),related.map(record=>
+        el('div',{},el('h3',{},record.title),credentialActions(record)))))
+    }).catch(()=>{})
   }
   chooser.onchange=()=>{picked='';draw()}
   main.append(card(field('旅遊書',chooser)),panel)
@@ -1203,6 +1307,7 @@ async function bookPage() {
       action(t[key],()=>go('book',item.id,key),{'aria-current':mode===key ? 'page' : null})),
     canManage?action(t.share,()=>go('share',item.id,mode)):null))
   if(avSyncConfig&&mode==='summary')main.append((!joint||joint.role==='owner')?row(inviteButton(item)):el('div'),companions(item,joint))
+  if(mode==='summary'&&account)main.append(credentialPanel(item))
   if(joint?.conflicts.length)main.append(...jointConflicts(item,joint))
   main.append(requestSummary(item,mode==='summary'))
   const days = item[mode] ?? []
@@ -1250,11 +1355,115 @@ async function persist(item, mutate, next=currentVersion) {
   const joint=avSyncConfig&&isJoint(item.id)?jointApi(account):null
   const saved=joint?await joint.update(item.id,item.revision,mutate):await db.update(account,item.id,item.revision,mutate)
   if(saved&&joint&&accountRuntime.mode().canSync)await joint.refresh().catch(()=>{})
-  if (!saved || owner() !== account) return status(t.saveFailed)
+  if (!saved || owner() !== account){status(t.saveFailed);return false}
   await go('book',item.id,next)
   const latest=joint&&await jointEntry(item.id)
   status(latest?.conflicts.length?'共同旅遊書有待核對的修改。':latest?.waiting?'修改已保存在此裝置，連線後會同步。':t.saved)
+  return !latest?.conflicts.length
 }
+function rainPanel(item,day,index){
+  const account=owner()
+  const storage=tripVault(account,item.id)
+  const dayId=day.jointKey||(day.date&&item.working.filter(entry=>entry.date===day.date).length===1?
+    day.date:[day.date||'undated',index].join(':'))
+  const drawer=el('details',{class:'card rain-plan'},el('summary',{},'雨天備案'))
+  const form=el('div',{class:'rain-options'})
+  drawer.append(form)
+  let saved,opened=false,busy=false
+  const current=()=>drawer.isConnected&&view==='book'&&openId===item.id&&owner()===account
+  drawer.ontoggle=async()=>{
+    if(!drawer.open||opened||!current())return
+    opened=true
+    try{saved=await storage.rain(dayId)}
+    catch{form.textContent='這台裝置無法保留原行程，暫時無法套用備案。';return}
+    if(!current())return
+    const cities=rainyPlaces(item,day,[]).cities
+    const city=select('rain-city',cities)
+    const selection=select('rain-source',['guide','favorites'],'guide')
+    selection.options[0].textContent='景點百科'
+    selection.options[1].textContent='我的最愛'
+    const mode=select('rain-mode',['single','whole'],'single')
+    mode.options[0].textContent='替換單一景點'
+    mode.options[1].textContent='規劃整日備案'
+    if(!day.stops.length){mode.value='whole';mode.disabled=true}
+    const initial=day.stops.map((_,i)=>String(i))
+    const target=select('rain-target',initial)
+    initial.forEach((key,i)=>{target.options[i].textContent=day.stops[Number(key)].name})
+    const targetField=field('要替換的景點',target)
+    const list=el('div',{class:'rain-candidates'})
+    const feedback=el('p',{role:'status'})
+    const apply=action('套用雨天備案',async()=>{
+      const candidates=[...list.querySelectorAll('input:checked')].map(control=>options[Number(control.value)]?.place).filter(Boolean)
+      if(!candidates.length||busy||!current())return
+      const whole=mode.value==='whole'
+      if(!whole&&(target.value===''||!day.stops[Number(target.value)]))return
+      const names=candidates.map(place=>place.name).join('、')
+      if(!confirm((whole?'將這一天的編輯版改為：':'將 '+day.stops[Number(target.value)].name+' 替換為：')+names+'？'))return
+      const planned=candidates.map(rainStop)
+      const next=whole?planned:day.stops.map((stop,i)=>i===Number(target.value)?planned[0]:stop)
+      busy=true;apply.disabled=true
+      try{
+        if(hasUnsavedContent()){feedback.textContent='請先儲存或取消頁面上的其他修改。';return}
+        const backup={id:dayId,original:saved?.original??day.stops,expected:rainSignature(next)}
+        await storage.putRain(backup)
+        if(!current())return
+        if(!await persist(item,draft=>{draft.working[index].stops=next})){
+          if(saved)await storage.putRain(saved)
+          else await storage.clearRain(dayId)
+          feedback.textContent='這份行程已更新，請重開旅遊書後再試。'
+        }
+      }catch{feedback.textContent='未能套用備案，請確認裝置儲存空間或重新開啟行程。'}
+      finally{busy=false;apply.disabled=false}
+    },{class:'primary',disabled:true})
+    let options=[]
+    function draw(){
+      const pool=selection.value==='guide'?[...curatedGuide,...(guideData?.basics??[])]:
+        accountFavorites().filter(item=>item.kind!=='route').map(item=>item.place)
+      options=rainyPlaces(item,day,pool,city.value).options.slice(0,30)
+      const whole=mode.value==='whole'
+      targetField.hidden=whole
+      apply.disabled=true
+      feedback.textContent=''
+      list.replaceChildren(...(options.length?options.map(({place,km,minutes},i)=>{
+        const control=input('rain-place',String(i),{type:whole?'checkbox':'radio'})
+        control.onchange=()=>{apply.disabled=!list.querySelector('input:checked')}
+        const details=[place.hours?'資料所載 '+place.hours:'營業時間待確認',
+          place.duration?'建議停留 '+place.duration:'估計停留 '+minutes.minutes+' 分鐘',
+          km===null?'交通距離待確認':'距當日景點最近約 '+km.toFixed(1)+' 公里（直線）'].join(' · ')
+        return el('div',{class:'rain-option'},el('label',{},control,el('strong',{},place.name)),
+          el('p',{class:'meta'},details),place.transport&&el('p',{class:'meta'},place.transport),
+          url(place.source)&&el('a',{href:url(place.source),target:'_blank',rel:'noopener noreferrer'},'來源 ↗'))
+      }):[el('p',{},cities.length?'這個城市暫無符合的室內景點。':'請先在旅遊需求或當日景點填入城市。')]))
+    }
+    const restore=saved&&action('恢復原行程',async()=>{
+      if(!current()||busy)return
+      if(hasUnsavedContent()){feedback.textContent='請先儲存或取消頁面上的其他修改。';return}
+      const changed=rainSignature(day.stops)!==saved.expected
+      if(!confirm(changed?'這天在套用備案後又有修改。要以原行程取代目前全部景點嗎？':'恢復本日原行程？'))return
+      busy=true
+      try{
+        const backup=saved
+        if(await persist(item,draft=>{draft.working[index].stops=backup.original})){
+          await storage.clearRain(dayId)
+          if(owner()===account&&view==='book'&&openId===item.id)await render()
+        }
+      }catch{feedback.textContent='無法恢復原行程，請重新開啟旅遊書後再試。'}
+      finally{busy=false}
+    })
+    form.append(el('p',{class:'meta'},'從同城市挑選室內景點。營業與交通請以來源公告為準。原行程備份保存在這台裝置。'),
+      el('div',{class:'grid'},field('城市',city),field('景點來源',selection),field('備案方式',mode),targetField),
+      list,row(apply,restore),feedback)
+    for(const control of [city,selection,mode,target])control.onchange=draw
+    draw()
+    if(!guideData?.complete&&!guideLoad)guideLoad=loadGuide(curatedGuide).then(data=>{guideData=data}).catch(()=>{}).finally(()=>{
+      guideLoad=undefined
+      dispatchEvent(new Event('aurelia-guide-loaded'))
+      if(current()&&drawer.open&&selection.value==='guide'&&!list.querySelector('input:checked'))draw()
+    })
+  }
+  return drawer
+}
+
 function renderDay(item,day,index,editable) {
   const date = input('date',day.date,{type:'date'})
   const theme = input('theme',day.theme)
@@ -1309,6 +1518,7 @@ function renderDay(item,day,index,editable) {
     }
     stopList.append(panel)
   }
+  if (editable&&owner())section.append(rainPanel(item,day,index))
   if (editable) section.append(row(action(t.addStop,() =>
     editSpot(section,{},values => persist(item,draft=>draft.working[index].stops.push(values))))))
   return section
@@ -2033,7 +2243,7 @@ let updateReady = false
 function hasUnsavedContent() {
   if(main.querySelector('.stop-list-dragging'))return true
   return [...main.querySelectorAll('input,textarea,select')].some(field=>{
-    if (field.disabled || field.type==='hidden') return false
+    if (field.disabled || field.type==='hidden' || field.closest('.rain-plan')) return false
     if (field.type==='file') return Boolean(field.files?.length)
     if (field.type==='checkbox' || field.type==='radio') return field.checked!==field.defaultChecked
     if (!field.options) return field.value!==field.defaultValue
