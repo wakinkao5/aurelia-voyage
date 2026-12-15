@@ -1,0 +1,61 @@
+name: AV Japan targeted category gap fill
+on:
+  push:
+    branches: ['dev/av-v2.1.1-japan']
+    paths: ['tools/av_intake/v211/gap_request.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: av-japan-candidate-gap-fill
+  cancel-in-progress: false
+jobs:
+  gap-fill:
+    if: github.ref == 'refs/heads/dev/av-v2.1.1-japan'
+    runs-on: ubuntu-latest
+    timeout-minutes: 38
+    env:
+      PYTHONPATH: tools
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: b2973b49120e8547c9533b73eee64e40410081d9
+          path: production-readonly
+          persist-credentials: false
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        id: prepared
+        with:
+          path: ${{ runner.temp }}/av-jp-prepared
+          key: av211-jp-prepared-v2-japan-261214.osm.pbf
+      - name: Verify original candidate inputs, manifest and cached filters
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          req=tools/av_intake/v211/gap_request.json
+          jq -e '.mode == "candidate-only" and .input_artifact == 16916806768 and (.gaps | keys | all(. == "nature" or . == "leisure" or . == "shop" or . == "shopping" or . == "experience")) and (.gaps | all(type=="number" and .>=0 and .<=2000))' "$req"
+          jq '.gaps' "$req" > "$RUNNER_TEMP/gaps.json"
+          (cd "$RUNNER_TEMP/av-jp-prepared" && sha256sum -c ready.sha256)
+          curl -fsSL --connect-timeout 25 --max-time 160 --retry 2 -H "Authorization: Bearer ${GH_TOKEN}" -H 'Accept: application/vnd.github+json' 'https://api.github.com/repos/wakinkao5/aurelia-voyage/actions/artifacts/16916806768/zip' -o "$RUNNER_TEMP/seed.zip"
+          printf '%s  %s\n' 54fe905a233887046f8ff4024d218382d5b4e541b5781c840ca8cf5637b6ced5 "$RUNNER_TEMP/seed.zip" | sha256sum -c -
+          node tools/av_intake/export_existing.mjs production-readonly > "$RUNNER_TEMP/av-raw.jsonl"
+          node tools/av_intake/v211/export-tagged.mjs production-readonly > "$RUNNER_TEMP/av-tagged.jsonl"
+          python tools/av_intake/v211/plan.py --raw "$RUNNER_TEMP/av-raw.jsonl" --tagged "$RUNNER_TEMP/av-tagged.jsonl" --out "$RUNNER_TEMP/base-counts" --commit b2973b49120e8547c9533b73eee64e40410081d9
+      - name: Fill only the five category gaps and attempt compliant photos
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/av-gap-venv"
+          "$RUNNER_TEMP/av-gap-venv/bin/pip" install --disable-pip-version-check 'osmium==4.2.0' 'shapely==2.1.2' 'Pillow==12.2.0'
+          "$RUNNER_TEMP/av-gap-venv/bin/python" -m av_intake.v211.gap_fill --seed "$RUNNER_TEMP/seed.zip" --reference "$RUNNER_TEMP/base-counts/baseline-valid.jsonl" --points "$RUNNER_TEMP/av-jp-prepared/points.pbf" --polygons "$RUNNER_TEMP/av-jp-prepared/polygons.pbf" --gaps "$RUNNER_TEMP/gaps.json" --out "$RUNNER_TEMP/av-gap-qa"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: av-japan-five-gap-candidates-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/av-gap-qa
+            !${{ runner.temp }}/av-gap-qa/raw-photo
+          retention-days: 14
+          if-no-files-found: warn
