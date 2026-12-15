@@ -1,4 +1,4 @@
-import {curatedCatalogue,rawPointAllowed,catalogueMatcher,japanPinNeedsReview} from './japan-catalog.js'
+import {curatedCatalogue,rawPointAllowed,catalogueMatcher,applyJapanPinReviews,japanPinReviews} from './japan-catalog.js'
 import {japanDateAllocations,japanDayWindow,japanNewYearNote,japanNextSlot,japanScheduleSummary,japanSlotTime,
   japanTransportMode,japanTravelLabel,japanTravelMinutes,japanVisitRules,osakaHolidayWalkDate,osakaNewYearTransportSource} from './japan-schedule.js'
 import {westJapanDestinations,westJapanDateAllows,westJapanTravelNote} from './west-japan-conditions.js'
@@ -93,7 +93,7 @@ export async function loadRegion(region){
      if(typeof DecompressionStream!=='function')throw new Error('decompression unavailable')
      const unpack=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
      return new Response(unpack).json()
-   }).catch(e=>{loads.delete(region);throw e}))
+   }).then(applyJapanPinReviews).catch(e=>{loads.delete(region);throw e}))
  }
  return loads.get(region)
 }
@@ -165,7 +165,7 @@ export async function makeJapanPlan(req,loader=loadRegion){
      const areaMatch=(city,lat,lon)=>regionalArea ? regionalArea.includes(city,lat,lon) : subarea ? subarea(city,lat,lon) : chubuArea ? chubuArea(city,lat,lon) :
        d.city==='江之島' ? city==='藤澤'&&lat>=35.29&&lat<=35.32&&lon>=139.472&&lon<=139.497 : !d.city||(inWestJapan?key(city)===key(d.city):city===d.city)
      const includeChubuPin=(city,lat,lon)=>d.city!=='松本'||!chubuAreas.上高地.includes(city,lat,lon)
-     const raw=(table[d.code]??[]).filter(x=>rawPointAllowed(x)&&!japanPinNeedsReview(x[0])&&!matchesCatalogue(d.code,x)&&areaMatch(x[2],x[3],x[4])&&includeChubuPin(x[2],x[3],x[4]))
+     const raw=(table[d.code]??[]).filter(x=>rawPointAllowed(x)&&!japanPinReviews[x[0]]?.[5]&&!matchesCatalogue(d.code,x)&&areaMatch(x[2],x[3],x[4])&&includeChubuPin(x[2],x[3],x[4]))
      const inArea = x => x.prefCode===d.code && x.pin && areaMatch(x.city,...x.pin)&&includeChubuPin(x.city,...x.pin)
      const priority=12
      const enriched=curatedCatalogue.filter(inArea).map(place=>({...place,priority}))

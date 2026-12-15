@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import test from 'node:test'
-import {curatedCatalogue,japanPinNeedsReview,rawPointAllowed} from '../japan-catalog.js'
+import {curatedCatalogue,japanPinReviews,rawPointAllowed} from '../japan-catalog.js'
 import {guideDayRoutes} from '../guide-day-routes.js'
 import {japanFiles,japanIndex,japanRegions} from '../japan-index.js'
 import {indexGuide,loadGuide} from '../japan-guide.js'
@@ -27,10 +27,25 @@ test('all nine indexes, 47 prefectures and 2,000 integration records are availab
   assert.equal(guideDayRoutes.filter(route=>route[1].includes('島波海道')).length,1)
   const guide=await loadGuide(curatedCatalogue.map(indexGuide))
   assert.ok(guide.complete)
-  const chofu=guide.basics.find(p=>p.id==='Q130307205')
-  assert.ok(japanPinNeedsReview(chofu.id))
-  assert.match(chofu.caution,/座標待核對/)
-  assert.equal(chofu.map,'')
+  assert.equal(Object.keys(japanPinReviews).length,13)
+  const points=new Map(Object.values(prefectures).flat().map(point=>[point[0],point]))
+  const cards=new Map(guide.basics.map(card=>[card.id,card]))
+  const coordinates=new Set()
+  for(const [id,[lat,lon,address,source,city,duplicate]] of Object.entries(japanPinReviews)){
+    assert.deepEqual(points.get(id).slice(3,5),[lat,lon])
+    if(city)assert.equal(points.get(id)[2],city)
+    if(duplicate){
+      assert.equal(cards.has(id),false)
+      assert.deepEqual(points.get(duplicate).slice(3,5),[lat,lon])
+      continue
+    }
+    const card=cards.get(id)
+    assert.equal(card?.source,source)
+    assert.equal(card.caution,'核對地址：'+address)
+    assert.equal(new URL(card.map).searchParams.get('query'),lat+','+lon)
+    coordinates.add(lat+','+lon)
+  }
+  assert.equal(coordinates.size,11)
 })
 
 const trip={country:'日本',region:'關西',cities:['京都','大阪'],days:9,start:'2026-12-24',end:'2027-01-01',

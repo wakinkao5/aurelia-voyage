@@ -38,13 +38,38 @@ export const curatedCatalogue=validPlaces.map(place=>{
   return photo&&!place.photo?{...place,photo}:place
 })
 
-// These Wikidata rows share coordinates with another municipality,
-// shrine or temple record. Keep them searchable while their pins are checked.
-const unresolvedPins=new Set([
-  'Q65249271','Q11396252','Q128866907','Q128866904','Q131900989','Q131900988',
-  'Q130307205','Q130307202','Q130307206','Q128866114','Q109596272','Q142076758','Q142025657'
-])
-export const japanPinNeedsReview=id=>unresolvedPins.has(id)
+const summit='https://jl-db.nfaj.go.jp/location/040100860/'
+const keiunji='https://hotokami.jp/area/gifu/Hmktr/Hmktrtk/Dsgys/67026/map/'
+const geoshape='https://geoshape.ex.nii.ac.jp/nrct-poi/resource/13/'
+
+// Coordinates, address, source, optional municipality correction and duplicate identity.
+export const japanPinReviews={
+  Q65249271:[38.127735,140.448091,'宮城県 刈田岳山頂（奧宮）',summit],
+  Q11396252:[38.127735,140.448091,'宮城県 刈田岳山頂（奧宮）',summit,null,'Q65249271'],
+  Q128866904:[36.018841,139.573296,'埼玉県桶川市坂田983','https://www.mapion.co.jp/phonebook/M06005/11231/ILSP0061176608_ipclm/'],
+  Q128866907:[35.999257,139.540329,'埼玉県桶川市上日出谷13','https://www.mapion.co.jp/phonebook/M06005/11231/ILSP0061190858_ipclm/'],
+  Q131900988:[36.147915,139.645552,'埼玉県加須市道目324','https://www.saitama-jinjacho.or.jp/shrine/9885/'],
+  Q131900989:[36.173115,139.642079,'埼玉県加須市佐波153','https://www.saitama-jinjacho.or.jp/shrine/9883/'],
+  Q130307202:[35.642725,139.501157,'東京都稲城市東長沼1054',geoshape+'130000412500.html'],
+  Q130307205:[35.667545,139.552826,'東京都調布市深大寺元町五丁目17',geoshape+'130000381400.html'],
+  Q130307206:[35.819170,139.177590,'東京都青梅市沢井三丁目1060',geoshape+'130000464100.html'],
+  Q109596272:[35.295381,137.168504,'岐阜県多治見市笠原町栄719',keiunji],
+  Q128866114:[35.295381,137.168504,'岐阜県多治見市笠原町栄719',keiunji,null,'Q109596272'],
+  Q142076758:[35.410283,136.678360,'岐阜県瑞穂市本田字八幡1506','https://map.yahoo.co.jp/v3/place/r_2Vak0cyC6','瑞穂'],
+  Q142025657:[35.535092,137.452144,'岐阜県中津川市苗木字八幡421','https://omairi-navi.com/spot/access/52598','中津川']
+}
+
+export function applyJapanPinReviews(table){
+  for(const points of Object.values(table))for(const point of points){
+    const review=japanPinReviews[point[0]]
+    if(!review)continue
+    const [lat,lon,,,city]=review
+    point[3]=lat
+    point[4]=lon
+    if(city)point[2]=city
+  }
+  return table
+}
 
 export function catalogueMatcher(curated) {
   const ids=new Set()

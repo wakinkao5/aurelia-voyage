@@ -1,4 +1,4 @@
-import {guideKey,guideVisible,rawPointAllowed,catalogueMatcher,japanPinNeedsReview} from './japan-catalog.js'
+import {guideKey,guideVisible,rawPointAllowed,catalogueMatcher,japanPinReviews} from './japan-catalog.js'
 export {guideKey,guideVisible}
 import {verifiedPhoto} from './guide-photo-index.js'
 import {japanIndex,japanRegions} from './japan-index.js'
@@ -32,11 +32,12 @@ export async function loadGuide(curated){
        if(!rawPointAllowed(point))continue
        const [id,name,city,lat,lon,type,weight,local]=point
        if(matchesCatalogue(code,point))continue
-       const pendingPin=japanPinNeedsReview(id)
+       const review=japanPinReviews[id]
+       if(review?.[5])continue
        basics.push(indexGuide({id,name,destination:'日本',pref,prefCode:code,region,city,aliases:local&&local!==name?[local]:[],
          tags:[type,...(group[type]||[])].filter((v,i,a)=>a.indexOf(v)===i),basic:true,weight,
-         source:'https://www.wikidata.org/wiki/'+id,caution:pendingPin?'同名地點座標待核對，請依官方地址確認。':'',
-         map:!pendingPin?'https://www.google.com/maps/search/?api=1&query='+lat+','+lon:''}))
+         source:review?.[3]??'https://www.wikidata.org/wiki/'+id,caution:review?.[2]?'核對地址：'+review[2]:'',
+         map:'https://www.google.com/maps/search/?api=1&query='+lat+','+lon}))
      }
    }
  }
