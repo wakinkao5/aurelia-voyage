@@ -815,3 +815,8 @@ html:has(body.av-interior){scrollbar-gutter:stable both-edges}
 .favorite-results .guide-route{grid-column:1/-1}
 .world-discoveries:not(:empty){margin-top:1.25rem}
 .world-discoveries .guide-spot{background:var(--panel,#fff);border:1px solid var(--border);border-radius:.8rem;overflow:hidden}
+
+.plan-favorite-picker{margin:.85rem 0;padding:.7rem .85rem;border:1px solid var(--border);border-radius:.75rem}
+.plan-favorite-picker summary{cursor:pointer;font-weight:700}
+.plan-favorite-options{display:grid;gap:.3rem;margin-top:.5rem;max-height:17rem;overflow:auto}
+.plan-favorite-choice{min-height:2rem}

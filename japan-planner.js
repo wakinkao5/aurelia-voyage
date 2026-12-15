@@ -7,6 +7,7 @@ import {chubuDateAllows,chubuAreas,chubuTravelNote} from './chubu-conditions.js'
 import {hokkaidoPlaces} from './hokkaido-import.js'
 import {hokkaidoSeasonAllows,hokkaidoTransportNotes} from './hokkaido-season.js'
 import {japanIndex,japanRegions,japanFiles} from './japan-index.js'
+import {placeFavorite} from './favorite-items.js'
 
 export const japanAreas=Object.entries(japanIndex).map(([code,[name,region]])=>({code,name,region}))
 const jpName=x=>String(x??'').normalize('NFKC').trim().replaceAll('広','廣').replaceAll('静','靜').replaceAll('沢','澤').replaceAll('児','兒').replaceAll('浜','濱').replaceAll('横','橫').replaceAll('児','兒').replaceAll('覇','霸').replaceAll('亀','龜').replaceAll('観','觀').replaceAll('縄','繩').replaceAll('豊','豐').replaceAll('総','總').replaceAll('國','国').replaceAll('徳','德').replaceAll('関','關').replace(/市$/,'').toLowerCase().replace(/[\s・_\-]/g,'')
@@ -133,7 +134,31 @@ const interests={
  '城市散步':['公園','庭園','美術館','博物館'],
  '特色體驗':['特色體驗','遊船','觀光列車','纜車','溫泉','文化']
 }
-export async function makeJapanPlan(req,loader=loadRegion){
+function destinationArea(code,city){
+ const subarea=code==='01'&&Object.hasOwn(hokkaidoSubareas,city)?hokkaidoSubareas[city]:null
+ const chubu=city&&Object.hasOwn(chubuAreas,city)?chubuAreas[city].includes:null
+ const regional=subareas.find(area=>area.code===code&&area.label===city)
+ const matches=(town,lat,lon)=>{
+   if(regional)return regional.includes(town,lat,lon)
+   if(subarea)return subarea(town,lat,lon)
+   if(chubu)return chubu(town,lat,lon)
+   if(city==='江之島')return town==='藤澤'&&lat>=35.29&&lat<=35.32&&lon>=139.472&&lon<=139.497
+   return !city||(westJapanRegions.has(japanIndex[code][1])?key(town)===key(city):town===city)
+ }
+ return {matches,regional,subarea:Boolean(subarea||chubu||regional)}
+}
+
+export function japanPlanAllowsPlace(request,place){
+ if(request.country!=='日本'||place.destination!=='日本'||!place.prefCode)return false
+ for(const city of request.cities??[]){
+   const choices=findCity(city,scope(request.region))
+   if(choices.length!==1||choices[0].code!==place.prefCode)continue
+   if(destinationArea(choices[0].code,choices[0].city).matches(place.city,...(place.pin??[])))return true
+ }
+ return false
+}
+
+export async function makeJapanPlan(req,loader=loadRegion,favorites=[]){
  if(req?.country!=='日本')return {error:'目前一鍵排程支援日本。'}
  const wrong=japanLocationError(req)
  if(wrong)return {error:wrong}
@@ -158,25 +183,23 @@ export async function makeJapanPlan(req,loader=loadRegion){
  try{
    copies=await Promise.all(selected.map(async d=>{
      const table=await loader(japanIndex[d.code][1])
-     const subarea=d.code==='01'&&Object.hasOwn(hokkaidoSubareas,d.city)?hokkaidoSubareas[d.city]:null
-     const chubuArea=d.city&&Object.hasOwn(chubuAreas,d.city)?chubuAreas[d.city].includes:null
-     const inWestJapan=westJapanRegions.has(japanIndex[d.code][1])
-     const regionalArea=subareas.find(a=>a.code===d.code&&a.label===d.city)
-     const areaMatch=(city,lat,lon)=>regionalArea ? regionalArea.includes(city,lat,lon) : subarea ? subarea(city,lat,lon) : chubuArea ? chubuArea(city,lat,lon) :
-       d.city==='江之島' ? city==='藤澤'&&lat>=35.29&&lat<=35.32&&lon>=139.472&&lon<=139.497 : !d.city||(inWestJapan?key(city)===key(d.city):city===d.city)
+     const {matches:areaMatch,regional,subarea}=destinationArea(d.code,d.city)
      const includeChubuPin=(city,lat,lon)=>d.city!=='松本'||!chubuAreas.上高地.includes(city,lat,lon)
      const raw=(table[d.code]??[]).filter(x=>rawPointAllowed(x)&&!japanPinReviews[x[0]]?.[5]&&!matchesCatalogue(d.code,x)&&areaMatch(x[2],x[3],x[4])&&includeChubuPin(x[2],x[3],x[4]))
      const inArea = x => x.prefCode===d.code && x.pin && areaMatch(x.city,...x.pin)&&includeChubuPin(x.city,...x.pin)
      const priority=12
      const enriched=curatedCatalogue.filter(inArea).map(place=>({...place,priority}))
      const points=[...raw,...enriched.map(x=>[x.id||'av-'+x.key,x.name,x.city,...x.pin,x.tags[0],x.priority,x.local,x.source,x])]
-     return {...d,points,dayLimit:regionalArea?.dayLimit,subarea:Boolean(subarea||chubuArea||regionalArea)}
+     return {...d,points,dayLimit:regional?.dayLimit,subarea}
    }))
  }catch{
    return {error:'暫時讀不到日本景點資料。已可保留需求，請連線後再儲存一次。'}
  }
  if(copies.some(x=>!x.points.length))return {error:'這個目的地的景點資料不足，先保留需求，不會用其他縣市代替。'}
  const required=pieces(req.must), excluded=pieces(req.avoid)
+ const favoriteNames=new Map(favorites.map(item=>[item.id,item.place.name]))
+ const matchedFavorites=new Set()
+ const favoriteFor=p=>placeFavorite(p[9]??{id:p[0],tags:[]}).id
  const used=new Set(), usedNames=new Set(), satisfied=new Set(), prefer=new Set((Array.isArray(req.interests)?req.interests:[]).flatMap(x=>interests[x]??[]))
  const slow=req.pace==='悠閒', fast=req.pace==='緊湊'
  const cap=slow?2:fast?4:3
@@ -207,7 +230,9 @@ export async function makeJapanPlan(req,loader=loadRegion){
    const desired=dayCounts[i]
    let pool=d.points.filter(p=>!excluded.some(t=>sameName(p,t)))
    if(d.code==='27')pool=pool.filter(p=>!sameName(p,'大阪人権博物館')&&!sameName(p,'大阪人權博物館'))
+   const favoritePoints=favoriteNames.size?new Map(pool.map(p=>[p,favoriteFor(p)])):new Map()
    const rank=(p)=>p[6]+([p[5],...(p[9]?.tags??[])].some(t=>prefer.has(t))?3:0)+(required.some(t=>!satisfied.has(t)&&sameName(p,t))?70:0)
+     +(favoriteNames.has(favoritePoints.get(p))?50:0)
    const firstDate=Number.isFinite(basis)?new Date(basis+dated.length*dayMs).toISOString().slice(0,10):''
    const lastDate=Number.isFinite(basis)?new Date(basis+(dated.length+desired-1)*dayMs).toISOString().slice(0,10):''
    for(let j=0;j<desired;j++){
@@ -253,6 +278,7 @@ export async function makeJapanPlan(req,loader=loadRegion){
        if(!chosen)break
        const {point}=chosen
        itinerary.push(chosen)
+       if(favoriteNames.has(favoritePoints.get(point)))matchedFavorites.add(favoritePoints.get(point))
        used.add(uid(point));usedNames.add(uniqueName(point))
        for(const target of required)if(sameName(point,target))satisfied.add(target)
      }
@@ -288,6 +314,8 @@ export async function makeJapanPlan(req,loader=loadRegion){
    warning+=(warning?' ':'')+'奧入瀨／十和田湖雪季須先核對道路與預約巴士，未確認的戶外步道不自動排入。'
  const unplaced=required.filter(x=>!satisfied.has(x)&&!missing.includes(x))
  if(unplaced.length)warning+=(warning?' ':'')+'下列必去景點因開放條件或行程時間未能排入：'+unplaced.join('、')+'。可改選同區已排景點、調整日期或增加一天。'
+ const favoritesUnplaced=[...favoriteNames].filter(([id])=>!matchedFavorites.has(id)).map(([,name])=>name)
+ if(favoritesUnplaced.length)warning+=(warning?' ':'')+'未排入的收藏：'+favoritesUnplaced.join('、')+'。請核對地點、開放條件或可用時間。'
  if (copies.some(d=>japanIndex[d.code][1]==='關西') && dated.some(d=>['12-28','12-29','12-30','12-31','01-01','01-02','01-03'].includes(d.date.slice(5))))
    warning+=(warning?' ':'')+'年末年初請核對景點開放、預約、商家營業與往返交通。跨年夜請先確認回住宿的末班或步行路線。'
  if(copies.some(d=>d.code==='01')&&!Number.isFinite(basis))

@@ -2,7 +2,7 @@ import {curatedCatalogue} from './japan-catalog.js'
 import {guideDayRoutes} from './guide-day-routes.js'
 import {verifiedPhoto} from './guide-photo-index.js'
 import {zh as t} from './text.js'
-import {japanAreaOptions,japanLocationError,makeJapanPlan} from './japan-planner.js'
+import {japanAreaOptions,japanLocationError,japanPlanAllowsPlace,makeJapanPlan} from './japan-planner.js'
 import {makeItineraryPdf} from './itinerary-pdf.js'
 import * as legacyDb from './db.js'
 import {avSyncConfig} from './av-sync-config.js'
@@ -16,7 +16,7 @@ import * as themes from './themes.js'
 import {homeIcon} from './home-icons.js'
 import {spotGuide} from './spot-guide.js'
 import {guideKey,indexGuide,loadGuide,prefectures} from './japan-guide.js'
-import {placeFavorite,routeFavorite,saveFavorite,savedFavorite} from './favorite-items.js'
+import {favoriteDayIssue,placeFavorite,routeFavorite,saveFavorite,savedFavorite} from './favorite-items.js'
 
 const destinations = await fetch('./destinations.json').then(response => response.json())
 const main = document.querySelector('#main')
@@ -220,6 +220,7 @@ async function render() {
     favoriteEntriesUid=undefined
   }
   if(view!=='favorites')drawFavorites=undefined
+  if(view!=='plan')drawPlanFavorites=undefined
   if(avSyncConfig && (!accountRuntime?.mode().features || accountRuntime?.link.pending)){
     nav.replaceChildren()
     document.querySelectorAll('dialog[open]').forEach(dialog=>{dialog.close();dialog.remove()})
@@ -252,7 +253,7 @@ async function render() {
   main.replaceChildren()
   const page = {home,world,plan,encyclopedia,favorites:favoritesPage,books,shared,toolbox,about,settings,restore:backupRestore,book:bookPage,share:sharePage}[view]
   await page()
-  if(['world','encyclopedia','favorites'].includes(view))void refreshFavorites().catch(()=>{})
+  if(['world','encyclopedia','favorites','plan'].includes(view))void refreshFavorites().catch(()=>{})
 }
 function home() {
   main.append(el('h1',{class:'sr-only'},t.brand))
@@ -572,6 +573,7 @@ async function plan() {
   const destinationEdit = el('span',{class:'plan-destination-edit'},'修改目的地')
   const destinationPanel = el('details',{class:'plan-destination'},
     el('summary',{},el('span',{class:'plan-destination-label'},'目的地'),destinationSummary,destinationEdit))
+  let updateFavoritePicker=()=>{}
   const destinationsForm = destinationFields({scope:'plan',countries,required:true,
     initial:countries.includes(previous.country) ? previous : {},onChange(selection,valid){
       if (owner()!==id) return
@@ -580,6 +582,7 @@ async function plan() {
       const name = [selection.country,selection.region,selection.cities.join('、')].filter(Boolean).join(' › ')
       destinationSummary.textContent=name || '尚未選擇'
       destinationEdit.textContent=valid ? '修改目的地' : '選擇目的地'
+      updateFavoritePicker()
     }})
   destinationPanel.open = !destinationsForm.valid()
   destinationPanel.append(destinationsForm.node)
@@ -606,9 +609,29 @@ async function plan() {
   if (existing && ['progress','departure','end','flexible','nights','companions','includes','airline','lodging','interests','must','avoid','pace','special'].some(key=>requestData[key]?.length)) setMode(true)
   const days = input('days',requestData.days ?? '',{type:'number',min:1,required:true})
   const feedback = el('p',{class:'form-feedback',role:'alert'})
+  const favoriteOptions=el('div',{class:'plan-favorite-options'})
+  const favoritePicker=el('details',{class:'plan-favorite-picker'},el('summary',{},'從我的最愛選景點'),favoriteOptions)
+  const selectedFavorites=new Set()
+  let eligibleFavorites=[]
+  updateFavoritePicker=()=>{
+    const destination=destinationsForm.get()
+    favoritePicker.hidden=!avSyncConfig||hasDraft(existing)||destination.country!=='日本'
+    if(favoritePicker.hidden)return
+    eligibleFavorites=accountFavorites().filter(item=>item.kind!=='route'&&japanPlanAllowsPlace(destination,item.place))
+    const shown=new Set(eligibleFavorites.map(item=>item.id))
+    for(const favorite of selectedFavorites)if(!shown.has(favorite))selectedFavorites.delete(favorite)
+    favoriteOptions.replaceChildren(...(eligibleFavorites.length?eligibleFavorites.map(item=>{
+      const checkbox=input('plan-favorite',item.id,{type:'checkbox',checked:selectedFavorites.has(item.id)})
+      checkbox.onchange=()=>checkbox.checked?selectedFavorites.add(item.id):selectedFavorites.delete(item.id)
+      return el('label',{class:'check plan-favorite-choice'},checkbox,
+        item.place.name+' · '+item.place.city+(item.kind==='experience'?' · 特色體驗':''))
+    }):[el('p',{class:'meta'},destination.cities.length?'目前沒有符合目的地的收藏。':'請先選擇旅遊城市。')]))
+  }
+  drawPlanFavorites=updateFavoritePicker
+  updateFavoritePicker()
   const form = el('form',{},row(simple,detail),card(
     field(requiredLabel(t.title),title),
-    destinationPanel,el('div',{class:'grid'},
+    destinationPanel,favoritePicker,el('div',{class:'grid'},
       fieldInput('start',{type:'date'}),fieldInput('arrivalTime',{type:'time',step:60,title:'以目的地當地時間為準'}),
       field(requiredLabel(t.fields.days),days),fieldInput('people',{type:'number',min:1}),
       fieldInput('budget',{type:'number',min:0})),
@@ -651,7 +674,8 @@ async function plan() {
       request,original:[],working:[],final:null,notes:''}
     submit.disabled = true
     try {
-      const generation = hasDraft(existing) ? {} : await firstDraft(item)
+      const favorites=eligibleFavorites.filter(candidate=>selectedFavorites.has(candidate.id))
+      const generation = hasDraft(existing) ? {} : await firstDraft(item,favorites)
       const nextMode = generation.days || existing?.working?.length ? 'working' : existing?.final?.length ? 'final' : 'summary'
       const installFirstDraft = draft => {
         if (generation.days && !hasDraft(draft)) {
@@ -1067,10 +1091,10 @@ function requestSummary(item,open=true) {
 function hasDraft(item) {
   return Boolean(item?.original?.length || item?.working?.length || item?.final?.length || item?.suggestion?.length)
 }
-async function firstDraft(item) {
+async function firstDraft(item,favorites=[]) {
   if (item.request.country!=='日本') return {}
   try {
-    const result=await makeJapanPlan(item.request)
+    const result=await makeJapanPlan(item.request,undefined,favorites)
     if(result.error) return {error:result.error}
     return {days:validateBook({...item,original:result.days,working:result.days}).working,warning:result.warning}
   } catch {return {error:'這次未能產生草稿。可回行程規劃再儲存，或到「編輯版本」自行加入行程。'}}
@@ -1232,13 +1256,20 @@ function spotCard(entry, print=false, showSource=true, country='') {
   else if(place)enrich(card,place)
   return card
 }
-async function addGuidePlace(place){
+async function addGuidePlace(place,{fromFavorites=false}={}){
   const account=owner()
   const page=main.firstElementChild
+  const origin=view
+  const isCurrent=()=>view===origin&&owner()===account&&page?.isConnected
   let items
-  try {items=(await db.list(account)).sort((a,b)=>String(b.updated).localeCompare(String(a.updated)))}
+  try {
+    const personal=await db.list(account)
+    const shared=fromFavorites&&avSyncConfig?(await jointApi(account).snapshot()).records
+      .filter(record=>['owner','editor'].includes(record.role)).map(record=>record.book):[]
+    items=[...personal,...shared].sort((a,b)=>String(b.updated).localeCompare(String(a.updated)))
+  }
   catch {status('無法讀取這台裝置的旅遊書。請再試一次。');return}
-  if(view!=='encyclopedia'||owner()!==account||!page?.isConnected||document.querySelector('.guide-add-dialog'))return
+  if(!isCurrent()||document.querySelector('.guide-add-dialog'))return
 
   const modal=el('dialog',{class:'install-dialog guide-add-dialog','aria-labelledby':'guide-add-title'})
   const close=()=>modal.close()
@@ -1283,19 +1314,21 @@ async function addGuidePlace(place){
       const stops=selectedDay()?.stops
       const duplicate=stops?.some(isDuplicate)
       const full=stops?.length>=maxStops
-      confirm.disabled=saving||!stops||duplicate||full
+      const locationIssue=stops&&fromFavorites&&favoriteDayIssue(current,selectedDay(),place)
+      confirm.disabled=saving||!stops||duplicate||full||Boolean(locationIssue)
       info.textContent=!current?'請先選擇旅遊書。':!current.working?.length?'這本還沒有可編輯的日期，請先在編輯版新增一天。':
-        duplicate?'這一天已經有這個景點。':full?'這一天的景點已滿，請改選日期。':''
+        fromFavorites&&!current.working.some(d=>d.date)?'請先在編輯版設定旅遊日期。':
+        locationIssue|| (duplicate?'這一天已經有這個景點。':full?'這一天的景點已滿，請改選日期。':'')
     }
     function setBook(){
       current=eligible(bookSelect.value)
       const days=current?.working??[]
       day.replaceChildren(el('option',{value:''},'請選擇日期'),
-        ...days.map((d,i)=>el('option',{value:i},
+        ...days.map((d,i)=>el('option',{value:i,disabled:fromFavorites&&!d.date},
           [t.day+' '+(i+1),d.date,d.theme].filter(Boolean).join(' · '))))
-      day.value=days.length===1?'0':''
+      day.value=days.length===1&&(!fromFavorites||days[0].date)?'0':''
       day.disabled=!days.length
-      viewWorking.hidden=!(current&&!days.length)
+      viewWorking.hidden=!(current&&(!days.length||fromFavorites&&!days.some(d=>d.date)))
       checkDay()
     }
     bookSelect.onchange=setBook
@@ -1303,7 +1336,7 @@ async function addGuidePlace(place){
     setBook()
     form.onsubmit=async event=>{
       event.preventDefault()
-      if(saving||confirm.disabled||view!=='encyclopedia'||owner()!==account||!modal.open)return
+      if(saving||confirm.disabled||!isCurrent()||!modal.open)return
       const selected=selectedDay()
       if(!selected||!current)return
       const id=current.id, revision=current.revision, index=Number(day.value)
@@ -1316,11 +1349,15 @@ async function addGuidePlace(place){
       saving=true
       confirm.disabled=true
       try{
-        const saved=await db.update(account,id,revision,item=>{
-          const stops=item.working[index]?.stops
-          if(!stops||stops.some(isDuplicate)||stops.length>=maxStops)throw new Error('changed')
+        const mutate=item=>{
+          const target=item.working[index], stops=target?.stops
+          if(!stops||target.date!==selected.date||stops.some(isDuplicate)||stops.length>=maxStops||
+            fromFavorites&&favoriteDayIssue(item,target,place))throw new Error('changed')
           stops.push(stopRecord)
-        })
+        }
+        const joint=avSyncConfig&&isJoint(id)?jointApi(account):null
+        const saved=joint?await joint.update(id,revision,mutate):await db.update(account,id,revision,mutate)
+        if(saved&&joint&&accountRuntime.mode().canSync)void joint.refresh().catch(()=>{})
         if(!modal.open||!modal.isConnected)return
         if(!saved){
           info.textContent='旅遊書已在其他頁更新，請重新開啟「加入行程」再選一次。'
@@ -1401,7 +1438,7 @@ function guideCard(s,item=placeFavorite(s)){
     summary&&el('p',{class:'guide-desc'},summary),
     s.transport?el('p',{class:'guide-transit'},el('strong',{},'交通　'),s.transport.length>46?s.transport.slice(0,43)+'…':s.transport):
     s.map?el('p',{class:'guide-transit'},link(s.map,'查看位置與交通路線')):null,
-    action('＋ 加入行程',()=>addGuidePlace(s),{class:'guide-add-place-button','aria-label':'加入行程：'+s.name}),details),favoriteButton(item))
+    action('＋ 加入行程',()=>addGuidePlace(s,{fromFavorites:view==='favorites'}),{class:'guide-add-place-button','aria-label':'加入行程：'+s.name}),details),favoriteButton(item))
   if(s.photo)attachPhoto(card,s.photo)
   else enrich(card,s)
   return card
@@ -1417,8 +1454,12 @@ const favoriteRoutes=guideDayRoutes.map(route=>{
   return routeFavorite(route,place?.region??'')
 })
 const favoriteGuideItems=new Map([...curatedGuide.map(placeFavorite),...favoriteRoutes].map(item=>[item.id,item]))
-let favoriteEntries={}, favoriteEntriesUid, drawFavorites
+let favoriteEntries={}, favoriteEntriesUid, drawFavorites,drawPlanFavorites
 const selectedFavorite=id=>favoriteEntriesUid===owner()&&Object.hasOwn(favoriteEntries,id)
+function accountFavorites(){
+  const entries=favoriteEntriesUid===owner()?favoriteEntries:{}
+  return Object.entries(entries).map(([id,entry])=>favoriteGuideItems.get(id)??savedFavorite(id,entry)).filter(Boolean)
+}
 
 function paintHeart(button){
   const saved=selectedFavorite(button.dataset.favoriteId)
@@ -1434,6 +1475,7 @@ function showFavoriteEntries(uid,entries){
   if(!changed)return
   for(const button of main.querySelectorAll('[data-favorite-id]'))paintHeart(button)
   if(view==='favorites')drawFavorites?.()
+  if(view==='plan')drawPlanFavorites?.()
 }
 async function refreshFavorites({pull=true}={}){
   const uid=avSyncConfig&&owner()
@@ -1481,8 +1523,7 @@ function favoritesPage(){
   const values=(item,key)=>key==='category'?[kindNames[item.kind],...item.place.tags]:
     [item.place[key]||(key==='region'?item.place.pref:'')].filter(Boolean)
   drawFavorites=()=>{
-    const entries=favoriteEntriesUid===owner()?favoriteEntries:{}
-    const items=Object.entries(entries).map(([id,entry])=>favoriteGuideItems.get(id)??savedFavorite(id,entry)).filter(Boolean)
+    const items=accountFavorites()
     count.textContent='共 '+items.length+' 筆收藏'
     for(const {label,key,control} of filters){
       const previous=control.value
@@ -1885,7 +1926,7 @@ if(avSyncConfig){
       const canRefreshJoint=watchJoint&&(updateStatus||Date.now()-jointChecked>=45000)
       if(canRefreshJoint)jointChecked=Date.now()
       await Promise.allSettled([accountRuntime.refreshBooks(),canRefreshJoint?jointApi(uid).refresh():null])
-      if(uid===owner())void refreshFavorites({pull:['world','encyclopedia','favorites'].includes(view)}).catch(()=>{})
+      if(uid===owner())void refreshFavorites({pull:['world','encyclopedia','favorites','plan'].includes(view)}).catch(()=>{})
       if(uid!==owner())return
       if(canRefreshJoint){
         const fresh=await jointApi(uid).snapshot()
