@@ -1,3 +1,4 @@
+import {ADMIN_EMAIL,taipeiDay} from './sync-lab/operations-metrics.js'
 import {credentialTypes,credentialAttachment,dayCredentials,tripVault} from './trip-vault.js'
 import {rainyPlaces,rainStop,rainSignature} from './rain-plan.js'
 import {inviteHash,inviteLink,inviteMessage,lineInvite} from './short-invite.js'
@@ -222,6 +223,16 @@ addEventListener('aurelia-installed', () => {
   if (view==='settings') void render()
 })
 
+const operationsSeen=new Set()
+function recordOperations(){
+  if(!accountRuntime?.mode().canSync || !owner())return
+  const feature={home:'home',world:'explore',plan:'plan',encyclopedia:'guide',favorites:'favorites',books:'books',book:'books',today:'today',invite:'share',shared:'share',share:'share',toolbox:'tools'}[view]
+  if(!feature)return
+  const key=owner()+':'+taipeiDay()+':'+feature
+  if(operationsSeen.has(key))return
+  operationsSeen.add(key)
+  void accountRuntime.operations.record(feature).catch(()=>operationsSeen.delete(key))
+}
 async function render() {
   if(favoriteEntriesUid!==owner()){
     favoriteEntries={}
@@ -246,6 +257,7 @@ async function render() {
       'data-winter-icon':index,'aria-current':(view===key || key==='books' && ['book','today'].includes(view)) ? 'page' : null
     }))
   ]))
+  recordOperations()
   themes.showCountry()
   main.dataset.page = view
   const illustratedHome=view==='home'
@@ -259,7 +271,7 @@ async function render() {
   brand.querySelector('.brand-copy small').textContent=illustratedHome || interiorPages.has(view) ?'旅遊顧問 · Travel Concierge':t.tagline
   removeEventListener('beforeunload',protectUnsavedContent)
   main.replaceChildren()
-  const page = {home,world,plan,encyclopedia,favorites:favoritesPage,books,today:todayPage,invite:invitePage,shared,toolbox,about,settings,restore:backupRestore,book:bookPage,share:sharePage}[view]
+  const page = {home,world,plan,encyclopedia,favorites:favoritesPage,books,today:todayPage,invite:invitePage,shared,toolbox,about,settings,operations:operationsPage,restore:backupRestore,book:bookPage,share:sharePage}[view]
   await page()
   if(['world','encyclopedia','favorites','plan'].includes(view))void refreshFavorites().catch(()=>{})
 }
@@ -545,10 +557,35 @@ function accountPage(){
     ?'輸入 Email 寄信，將信裡的連結拷貝回這個 App。第一次才需要這樣做。'
     :'輸入 Email 後，點信裡的一次性連結即可登入，不用設定密碼。'),form))
 }
+async function operationsPage(){
+  heading('站長營運管理中心')
+  if(accountRuntime?.email?.toLowerCase()!==ADMIN_EMAIL || !accountRuntime.mode().canSync){
+    main.append(el('p',{},'需要已驗證的站長帳號及網路連線。'));return
+  }
+  const uid=owner()
+  const panel=card(el('p',{},'正在讀取營運統計…'))
+  main.append(panel)
+  try{
+    const report=await accountRuntime.operations.report()
+    if(view!=='operations'||owner()!==uid)return
+    const names={home:'首頁',explore:'探索世界',plan:'行程規劃',guide:'景點百科',books:'旅遊書',favorites:'收藏',today:'今日行程',share:'分享',tools:'工具箱'}
+    panel.replaceChildren(el('h2',{},'會員與活躍度'),el('p',{},'統計日期：'+report.today),
+      el('p',{},'已觀測會員：'+report.observedMembers),
+      el('p',{},'今日活躍：'+report.dailyActive),
+      el('p',{},'近30日活躍：'+report.active30Days),
+      el('h2',{},'近30日功能使用人數'),
+      ...Object.entries(report.featureUsers30Days).map(([key,n])=>el('p',{},names[key]+'：'+n)),
+      el('p',{class:'meta'},'僅計算啟用統計後的使用紀錄，非 Firebase 全部註冊帳號。'),
+      action('重新整理',()=>go('operations')))
+  }catch{
+    if(view==='operations'&&owner()===uid)panel.replaceChildren(el('p',{},'目前無法取得統計，請確認權限及資料庫設定。'),action('重試',()=>go('operations')))
+  }
+}
 function settings() {
   heading(t.settings)
   if(avSyncConfig)main.append(card(el('h2',{},'我的帳號'),el('p',{},accountRuntime.email),
      action('登出',accountRuntime.logout)))
+  if(accountRuntime?.email?.toLowerCase()===ADMIN_EMAIL)main.append(card(action('站長營運管理中心',()=>go('operations'))))
   main.append(card(el('h2',{},t.install),
     isInstalled() ? el('p',{},t.installDone) : row(action(t.installNow,showInstall,{class:'primary'})),
     el('p',{},t.ios),el('p',{},t.android),el('p',{},t.offline)),
