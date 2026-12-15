@@ -32,8 +32,17 @@ def claim(e,field):
     for a in e.get('claims',{}).get(field,[]):
         sn=a.get('mainsnak',{})
         if a.get('rank')!='deprecated' and (v:=sn.get('datavalue',{}).get('value')) is not None: yield v
+def civic_number(s):
+    s=unicodedata.normalize('NFKC',str(s or '')).replace('丁目','-').replace('番地','-').replace('番','-').replace('号','')
+    ms=re.findall(r'\d+(?:\s*[-−‐－]\s*\d+)+',s)
+    return re.sub(r'[^0-9]+','-',ms[-1]).strip('-') if ms else None
+def address_conflict(r,e):
+    a=civic_number(r.get('address'))
+    if not a:return False
+    b={civic_number(c.get('text') if isinstance(c,dict) else c) for c in claim(e,'P6375')}-{None}
+    return bool(b and a not in b and not any(a.endswith('-'+x) or x.endswith('-'+a) for x in b))
 def entity_match(r,e):
-    return (bool(labels(r)&{norm(a.get('value')) for a in e.get('labels',{}).values()})
+    return (not address_conflict(r,e) and bool(labels(r)&{norm(a.get('value')) for a in e.get('labels',{}).values()})
       and any(is_near(r,a.get('latitude'),a.get('longitude')) for a in claim(e,'P625') if isinstance(a,dict) and str(a.get('globe','')).endswith('/Q2')))
 def explicit(r):
     t=r.get('sourceTags',{})
