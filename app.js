@@ -16,6 +16,7 @@ import * as themes from './themes.js'
 import {homeIcon} from './home-icons.js'
 import {spotGuide} from './spot-guide.js'
 import {guideKey,indexGuide,loadGuide,prefectures} from './japan-guide.js'
+import {placeFavorite,routeFavorite,saveFavorite,savedFavorite} from './favorite-items.js'
 
 const destinations = await fetch('./destinations.json').then(response => response.json())
 const main = document.querySelector('#main')
@@ -69,7 +70,7 @@ let currentPlanSeed
 let statusTimer
 let currentVersion = 'working'
 const navItems = ['world','plan','encyclopedia','books','shared','toolbox']
-const interiorPages = new Set(['world','plan','encyclopedia','books','toolbox','book'])
+const interiorPages = new Set(['world','plan','encyclopedia','favorites','books','toolbox','book'])
 const publicNav = navItems.flatMap((key,index)=>key==='shared'?[]:[{key,index}])
 const homeArt=new Image()
 homeArt.addEventListener('load',()=>document.body.classList.add('av-home-art'),{once:true})
@@ -214,6 +215,11 @@ addEventListener('aurelia-installed', () => {
 })
 
 async function render() {
+  if(favoriteEntriesUid!==owner()){
+    favoriteEntries={}
+    favoriteEntriesUid=undefined
+  }
+  if(view!=='favorites')drawFavorites=undefined
   if(avSyncConfig && (!accountRuntime?.mode().features || accountRuntime?.link.pending)){
     nav.replaceChildren()
     document.querySelectorAll('dialog[open]').forEach(dialog=>{dialog.close();dialog.remove()})
@@ -240,12 +246,13 @@ async function render() {
   document.body.classList.toggle('av-tools-interior',view==='toolbox')
   document.body.classList.toggle('av-world-interior',view==='world')
   document.body.classList.toggle('av-plan-interior',view==='plan')
-  document.body.classList.toggle('av-encyclopedia',view==='encyclopedia')
+  document.body.classList.toggle('av-encyclopedia',['encyclopedia','favorites'].includes(view))
   brand.querySelector('.brand-copy small').textContent=illustratedHome || interiorPages.has(view) ?'旅遊顧問 · Travel Concierge':t.tagline
   removeEventListener('beforeunload',protectUnsavedContent)
   main.replaceChildren()
-  const page = {home,world,plan,encyclopedia,books,shared,toolbox,about,settings,restore:backupRestore,book:bookPage,share:sharePage}[view]
+  const page = {home,world,plan,encyclopedia,favorites:favoritesPage,books,shared,toolbox,about,settings,restore:backupRestore,book:bookPage,share:sharePage}[view]
   await page()
+  if(['world','encyclopedia','favorites'].includes(view))void refreshFavorites().catch(()=>{})
 }
 function home() {
   main.append(el('h1',{class:'sr-only'},t.brand))
@@ -410,6 +417,7 @@ function world() {
     el('h1',{},t.world)))
   const heroImage = el('img',{width:720,height:358,decoding:'async'})
   const scene = el('div',{class:'country-scene'},heroImage)
+  const discoveries=el('section',{class:'world-discoveries'})
   const next = action(['開始行程規劃',el('span',{'aria-hidden':'true'},'→')],() => {
     if(destinationsForm.valid())return go('plan',undefined,'working',destinationsForm.get())
   },
@@ -422,9 +430,16 @@ function world() {
       heroImage.src=src
     }
     next.disabled=!valid
+    discoveries.replaceChildren()
+    if(selection.country){
+      const places=curatedGuide.filter(p=>p.destination===selection.country&&
+        (!selection.region||[p.region,p.pref].includes(selection.region)||selection.cities.includes(p.city))&&
+        (!selection.cities.length||selection.cities.includes(p.city))).slice(0,6)
+      if(places.length)discoveries.append(el('h2',{},'探索景點'),el('div',{class:'guide-results'},places.map(place=>guideCard(place))))
+    }
   }})
   main.append(scene,el('section',{class:'card world-pickers','aria-labelledby':'world-picker-title'},
-    el('h2',{id:'world-picker-title'},'選擇旅遊目的地'),destinationsForm.node,row(next)))
+    el('h2',{id:'world-picker-title'},'選擇旅遊目的地'),destinationsForm.node,row(next)),discoveries)
 }
 function toolbox() {
   heading(t.toolbox)
@@ -1343,7 +1358,10 @@ function enrich(card,s){
   }
   photoLoads.get(group).then(data=>{
     const key=s.id||[s.destination,s.prefCode,s.city,s.name].join('|')
-    if(card.isConnected&&Object.hasOwn(data,key))attachPhoto(card,data[key])
+    if(card.isConnected&&Object.hasOwn(data,key)){
+      s.photo=data[key]
+      attachPhoto(card,s.photo)
+    }
   })
 }
 function attachPhoto(card,p){
@@ -1362,7 +1380,7 @@ function attachPhoto(card,p){
   card.prepend(img)
   if(p.creditUrl)card.append(credit)
 }
-function guideCard(s){
+function guideCard(s,item=placeFavorite(s)){
   const location=[s.destination,s.pref,s.city].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' ・ ')
   const link=(href,label)=>el('a',{href,target:'_blank',rel:'noopener noreferrer'},label+' ↗')
   const extra={'26|京都|清水寺':'https://www.kiyomizudera.or.jp/','27|箕面|勝尾寺':'https://katsuo-ji-temple.or.jp/seasons/map.php','26|京都|伏見稻荷大社':'https://inari.jp/trip/map01/'}[[s.prefCode,s.city,s.name].join('|')]
@@ -1383,7 +1401,7 @@ function guideCard(s){
     summary&&el('p',{class:'guide-desc'},summary),
     s.transport?el('p',{class:'guide-transit'},el('strong',{},'交通　'),s.transport.length>46?s.transport.slice(0,43)+'…':s.transport):
     s.map?el('p',{class:'guide-transit'},link(s.map,'查看位置與交通路線')):null,
-    action('＋ 加入行程',()=>addGuidePlace(s),{class:'guide-add-place-button','aria-label':'加入行程：'+s.name}),details))
+    action('＋ 加入行程',()=>addGuidePlace(s),{class:'guide-add-place-button','aria-label':'加入行程：'+s.name}),details),favoriteButton(item))
   if(s.photo)attachPhoto(card,s.photo)
   else enrich(card,s)
   return card
@@ -1392,21 +1410,105 @@ let guideListener
 let guideData
 let guideLoad
 const curatedGuide=curatedCatalogue.map(indexGuide)
+const favoriteRoutes=guideDayRoutes.map(route=>{
+  const [city,,stops]=route
+  const place=curatedGuide.find(p=>p.destination==='日本'&&p.city===city)||
+    curatedGuide.find(p=>p.destination==='日本'&&stops.includes(p.name))
+  return routeFavorite(route,place?.region??'')
+})
+const favoriteGuideItems=new Map([...curatedGuide.map(placeFavorite),...favoriteRoutes].map(item=>[item.id,item]))
+let favoriteEntries={}, favoriteEntriesUid, drawFavorites
+const selectedFavorite=id=>favoriteEntriesUid===owner()&&Object.hasOwn(favoriteEntries,id)
+
+function paintHeart(button){
+  const saved=selectedFavorite(button.dataset.favoriteId)
+  button.setAttribute('aria-pressed',String(saved))
+  button.setAttribute('aria-label',(saved?'取消收藏：':'收藏：')+button.dataset.favoriteName)
+  button.textContent=saved?'♥':'♡'
+}
+function showFavoriteEntries(uid,entries){
+  if(uid!==owner())return
+  const changed=favoriteEntriesUid!==uid||JSON.stringify(favoriteEntries)!==JSON.stringify(entries)
+  favoriteEntries=entries
+  favoriteEntriesUid=uid
+  if(!changed)return
+  for(const button of main.querySelectorAll('[data-favorite-id]'))paintHeart(button)
+  if(view==='favorites')drawFavorites?.()
+}
+async function refreshFavorites({pull=true}={}){
+  const uid=avSyncConfig&&owner()
+  if(!uid)return
+  const service=accountRuntime.favorites(uid)
+  showFavoriteEntries(uid,await service.list())
+  await service.refresh({pull})
+  if(uid===owner())showFavoriteEntries(uid,await service.list())
+}
+function favoriteButton(item){
+  if(!avSyncConfig)return null
+  const button=action('',async()=>{
+    const uid=owner()
+    if(!uid||button.disabled)return
+    button.disabled=true
+    try {
+      const service=accountRuntime.favorites(uid)
+      const entries=await service.list()
+      if(uid!==owner())return
+      showFavoriteEntries(uid,await service.set(item.id,Object.hasOwn(entries,item.id)?null:saveFavorite(item)))
+      void refreshFavorites({pull:false}).catch(()=>status('收藏已保存在此裝置，稍後同步。'))
+    } finally {button.disabled=false}
+  },{class:'favorite-heart','data-favorite-id':item.id,'data-favorite-name':item.place.name})
+  paintHeart(button)
+  return button
+}
+function routeCard(item){
+  const {place,stops,refs}=item
+  const article=el('article',{class:'guide-route'},el('p',{class:'guide-location'},place.city),
+    el('h2',{},place.name),el('ol',{},stops.map(stop=>el('li',{},stop))),el('p',{},place.intro),
+    el('div',{class:'guide-route-links'},refs.map(([label,href])=>el('a',{href,target:'_blank',rel:'noopener noreferrer'},label+' ↗'))),
+    favoriteButton(item))
+  if(place.photo)attachPhoto(article,place.photo)
+  return article
+}
+function favoritesPage(){
+  const count=el('p',{class:'meta',role:'status'})
+  const filters=[['國家','destination'],['區域','region'],['城市','city'],['類別','category']].map(([label,key])=>{
+    const control=select('favorite-'+key,[''])
+    control.onchange=()=>drawFavorites()
+    return {label,key,control}
+  })
+  const results=el('div',{class:'guide-results favorite-results'})
+  const kindNames={place:'景點',experience:'特色體驗',route:'一日遊路線'}
+  const values=(item,key)=>key==='category'?[kindNames[item.kind],...item.place.tags]:
+    [item.place[key]||(key==='region'?item.place.pref:'')].filter(Boolean)
+  drawFavorites=()=>{
+    const entries=favoriteEntriesUid===owner()?favoriteEntries:{}
+    const items=Object.entries(entries).map(([id,entry])=>favoriteGuideItems.get(id)??savedFavorite(id,entry)).filter(Boolean)
+    count.textContent='共 '+items.length+' 筆收藏'
+    for(const {label,key,control} of filters){
+      const previous=control.value
+      const options=[...new Set(items.flatMap(item=>values(item,key)))].sort((a,b)=>a.localeCompare(b,'zh-TW'))
+      control.replaceChildren(el('option',{value:''},'全部'+label),...options.map(value=>el('option',{value},value)))
+      control.value=options.includes(previous)?previous:''
+    }
+    const visible=items.filter(item=>filters.every(({key,control})=>!control.value||values(item,key).includes(control.value)))
+    results.replaceChildren(...(visible.length?visible.map(item=>item.kind==='route'?routeCard(item):guideCard(item.place,item)):
+      [el('p',{class:'lead'},items.length?'沒有符合篩選條件的收藏。':'在景點或一日遊路線點愛心，就能收藏到這裡。')]))
+  }
+  heading('我的最愛')
+  main.append(row(action('返回景點百科',()=>go('encyclopedia'))),count,
+    el('div',{class:'guide-filters favorite-filters'},filters.map(({label,control})=>field(label,control))),results)
+  drawFavorites()
+}
 function dayRoutePanel(){
   return el('details',{class:'guide-day-routes'},el('summary',{},'日本一日路線（'+guideDayRoutes.length+' 條）'),
     el('p',{},'自由行路線建議，並非平台販售行程。'),
-    el('div',{class:'guide-route-grid'},guideDayRoutes.map(([city,title,stops,note,refs,photo])=>{
-      const article=el('article',{class:'guide-route'},el('p',{class:'guide-location'},city),el('h2',{},title),
-      el('ol',{},stops.map(stop=>el('li',{},stop))),el('p',{},note),
-      el('div',{class:'guide-route-links'},refs.map(([label,href])=>el('a',{href,target:'_blank',rel:'noopener noreferrer'},label+' ↗'))))
-      if(photo)attachPhoto(article,photo)
-      return article
-    })))
+    el('div',{class:'guide-route-grid'},favoriteRoutes.map(routeCard)))
 }
 function encyclopedia() {
   main.append(el('div',{class:'guide-intro'},
     el('p',{class:'guide-kicker',lang:'en'},'Attraction Guide'),
-    el('h1',{},t.encyclopedia),el('p',{class:'lead'},'依關鍵字、地區或類別找景點，不用先建立行程。')))
+    el('h1',{},t.encyclopedia),el('p',{class:'lead'},'依關鍵字、地區或類別找景點，不用先建立行程。'),
+    avSyncConfig&&action('❤️ 我的最愛',()=>go('favorites'),{class:'favorite-entry'})))
   const places=[...new Set(spotGuide.map(x=>x.destination))]
   const tags=[...new Set([...curatedGuide.flatMap(x=>x.tags),'寺院','神社','商店','市場','博物館','美術館'])]
   const destination=select('guide-destination',['',...places])
@@ -1534,7 +1636,7 @@ function encyclopedia() {
         waiting||incomplete?'':'找不到符合的景點，試試其他關鍵字或清除篩選。')+
       (waiting?' 正在載入日本景點索引…':incomplete?' 部分日本景點資料未載入，請重試。':'')
     results.classList.toggle('guide-results-single',visible.length===1)
-    results.replaceChildren(...visible.map(guideCard))
+    results.replaceChildren(...visible.map(place=>guideCard(place)))
   }
   const form=el('form',{class:'guide-controls',onsubmit:event=>{event.preventDefault();clearTimeout(timer);update()}},
     el('div',{class:'guide-search'},field('搜尋景點',search),el('button',{type:'submit',class:'primary'},'搜尋')),
@@ -1783,6 +1885,7 @@ if(avSyncConfig){
       const canRefreshJoint=watchJoint&&(updateStatus||Date.now()-jointChecked>=45000)
       if(canRefreshJoint)jointChecked=Date.now()
       await Promise.allSettled([accountRuntime.refreshBooks(),canRefreshJoint?jointApi(uid).refresh():null])
+      if(uid===owner())void refreshFavorites({pull:['world','encyclopedia','favorites'].includes(view)}).catch(()=>{})
       if(uid!==owner())return
       if(canRefreshJoint){
         const fresh=await jointApi(uid).snapshot()

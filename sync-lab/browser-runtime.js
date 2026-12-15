@@ -6,6 +6,7 @@ import {verifiedSession} from './verified-session.js'
 import {localSyncStore} from './local-state.js'
 import {firestoreTransport} from './firestore-adapter.js'
 import {deviceSync} from './device-sync.js'
+import {favoritesSession,favoriteTransport} from './favorites.js'
 
 export async function startSync(config,changed){
  const sdk=await import('./web-sdk.bundle.js')
@@ -70,6 +71,16 @@ export async function startSync(config,changed){
    return joint.api
  }
  let retry
+ let favorites
+ function favoriteAccess(uid){
+   if(session.current()?.uid!==uid)throw Error('verified-account-required')
+   if(favorites?.uid!==uid){
+     const lock=navigator.locks?task=>navigator.locks.request('av-favorites:'+uid,task):task=>task()
+     const transport=favoriteTransport({sdk,db:firestore,uid,current:session.current})
+     favorites={uid,api:favoritesSession({uid,current:session.current,online:()=>session.mode().canSync,transport,lock})}
+   }
+   return favorites.api
+ }
  return {
    link,refreshIdentity,
    login:(email,password)=>session.signIn(email,password),
@@ -81,7 +92,7 @@ export async function startSync(config,changed){
    logout:()=>session.signOut(),
    mode:session.mode,current:session.current,
    get email(){return auth.currentUser?.email??''},
-   access:recordAccess,joint:jointAccess,
+   access:recordAccess,joint:jointAccess,favorites:favoriteAccess,
    async init(){
      await auth.authStateReady()
      await link.tryComplete()

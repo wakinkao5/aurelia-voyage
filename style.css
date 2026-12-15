@@ -799,3 +799,19 @@ body #nav:not(:empty)>button[aria-current=page]{
 #main[data-page=account]{width:min(calc(100% - 2rem),480px)}
 #main[data-page=account]>:is(h1,.lead){text-align:center;margin-inline:auto}
 html:has(body.av-interior){scrollbar-gutter:stable both-edges}
+
+/* Private favorites on the guide and destination cards. */
+.guide-spot,.guide-route{position:relative}
+.favorite-heart{
+ position:absolute;right:.45rem;top:.45rem;z-index:1;display:grid;place-items:center;
+ width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;
+ background:#fff;color:#586569;border:1px solid #c8d0cd;
+ font:1.65rem/1 system-ui,sans-serif;
+}
+.favorite-heart[aria-pressed=true]{background:#fff;color:#b22039;border-color:#b22039}
+.guide-spot:not(:has(img.guide-photo)) .guide-spot-copy,.guide-route:not(:has(img.guide-photo))>h2{padding-right:2.5rem}
+.favorite-entry{margin-top:.35rem}
+.favorite-filters{margin-bottom:1rem}
+.favorite-results .guide-route{grid-column:1/-1}
+.world-discoveries:not(:empty){margin-top:1.25rem}
+.world-discoveries .guide-spot{background:var(--panel,#fff);border:1px solid var(--border);border-radius:.8rem;overflow:hidden}

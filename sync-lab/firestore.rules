@@ -22,6 +22,13 @@ service cloud.firestore {
       let path = /databases/$(database)/documents/users/$(uid)/receipts/$(r.operationId);
       return !exists(path) && getAfter(path).data == r && r.book.id == id;
     }
+    match /users/{uid}/favorites/{id} {
+      allow get, list, delete: if owner(uid);
+      allow create, update: if owner(uid) && id.matches('^fav_[A-Za-z0-9_-]{1,500}$') &&
+        request.resource.data.keys().hasOnly(['entry']) &&
+        request.resource.data.entry is string &&
+        request.resource.data.entry.size() > 0 && request.resource.data.entry.size() <= 24000;
+    }
     match /users/{uid}/books/{id} {
       allow read: if owner(uid);
       allow create: if owner(uid) && validBook(uid,id) && request.resource.data.base == 0 && receiptAfter(uid,id);
