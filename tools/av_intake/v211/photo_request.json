@@ -1,0 +1,7 @@
+{
+  "mode": "candidate-only",
+  "run_pilot": 900,
+  "auto_start_bulk": true,
+  "input_artifact": 16916806768,
+  "resume_sequence": 0
+}
