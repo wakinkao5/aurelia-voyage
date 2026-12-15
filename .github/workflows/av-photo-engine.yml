@@ -1,0 +1,68 @@
+name: AV candidate photo enrichment
+on:
+  push:
+    branches: ['dev/av-photo-engine-v1']
+    paths: ['tools/av_intake/v211/photo_request.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: av-photo-engine-candidate-only
+  cancel-in-progress: false
+jobs:
+  candidates:
+    if: github.ref == 'refs/heads/dev/av-photo-engine-v1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      PYTHONPATH: tools
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Pin isolated input and verify authorized scope
+        shell: bash
+        env:
+          GH_ARTIFACT_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          req=tools/av_intake/v211/photo_request.json
+          jq -e '.mode=="candidate-only" and .run_pilot==900 and .auto_start_bulk==true and .input_artifact==16916806768' "$req" >/dev/null
+          curl -fsSL --connect-timeout 30 --max-time 180 --retry 2 -H "Authorization: Bearer ${GH_ARTIFACT_TOKEN}" -H 'Accept: application/vnd.github+json' 'https://api.github.com/repos/wakinkao5/aurelia-voyage/actions/artifacts/16916806768/zip' -o "$RUNNER_TEMP/seed.zip"
+          printf '%s  %s\n' 54fe905a233887046f8ff4024d218382d5b4e541b5781c840ca8cf5637b6ced5 "$RUNNER_TEMP/seed.zip" | sha256sum -c -
+      - name: Verify matching and sampling policy
+        run: |
+          python3 -m venv "$RUNNER_TEMP/photo-venv"
+          "$RUNNER_TEMP/photo-venv/bin/python" -m pip install --disable-pip-version-check 'Pillow==12.2.0'
+          "$RUNNER_TEMP/photo-venv/bin/python" -m unittest discover -s tools/av_intake/tests -p 'test_photo_intake.py' -v
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ${{ runner.temp }}/av-photo-results
+          key: av-photo-v1-16916806768-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: av-photo-v1-16916806768-
+      - name: 900-item stratified real-source photo pilot
+        run: |
+          set -euo pipefail
+          output="$RUNNER_TEMP/av-photo-results"
+          py="$RUNNER_TEMP/photo-venv/bin/python"
+          "$py" -m av_intake.v211.photo_intake --input "$RUNNER_TEMP/seed.zip" --baseline-map tools/av_intake/v211/previous_photo_checkpoint.json --out "$output" --mode pilot --seconds 3000
+          cp "$output/report.json" "$output/pilot-report.json"
+          jq -e '.assigned == 900 and .assigned_processed == 900' "$output/pilot-report.json"
+      - name: Automatically continue from the existing checkpoint
+        run: |
+          set -euo pipefail
+          output="$RUNNER_TEMP/av-photo-results"
+          py="$RUNNER_TEMP/photo-venv/bin/python"
+          # Only sources demonstrated useful in the pilot may continue.
+          jq -e '.sample_matched > 0' "$output/pilot-report.json"
+          "$py" -m av_intake.v211.photo_intake --input "$RUNNER_TEMP/seed.zip" --baseline-map tools/av_intake/v211/previous_photo_checkpoint.json --out "$output" --mode bulk --seconds 12700
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: av-photo-v1-candidate-only-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/av-photo-results
+            !${{ runner.temp }}/av-photo-results/cache
+          retention-days: 14
+          if-no-files-found: warn
