@@ -47,6 +47,59 @@ service cloud.firestore {
       return request.auth != null && request.auth.token.email_verified == true &&
         request.auth.token.email is string;
     }
+    // Operational counters are isolated from all private and shared trip collections.
+    function opsVerified() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function opsAdmin() {
+      return opsVerified() && request.auth.token.email is string &&
+        request.auth.token.email.lower() == 'wakinkao5@gmail.com';
+    }
+    function opsPad(n) { return n < 10 ? '0' + string(n) : string(n); }
+    function opsDay() {
+      let t = request.time + duration.value(8, 'h');
+      return string(t.year()) + '-' + opsPad(t.month()) + '-' + opsPad(t.day());
+    }
+    function opsSelf(uid) { return opsVerified() && uid == request.auth.uid; }
+    function opsActivityKey() { return opsDay() + '_' + request.auth.uid; }
+    function opsMemberExists() {
+      return existsAfter(/databases/$(database)/documents/avOperationsMembers/$(request.auth.uid));
+    }
+    function opsValidActivity() {
+      let d = request.resource.data;
+      return d.keys().hasAll(['uid','day','features','booksCreated','place','updatedAt']) &&
+        d.keys().hasOnly(['uid','day','features','booksCreated','place','updatedAt']) &&
+        d.uid == request.auth.uid && d.day == opsDay() && d.updatedAt == request.time &&
+        d.features is map && d.features.keys().hasOnly(['home','explore','plan','guide','books','favorites','today','share','tools']) &&
+        d.features.size() > 0 && d.features.values().hasOnly([true]) &&
+        d.booksCreated is int && d.booksCreated >= 0 && d.booksCreated <= 30 &&
+        d.place is int && d.place >= 0 && d.place <= 2147483647 &&
+        (d.booksCreated > 0 || d.place == 0);
+    }
+    match /avOperationsMembers/{uid} {
+      allow get: if opsSelf(uid) || opsAdmin();
+      allow list: if opsAdmin() && request.query.limit != null && request.query.limit <= 3001;
+      allow create: if opsSelf(uid) &&
+        request.resource.data.keys().hasAll(['firstSeen','day']) &&
+        request.resource.data.keys().hasOnly(['firstSeen','day']) &&
+        request.resource.data.firstSeen == request.time && request.resource.data.day == opsDay();
+      allow update, delete: if false;
+    }
+    match /avOperationsActivity/{key} {
+      allow get: if opsAdmin() || (opsVerified() && key == opsActivityKey());
+      allow list: if opsAdmin() && request.query.limit != null && request.query.limit <= 6001;
+      allow create: if opsVerified() && key == opsActivityKey() && opsMemberExists() &&
+        opsValidActivity() && request.resource.data.booksCreated <= 1;
+      allow update: if opsVerified() && key == opsActivityKey() && opsMemberExists() &&
+        opsValidActivity() &&
+        request.resource.data.features.keys().hasAll(resource.data.features.keys()) &&
+        request.resource.data.booksCreated >= resource.data.booksCreated &&
+        request.resource.data.booksCreated <= resource.data.booksCreated + 1 &&
+        (request.resource.data.booksCreated == resource.data.booksCreated + 1 ||
+          request.resource.data.place == resource.data.place);
+      allow delete: if false;
+    }
+
     function emailKey() { return request.auth.token.email.lower(); }
     function jointPath(id) { return /databases/$(database)/documents/avJointBooks/$(id); }
     function memberPath(id,uid) {

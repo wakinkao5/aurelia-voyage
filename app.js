@@ -1,3 +1,4 @@
+import {ADMIN_EMAIL,taipeiDay,operationPlace} from './sync-lab/operations-metrics.js'
 import {credentialTypes,credentialAttachment,dayCredentials,tripVault} from './trip-vault.js'
 import {rainyPlaces,rainStop,rainSignature} from './rain-plan.js'
 import {inviteHash,inviteLink,inviteMessage,lineInvite} from './short-invite.js'
@@ -222,6 +223,16 @@ addEventListener('aurelia-installed', () => {
   if (view==='settings') void render()
 })
 
+const operationsSeen=new Set()
+function recordOperations(){
+  if(!accountRuntime?.mode().canSync || !owner())return
+  const feature={home:'home',world:'explore',plan:'plan',encyclopedia:'guide',favorites:'favorites',books:'books',book:'books',today:'today',invite:'share',shared:'share',share:'share',toolbox:'tools'}[view]
+  if(!feature)return
+  const key=owner()+':'+taipeiDay()+':'+feature
+  if(operationsSeen.has(key))return
+  operationsSeen.add(key)
+  void accountRuntime.operations.record(feature).catch(()=>operationsSeen.delete(key))
+}
 async function render() {
   if(favoriteEntriesUid!==owner()){
     favoriteEntries={}
@@ -246,6 +257,7 @@ async function render() {
       'data-winter-icon':index,'aria-current':(view===key || key==='books' && ['book','today'].includes(view)) ? 'page' : null
     }))
   ]))
+  recordOperations()
   themes.showCountry()
   main.dataset.page = view
   const illustratedHome=view==='home'
@@ -259,7 +271,7 @@ async function render() {
   brand.querySelector('.brand-copy small').textContent=illustratedHome || interiorPages.has(view) ?'旅遊顧問 · Travel Concierge':t.tagline
   removeEventListener('beforeunload',protectUnsavedContent)
   main.replaceChildren()
-  const page = {home,world,plan,encyclopedia,favorites:favoritesPage,books,today:todayPage,invite:invitePage,shared,toolbox,about,settings,restore:backupRestore,book:bookPage,share:sharePage}[view]
+  const page = {home,world,plan,encyclopedia,favorites:favoritesPage,books,today:todayPage,invite:invitePage,shared,toolbox,about,settings,operations:operationsPage,restore:backupRestore,book:bookPage,share:sharePage}[view]
   await page()
   if(['world','encyclopedia','favorites','plan'].includes(view))void refreshFavorites().catch(()=>{})
 }
@@ -545,10 +557,55 @@ function accountPage(){
     ?'輸入 Email 寄信，將信裡的連結拷貝回這個 App。第一次才需要這樣做。'
     :'輸入 Email 後，點信裡的一次性連結即可登入，不用設定密碼。'),form))
 }
+function operationsAllowed(){
+  return accountRuntime?.email?.toLowerCase()===ADMIN_EMAIL && accountRuntime?.mode().canSync===true && Boolean(owner())
+}
+async function operationsPage(){
+  heading('站長營運管理中心')
+  if(!operationsAllowed()){
+    main.append(el('p',{},'需要已驗證的站長帳號及網路連線。'));return
+  }
+  const uid=owner()
+  const panel=card(el('p',{role:'status'},'正在讀取營運統計…'))
+  main.append(panel)
+  try{
+    const r=await accountRuntime.operations.report()
+    if(view!=='operations'||owner()!==uid||!operationsAllowed())return
+    const names={home:'首頁',explore:'探索世界',plan:'行程規劃',guide:'景點百科',books:'旅遊書',favorites:'收藏',today:'今日行程',share:'分享與邀請',tools:'工具箱'}
+    const metric=(label,n)=>el('div',{class:'av-ops-metric'},el('span',{},label),el('strong',{},r.partial?'—':String(n)))
+    const peak=Math.max(1,...r.trend.map(d=>Math.max(d.active,d.newMembers)))
+    const trace=el('div',{class:'av-ops-trend','aria-label':'近 30 日活躍與新觀測人數'},
+      r.trend.map(d=>el('div',{class:'av-ops-day',title:d.day+'：活躍 '+d.active+' 人、新觀測 '+d.newMembers+' 人'},
+        el('i',{style:'height:'+Math.round(100*d.active/peak)+'%'}),el('i',{style:'height:'+Math.round(100*d.newMembers/peak)+'%'}))))
+    const list=(arr)=>arr.length?el('ol',{},arr.map(x=>el('li',{},x.label+' · '+x.count+' 人'))):el('p',{},'目前沒有紀錄。')
+    const trendTable=el('details',{},el('summary',{},'查看每日數字'),el('ul',{},
+      r.trend.map(d=>el('li',{},d.day+'：活躍 '+d.active+' 人、新觀測 '+d.newMembers+' 人'))))
+    panel.replaceChildren(el('p',{class:'meta'},'統計日期（台灣時間）：'+r.today),
+      r.partial?el('p',{role:'alert'},'資料已超過本次查詢上限，暫不顯示不完整的統計。'):null,
+      el('div',{class:'av-ops-grid'},
+        metric('已觀測會員總數',r.observedMembers),metric('今日新觀測會員',r.newToday),
+        metric('本月新觀測會員',r.newThisMonth),metric('今日活躍會員（DAU）',r.dailyActive),
+        metric('近 30 日活躍會員（MAU）',r.active30Days),metric('近 30 日規劃新建旅遊書',r.booksCreated)),
+      el('p',{},'不含啟用前或未觀測的會員與旅遊書。Firebase 全部註冊帳號不由這裡估算。'),
+      el('p',{class:'meta'},'站長身分：'+accountRuntime.email+'。會員帳號管理請使用 Firebase Authentication，本站不批次讀取會員 Email。'),
+      r.partial?null:el('div',{},el('h2',{},'30 日會員成長與活躍'),el('p',{class:'meta'},'綠色：每日活躍　橙色：新觀測會員'),
+        trace,trendTable,
+        el('h2',{},'熱門旅遊目的地'),
+        el('p',{class:'meta'},'近 30 日按各會員每日最後一次有紀錄的新建行程選項，去重計算；不讀旅遊書。'),
+        el('div',{class:'av-ops-grid'},el('section',{},el('h3',{},'國家'),list(r.topCountries)),
+          el('section',{},el('h3',{},'城市'),list(r.topCities))),
+        el('h2',{},'近 30 日各功能使用人數'),
+        el('ul',{},Object.entries(r.featureUsers30Days).map(([key,n])=>el('li',{},names[key]+'：'+n+' 人')))),
+      row(action('重新整理',()=>go('operations')),action('返回設定',()=>go('settings'))))
+  }catch{
+    if(view==='operations'&&owner()===uid)panel.replaceChildren(el('p',{role:'alert'},'目前無法取得營運統計，請確認網路與站長權限。'),action('重試',()=>go('operations')))
+  }
+}
 function settings() {
   heading(t.settings)
   if(avSyncConfig)main.append(card(el('h2',{},'我的帳號'),el('p',{},accountRuntime.email),
      action('登出',accountRuntime.logout)))
+  if(operationsAllowed())main.append(card(action('站長營運管理中心',()=>go('operations'))))
   main.append(card(el('h2',{},t.install),
     isInstalled() ? el('p',{},t.installDone) : row(action(t.installNow,showInstall,{class:'primary'})),
     el('p',{},t.ios),el('p',{},t.android),el('p',{},t.offline)),
@@ -705,6 +762,9 @@ async function plan() {
       } else {
         installFirstDraft(item)
         await db.save(account,item)
+        if(accountRuntime?.mode().canSync && owner()===account){
+          void accountRuntime.operations.record('plan',{bookCreated:true,place:operationPlace(request)}).catch(()=>{})
+        }
       }
       const savedId=existing?.id ?? item.id
       if (generation.error || generation.warning) draftNotices.set(savedId,generation.error || generation.warning)
@@ -1729,19 +1789,20 @@ function enrich(card,s){
 }
 function attachPhoto(card,p){
   const credit=el('footer',{class:'av-credit'},
-    p.creditUrl?el('a',{href:p.creditUrl,target:'_blank',rel:'noopener noreferrer'},p.credit):p.credit,
-    ' · ',el('a',{href:p.licenseUrl||'https://creativecommons.org/publicdomain/zero/1.0/',target:'_blank',rel:'noopener noreferrer'},p.license||'CC0'),' · '+(p.changes||'裁切'),p.caption?' · '+p.caption:'')
+    p.creditUrl?el('a',{href:p.creditUrl,target:'_blank',rel:'noopener noreferrer'},p.credit||'照片來源'):(p.credit||'作者未註明'),
+    ' · ',p.license&&p.licenseUrl?el('a',{href:p.licenseUrl,target:'_blank',rel:'noopener noreferrer'},p.license):
+      el('span',{},p.license||'授權未註明'),p.changes?' · '+p.changes:'',p.caption?' · '+p.caption:'')
   const img=el('img',{class:'guide-photo',alt:p.alt,loading:'lazy',decoding:'async',referrerpolicy:'no-referrer',
     sizes:p.small?'(max-width: 520px) 94vw, (max-width: 760px) 96vw, 580px':null,
     srcset:p.small?p.small+' '+(p.smallWidth||480)+'w, '+p.src+' '+p.width+'w':null,
     onerror:()=>{
       if(img.hasAttribute('srcset')){img.removeAttribute('srcset');img.src=p.src;return}
       if(p.original&&img.getAttribute('src')!==p.original){img.src=p.original;return}
-      img.remove();credit.remove()
+      img.replaceWith(el('p',{class:'meta guide-photo-unavailable'},'照片暫時無法載入'))
     },src:p.src})
   if(p.focus!=null)img.style.objectPosition='50% '+p.focus+'%'
   card.prepend(img)
-  if(p.creditUrl)card.append(credit)
+  card.append(credit)
 }
 function guideCard(s,item=placeFavorite(s)){
   const location=[s.destination,s.pref,s.city].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' ・ ')

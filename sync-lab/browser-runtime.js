@@ -1,3 +1,4 @@
+import {operationsFirestore} from './operations-firestore.js'
 import {jointFirestore} from './joint-firestore.js'
 import {jointSession} from './joint-session.js'
 import {emailAuth} from './auth.js'
@@ -14,6 +15,7 @@ export async function startSync(config,changed){
  const auth=sdk.initializeAuth(app,{persistence:[sdk.indexedDBLocalPersistence,sdk.browserLocalPersistence]})
  auth.languageCode='zh-TW'
  const firestore=sdk.getFirestore(app)
+ const operations=operationsFirestore({sdk,db:firestore,auth})
  if(config.emulator){
    if(!['localhost','127.0.0.1'].includes(location.hostname))throw Error('emulator-local-only')
    sdk.connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true})
@@ -82,7 +84,7 @@ export async function startSync(config,changed){
    return favorites.api
  }
  return {
-   link,refreshIdentity,
+   link,refreshIdentity,operations,
    login:(email,password)=>session.signIn(email,password),
    register:(email,password)=>session.register(email,password),
    resetPassword:email=>identity.reset(email),
