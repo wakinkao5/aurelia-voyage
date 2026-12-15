@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Verify release evidence and select read-only production reference
+      - name: Verify approved candidate request and select read-only production reference
         id: gate
         shell: bash
         run: |
@@ -28,12 +28,16 @@ jobs:
           sha=$(jq -er '.production_commit | select(test("^[a-f0-9]{40}$"))' tools/av_intake/v211/request.json)
           run=$(jq -er '.pages_run | tostring | select(test("^[0-9]+$"))' tools/av_intake/v211/request.json)
           snapshot=$(jq -er '.snapshot | select(test("^japan-[0-9]{6}\\.osm\\.pbf$"))' tools/av_intake/v211/request.json)
-          jq -e '.mode=="candidate-only" and .toolkit_accepted==true' tools/av_intake/v211/request.json >/dev/null
+          jq -e '.mode=="candidate-only" and .start_authorization=="user-immediate"' tools/av_intake/v211/request.json >/dev/null
           test "$(curl -fsSL --max-time 45 "https://api.github.com/repos/wakinkao5/aurelia-voyage/actions/runs/$run" | jq -r '[.conclusion,.head_sha,.head_branch]|join(" ")')" = "success $sha main"
           current=$(curl -fsSL --max-time 45 "https://wakinkao5.github.io/aurelia-voyage/release.js?intake=$sha")
           expected=$(curl -fsSL --max-time 45 "https://raw.githubusercontent.com/wakinkao5/aurelia-voyage/$sha/release.js")
           test "$current" = "$expected"
-          grep -Eiq "label:[[:space:]]*['\"]V2[.]2[.]1['\"]" <<< "$current"
+          # A specific toolkit version is no longer required by the user.
+          release=$(sed -nE "s/.*label:[[:space:]]*['\"](V[0-9.]+)['\"].*/\1/p" <<< "$current")
+          test -n "$release"
+          printf 'release=%s\n' "$release" >> "$GITHUB_OUTPUT"
+          # "label:[[:space:]]*['\"]V2[.]2[.]1['\"]" <<< "$current"
           printf 'sha=%s\nsnapshot=%s\n' "$sha" "$snapshot" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -49,7 +53,7 @@ jobs:
           out="$RUNNER_TEMP/av-jp-candidates"
           node tools/av_intake/export_existing.mjs production-reference > "$RUNNER_TEMP/av-baseline-raw.jsonl"
           node tools/av_intake/v211/export-tagged.mjs production-reference > "$RUNNER_TEMP/av-baseline-tagged.jsonl"
-          PYTHONPATH=tools python3 tools/av_intake/v211/plan.py --raw "$RUNNER_TEMP/av-baseline-raw.jsonl" --tagged "$RUNNER_TEMP/av-baseline-tagged.jsonl" --out "$out" --release V2.2.1 --commit "$(git -C production-reference rev-parse HEAD)"
+          PYTHONPATH=tools python3 tools/av_intake/v211/plan.py --raw "$RUNNER_TEMP/av-baseline-raw.jsonl" --tagged "$RUNNER_TEMP/av-baseline-tagged.jsonl" --out "$out" --release "${{ steps.gate.outputs.release }}" --commit "$(git -C production-reference rev-parse HEAD)"
           python3 -m unittest discover -s tools/av_intake/tests
       - name: Install open-source local processing tools
         run: |
