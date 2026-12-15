@@ -1,0 +1,666 @@
+{
+  "schema": "av-japan-prefectures-v1",
+  "country": "JP",
+  "verification": {
+    "iso3166_2": "https://www.iso.org/obp/ui/#iso:code:3166:JP",
+    "domestic_codes": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000032094542",
+    "region_partition": "https://github.com/wakinkao5/aurelia-voyage/blob/afb48f1b7546e9b7d85226a10a759056758d262d/japan-index.js",
+    "overpass_ql": "https://wiki.openstreetmap.org/wiki/Overpass_API/Overpass_QL",
+    "osm_boundary_mapping": "https://wiki.openstreetmap.org/wiki/JA:Japan_tagging"
+  },
+  "notes": {
+    "zh": "地區分組沿用 AV V2.0.3；三重列關西，沖繩獨立。僅規劃，尚未對47地即時解析邊界。",
+    "en": "Regional groups follow the AV baseline. This registry was validated offline; provider area resolution is deferred."
+  },
+  "regions": [
+    {
+      "id": "hokkaido",
+      "label": "北海道"
+    },
+    {
+      "id": "tohoku",
+      "label": "東北"
+    },
+    {
+      "id": "kanto",
+      "label": "關東"
+    },
+    {
+      "id": "chubu",
+      "label": "中部"
+    },
+    {
+      "id": "kansai",
+      "label": "關西"
+    },
+    {
+      "id": "chugoku",
+      "label": "中國"
+    },
+    {
+      "id": "shikoku",
+      "label": "四國"
+    },
+    {
+      "id": "kyushu",
+      "label": "九州"
+    },
+    {
+      "id": "okinawa",
+      "label": "沖繩"
+    }
+  ],
+  "prefectures": [
+    {
+      "code": "01",
+      "iso": "JP-01",
+      "name_ja": "北海道",
+      "name_zh": "北海道",
+      "region": "hokkaido",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-01"
+      }
+    },
+    {
+      "code": "02",
+      "iso": "JP-02",
+      "name_ja": "青森県",
+      "name_zh": "青森",
+      "region": "tohoku",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-02"
+      }
+    },
+    {
+      "code": "03",
+      "iso": "JP-03",
+      "name_ja": "岩手県",
+      "name_zh": "岩手",
+      "region": "tohoku",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-03"
+      }
+    },
+    {
+      "code": "04",
+      "iso": "JP-04",
+      "name_ja": "宮城県",
+      "name_zh": "宮城",
+      "region": "tohoku",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-04"
+      }
+    },
+    {
+      "code": "05",
+      "iso": "JP-05",
+      "name_ja": "秋田県",
+      "name_zh": "秋田",
+      "region": "tohoku",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-05"
+      }
+    },
+    {
+      "code": "06",
+      "iso": "JP-06",
+      "name_ja": "山形県",
+      "name_zh": "山形",
+      "region": "tohoku",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-06"
+      }
+    },
+    {
+      "code": "07",
+      "iso": "JP-07",
+      "name_ja": "福島県",
+      "name_zh": "福島",
+      "region": "tohoku",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-07"
+      }
+    },
+    {
+      "code": "08",
+      "iso": "JP-08",
+      "name_ja": "茨城県",
+      "name_zh": "茨城",
+      "region": "kanto",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-08"
+      }
+    },
+    {
+      "code": "09",
+      "iso": "JP-09",
+      "name_ja": "栃木県",
+      "name_zh": "栃木",
+      "region": "kanto",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-09"
+      }
+    },
+    {
+      "code": "10",
+      "iso": "JP-10",
+      "name_ja": "群馬県",
+      "name_zh": "群馬",
+      "region": "kanto",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-10"
+      }
+    },
+    {
+      "code": "11",
+      "iso": "JP-11",
+      "name_ja": "埼玉県",
+      "name_zh": "埼玉",
+      "region": "kanto",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-11"
+      }
+    },
+    {
+      "code": "12",
+      "iso": "JP-12",
+      "name_ja": "千葉県",
+      "name_zh": "千葉",
+      "region": "kanto",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-12"
+      }
+    },
+    {
+      "code": "13",
+      "iso": "JP-13",
+      "name_ja": "東京都",
+      "name_zh": "東京",
+      "region": "kanto",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-13"
+      }
+    },
+    {
+      "code": "14",
+      "iso": "JP-14",
+      "name_ja": "神奈川県",
+      "name_zh": "神奈川",
+      "region": "kanto",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-14"
+      }
+    },
+    {
+      "code": "15",
+      "iso": "JP-15",
+      "name_ja": "新潟県",
+      "name_zh": "新潟",
+      "region": "chubu",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-15"
+      }
+    },
+    {
+      "code": "16",
+      "iso": "JP-16",
+      "name_ja": "富山県",
+      "name_zh": "富山",
+      "region": "chubu",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-16"
+      }
+    },
+    {
+      "code": "17",
+      "iso": "JP-17",
+      "name_ja": "石川県",
+      "name_zh": "石川",
+      "region": "chubu",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-17"
+      }
+    },
+    {
+      "code": "18",
+      "iso": "JP-18",
+      "name_ja": "福井県",
+      "name_zh": "福井",
+      "region": "chubu",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-18"
+      }
+    },
+    {
+      "code": "19",
+      "iso": "JP-19",
+      "name_ja": "山梨県",
+      "name_zh": "山梨",
+      "region": "chubu",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-19"
+      }
+    },
+    {
+      "code": "20",
+      "iso": "JP-20",
+      "name_ja": "長野県",
+      "name_zh": "長野",
+      "region": "chubu",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-20"
+      }
+    },
+    {
+      "code": "21",
+      "iso": "JP-21",
+      "name_ja": "岐阜県",
+      "name_zh": "岐阜",
+      "region": "chubu",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-21"
+      }
+    },
+    {
+      "code": "22",
+      "iso": "JP-22",
+      "name_ja": "静岡県",
+      "name_zh": "靜岡",
+      "region": "chubu",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-22"
+      }
+    },
+    {
+      "code": "23",
+      "iso": "JP-23",
+      "name_ja": "愛知県",
+      "name_zh": "愛知",
+      "region": "chubu",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-23"
+      }
+    },
+    {
+      "code": "24",
+      "iso": "JP-24",
+      "name_ja": "三重県",
+      "name_zh": "三重",
+      "region": "kansai",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-24"
+      }
+    },
+    {
+      "code": "25",
+      "iso": "JP-25",
+      "name_ja": "滋賀県",
+      "name_zh": "滋賀",
+      "region": "kansai",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-25"
+      }
+    },
+    {
+      "code": "26",
+      "iso": "JP-26",
+      "name_ja": "京都府",
+      "name_zh": "京都",
+      "region": "kansai",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-26"
+      }
+    },
+    {
+      "code": "27",
+      "iso": "JP-27",
+      "name_ja": "大阪府",
+      "name_zh": "大阪",
+      "region": "kansai",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-27"
+      }
+    },
+    {
+      "code": "28",
+      "iso": "JP-28",
+      "name_ja": "兵庫県",
+      "name_zh": "兵庫",
+      "region": "kansai",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-28"
+      }
+    },
+    {
+      "code": "29",
+      "iso": "JP-29",
+      "name_ja": "奈良県",
+      "name_zh": "奈良",
+      "region": "kansai",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-29"
+      }
+    },
+    {
+      "code": "30",
+      "iso": "JP-30",
+      "name_ja": "和歌山県",
+      "name_zh": "和歌山",
+      "region": "kansai",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-30"
+      }
+    },
+    {
+      "code": "31",
+      "iso": "JP-31",
+      "name_ja": "鳥取県",
+      "name_zh": "鳥取",
+      "region": "chugoku",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-31"
+      }
+    },
+    {
+      "code": "32",
+      "iso": "JP-32",
+      "name_ja": "島根県",
+      "name_zh": "島根",
+      "region": "chugoku",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-32"
+      }
+    },
+    {
+      "code": "33",
+      "iso": "JP-33",
+      "name_ja": "岡山県",
+      "name_zh": "岡山",
+      "region": "chugoku",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-33"
+      }
+    },
+    {
+      "code": "34",
+      "iso": "JP-34",
+      "name_ja": "広島県",
+      "name_zh": "廣島",
+      "region": "chugoku",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-34"
+      }
+    },
+    {
+      "code": "35",
+      "iso": "JP-35",
+      "name_ja": "山口県",
+      "name_zh": "山口",
+      "region": "chugoku",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-35"
+      }
+    },
+    {
+      "code": "36",
+      "iso": "JP-36",
+      "name_ja": "徳島県",
+      "name_zh": "德島",
+      "region": "shikoku",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-36"
+      }
+    },
+    {
+      "code": "37",
+      "iso": "JP-37",
+      "name_ja": "香川県",
+      "name_zh": "香川",
+      "region": "shikoku",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-37"
+      }
+    },
+    {
+      "code": "38",
+      "iso": "JP-38",
+      "name_ja": "愛媛県",
+      "name_zh": "愛媛",
+      "region": "shikoku",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-38"
+      }
+    },
+    {
+      "code": "39",
+      "iso": "JP-39",
+      "name_ja": "高知県",
+      "name_zh": "高知",
+      "region": "shikoku",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-39"
+      }
+    },
+    {
+      "code": "40",
+      "iso": "JP-40",
+      "name_ja": "福岡県",
+      "name_zh": "福岡",
+      "region": "kyushu",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-40"
+      }
+    },
+    {
+      "code": "41",
+      "iso": "JP-41",
+      "name_ja": "佐賀県",
+      "name_zh": "佐賀",
+      "region": "kyushu",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-41"
+      }
+    },
+    {
+      "code": "42",
+      "iso": "JP-42",
+      "name_ja": "長崎県",
+      "name_zh": "長崎",
+      "region": "kyushu",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-42"
+      }
+    },
+    {
+      "code": "43",
+      "iso": "JP-43",
+      "name_ja": "熊本県",
+      "name_zh": "熊本",
+      "region": "kyushu",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-43"
+      }
+    },
+    {
+      "code": "44",
+      "iso": "JP-44",
+      "name_ja": "大分県",
+      "name_zh": "大分",
+      "region": "kyushu",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-44"
+      }
+    },
+    {
+      "code": "45",
+      "iso": "JP-45",
+      "name_ja": "宮崎県",
+      "name_zh": "宮崎",
+      "region": "kyushu",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-45"
+      }
+    },
+    {
+      "code": "46",
+      "iso": "JP-46",
+      "name_ja": "鹿児島県",
+      "name_zh": "鹿兒島",
+      "region": "kyushu",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-46"
+      }
+    },
+    {
+      "code": "47",
+      "iso": "JP-47",
+      "name_ja": "沖縄県",
+      "name_zh": "沖繩",
+      "region": "okinawa",
+      "osm": {
+        "object": "relation",
+        "boundary": "administrative",
+        "admin_level": "4",
+        "ISO3166-2": "JP-47"
+      }
+    }
+  ]
+}

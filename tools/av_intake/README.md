@@ -26,6 +26,10 @@ python -m av_intake --country JP --prefecture JP-27 --city osaka --sources osm \
 - 付諸正式整合前，必須核對授權分區、未確認營業、圖片主體、既有 ID 及例外店家。確認過的候選檔應以單獨審核 PR 送交維護者，人工精選永遠優先，不用試點輸出覆蓋現場資料。本版本沒有自動合併。
 
 ## GitHub Actions
-`dev/av-v2.1-engine` 專用；push 跑單元測試及一組有界大阪市府資料試點（最多 20 筆原始候選）、短期保存候選報告。支援工作流程參數：國家、縣、城市、分類、來源、上限、分批大小。GitHub 的 [workflow_dispatch 限制](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch) 要求檔案先存在預設分支，所以流程雖已定義，在維持 main 不變的這個階段不能由 Actions 按鈕啟動這個新工作流程；先用本機指令自訂參數，push CI 用於實際測試。沒有排程、無自動發布、無寫入權限。
+`dev/av-v2.1-engine` 專用；本階段停用自動抓大阪即時資料的 push hook。提交專用 acceptance request 後，離線工作流程跑單元測試與合成快取驗證，無真實來源請求。支援工作流程參數：國家、縣、城市、分類、來源、上限、分批大小。GitHub 的 [workflow_dispatch 限制](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch) 要求檔案先存在預設分支，所以流程雖已定義，在維持 main 不變的這個階段不能由 Actions 按鈕啟動這個新工作流程；先用本機指令自訂參數，push CI 用於實際測試。沒有排程、無自動發布、無寫入權限。
  
 依 [GitHub 用量說明](https://docs.github.com/en/actions/concepts/billing-and-usage)，公開儲存庫使用標準 GitHub-hosted runner 不收執行分鐘費用；儲存、快取與 artifact 仍遵守當前服務政策及配額。只用標準 runner、短期 artifact 與有界資料，不使用大型付費 runner。免費資料介面都無可用性保證。
+
+## V2.1 最終驗收
+
+可用「python -m av_intake.final_audit」稽核固定快照；三城重播用 --offline，正式站不更新。全國登錄表與手動批次規劃見 [NATIONWIDE_PREP.md](./NATIONWIDE_PREP.md)。region_queue 預設只出計畫；只有明確指定區域／縣、提供參考庫及獨立輸出目錄並另加 --execute 才會採集。此版未啟動該模式，只測合成回應與校驗續跑。

@@ -54,7 +54,7 @@ def av_shape(r):
        retrieved_at=r["retrieved_at"],source_updated_at=r.get("source_updated"),location_basis=r["location_basis"])
     return dict(key=key,name=name,name_zh=r["name_zh"],name_ja=r["name_ja"],name_en=r["name_en"],local=r["name_ja"],aliases=r["aliases"],
       destination="日本" if r["country"]=="JP" else r["country"],countryCode=r["country"],pref=r["prefecture"],prefCode=r["pref_code"],
-      city=r["city"],admin=r["admin"],category=r["category"],tags=[label] if label else [],address=r["address"],
+      city=r["city"],admin=r["admin"],category=r["category"],tags=[label] if label else [],address=r["address"],addressPartial=safe_text(r.get("address_partial"),220),
       lat=r["lat"],lon=r["lon"],pin=list(coords_pair) if coords_pair else None,
       intro=r["intro"],introLanguage=r.get("intro_lang"),hours=r["hours"],hoursDetail={k:r[k] for k in ("hours_note","hours_start","hours_end","hours_days")},
       closure=r["closures"],officialSite=site,source=r["source_url"],map=map_url,transport=r["transport"],duration=r["duration"],

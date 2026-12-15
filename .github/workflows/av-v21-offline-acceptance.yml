@@ -1,0 +1,33 @@
+name: AV V2.1 offline acceptance
+on:
+  push:
+    branches: ['dev/av-v2.1-engine']
+    paths: ['tools/av21_acceptance/request.json']
+permissions:
+  contents: read
+concurrency:
+  group: av21-offline-acceptance
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/dev/av-v2.1-engine'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: tools
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Unit checks for candidate and prefecture rules
+        run: python3 -m unittest discover -s tools/av_intake/tests -v
+      - name: Exercise cold mock and offline checkpoint resume
+        run: python3 tools/av21_acceptance/verify.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: av-v21-offline-${{ github.run_id }}
+          path: ${{ runner.temp }}/av21-offline-evidence/report.json
+          retention-days: 7
+          if-no-files-found: error

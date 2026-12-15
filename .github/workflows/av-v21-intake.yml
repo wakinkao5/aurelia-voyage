@@ -1,8 +1,5 @@
 name: AV V2.1 candidate intake
 on:
-  push:
-    branches: ['dev/av-v2.1-engine']
-    paths: ['tools/av_intake/**', '.github/workflows/av-v21-intake.yml']
   workflow_dispatch:
     inputs:
       country:

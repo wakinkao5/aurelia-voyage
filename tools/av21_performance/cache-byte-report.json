@@ -1,0 +1,11 @@
+{
+  "sent": 8,
+  "per_image_bytes": 120404,
+  "would_be_bytes_no_cap": 963232,
+  "actual": {
+    "count": 4,
+    "bytes": 481616
+  },
+  "oldest_evicted": true,
+  "newest_kept": true
+}

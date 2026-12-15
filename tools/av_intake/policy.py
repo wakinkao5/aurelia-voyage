@@ -5,6 +5,8 @@ Call gate before indexing non-curated candidates. Add curated rows first. A
 match is evidence for reporting, never permission to overwrite the older row.
 """
 from collections import defaultdict
+from pathlib import Path
+import json
 from math import atan2, cos, isfinite, radians, sin, sqrt
 import re
 import unicodedata
@@ -23,7 +25,7 @@ KNOWN_INTL = re.compile(
     r"burgerking|バーガーキング|漢堡王|kfc|ケンタッキー|肯德基|"
     r"seveneleven|7eleven|セブンイレブン|familymart|ファミリーマート|"
     r"lawson|ローソン|ルイヴィトン|louisvuitton|"
-    r"uniqlo|ユニクロ|hennesmauritz|gucci|グッチ|zara|ザラ|ikea|イケア",
+    r"dominos|ドミノピザ|必勝客|pizzahut|ピザハット|uniqlo|ユニクロ|hennesmauritz|gucci|グッチ|zara|ザラ|ikea|イケア",
     re.I,
 )
 ADULT = re.compile(r"ソープランド|ラブホテル|風俗店|ピンクサロン|ストリップ劇場|"
@@ -32,6 +34,8 @@ YES = {"yes", "true", "1"}
 NO = {"no", "false", "0", "vacant", "disused", "abandoned", "closed", "empty"}
 LIFECYCLE = ("disused:", "abandoned:", "demolished:", "removed:", "razed:")
 GEO_CELL = 0.003
+MALL_EVIDENCE = Path(__file__).with_name("pilot_mall_evidence.json")
+VERIFIED_MALL = json.loads(MALL_EVIDENCE.read_text(encoding="utf-8")) if MALL_EVIDENCE.is_file() else {}
 
 def norm(value):
     if not isinstance(value, str):
@@ -136,7 +140,7 @@ def gate(row):
     perm_closed = {"permanently_closed", "permanently closed", "closed permanently", "demolished", "permanent_closure", "abandoned"}
     life = any(k.startswith(LIFECYCLE) and k.rsplit(":",1)[-1] in ("amenity","shop","tourism","leisure") and value(tags,k) not in ("","no","false","0") for k in tags)
     has_active = any(value(tags,k) and value(tags,k) not in NO for k in ("amenity","shop","tourism","leisure"))
-    if status & perm_closed or any(value(tags,k) in YES for k in ("abandoned","demolished","permanently_closed")) or (life and not has_active) or (value(tags,"shop") == "vacant" and not has_active):
+    if status & perm_closed or any(value(tags,k) in YES for k in ("abandoned","demolished","permanently_closed")) or (life and not has_active) or (value(tags,"shop") == "vacant" and not has_active) or re.search(r"[(（](?:閉店|閉業|閉館|廃業|撤去)(?:済)?[)）]",nm):
         return "exclude", "permanently_closed"
     if (value(tags,"shop") in {"erotic","adult","sex"} or value(tags,"amenity") in {"brothel","stripclub","strip_club"} or
         value(tags,"tourism") == "love_hotel" or value(tags,"adult") in YES or ADULT.search(nm)):
@@ -157,10 +161,17 @@ def gate(row):
         return "review", "restricted_access"
     if status & {"closed","temporarily_closed","temporary_closure","seasonal_closure","off"} or (life and has_active):
         return "review", "closure_or_stale_tags"
+    if row.get("source")=="osm" and re.search(r"(?:mlit.{0,36}2006|2006.{0,36}mlit|国土数値情報.{0,26}2006)",str(tags.get("note","")),re.I) and not (qid(row) or row.get("site")):
+        return "review","legacy_import_current_status_unknown"
+    if category=="heritage" and value(tags,"historic")=="memorial" and value(tags,"memorial") in {"plaque","stone","stolperstein","stele","bench"} and not (qid(row) or value(tags,"tourism")=="attraction" or row.get("site")):
+        return "review","small_memorial_tourism_value_unconfirmed"
     if category in FOOD | RETAIL:
         exception = value(tags,"av:verified_exception") in YES or row.get("verified_exception") is True
         mall = (value(tags,"location") in {"mall","shopping_centre","shopping_center"} or
                 value(tags,"addr:mall") or value(tags,"shop:in_mall") in YES or row.get("inside_mall") is True)
+        confirmed_premises = row.get("source")=="osm" and row.get("source_id") in VERIFIED_MALL
+        if confirmed_premises and not exception:
+            return "exclude", "official_directory_confirmed_mall_tenant"
         if mall and not exception:
             return "exclude", "ordinary_mall_tenant"
         intl = (value(tags,"brand:international") in YES or row.get("international_brand") is True or
@@ -170,8 +181,11 @@ def gate(row):
             if value(tags,"tourism") == "attraction" or value(tags,"website:official") or row.get("specialty_evidence"):
                 return "review", "international_branch_exception_unconfirmed"
             return "exclude", "ordinary_international_branch"
-        indoor = (value(tags,"indoor") in YES or value(tags,"location") == "indoor" or value(tags,"level") not in {"","0","ground"})
-        if indoor and not exception:
+        tagged_outdoors = value(tags,"indoor") in {"no","false"} and value(tags,"location") in {"outdoor","outside","street"}
+        indoor = (value(tags,"indoor") in YES or value(tags,"location") in {"indoor","underground","basement","concourse"} or
+                  bool(value(tags,"level") or value(tags,"addr:floor") or value(tags,"addr:unit") or value(tags,"level:ref")))
+        # Floor 0 is an indoor signal too. Without corroborated outdoors, review rather than discard.
+        if indoor and not exception and not tagged_outdoors:
             return "review", "possible_indoor_mall_tenant"
         if not mall and not exception and category in RETAIL and not (row.get("site") or row.get("address") or value(tags,"shop") in {"chemist","electronics","appliance"}):
             return "review", "retail_eligibility_unconfirmed"
