@@ -820,3 +820,14 @@ html:has(body.av-interior){scrollbar-gutter:stable both-edges}
 .plan-favorite-picker summary{cursor:pointer;font-weight:700}
 .plan-favorite-options{display:grid;gap:.3rem;margin-top:.5rem;max-height:17rem;overflow:auto}
 .plan-favorite-choice{min-height:2rem}
+
+.map-navigation{min-height:44px;width:fit-content;padding:.38rem .65rem;font-size:.88rem;font-weight:700;text-decoration:none}
+.map-navigation:focus-visible,.stop-order-handle:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.stop-order-handle{
+ min-height:44px;padding:.35rem .7rem;margin:0 0 .45rem;cursor:grab;touch-action:none;
+ user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-size:.84rem
+}
+.stop-list-dragging .stop-order-handle{cursor:grabbing}
+.stop-dragging{opacity:.65}
+.stop-drop-target{outline:2px solid #285c7e;outline-offset:2px;border-radius:.35rem}
+.stop-order-warning{color:#794214;font-size:.9rem;font-weight:650}

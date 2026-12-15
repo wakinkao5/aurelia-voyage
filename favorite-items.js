@@ -1,4 +1,5 @@
 import {guideKey} from './japan-catalog.js'
+import {mapPin} from './travel-map.js'
 
 const key=values=>values.map(guideKey).join('|')
 const text=(value,limit)=>typeof value==='string'?value.slice(0,limit):''
@@ -52,7 +53,7 @@ export function saveFavorite(item){
     prefCode:text(x.prefCode,12),tags:list(x.tags,15,70),aliases:list(x.aliases,30,120),
     local:text(x.local,300),intro:text(x.intro,2000),
     transport:text(x.transport,700),caution:text(x.caution,600), source:safeLink(x.source),
-    map:safeLink(x.map), photo:photo(x.photo), basic:x.basic===true, id:text(x.id,100),
+    map:safeLink(x.map),pin:mapPin(x),address:text(x.address,300),photo:photo(x.photo),basic:x.basic===true,id:text(x.id,100),
     stops:list(item.stops,40,100),refs:Array.isArray(item.refs)?item.refs.slice(0,8)
       .filter(x=>Array.isArray(x)&&safeLink(x[1])).map(([name,link])=>[text(name,100),safeLink(link)]):[]
   })

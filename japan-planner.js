@@ -291,6 +291,7 @@ export async function makeJapanPlan(req,loader=loadRegion,favorites=[]){
      const [pref,region]=japanIndex[d.code]
      dated.push({date,theme,stops:itinerary.map(({point:p,slot},index)=>({
        name:p[1],country:'日本',region:region+'・'+pref,city:p[2]||pref,
+       pin:p.slice(3,5),address:p[9]?.address,
        intro:p[9]?.intro||'景點類型：'+p[5],
        time:japanSlotTime(slot),
        transport:[p[9]?.transport,index>0?'從上一站'+(mode==='car'?'（自駕／步行）':'（大眾運輸／步行）')+'估約 '+slot.travel+' 分鐘，請查實際路線與班次。':''].filter(Boolean).join(' '),

@@ -17,6 +17,8 @@ import {homeIcon} from './home-icons.js'
 import {spotGuide} from './spot-guide.js'
 import {guideKey,indexGuide,loadGuide,prefectures} from './japan-guide.js'
 import {favoriteDayIssue,placeFavorite,routeFavorite,saveFavorite,savedFavorite} from './favorite-items.js'
+import {mapPin,navigationUrl} from './travel-map.js'
+import {bindStopReorder,moveStop,orderWarning} from './stop-order.js'
 
 const destinations = await fetch('./destinations.json').then(response => response.json())
 const main = document.querySelector('#main')
@@ -1188,8 +1190,28 @@ function renderDay(item,day,index,editable) {
       [days[index],days[index+delta]]=[days[index+delta],days[index]]
     }),{disabled:!item.working[index+delta]})):[])))
   if (!day.stops.length) section.append(el('p',{class:'meta'},t.noSpots))
+  const note=orderWarning(day.stops)
+  if(note)section.append(el('p',{class:'stop-order-warning',role:'status'},note))
+  const stopList=el('div',{class:'daily-stops'})
+  section.append(stopList)
+  let savingOrder=false
+  async function applyOrder(from,to){
+    if(savingOrder||!stopList.isConnected||!editable)return
+    if(hasUnsavedContent()){status('請先儲存或取消本頁編輯，再調整景點順序。');return}
+    const account=owner(), scrollY=window.scrollY
+    savingOrder=true
+    try{
+      await persist(item,draft=>{
+        const target=draft.working[index]
+        if(!target||!moveStop(target.stops,from,to))throw Error('order-changed')
+      })
+      if(owner()===account&&openId===item.id&&view==='book')window.scrollTo(0,scrollY)
+    } catch {status(t.saveFailed)}
+    finally {savingOrder=false}
+  }
+  if(editable&&day.stops.length>1)bindStopReorder(stopList,applyOrder)
   for (const [i,entry] of day.stops.entries()) {
-    const panel = el('article',{class:'stop'},spotCard(entry,false,false,item.request.country))
+    const panel = el('article',{class:'stop','data-reorder-stop':i},spotCard(entry,false,false,item.request.country))
     if (editable) {
       const update = task => persist(item,draft => task(draft.working[index].stops,draft.working))
       const move = el('select',{'aria-label':t.move},
@@ -1200,12 +1222,14 @@ function renderDay(item,day,index,editable) {
         try {await update((stops,all) => all[Number(move.value)].stops.push(stops.splice(i,1)[0]))}
         catch {status(t.saveFailed)}
       }
+      if(day.stops.length>1)panel.prepend(el('button',{class:'stop-order-handle',type:'button',
+        'aria-label':'拖曳排序：'+entry.name,title:'手機長按拖曳，或按 Alt 加方向鍵'},'⠿ 拖曳'))
       panel.append(el('div',{class:'stop-actions'},row(action(t.editStop,() => editSpot(panel,entry,values => update(stops=>{stops[i]=values}))),
-        action(t.up,() => update(stops=>{[stops[i-1],stops[i]]=[stops[i],stops[i-1]]}),{disabled:i===0}),
-        action(t.down,() => update(stops=>{[stops[i],stops[i+1]]=[stops[i+1],stops[i]]}),{disabled:i===day.stops.length-1}),
+        action(t.up,()=>applyOrder(i,i-1),{disabled:i===0}),
+        action(t.down,()=>applyOrder(i,i+1),{disabled:i===day.stops.length-1}),
         action(t.removeStop,() => update(stops=>stops.splice(i,1)),{class:'danger'})),move))
     }
-    section.append(panel)
+    stopList.append(panel)
   }
   if (editable) section.append(row(action(t.addStop,() =>
     editSpot(section,{},values => persist(item,draft=>draft.working[index].stops.push(values))))))
@@ -1215,12 +1239,15 @@ function editSpot(parent,entry,save) {
   parent.querySelector(':scope > form')?.remove()
   const form = el('form',{class:'card'},el('div',{class:'grid'},spotFields.map(key =>
     field(t.spots[key],key==='crowd' ? select(key,['',...Object.keys(t.crowdLevels)],entry[key]) : ['intro','history','culture','story','highlights','note','crowdNote'].includes(key)
-      ? area(key,entry[key]) : input(key,entry[key],{required:key==='name'})))))
+      ? area(key,entry[key]) : input(key,entry[key],{required:key==='name'}))),
+    field('導航地址',input('address',entry.address??'',{maxlength:300}))))
   const button = el('button',{type:'submit',class:'primary'},t.save)
   form.append(row(button,action(t.cancel,() => form.remove())))
   form.onsubmit = async event => {
     event.preventDefault()
-    const values = spot(Object.fromEntries(new FormData(form)))
+    const data=Object.fromEntries(new FormData(form))
+    const samePlace=['name','city','country','region','address'].every(key=>guideKey(data[key])===guideKey(entry[key]))
+    const values=spot({...data,pin:samePlace?entry.pin:undefined})
     if(entry.jointKey)values.jointKey=entry.jointKey
     values.name=values.name.trim()
     if (!values.name) return
@@ -1233,10 +1260,19 @@ function editSpot(parent,entry,save) {
 }
 function japanStopVisual(entry){
   const name=guideKey(entry.name),city=guideKey(entry.city)
-  const exact=city ? curatedGuide.find(x=>x.destination==='日本'&&guideKey(x.city)===city&&x.names.includes(name)) : null
-  if(exact)return exact
   const id=String(entry.source??'').match(/^https:\/\/www\.wikidata\.org\/wiki\/(Q[1-9]\d*)$/)?.[1]
+  if(id){
+    const known=[...curatedGuide,...(guideData?.basics??[])].find(x=>x.id===id&&x.names.includes(name)&&(!city||guideKey(x.city)===city))
+    if(known)return known
+  }
+  const matches=city?[...curatedGuide,...(guideData?.basics??[])].filter(x=>x.destination==='日本'&&guideKey(x.city)===city&&x.names.includes(name)):[]
+  if(matches.length===1)return matches[0]
   return id?{id,photo:verifiedPhoto({id})}:null
+}
+function navigationButton(place,matched){
+  const href=navigationUrl(place,matched)
+  return href?el('a',{href,target:'_blank',rel:'noopener noreferrer',class:'button map-navigation',
+    'aria-label':'地圖導航：'+place.name},'地圖導航 ↗'):null
 }
 function spotCard(entry, print=false, showSource=true, country='') {
   const image = !print && entry.photoCredit && url(entry.photo)
@@ -1250,6 +1286,7 @@ function spotCard(entry, print=false, showSource=true, country='') {
   if(print)return desc
   const destination=entry.country||country
   const place=destination==='日本'?japanStopVisual(entry):curatedGuide.find(x=>x.destination===destination&&x.name===entry.name&&x.city===entry.city)
+  desc.append(...[navigationButton({...entry,country:destination},place)].filter(Boolean))
   const card=el('div',{class:'book-spot-visual av-place'},desc)
   if(image)attachPhoto(card,{src:image,alt:entry.name})
   else if(place?.photo)attachPhoto(card,place.photo)
@@ -1344,6 +1381,7 @@ async function addGuidePlace(place,{fromFavorites=false}={}){
       const itemName=current.title
       const stopRecord=spot({
         name:place.name,country:place.destination,region:place.pref||place.region,city:place.city,
+        pin:mapPin(place),address:place.address,
         intro:place.intro,hours:place.hours,transport:place.transport,duration:place.duration,caution:place.caution,source:url(place.source)
       })
       saving=true
@@ -1436,8 +1474,8 @@ function guideCard(s,item=placeFavorite(s)){
     el('p',{class:'guide-location'},location),el('h2',{tabindex:'-1'},s.name),
     el('div',{class:'guide-labels'},s.tags.map(tag=>el('span',{},tag))),
     summary&&el('p',{class:'guide-desc'},summary),
-    s.transport?el('p',{class:'guide-transit'},el('strong',{},'交通　'),s.transport.length>46?s.transport.slice(0,43)+'…':s.transport):
-    s.map?el('p',{class:'guide-transit'},link(s.map,'查看位置與交通路線')):null,
+    s.transport?el('p',{class:'guide-transit'},el('strong',{},'交通　'),s.transport.length>46?s.transport.slice(0,43)+'…':s.transport):null,
+    navigationButton(s),
     action('＋ 加入行程',()=>addGuidePlace(s,{fromFavorites:view==='favorites'}),{class:'guide-add-place-button','aria-label':'加入行程：'+s.name}),details),favoriteButton(item))
   if(s.photo)attachPhoto(card,s.photo)
   else enrich(card,s)
@@ -1834,6 +1872,7 @@ let checking
 let updateReady = false
 
 function hasUnsavedContent() {
+  if(main.querySelector('.stop-list-dragging'))return true
   return [...main.querySelectorAll('input,textarea,select')].some(field=>{
     if (field.disabled || field.type==='hidden') return false
     if (field.type==='file') return Boolean(field.files?.length)

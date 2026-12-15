@@ -1,3 +1,5 @@
+import {validPin} from './travel-map.js'
+
 export const VERSION = 1
 export const spotFields = ['name','country','region','city','intro','history','culture','story','highlights','duration','time','transport','meal','cost','caution','hours','price','source','photo','photoCredit','note','crowd','crowdNote']
 export const requestFields = ['natural','progress','departure','country','region','cities','customCities','customRegion','customCity','period','start','arrivalTime','end','flexible','days','nights','people','companions','budget','includes','airline','lodging','interests','must','avoid','pace','special']
@@ -8,6 +10,8 @@ export const url = value => {
 export const spot = data => {
   const result = Object.fromEntries(spotFields.map(key => [key,str(data?.[key])]))
   if (!['low','medium','high','unknown'].includes(result.crowd)) result.crowd = 'unknown'
+  if(validPin(data?.pin))result.pin=[...data.pin]
+  if(typeof data?.address==='string'&&data.address.trim())result.address=data.address.trim().slice(0,300)
   return result
 }
 function days(value) {
