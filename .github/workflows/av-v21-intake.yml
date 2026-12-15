@@ -59,10 +59,13 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
       - name: Run Python checks
         run: python3 -m unittest discover -s tools/av_intake/tests -v
       - name: Read existing AV catalogue keys (no user data)
-        run: node --experimental-default-type=module tools/av_intake/export_existing.mjs "." > "$RUNNER_TEMP/av-existing.jsonl"
+        run: node tools/av_intake/export_existing.mjs "." > "$RUNNER_TEMP/av-existing.jsonl"
       - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
         with:
           path: ${{ runner.temp }}/av21-data/raw
