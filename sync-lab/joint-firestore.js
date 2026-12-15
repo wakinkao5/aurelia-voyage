@@ -1,3 +1,4 @@
+import {inviteCode,validInviteCode} from '../short-invite.js'
 import {book as normalizeBook} from '../schema.js'
 import {keyJointDays,mergeJointBook} from './joint-merge.js'
 
@@ -5,6 +6,7 @@ export function jointFirestore({sdk,db,session}){
  const {collection,doc,query,where,getDocsFromServer,getDocFromServer,runTransaction,serverTimestamp}=sdk
  const book=id=>doc(db,'avJointBooks',id)
  const invite=(id,email)=>doc(db,'avJointInvites',id+'_'+email)
+ const share=code=>doc(db,'avJointLinks',code)
  const member=(id,uid)=>doc(db,'avJointMembers',id+'_'+uid)
  const find=async (name,field,value)=>(await getDocsFromServer(query(collection(db,name),where(field,'==',value)))).docs
  const identity=()=>{
@@ -91,9 +93,11 @@ export function jointFirestore({sdk,db,session}){
  }
  async function manage(id){
    const {uid}=identity()
-   const [members,invites]=await Promise.all([roster(id),find('avJointInvites','ownerUid',uid)])
+   const [members,invites,links]=await Promise.all([roster(id),find('avJointInvites','ownerUid',uid),linksForBook(id)])
    const relevant=invites.map(x=>x.data()).filter(x=>x.bookId===id)
-   return {members:members.map(m=>({...m,email:relevant.find(i=>i.acceptedUid===m.uid)?.email??m.uid})),
+   return {members:members.map(m=>({...m,
+       email:relevant.find(i=>i.acceptedUid===m.uid)?.email??
+         links.find(link=>link.code===m.linkCode)?.acceptedEmail??m.uid})),
      invites:relevant.filter(i=>i.state==='pending')}
  }
  async function send(id,email,role){
@@ -117,10 +121,13 @@ export function jointFirestore({sdk,db,session}){
      tx.update(ref,{state:'accepted',acceptedUid:uid})
    })
  }
- function access(id,{uid,email},role){
+ function access(id,{uid,email,linkCode},role){
    return runTransaction(db,async tx=>{
      if(role)tx.update(member(id,uid),{role})
-     else{tx.delete(member(id,uid));tx.delete(invite(id,email))}
+     else{
+       tx.delete(member(id,uid))
+       if(!linkCode&&email.includes('@'))tx.delete(invite(id,email))
+     }
    })
  }
  function revoke(id,email){
@@ -129,5 +136,39 @@ export function jointFirestore({sdk,db,session}){
      if(current?.state==='pending')tx.delete(ref)
    })
  }
- return {list,create,save,remove,manage,send,accept,access,revoke}
+ async function linksForBook(id){
+   const {uid}=identity()
+   return (await find('avJointLinks','ownerUid',uid)).flatMap(snapshot=>{
+     const data=snapshot.data()
+     return data.bookId===id?[{...data,code:snapshot.id,createdAt:data.createdAt.toMillis()}]:[]
+   })
+ }
+ async function issueLink(id,role){
+   const {uid}=identity(), code=inviteCode()
+   await runTransaction(db,async tx=>{
+     tx.set(share(code),{ownerUid:uid,bookId:id,role,createdAt:serverTimestamp(),acceptedUid:'',acceptedEmail:''})
+   })
+   return code
+ }
+ async function revokeLink(code){
+   if(!validInviteCode(code))throw Error('joint-revoked')
+   await runTransaction(db,async tx=>{
+     const row=value(await tx.get(share(code)))
+     if(row&&!row.acceptedUid)tx.delete(share(code))
+   })
+ }
+ async function redeemLink(code){
+   if(!validInviteCode(code))throw Error('joint-revoked')
+   const {uid,email}=identity()
+   return runTransaction(db,async tx=>{
+     const ref=share(code),row=value(await tx.get(ref))
+     if(!row)throw Error('joint-revoked')
+     if(row.ownerUid===uid||row.acceptedUid===uid)return row.bookId
+     if(row.acceptedUid)throw Error('joint-revoked')
+     tx.set(member(row.bookId,uid),{bookId:row.bookId,uid,role:row.role,linkCode:code})
+     tx.update(ref,{acceptedUid:uid,acceptedEmail:email})
+     return row.bookId
+   })
+ }
+ return {list,create,save,remove,manage,send,accept,access,revoke,linksForBook,issueLink,revokeLink,redeemLink}
 }

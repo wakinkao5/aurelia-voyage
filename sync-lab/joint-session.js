@@ -120,6 +120,10 @@ export function jointSession({uid,current,online,transport,store=localSyncStore(
    manage:id=>{check();return transport.manage(id)},
    send:(...args)=>perform(()=>transport.send(...args)),
    accept:id=>perform(()=>transport.accept(id)),
+   linksForBook:id=>{check();if(!online())throw Error('joint-online-required');return transport.linksForBook(id)},
+   issueLink:(...args)=>perform(()=>transport.issueLink(...args)),
+   revokeLink:code=>perform(()=>transport.revokeLink(code)),
+   redeemLink:code=>perform(()=>transport.redeemLink(code)),
    access:(...args)=>perform(()=>transport.access(...args)),
    revoke:(...args)=>perform(()=>transport.revoke(...args))
  }

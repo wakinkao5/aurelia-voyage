@@ -1,3 +1,4 @@
+import {inviteHash,inviteLink,inviteMessage,lineInvite} from './short-invite.js'
 import {curatedCatalogue} from './japan-catalog.js'
 import {guideDayRoutes} from './guide-day-routes.js'
 import {verifiedPhoto} from './guide-photo-index.js'
@@ -62,10 +63,11 @@ const draftNotices=new Map()
 const officialReference='以上資訊僅供參考，詳情以官方公告為準。'
 const cityHighlights = {關東:['東京','橫濱','鎌倉','江之島','箱根','日光'],關西:['大阪','京都','神戶'],東北:['青森','弘前','奧入瀨溪流','秋田','角館','田澤湖','乳頭溫泉','盛岡','平泉','仙台','松島','山形','銀山溫泉','藏王','福島','會津若松','大內宿'],中部:['名古屋','犬山','高山','白川鄉','富士山','河口湖','靜岡','松本','上高地','立山黑部','金澤','富山','福井','長野','新潟'],九州:['福岡','太宰府','長崎','熊本','由布','別府','鹿兒島','宮崎'],中國:['廣島','宮島','尾道','岡山','倉敷','鳥取','松江','出雲','山口','下關'],四國:['高松','小豆島','直島','德島','鳴門','祖谷','高知','松山','今治'],沖繩:['沖繩本島','那霸','石垣島','竹富島','西表島','宮古島'],北海道:['札幌','小樽','函館','登別','洞爺湖','旭川','富良野','美瑛','釧路','網走','知床']}
 const placeNames = value => value.split(/[、，,；;\n]/).map(part=>part.trim()).filter(Boolean)
-let pendingHash = shareHash(location.hash) ? location.hash : ''
+const isSharedHash=hash=>shareHash(hash)||inviteHash(hash)
+let pendingHash = isSharedHash(location.hash) ? location.hash : ''
 let view = pendingHash ? 'shared' : 'home'
 addEventListener('hashchange', () => {
-  pendingHash = shareHash(location.hash) ? location.hash : ''
+  pendingHash = isSharedHash(location.hash) ? location.hash : ''
   if (pendingHash) void go('shared')
   else if (view==='shared') void go('books')
 })
@@ -74,7 +76,7 @@ let currentPlanSeed
 let statusTimer
 let currentVersion = 'working'
 const navItems = ['world','plan','encyclopedia','books','shared','toolbox']
-const interiorPages = new Set(['world','plan','encyclopedia','favorites','books','today','toolbox','book'])
+const interiorPages = new Set(['world','plan','encyclopedia','favorites','books','today','toolbox','book','invite'])
 const publicNav = navItems.flatMap((key,index)=>key==='shared'?[]:[{key,index}])
 const homeArt=new Image()
 homeArt.addEventListener('load',()=>document.body.classList.add('av-home-art'),{once:true})
@@ -247,7 +249,7 @@ async function render() {
   const illustratedHome=view==='home'
   document.body.classList.toggle('av-home-spring',illustratedHome)
   document.body.classList.toggle('av-interior',interiorPages.has(view))
-  document.body.classList.toggle('av-books-interior',['books','book','today'].includes(view))
+  document.body.classList.toggle('av-books-interior',['books','book','today','invite'].includes(view))
   document.body.classList.toggle('av-tools-interior',view==='toolbox')
   document.body.classList.toggle('av-world-interior',view==='world')
   document.body.classList.toggle('av-plan-interior',view==='plan')
@@ -255,7 +257,7 @@ async function render() {
   brand.querySelector('.brand-copy small').textContent=illustratedHome || interiorPages.has(view) ?'旅遊顧問 · Travel Concierge':t.tagline
   removeEventListener('beforeunload',protectUnsavedContent)
   main.replaceChildren()
-  const page = {home,world,plan,encyclopedia,favorites:favoritesPage,books,today:todayPage,shared,toolbox,about,settings,restore:backupRestore,book:bookPage,share:sharePage}[view]
+  const page = {home,world,plan,encyclopedia,favorites:favoritesPage,books,today:todayPage,invite:invitePage,shared,toolbox,about,settings,restore:backupRestore,book:bookPage,share:sharePage}[view]
   await page()
   if(['world','encyclopedia','favorites','plan'].includes(view))void refreshFavorites().catch(()=>{})
 }
@@ -464,7 +466,8 @@ function about() {
   main.append(card(el('h2',{},t.company),el('p',{},t.aboutIntro),el('p',{},t.thirdParty)))
 }
 function accountPage(){
-  heading('登入 AURELIA VOYAGE','用同一個已驗證的 Email，手機和 Mac 就能看到同一本旅遊書。')
+  heading('登入 AURELIA VOYAGE',inviteHash(pendingHash)?
+    '登入已驗證的帳號後，即可接受旅伴邀請。':'用同一個已驗證的 Email，手機和 Mac 就能看到同一本旅遊書。')
   if(accountStartupError||!accountRuntime){
     main.append(card(el('p',{},'目前無法開啟登入，請確認網路後重試。'),action('重試',()=>location.reload())))
     return
@@ -737,13 +740,16 @@ function jointAction(label,task,attrs={}){
     finally{button.disabled=false}
   },attrs)
 }
+function inviteButton(book){
+  return action('邀請旅伴',()=>go('invite',book.id),{class:'primary','aria-label':'邀請旅伴：'+book.title})
+}
 function jointCard(entry){
   const {book,role,count,ownerEmail,updatedAt}=entry
   return card(el('h3',{},book.title),
     el('p',{class:'meta'},[ownerEmail,count+' 人',jointRole[role],dateText(updatedAt)].filter(Boolean).join(' · ')),
     entry.waiting&&el('p',{class:'meta'},'有修改待同步'),
     entry.conflicts.length&&el('p',{role:'status'},'有待核對的離線修改'),
-    row(action(t.open,()=>go('book',book.id,'summary'))))
+    row(action(t.open,()=>go('book',book.id,'summary')),role==='owner'&&inviteButton(book)))
 }
 function jointInvitations(invites){
   if(!invites.length)return null
@@ -855,7 +861,7 @@ async function books() {
   main.append(singleTripImport())
   main.append(el('div',{class:'grid'},records.sort((a,b)=>b.updated.localeCompare(a.updated)).map(item =>
     card(el('h2',{},item.title),el('p',{class:'meta'},metadata(item)),
-      row(action(t.open,() => go('book',item.id,'summary')),
+      row(action(t.open,() => go('book',item.id,'summary')),avSyncConfig&&inviteButton(item),
         action('刪除',()=>confirmBookRemoval(account,item),{class:'danger','aria-label':'刪除 '+item.title+' '+(item.request.start||'日期未定')}))))))
   if(mine.length)main.append(el('div',{class:'grid'},mine.map(jointCard)))
   if(avSyncConfig)main.append(el('section',{},el('h2',{},'共同旅遊書'),
@@ -1074,11 +1080,29 @@ function metadata(item) {
 }
 function leaveSharedLink() {
   pendingHash = ''
-  if (shareHash(location.hash)) history.replaceState(null,'',location.pathname+location.search)
+  if (isSharedHash(location.hash)) history.replaceState(null,'',location.pathname+location.search)
   return go('books')
 }
 function shared() {
   if (!pendingHash) return go('books')
+  const code=inviteHash(pendingHash)
+  if(code&&avSyncConfig){
+    heading('旅伴邀請')
+    const account=owner()
+    main.append(card(el('p',{},'加入後可在「我的旅遊書」查看最新行程。編輯權限由旅程建立者決定。'),
+      row(jointAction('接受邀請',async()=>{
+        let id
+        try{id=await jointApi(account).redeemLink(code)}
+        catch{status(navigator.onLine?'此連結目前無法使用，請向旅伴確認邀請。':'請連上網路後再接受邀請。');return}
+        if(owner()!==account||inviteHash(pendingHash)!==code||view!=='shared')return
+        const entry=await jointEntry(id)
+        if(!entry){status('目前沒有這本旅遊書的存取權限。');return}
+        pendingHash=''
+        history.replaceState(null,'',location.pathname+location.search)
+        await go('book',id,'summary')
+      },{class:'primary'}),action('返回我的旅遊書',leaveSharedLink))))
+    return
+  }
   heading('旅伴分享的行程')
   main.append(row(action('返回我的旅遊書',leaveSharedLink)),
     card(el('p',{},t.linkReceived),action(t.linkRead,async () => {
@@ -1178,7 +1202,7 @@ async function bookPage() {
     ...(joint&&item.original.length?['summary','original','working','final']:['summary','working','final']).map(key=>
       action(t[key],()=>go('book',item.id,key),{'aria-current':mode===key ? 'page' : null})),
     canManage?action(t.share,()=>go('share',item.id,mode)):null))
-  if(avSyncConfig&&mode==='summary')main.append(companions(item,joint))
+  if(avSyncConfig&&mode==='summary')main.append((!joint||joint.role==='owner')?row(inviteButton(item)):el('div'),companions(item,joint))
   if(joint?.conflicts.length)main.append(...jointConflicts(item,joint))
   main.append(requestSummary(item,mode==='summary'))
   const days = item[mode] ?? []
@@ -1811,6 +1835,66 @@ function encyclopedia() {
   cities()
   refresh()
 }
+async function invitePage(){
+  const account=owner()
+  let id=openId
+  let item=await currentBook(id)
+  if(view!=='invite'||openId!==id||owner()!==account)return
+  if(!item||!avSyncConfig||(isJoint(id)&&(await jointEntry(id))?.role!=='owner'))return go('books')
+  heading('邀請旅伴',item.title)
+  const anchor=main.firstElementChild
+  const here=()=>view==='invite'&&owner()===account&&anchor.isConnected
+  const permission=select('invite-link-role',['viewer','editor'],'viewer')
+  permission.options[0].textContent='僅供觀看'
+  permission.options[1].textContent='共同編輯'
+  const roleLabel=role=>role==='editor'?'共同編輯':'僅供觀看'
+  const feedback=el('p',{role:'status'})
+  const links=el('div')
+  async function showLinks(){
+    if(!here()||!isJoint(id)||!accountRuntime.mode().canSync)return
+    const issued=await jointApi(account).linksForBook(id)
+    if(!here())return
+    const active=issued.filter(link=>!link.acceptedUid&&Date.now()<link.createdAt+7*86400000)
+      .sort((a,b)=>b.createdAt-a.createdAt)
+    links.replaceChildren(...active.map(record=>{
+      const href=inviteLink(location.href,record.code)
+      const address=input('short-invite-link',href,{readonly:true})
+      return card(el('h2',{},roleLabel(record.role)+'邀請'),field('邀請連結',address),
+        row(el('a',{class:'button primary',href:lineInvite(inviteMessage(item,record.role,href)),
+          target:'_blank',rel:'noopener noreferrer',referrerpolicy:'no-referrer'},'LINE 分享'),
+          action('複製連結',async()=>{
+            try{await navigator.clipboard.writeText(href);feedback.textContent='已複製邀請連結。'}
+            catch{address.focus();address.select();feedback.textContent='請複製已選取的邀請連結。'}
+          }),
+          jointAction('撤銷連結',async()=>{
+            await jointApi(account).revokeLink(record.code)
+            await showLinks()
+            feedback.textContent='已更新邀請連結。'
+          })))
+    }))
+  }
+  main.append(row(action('返回我的旅遊書',()=>go('books'))),
+    card(el('p',{},'選擇權限後建立短網址。每個連結限一位旅伴使用，七天內有效。旅伴加入後，可在「旅伴管理」調整權限。'),
+      !isJoint(id)&&el('p',{},'第一次邀請會建立共同旅遊書副本。之後請在共同旅遊書更新行程。'),
+      field('邀請權限',permission),
+      row(jointAction('產生短網址',async()=>{
+        if(!accountRuntime.mode().canSync)throw Error('joint-online-required')
+        const api=jointApi(account)
+        const role=permission.value
+        if(!isJoint(id)){
+          id=await api.create(item)
+          if(!here())return
+          openId=id
+          item=await currentBook(id)
+          if(!item||!here())return
+        }
+        await api.issueLink(id,role)
+        await showLinks()
+        if(here())feedback.textContent='已建立邀請連結。'
+      },{class:'primary'}),
+      action('旅伴管理',()=>go('book',id,'summary'))),feedback),links)
+  await showLinks().catch(error=>{feedback.textContent=jointError(error)})
+}
 async function sharePage() {
   const id = openId
   const account = owner()
@@ -1819,7 +1903,7 @@ async function sharePage() {
   if (!item) return go('books')
   if(avSyncConfig&&isJoint(id)&&(await jointEntry(id))?.role!=='owner')return go('book',id,'summary')
   heading(t.share,item.title)
-  main.append(row(action(t.previous,()=>go('book',item.id,currentVersion))))
+  main.append(row(action(t.previous,()=>go('book',item.id,currentVersion)),avSyncConfig&&inviteButton(item)))
   const hasStops = itinerary => itinerary?.some(day=>day.stops.length)
   main.append(el('p',{class:'meta'},hasStops(item.final) ? t.final :
     hasStops(item.working) ? t.shareDraft : t.shareRequest))
