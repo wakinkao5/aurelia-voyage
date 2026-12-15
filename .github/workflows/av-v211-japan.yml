@@ -1,0 +1,117 @@
+name: AV V2.1.1 Japan candidate collection
+on:
+  push:
+    branches: ['dev/av-v2.1.1-japan']
+    paths: ['tools/av_intake/v211/request.json']
+permissions:
+  contents: read
+concurrency:
+  group: av-v211-japan-candidate
+  cancel-in-progress: false
+jobs:
+  japan:
+    if: github.ref == 'refs/heads/dev/av-v2.1.1-japan'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      PYTHONPATH: tools
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify release evidence and select read-only production reference
+        id: gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha=$(jq -er '.production_commit | select(test("^[a-f0-9]{40}$"))' tools/av_intake/v211/request.json)
+          run=$(jq -er '.pages_run | tostring | select(test("^[0-9]+$"))' tools/av_intake/v211/request.json)
+          snapshot=$(jq -er '.snapshot | select(test("^japan-[0-9]{6}\\.osm\\.pbf$"))' tools/av_intake/v211/request.json)
+          jq -e '.mode=="candidate-only" and .toolkit_accepted==true' tools/av_intake/v211/request.json >/dev/null
+          test "$(curl -fsSL --max-time 45 "https://api.github.com/repos/wakinkao5/aurelia-voyage/actions/runs/$run" | jq -r '[.conclusion,.head_sha,.head_branch]|join(" ")')" = "success $sha main"
+          current=$(curl -fsSL --max-time 45 "https://wakinkao5.github.io/aurelia-voyage/release.js?intake=$sha")
+          expected=$(curl -fsSL --max-time 45 "https://raw.githubusercontent.com/wakinkao5/aurelia-voyage/$sha/release.js")
+          test "$current" = "$expected"
+          grep -Eiq "label:[[:space:]]*['\"]V2[.]2[.]1['\"]" <<< "$current"
+          printf 'sha=%s\nsnapshot=%s\n' "$sha" "$snapshot" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ steps.gate.outputs.sha }}
+          path: production-reference
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Compute verified Japan baseline and coverage gaps
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/av-jp-candidates"
+          node tools/av_intake/export_existing.mjs production-reference > "$RUNNER_TEMP/av-baseline-raw.jsonl"
+          node tools/av_intake/v211/export-tagged.mjs production-reference > "$RUNNER_TEMP/av-baseline-tagged.jsonl"
+          PYTHONPATH=tools python3 tools/av_intake/v211/plan.py --raw "$RUNNER_TEMP/av-baseline-raw.jsonl" --tagged "$RUNNER_TEMP/av-baseline-tagged.jsonl" --out "$out" --release V2.2.1 --commit "$(git -C production-reference rev-parse HEAD)"
+          python3 -m unittest discover -s tools/av_intake/tests
+      - name: Install open-source local processing tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends osmium-tool
+          python3 -m venv "$RUNNER_TEMP/av211-venv"
+          "$RUNNER_TEMP/av211-venv/bin/python" -m pip install --disable-pip-version-check 'osmium==4.2.0' 'shapely==2.1.2' 'Pillow==12.2.0'
+          "$RUNNER_TEMP/av211-venv/bin/python" tools/av_intake/v211/check_fixture.py
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        id: prepared-cache
+        with:
+          path: ${{ runner.temp }}/av-jp-prepared
+          key: av211-jp-prepared-v2-${{ steps.gate.outputs.snapshot }}
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ${{ runner.temp }}/av-jp-candidates/raw-media
+          key: av211-jp-media-v2-${{ steps.gate.outputs.snapshot }}-${{ github.run_attempt }}-${{ github.run_id }}
+          restore-keys: av211-jp-media-v2-${{ steps.gate.outputs.snapshot }}-
+      - name: Download verified Geofabrik snapshot and prepare local filters
+        env:
+          SNAPSHOT: ${{ steps.gate.outputs.snapshot }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          dir="$RUNNER_TEMP/av-jp-prepared"
+          mkdir -p "$dir"
+          if [ -f "$dir/ready.sha256" ] && (cd "$dir" && sha256sum -c ready.sha256); then exit 0; fi
+          cd "$dir"
+          url="https://download.geofabrik.de/asia/japan/$SNAPSHOT"
+          curl --fail --location --retry 3 --retry-max-time 600 --max-time 3300 -o "$SNAPSHOT.download" "$url"
+          curl --fail --location --retry 3 --max-time 90 -o "$SNAPSHOT.md5" "$url.md5"
+          hash=$(cut -d' ' -f1 "$SNAPSHOT.md5" | head -1)
+          test "${#hash}" -eq 32
+          printf '%s  %s\n' "$hash" "$SNAPSHOT.download" | md5sum -c -
+          sha256sum "$SNAPSHOT.download" > source.sha256
+          osmium tags-filter --input-format=pbf --overwrite "$SNAPSHOT.download" r/admin_level=4,7 wr/shop=mall,department_store,shopping_centre,outlet wr/landuse=retail wr/building=mall,retail,department_store -o polygons.pbf
+          osmium tags-filter --input-format=pbf --overwrite --omit-referenced "$SNAPSHOT.download"             n/tourism=attraction,museum,gallery,viewpoint,theme_park,zoo,aquarium             n/historic n/leisure=park,garden,nature_reserve,sauna,water_park             n/natural=hot_spring,peak,beach,cave_entrance,volcano,spring,waterfall             n/amenity=place_of_worship,public_bath,restaurant,cafe,fast_food,food_court,ice_cream,pharmacy,marketplace             n/shop=mall,department_store,bakery,pastry,confectionery,deli,tea,coffee,chocolate,electronics,computer,appliance,chemist,drugstore,gift,craft,second_hand,clothes,shoes,variety_store,department_store             n/craft=pottery,glassblower,handicraft -o points.pbf
+          sha256sum points.pbf polygons.pbf > ready.sha256
+          rm "$SNAPSHOT.download"
+      - uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
+        if: steps.prepared-cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/av-jp-prepared
+          key: av211-jp-prepared-v2-${{ steps.gate.outputs.snapshot }}
+      - name: Collect to isolated candidate shards, validate licenses and photo bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/av-jp-candidates"
+          dir="$RUNNER_TEMP/av-jp-prepared"
+          cp "$dir/source.sha256" "$out/source.sha256"
+          "$RUNNER_TEMP/av211-venv/bin/python" tools/av_intake/v211/bulk.py --pbf "$dir/points.pbf" --polygons "$dir/polygons.pbf" --baseline "$out/baseline.json" --reference "$out/baseline-valid.jsonl" --out "$out" --photo-budget-seconds 2100
+          jq '{added_candidate_count,combined_candidate_count,target_met,photo_candidates_valid_source_license_and_decoded,photo_missing}' "$out/summary.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: av-v211-japan-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/av-jp-candidates
+            !${{ runner.temp }}/av-jp-candidates/baseline-valid.jsonl
+            !${{ runner.temp }}/av-jp-candidates/raw-media
+          retention-days: 3
+          if-no-files-found: warn

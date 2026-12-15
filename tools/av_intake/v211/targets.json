@@ -1,0 +1,11 @@
+{
+  "country": "JP",
+  "total_valid_goal": 50000,
+  "category_weights_percent": {"sightseeing":15,"religion":10,"nature":8,"leisure":5,"food":30,"cafe":12,"shop":12,"shopping":4,"experience":4},
+  "production_release_gate": "V2.2.1",
+  "candidate_only": true,
+  "publish": false,
+  "max_new_cost_twd": 0,
+  "bulk_source": {"name":"Geofabrik Japan PBF","url":"https://download.geofabrik.de/asia/japan-latest.osm.pbf","license":"ODbL-1.0","attribution":"© OpenStreetMap contributors"},
+  "overpass_bulk_enabled": false
+}

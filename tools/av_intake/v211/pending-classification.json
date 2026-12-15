@@ -1,0 +1,337 @@
+[
+  {
+    "key": "27-jo-terrace",
+    "name": "大阪城公園 JO-TERRACE",
+    "prefCode": "27"
+  },
+  {
+    "key": "28-ako-kirakira-slope",
+    "name": "赤穗閃閃坡",
+    "prefCode": "28"
+  },
+  {
+    "key": "28-nankinmachi",
+    "name": "神戶南京町",
+    "prefCode": "28"
+  },
+  {
+    "key": "28-kobe-harborland",
+    "name": "神戶臨海樂園",
+    "prefCode": "28"
+  },
+  {
+    "key": "13-sumida-river-walk",
+    "name": "墨田河步道橋",
+    "prefCode": "13"
+  },
+  {
+    "key": "13-rainbow-bridge",
+    "name": "彩虹大橋散步道",
+    "prefCode": "13"
+  },
+  {
+    "key": "14-hakone-old-road-cedar",
+    "name": "箱根古道杉林",
+    "prefCode": "14"
+  },
+  {
+    "key": "12-NEW:sakura-no-yama",
+    "name": "成田市櫻之山公園",
+    "prefCode": "12"
+  },
+  {
+    "key": "12-NEW:umihotaru",
+    "name": "海螢休息站",
+    "prefCode": "12"
+  },
+  {
+    "key": "11-tokorozawa-sakura",
+    "name": "所澤櫻花城",
+    "prefCode": "11"
+  },
+  {
+    "key": "09-irohazaka",
+    "name": "伊呂波坂",
+    "prefCode": "09"
+  },
+  {
+    "key": "10-doai-station",
+    "name": "土合站",
+    "prefCode": "10"
+  },
+  {
+    "key": "08-hitachi-station",
+    "name": "日立車站",
+    "prefCode": "08"
+  },
+  {
+    "key": "01-sapporo-hokudai",
+    "name": "北海道大學札幌校園",
+    "prefCode": "01"
+  },
+  {
+    "key": "01-otaru-temiya-track",
+    "name": "舊手宮線步道",
+    "prefCode": "01"
+  },
+  {
+    "key": "01-hachiman-zaka",
+    "name": "八幡坂",
+    "prefCode": "01"
+  },
+  {
+    "key": "01-nanairo-nanae",
+    "name": "七色七飯道路休息站",
+    "prefCode": "01"
+  },
+  {
+    "key": "01-otokoyama-museum",
+    "name": "男山酒造資料館",
+    "prefCode": "01"
+  },
+  {
+    "key": "01-ningle-terrace",
+    "name": "森林精靈露台",
+    "prefCode": "01"
+  },
+  {
+    "key": "01-biei-senka",
+    "name": "美瑛選果",
+    "prefCode": "01"
+  },
+  {
+    "key": "01-akan-kotan",
+    "name": "阿寒湖愛努村",
+    "prefCode": "01"
+  },
+  {
+    "key": "01-shiretoko-pass",
+    "name": "知床峠",
+    "prefCode": "01"
+  },
+  {
+    "key": "01-shiretoko-nature",
+    "name": "知床自然中心",
+    "prefCode": "01"
+  },
+  {
+    "key": "40-bluewing-moji",
+    "name": "藍翼門司步行橋",
+    "prefCode": "40"
+  },
+  {
+    "key": "40-hiraodai",
+    "name": "平尾台喀斯特高原",
+    "prefCode": "40"
+  },
+  {
+    "key": "44-choujabaru",
+    "name": "長者原遊客中心",
+    "prefCode": "44"
+  },
+  {
+    "key": "44-makinoto",
+    "name": "牧之戶峠",
+    "prefCode": "44"
+  },
+  {
+    "key": "43-aso-sanjo-terminal",
+    "name": "阿蘇山上交通站（火口站）",
+    "prefCode": "43"
+  },
+  {
+    "key": "43-michinoeki-aso",
+    "name": "阿蘇道路休息站",
+    "prefCode": "43"
+  },
+  {
+    "key": "43-amakusa-five-bridges",
+    "name": "天草五橋",
+    "prefCode": "43"
+  },
+  {
+    "key": "42-nita-pass",
+    "name": "仁田峠",
+    "prefCode": "42"
+  },
+  {
+    "key": "42-koi-town-shimabara",
+    "name": "鯉魚悠游之街",
+    "prefCode": "42"
+  },
+  {
+    "key": "41-arita-porcelain",
+    "name": "有田陶瓷公園",
+    "prefCode": "41"
+  },
+  {
+    "key": "41-imari-okawachi",
+    "name": "大川內山秘窯之里",
+    "prefCode": "41"
+  },
+  {
+    "key": "41-takeo-library",
+    "name": "武雄市圖書館",
+    "prefCode": "41"
+  },
+  {
+    "key": "45-cape-toi",
+    "name": "都井岬",
+    "prefCode": "45"
+  },
+  {
+    "key": "23-nagoya-noritake",
+    "name": "則武之森",
+    "prefCode": "23"
+  },
+  {
+    "key": "23-tokoname-pottery",
+    "name": "常滑陶器散步道",
+    "prefCode": "23"
+  },
+  {
+    "key": "19-fuji-subaru-fifth",
+    "name": "富士斯巴魯線五合目",
+    "prefCode": "19"
+  },
+  {
+    "key": "20-kami-visitor",
+    "name": "上高地遊客中心",
+    "prefCode": "20"
+  },
+  {
+    "key": "20-yamanouchi-monkey",
+    "name": "地獄谷野猿公苑",
+    "prefCode": "20"
+  },
+  {
+    "key": "20-azumi-daio",
+    "name": "大王山葵農場",
+    "prefCode": "20"
+  },
+  {
+    "key": "15-toki-messe",
+    "name": "朱鷺展覽館",
+    "prefCode": "15"
+  },
+  {
+    "key": "16-kurobe-dam",
+    "name": "黑部水壩",
+    "prefCode": "16"
+  },
+  {
+    "key": "02-aomori-factory",
+    "name": "A-FACTORY 蘋果工房",
+    "prefCode": "02"
+  },
+  {
+    "key": "02-aomori-aspam",
+    "name": "青森縣觀光物產館 ASPAM",
+    "prefCode": "02"
+  },
+  {
+    "key": "02-aomori-oirasekan",
+    "name": "奧入瀨溪流館",
+    "prefCode": "02"
+  },
+  {
+    "key": "05-hinokinai",
+    "name": "檜木內川堤櫻花道",
+    "prefCode": "05"
+  },
+  {
+    "key": "03-koiwai",
+    "name": "小岩井農場牧場園",
+    "prefCode": "03"
+  },
+  {
+    "key": "03-hachimantai-aspite",
+    "name": "八幡平 Aspite Line",
+    "prefCode": "03"
+  },
+  {
+    "key": "04-jozenji",
+    "name": "定禪寺通",
+    "prefCode": "04"
+  },
+  {
+    "key": "04-mediateque",
+    "name": "仙台媒體中心",
+    "prefCode": "04"
+  },
+  {
+    "key": "06-takahata",
+    "name": "高畠葡萄酒莊",
+    "prefCode": "06"
+  },
+  {
+    "key": "33-jeans",
+    "name": "兒島牛仔街",
+    "prefCode": "33"
+  },
+  {
+    "key": "33-washuzan",
+    "name": "鷲羽山展望",
+    "prefCode": "33"
+  },
+  {
+    "key": "33-ushimado",
+    "name": "牛窗橄欖園",
+    "prefCode": "33"
+  },
+  {
+    "key": "33-uno",
+    "name": "宇野港",
+    "prefCode": "33"
+  },
+  {
+    "key": "31-tottori-conan-road",
+    "name": "由良柯南通",
+    "prefCode": "31"
+  },
+  {
+    "key": "31-tottori-mizuki-road",
+    "name": "水木茂之路",
+    "prefCode": "31"
+  },
+  {
+    "key": "32-vogel",
+    "name": "松江花鳥園",
+    "prefCode": "32"
+  },
+  {
+    "key": "47-tsuboya",
+    "name": "壺屋陶器街",
+    "prefCode": "47"
+  },
+  {
+    "key": "47-kouri",
+    "name": "古宇利島",
+    "prefCode": "47"
+  },
+  {
+    "key": "47-bise",
+    "name": "備瀨福木林道",
+    "prefCode": "47"
+  },
+  {
+    "key": "47-outer-yaima",
+    "name": "石垣八重山民俗村",
+    "prefCode": "47"
+  },
+  {
+    "key": "37-kitahama-alley",
+    "name": "北濱 Alley",
+    "prefCode": "37"
+  },
+  {
+    "key": "37-dobuchi",
+    "name": "土淵海峽",
+    "prefCode": "37"
+  },
+  {
+    "key": "36-uzu-no-michi",
+    "name": "渦之道",
+    "prefCode": "36"
+  }
+]
