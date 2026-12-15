@@ -52,11 +52,13 @@ export function deviceSync({uid,session,store,transport,online,uuid,lock}){
    })
  }
  return {
-   list:()=>serialize(async()=>booksIn((await read()).state)),
-   status:()=>serialize(async()=>{
+   // IndexedDB reads are atomic and account-checked on both sides. Keep view
+   // reads independent of the network queue; saves and revision checks stay serialized.
+   list:async()=>booksIn((await read()).state),
+   status:async()=>{
      const {state}=await read()
      return {online:online(),pending:Object.keys(state.outbox),conflicts:structuredClone(Object.values(state.conflicts))}
-   }),
+   },
    add:(source)=>serialize(()=>change((state,s)=>{
      const b=book(source)
      if(visible(state,b.id))throw Error('book-already-exists')

@@ -26,14 +26,36 @@ import {bindStopReorder,moveStop,orderWarning} from './stop-order.js'
 import {shiftDate,tripToday} from './today-trip.js'
 import {matchesRouteCity,routeGeography} from './day-route-cities.js'
 
-const destinations = await fetch('./destinations.json').then(response => response.json())
 const main = document.querySelector('#main')
 const nav = document.querySelector('#nav')
+async function loadDestinations(){
+  const controller=new AbortController()
+  const deadline=setTimeout(()=>controller.abort(),8000)
+  try{
+    const response=await fetch('./destinations.json',{signal:controller.signal})
+    if(!response.ok)throw Error('destination-index-unavailable')
+    const data=await response.json()
+    if(!data?.日本||typeof data.日本!=='object'||Array.isArray(data.日本))throw Error('destination-index-invalid')
+    return data
+  }catch(error){
+    const message=document.createElement('p')
+    message.setAttribute('role','alert')
+    message.textContent='暫時無法載入旅遊資料。請連上網路後重試；不需要重新登入或清除資料。'
+    const retry=document.createElement('button')
+    retry.type='button'
+    retry.className='primary'
+    retry.textContent='重新載入'
+    retry.addEventListener('click',()=>location.reload())
+    main.replaceChildren(message,retry)
+    throw error
+  }finally{clearTimeout(deadline)}
+}
+const destinations = await loadDestinations()
 const legacyOwner = 'local-v1'
 // Keep the locally selected storage key so this update won't hide existing books.
 const profileEmail = localStorage.getItem('aurelia-local-email') || ''
 const localOwner = () => profileEmail ? 'email:'+profileEmail.toLowerCase() : legacyOwner
-let accountRuntime, accountStartupError=false
+let accountRuntime, accountStartupError=false, accountNotice=''
 const owner = () => avSyncConfig ? accountRuntime?.current()?.uid : localOwner()
 function syncAccess(account){
   if(!account || account!==owner())throw Error('verified-account-required')
@@ -489,15 +511,20 @@ function accountPage(){
   if(!accountRuntime.link.pending){
     const email=input('login-email',accountRuntime.email||profileEmail,{type:'email',required:true,autocomplete:'email',inputmode:'email'})
     const password=input('login-password','',{type:'password',required:true,autocomplete:'current-password'})
-    const hint=el('p',{class:'meta',role:'status'})
+    const hint=el('p',{class:'meta',role:'status'},accountNotice)
+    const announce=async message=>{
+      accountNotice=message
+      hint.textContent=message
+      if(!hint.isConnected&&!owner())await render()
+    }
     const errors={'auth/invalid-credential':'帳號或密碼不正確。舊用戶可使用忘記密碼設定密碼。','auth/email-already-in-use':'此 Email 已註冊，請登入或重設密碼。','auth/weak-password':'請使用至少六個字元的密碼。','auth/operation-not-allowed':'此登入方式尚未啟用。','auth/too-many-requests':'請稍後再試。'}
     let busy=false
     const run=async(fn)=>{if(busy)return;busy=true;hint.textContent='處理中…';try{await fn()}catch(e){hint.textContent=errors[e.code]||'操作未完成，請確認網路或帳號資料。'}finally{busy=false}}
     const submit=el('button',{type:'submit',class:'primary',style:'width:100%;margin-top:12px'},'登入')
-    const form=el('form',{onsubmit:event=>{event.preventDefault();return run(async()=>{await accountRuntime.login(email.value,password.value);if(accountRuntime.current())await render();else {resend.hidden=false;hint.textContent='請先完成 Email 驗證，再登入。'}})}},field('Email 帳號',email),field('密碼',password),submit)
-    const register=action('註冊帳號',()=>{if(!email.reportValidity()||!password.reportValidity())return;return run(async()=>{await accountRuntime.register(email.value,password.value);resend.hidden=false;hint.textContent='請查收驗證信，完成驗證後再登入。'})})
+    const form=el('form',{onsubmit:event=>{event.preventDefault();return run(async()=>{accountNotice='';await accountRuntime.login(email.value,password.value);if(accountRuntime.current())await render();else {resend.hidden=false;await announce('請先完成 Email 驗證，再登入。')}})}},field('Email 帳號',email),field('密碼',password),submit)
+    const register=action('註冊帳號',()=>{if(!email.reportValidity()||!password.reportValidity())return;return run(async()=>{await accountRuntime.register(email.value,password.value);resend.hidden=false;await announce('請查收驗證信，完成驗證後再登入。')})})
     const reset=action('忘記密碼',()=>{if(!email.reportValidity())return;return run(async()=>{await accountRuntime.resetPassword(email.value);hint.textContent='如帳號存在，將收到密碼重設信。'})})
-    const resend=action('重新寄送驗證信',()=>run(async()=>{await accountRuntime.resendVerification();hint.textContent='已寄送驗證信。'}))
+    const resend=action('重新寄送驗證信',()=>run(async()=>{await accountRuntime.resendVerification();await announce('已寄送驗證信。')}))
     resend.hidden=!accountRuntime.email
     main.append(card(form,row(register,reset),resend,hint))
     return
@@ -966,11 +993,6 @@ async function books() {
   const account = owner()
   const records = await db.list(account)
   if (view!=='books'||owner()!==account||!currentHeading?.isConnected)return
-  if(avSyncConfig&&accountRuntime.mode().canSync&&Date.now()-lastJointList>=45000){
-    lastJointList=Date.now()
-    await jointApi(account).refresh().catch(()=>{lastJointList=0})
-  }
-  if(view!=='books'||owner()!==account||!currentHeading?.isConnected)return
   const syncPanel=avSyncConfig?await cloudBooksPanel(account):null
   const joint=avSyncConfig?await jointApi(account).snapshot():{records:[],invites:[]}
   const mine=joint.records.filter(r=>r.role==='owner')
@@ -988,6 +1010,18 @@ async function books() {
   if(mine.length)main.append(el('div',{class:'grid'},mine.map(jointCard)))
   if(avSyncConfig)main.append(el('section',{},el('h2',{},'共同旅遊書'),
     shared.length?el('div',{class:'grid'},shared.map(jointCard)):el('p',{class:'meta'},'接受旅伴邀請後，旅遊書會出現在這裡。')))
+  // Render the on-device books immediately. A slow online refresh must not
+  // keep the user from opening the itinerary already saved on this device.
+  if(avSyncConfig&&accountRuntime.mode().canSync&&Date.now()-lastJointList>=45000){
+    lastJointList=Date.now()
+    const api=jointApi(account)
+    const isCurrent=()=>view==='books'&&owner()===account&&currentHeading?.isConnected
+    void api.refresh().then(async()=>{
+      if(!isCurrent()||hasUnsavedContent())return
+      const fresh=await api.snapshot()
+      if(isCurrent()&&!hasUnsavedContent()&&JSON.stringify(fresh)!==JSON.stringify(joint))await render()
+    }).catch(()=>{lastJointList=0})
+  }
 }
 function credentialActions(record){
   return row(action('開啟附件',()=>{
@@ -1016,7 +1050,7 @@ function credentialPanel(book){
   const editor=el('div')
   const info=el('p',{role:'status'})
   const container=el('section',{class:'card'},el('h2',{},'旅遊憑證'),
-    el('p',{class:'meta'},'憑證屬於目前帳號，保存在這台裝置，可離線查看。分享附件時由你選擇收件人。'),
+    el('p',{class:'meta'},'憑證與附件只存在這台裝置，可離線查看，不會同步到其他裝置。分享時由你選擇收件人。'),
     row(action('新增憑證',()=>form(),{class:'primary'})),info,editor,list)
   const current=()=>container.isConnected&&owner()===account
   function form(record){
@@ -1142,7 +1176,7 @@ async function todayPage(){
 }
 async function cloudBooksPanel(account){
  const api=syncAccess(account), info=await api.status()
- const label=!info.online?'離線：修改會在連線後同步。':info.pending.length?'有修改待同步。':'已連線，可以同步旅遊書。'
+ const label=!info.online?'離線：可查看已存旅遊書與本機票券；修改連線後再同步。地圖導航、即時資訊及邀請需網路。':info.pending.length?'有修改待同步。':'已連線，可以同步旅遊書。'
  const panel=card(el('h2',{},'跨裝置同步'),el('p',{role:'status'},label),
    row(action('立即同步',async()=>{
     try{
@@ -1587,7 +1621,9 @@ function rainPanel(item,day,index){
 function renderDay(item,day,index,editable) {
   const date = input('date',day.date,{type:'date'})
   const theme = input('theme',day.theme)
-  const section = el('section',{class:'day'},el('h2',{},t.day+' '+(index+1)+(day.date ? ' · '+day.date : '')+(day.theme ? ' · '+day.theme : '')))
+  const title=t.day+' '+(index+1)+(day.date ? ' · '+day.date : '')+(day.theme ? ' · '+day.theme : '')
+  const section = el('details',{class:'day av-day-disclosure',open:true},
+    el('summary',{class:'av-day-summary'},el('h2',{},title)))
   if (editable) section.append(el('div',{class:'grid'},field(t.date,date),field(t.theme,theme)),
     row(action(t.save,() => persist(item,draft => {
       Object.assign(draft.working[index],{date:date.value,theme:theme.value.trim()})
@@ -1687,6 +1723,7 @@ function spotCard(entry, print=false, showSource=true, country='') {
   const crowd = Object.hasOwn(t.crowdLevels,entry.crowd) ? entry.crowd : 'unknown'
   const desc = el('div',{},el('h3',{},entry.name,crowd!=='unknown'&&' ',crowd!=='unknown'&&el('span',{class:'crowd crowd-'+crowd},t.crowdLevels[crowd])),
     el('p',{class:'meta'},[entry.country,entry.region,entry.city].filter(Boolean).join('・')),
+    entry.address&&el('p',{class:'meta'},el('strong',{},'地址'),'　',entry.address),
     spotFields.filter(key=>!['name','country','region','city','source','photo','photoCredit','crowd'].includes(key) && entry[key])
       .map(key=>el('p',{},el('strong',{},t.spots[key]),'　',entry[key])),
     showSource && url(entry.source) ? el('a',{href:url(entry.source),target:'_blank',rel:'noopener noreferrer',referrerpolicy:'no-referrer'},t.sources) : '',

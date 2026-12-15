@@ -6,9 +6,10 @@ const verifiedLifetime=30*day
 // previous successful network verification on this device are required.
 export function verifiedSession({identity,currentUser,online,marker,now=Date.now,changed=()=>{}}){
  let session=null,generation=0,locked=false,localOnly=false,pending
+ const blocked=u=>Boolean(u?.uid&&marker.get()?.signedOutUid===u.uid)
  const present=()=>{
    const u=currentUser()
-   if(!locked && session?.uid===u?.uid && u?.emailVerified===true)return session
+   if(!locked && !blocked(u) && session?.uid===u?.uid && u?.emailVerified===true)return session
    return null
  }
  const mode=()=>accessMode({validatedSession:present(),deviceCache:marker.get(),online:online()&&!localOnly})
@@ -21,7 +22,7 @@ export function verifiedSession({identity,currentUser,online,marker,now=Date.now
    }
  }
  async function refreshSession(user,connected,ticket){
-   const current=()=>ticket===generation&&!locked&&currentUser()?.uid===user.uid
+   const current=()=>ticket===generation&&!locked&&!blocked(currentUser())&&currentUser()?.uid===user.uid
    try{
      if(!connected){
        if(current())useVerifiedCache(user)
@@ -47,7 +48,7 @@ export function verifiedSession({identity,currentUser,online,marker,now=Date.now
  function refresh(){
    const user=currentUser()
    const connected=online()
-   if(!user||locked){
+   if(!user||locked||blocked(user)){
      ++generation
      session=null
      changed(mode())
@@ -66,25 +67,31 @@ export function verifiedSession({identity,currentUser,online,marker,now=Date.now
  return {
    mode,current:present,refresh,
    async signIn(email,password){
-     locked=false
      await identity.login(email,password)
+     if(blocked(currentUser()))marker.clear()
+     locked=false
      return refresh()
    },
    async register(email,password){
-     locked=false
      await identity.register(email,password)
+     if(blocked(currentUser()))marker.clear()
+     locked=false
      return refresh()
    },
    async signInWithLink(complete){
      await complete()
+     if(blocked(currentUser()))marker.clear()
      locked=false
      return refresh()
    },
    async signOut(){
+     const uid=currentUser()?.uid
      locked=true
      ++generation
      session=null
-     marker.clear()
+     // Remember an explicit sign-out before Firebase finishes clearing its
+     // persisted user. A fast reload must not restore this logged-out session.
+     if(uid)marker.set({signedOutUid:uid})
      changed(mode())
      await identity.logout()
    }

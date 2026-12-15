@@ -920,3 +920,8 @@ html:has(body.av-interior){scrollbar-gutter:stable both-edges}
   .av-ops-features{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem 1.2rem}
 }
 .guide-photo-unavailable{margin:.65rem 1rem}
+
+/* Fold a single day without changing itinerary data or the print/PDF path. */
+.av-day-summary{padding:.3rem 0;min-height:44px;color:var(--ink)}
+.av-day-summary h2{display:inline;margin:0;font-size:1.16rem}
+.av-day-disclosure[open]>.av-day-summary{margin-bottom:.5rem;border-bottom:1px solid var(--border)}
