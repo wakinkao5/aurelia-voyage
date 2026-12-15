@@ -1,0 +1,79 @@
+name: AV V2.1 candidate intake
+on:
+  push:
+    branches: ['dev/av-v2.1-engine']
+    paths: ['tools/av_intake/**', '.github/workflows/av-v21-intake.yml']
+  workflow_dispatch:
+    inputs:
+      country:
+        description: Country code (pilot JP only)
+        type: choice
+        options: ['JP']
+        default: JP
+      prefecture:
+        description: Optional prefecture code (e.g. 27 or JP-27)
+        type: string
+        required: false
+      city:
+        description: Reviewed city scope
+        type: choice
+        options: [osaka, kyoto, tokyo, fukui]
+        default: osaka
+      category:
+        description: Optional comma-separated category IDs (see README)
+        type: string
+        required: false
+      sources:
+        description: 'Comma-separated sources: osm,wikidata,government,association'
+        type: string
+        default: osm
+      limit:
+        description: Maximum raw rows per source (1–500)
+        type: number
+        default: 500
+      batch_size:
+        description: Output shard size (1–250)
+        type: number
+        default: 100
+permissions:
+  contents: read
+concurrency:
+  group: av21-intake-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/dev/av-v2.1-engine'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONPATH: tools
+      PYTHONDONTWRITEBYTECODE: '1'
+      INPUT_COUNTRY: ${{ inputs.country }}
+      INPUT_PREFECTURE: ${{ inputs.prefecture }}
+      INPUT_CITY: ${{ inputs.city }}
+      INPUT_CATEGORY: ${{ inputs.category }}
+      INPUT_SOURCES: ${{ inputs.sources }}
+      INPUT_LIMIT: ${{ inputs.limit }}
+      INPUT_BATCH: ${{ inputs.batch_size }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run Python checks
+        run: python3 -m unittest discover -s tools/av_intake/tests -v
+      - name: Read existing AV catalogue keys (no user data)
+        run: node --experimental-default-type=module tools/av_intake/export_existing.mjs "." > "$RUNNER_TEMP/av-existing.jsonl"
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ${{ runner.temp }}/av21-data/raw
+          key: av21-intake-v1-${{ github.event_name }}-${{ github.run_id }}
+          restore-keys: av21-intake-v1-${{ github.event_name }}-
+      - name: Run bounded pilot or requested intake
+        run: python3 -m av_intake.ci
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: av-v21-candidates-${{ github.run_id }}
+          path: ${{ runner.temp }}/av21-data/candidate
+          retention-days: 7
+          if-no-files-found: warn
