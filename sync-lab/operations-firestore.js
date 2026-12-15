@@ -21,10 +21,14 @@ export function operationsFirestore({sdk,db,auth}) {
     if(user.email?.toLowerCase()!==ADMIN_EMAIL) throw Error('admin-required');
     const today=taipeiDay();
     const start=new Date(Date.parse(today+'T00:00:00Z')-29*86400000).toISOString().slice(0,10);
-    const query=sdk.query(sdk.collectionGroup(db,'avOperationsDays'),sdk.where('day','>=',start),sdk.where('day','<=',today));
-    const [members,activity]=await Promise.all([sdk.getDocs(sdk.collection(db,'avOperationsMembers')),sdk.getDocs(query)]);
+    const members=await sdk.getDocsFromServer(sdk.collection(db,'avOperationsMembers'));
+    const rows=[];
+    for(let i=0;i<members.docs.length;i+=10){
+      const batch=await Promise.all(members.docs.slice(i,i+10).map(member=>sdk.getDocsFromServer(sdk.query(sdk.collection(db,'avOperationsMembers',member.id,'avOperationsDays'),sdk.where('day','>=',start),sdk.where('day','<=',today)))));
+      for(const activity of batch)for(const doc of activity.docs)rows.push(doc.data());
+    }
     if(auth.currentUser?.uid!==user.uid) throw Error('session-changed');
-    return {observedMembers:members.size,...summarizeActivity(activity.docs.map(d=>d.data()),today),today};
+    return {observedMembers:members.size,...summarizeActivity(rows,today),today};
   }
   return {record,report};
 }
