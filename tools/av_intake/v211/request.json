@@ -1,0 +1,7 @@
+{
+  "mode": "candidate-only",
+  "start_authorization": "user-immediate",
+  "production_commit": "b2973b49120e8547c9533b73eee64e40410081d9",
+  "pages_run": "49570699641",
+  "snapshot": "japan-261214.osm.pbf"
+}
