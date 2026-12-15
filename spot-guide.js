@@ -42,7 +42,7 @@ export const spotGuide = [
   '金閣寺正式名稱是鹿苑寺，前身是室町幕府將軍足利義滿的別邸北山殿。最醒目的是鏡湖池畔的三層舍利殿，上兩層覆有金箔。天氣晴朗、池水平靜時，可以看到金閣與倒影相映。沿庭園步道往前走，還可從不同角度觀看池中的小島與庭園。',
   '搭京都市巴士到「金閣寺道」站，下車後步行。','https://www.shokoku-ji.jp/kinkakuji/',
   {src:'./spot-kinkakuji.webp',alt:'京都金閣寺與鏡湖池',credit:'Marco Almbauer／Wikimedia Commons・CC0',
-    creditUrl:'https://commons.wikimedia.org/wiki/File:Kinkaku_in_Kyoto.jpg'}],
+    creditUrl:'https://commons.wikimedia.org/wiki/File:Kinkaku_in_Kyoto.jpg',license:'CC0 1.0',licenseUrl:'https://creativecommons.org/publicdomain/zero/1.0/'}],
  ['大通公園','日本','札幌',['自然景觀','親子'],['Odori Park','大通'],
   '橫穿札幌市中心的帶狀公園，可一路散步到札幌電視塔附近。',
   '搭札幌地鐵至大通站，出站可步行抵達。','https://visit.sapporo.travel/discover/city/odori-park/'],

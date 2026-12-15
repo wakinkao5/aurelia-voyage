@@ -1,0 +1,730 @@
+[
+  {
+    "key": "ine-boat",
+    "name": "伊根灣遊船",
+    "expected": "Kyoto",
+    "municipality": "伊根町",
+    "detected": [],
+    "pin": [
+      35.67051,
+      135.27737
+    ]
+  },
+  {
+    "key": "26-ine-funaya-village",
+    "name": "伊根舟屋聚落",
+    "expected": "Kyoto",
+    "municipality": "伊根町",
+    "detected": [],
+    "pin": [
+      35.67519,
+      135.287246
+    ]
+  },
+  {
+    "key": "28-akashi-kaikyo-bridge",
+    "name": "明石海峽大橋",
+    "expected": "Hyogo",
+    "municipality": "神戸",
+    "detected": [],
+    "pin": [
+      34.61749300569117,
+      135.02167224884033
+    ]
+  },
+  {
+    "key": "30-kuroshio-market",
+    "name": "黑潮市場",
+    "expected": "Wakayama",
+    "municipality": "和歌山",
+    "detected": [],
+    "pin": [
+      34.153701,
+      135.175903
+    ]
+  },
+  {
+    "key": "30-engetsu-island",
+    "name": "圓月島",
+    "expected": "Wakayama",
+    "municipality": "白濱町",
+    "detected": [],
+    "pin": [
+      33.689976,
+      135.336247
+    ]
+  },
+  {
+    "key": "30-hashiguiiwa",
+    "name": "橋杭岩",
+    "expected": "Wakayama",
+    "municipality": "串本町",
+    "detected": [],
+    "pin": [
+      33.48444444,
+      135.79658333
+    ]
+  },
+  {
+    "key": "30-kushimoto-marine-park",
+    "name": "串本海中公園",
+    "expected": "Wakayama",
+    "municipality": "串本町",
+    "detected": [],
+    "pin": [
+      33.476413,
+      135.763035
+    ]
+  },
+  {
+    "key": "13-rainbow-bridge",
+    "name": "彩虹大橋散步道",
+    "expected": "Tokyo",
+    "municipality": "東京",
+    "detected": [],
+    "pin": [
+      35.63639,
+      139.76361
+    ]
+  },
+  {
+    "key": "14-osanbashi-terminal",
+    "name": "大棧橋國際客船碼頭",
+    "expected": "Kanagawa",
+    "municipality": "橫濱",
+    "detected": [],
+    "pin": [
+      35.451777,
+      139.647984
+    ]
+  },
+  {
+    "key": "14-Q863153",
+    "name": "橫濱八景島海島樂園",
+    "expected": "Kanagawa",
+    "municipality": "橫濱",
+    "detected": [],
+    "pin": [
+      35.337388,
+      139.645903
+    ]
+  },
+  {
+    "key": "14-enoshima-island",
+    "name": "江之島",
+    "expected": "Kanagawa",
+    "municipality": "藤澤",
+    "detected": [],
+    "pin": [
+      35.300279,
+      139.481217
+    ]
+  },
+  {
+    "key": "14-Q11259219",
+    "name": "江島神社",
+    "expected": "Kanagawa",
+    "municipality": "藤澤",
+    "detected": [],
+    "pin": [
+      35.300386,
+      139.479565
+    ]
+  },
+  {
+    "key": "14-samuel-cocking-garden",
+    "name": "江之島 Samuel Cocking 苑",
+    "expected": "Kanagawa",
+    "municipality": "藤澤",
+    "detected": [],
+    "pin": [
+      35.299736,
+      139.479026
+    ]
+  },
+  {
+    "key": "14-enoshima-sea-candle",
+    "name": "江之島展望燈塔",
+    "expected": "Kanagawa",
+    "municipality": "藤澤",
+    "detected": [],
+    "pin": [
+      35.2997382,
+      139.47842
+    ]
+  },
+  {
+    "key": "14-enoshima-iwaya",
+    "name": "江之島岩屋",
+    "expected": "Kanagawa",
+    "municipality": "藤澤",
+    "detected": [],
+    "pin": [
+      35.298291,
+      139.475818
+    ]
+  },
+  {
+    "key": "14-sarushima",
+    "name": "猿島",
+    "expected": "Kanagawa",
+    "municipality": "横須賀",
+    "detected": [],
+    "pin": [
+      35.286012,
+      139.693883
+    ]
+  },
+  {
+    "key": "14-jogashima-hiking",
+    "name": "城島健行路線",
+    "expected": "Kanagawa",
+    "municipality": "三浦",
+    "detected": [],
+    "pin": [
+      35.133208,
+      139.619145
+    ]
+  },
+  {
+    "key": "12-NEW:umihotaru",
+    "name": "海螢休息站",
+    "expected": "Chiba",
+    "municipality": "木更津",
+    "detected": [],
+    "pin": [
+      35.464864,
+      139.873675
+    ]
+  },
+  {
+    "key": "12-NEW:niemon-island",
+    "name": "仁右衛門島",
+    "expected": "Chiba",
+    "municipality": "鴨川",
+    "detected": [],
+    "pin": [
+      35.07666667,
+      140.10444444
+    ]
+  },
+  {
+    "key": "01-mashu-maru",
+    "name": "青函連絡船紀念館摩周丸",
+    "expected": "Hokkaido",
+    "municipality": "函館",
+    "detected": [],
+    "pin": [
+      41.772996,
+      140.721891
+    ]
+  },
+  {
+    "key": "01-cape-shirakami",
+    "name": "白神岬",
+    "expected": "Hokkaido",
+    "municipality": "松前町",
+    "detected": [],
+    "pin": [
+      41.39736111,
+      140.19738889
+    ]
+  },
+  {
+    "key": "01-cape-noshappu",
+    "name": "野寒布岬",
+    "expected": "Hokkaido",
+    "municipality": "稚内",
+    "detected": [],
+    "pin": [
+      45.448667,
+      141.643187
+    ]
+  },
+  {
+    "key": "01-noshappu-cold-water-aquarium",
+    "name": "稚內市立野寒布寒流水族館",
+    "expected": "Hokkaido",
+    "municipality": "稚内",
+    "detected": [],
+    "pin": [
+      45.4492450222222,
+      141.644848994444
+    ]
+  },
+  {
+    "key": "01-cape-sukoton",
+    "name": "須古頓岬",
+    "expected": "Hokkaido",
+    "municipality": "禮文町",
+    "detected": [],
+    "pin": [
+      45.4607592,
+      141.0330486
+    ]
+  },
+  {
+    "key": "40-sakurai-futamigaura",
+    "name": "櫻井二見浦夫婦岩",
+    "expected": "Fukuoka",
+    "municipality": "糸島",
+    "detected": [],
+    "pin": [
+      33.640495,
+      130.19648
+    ]
+  },
+  {
+    "key": "40-keya-cruise",
+    "name": "芥屋大門觀光船",
+    "expected": "Fukuoka",
+    "municipality": "糸島",
+    "detected": [],
+    "pin": [
+      33.589463329443,
+      130.10791622612
+    ]
+  },
+  {
+    "key": "40-bluewing-moji",
+    "name": "藍翼門司步行橋",
+    "expected": "Fukuoka",
+    "municipality": "北九州",
+    "detected": [],
+    "pin": [
+      33.9479,
+      130.962814
+    ]
+  },
+  {
+    "key": "43-seacruise-matsushima",
+    "name": "天草松島海上巡遊",
+    "expected": "Kumamoto",
+    "municipality": "上天草",
+    "detected": [],
+    "pin": [
+      32.52755892,
+      130.4260451
+    ]
+  },
+  {
+    "key": "43-sea-donut-aquarium",
+    "name": "海中水族館 Sea Donut",
+    "expected": "Kumamoto",
+    "municipality": "上天草",
+    "detected": [],
+    "pin": [
+      32.529857,
+      130.428361
+    ]
+  },
+  {
+    "key": "43-myokenura",
+    "name": "妙見浦（象岩）",
+    "expected": "Kumamoto",
+    "municipality": "天草",
+    "detected": [],
+    "pin": [
+      32.3970476,
+      129.9964399
+    ]
+  },
+  {
+    "key": "42-waterfront-park-nagasaki",
+    "name": "長崎水邊之森公園",
+    "expected": "Nagasaki",
+    "municipality": "長崎",
+    "detected": [],
+    "pin": [
+      32.74077778,
+      129.86836111
+    ]
+  },
+  {
+    "key": "42-gunkanjima-landing",
+    "name": "軍艦島登島導覽",
+    "expected": "Nagasaki",
+    "municipality": "長崎",
+    "detected": [],
+    "pin": [
+      32.62777778,
+      129.73833333
+    ]
+  },
+  {
+    "key": "42-osezaki-lighthouse",
+    "name": "大瀨崎燈塔",
+    "expected": "Nagasaki",
+    "municipality": "五島",
+    "detected": [],
+    "pin": [
+      32.612695,
+      128.60003
+    ]
+  },
+  {
+    "key": "46-kagoshima-aquarium",
+    "name": "鹿兒島水族館",
+    "expected": "Kagoshima",
+    "municipality": "鹿兒島",
+    "detected": [],
+    "pin": [
+      31.596098,
+      130.564724
+    ]
+  },
+  {
+    "key": "46-chiringashima",
+    "name": "知林島沙洲",
+    "expected": "Kagoshima",
+    "municipality": "指宿",
+    "detected": [],
+    "pin": [
+      31.27708374,
+      130.6771374
+    ]
+  },
+  {
+    "key": "46-nagasakibana",
+    "name": "長崎鼻",
+    "expected": "Kagoshima",
+    "municipality": "指宿",
+    "detected": [],
+    "pin": [
+      31.156078,
+      130.586536
+    ]
+  },
+  {
+    "key": "45-aoshima-jinja",
+    "name": "青島神社",
+    "expected": "Miyazaki",
+    "municipality": "宮崎",
+    "detected": [],
+    "pin": [
+      31.804622,
+      131.47485
+    ]
+  },
+  {
+    "key": "45-devils-washboard",
+    "name": "鬼之洗衣板",
+    "expected": "Miyazaki",
+    "municipality": "宮崎",
+    "detected": [],
+    "pin": [
+      31.803464,
+      131.473817
+    ]
+  },
+  {
+    "key": "19-mount-fuji",
+    "name": "富士山",
+    "expected": "Yamanashi",
+    "municipality": "山梨縣",
+    "detected": [
+      "Shizuoka"
+    ],
+    "pin": [
+      35.3606,
+      138.7274
+    ]
+  },
+  {
+    "key": "15-yajima-boat",
+    "name": "矢島經島盆舟",
+    "expected": "Niigata",
+    "municipality": "佐渡",
+    "detected": [],
+    "pin": [
+      37.80885964001178,
+      138.26691174218152
+    ]
+  },
+  {
+    "key": "17-ishikawa-mitsuke",
+    "name": "見附島海岸",
+    "expected": "Ishikawa",
+    "municipality": "珠洲",
+    "detected": [],
+    "pin": [
+      37.396333,
+      137.246921
+    ]
+  },
+  {
+    "key": "16-kaiwomaru",
+    "name": "海王丸公園",
+    "expected": "Toyama",
+    "municipality": "射水",
+    "detected": [],
+    "pin": [
+      36.780129,
+      137.110162
+    ]
+  },
+  {
+    "key": "18-tojinbo",
+    "name": "東尋坊",
+    "expected": "Fukui",
+    "municipality": "坂井",
+    "detected": [],
+    "pin": [
+      36.23777778,
+      136.12527778
+    ]
+  },
+  {
+    "key": "18-oshima",
+    "name": "雄島",
+    "expected": "Fukui",
+    "municipality": "坂井",
+    "detected": [],
+    "pin": [
+      36.25180556,
+      136.11913889
+    ]
+  },
+  {
+    "key": "02-aomori-oma",
+    "name": "大間崎",
+    "expected": "Aomori",
+    "municipality": "大間町",
+    "detected": [],
+    "pin": [
+      41.54635588,
+      140.9125972
+    ]
+  },
+  {
+    "key": "04-fukuura",
+    "name": "福浦島與福浦橋",
+    "expected": "Miyagi",
+    "municipality": "松島町",
+    "detected": [],
+    "pin": [
+      38.3667,
+      141.0708
+    ]
+  },
+  {
+    "key": "34-hiroshima-itsukushima",
+    "name": "嚴島神社",
+    "expected": "Hiroshima",
+    "municipality": "廿日市",
+    "detected": [],
+    "pin": [
+      34.29602222,
+      132.31989444
+    ]
+  },
+  {
+    "key": "34-hiroshima-torii",
+    "name": "嚴島神社大鳥居（潮汐觀景）",
+    "expected": "Hiroshima",
+    "municipality": "廿日市",
+    "detected": [],
+    "pin": [
+      34.297326,
+      132.3181662
+    ]
+  },
+  {
+    "key": "34-hiroshima-kosan",
+    "name": "耕三寺博物館與未來心之丘",
+    "expected": "Hiroshima",
+    "municipality": "尾道",
+    "detected": [],
+    "pin": [
+      34.30392395694557,
+      133.06397389763896
+    ]
+  },
+  {
+    "key": "34-hiroshima-tomonoura",
+    "name": "鞆之浦港町",
+    "expected": "Hiroshima",
+    "municipality": "福山",
+    "detected": [],
+    "pin": [
+      34.38088139,
+      133.37968833
+    ]
+  },
+  {
+    "key": "33-inujima",
+    "name": "犬島精煉所美術館",
+    "expected": "Okayama",
+    "municipality": "岡山",
+    "detected": [],
+    "pin": [
+      34.56386,
+      134.10627
+    ]
+  },
+  {
+    "key": "33-uno",
+    "name": "宇野港",
+    "expected": "Okayama",
+    "municipality": "玉野",
+    "detected": [],
+    "pin": [
+      34.48,
+      133.95
+    ]
+  },
+  {
+    "key": "35-tsunoshima-bridge",
+    "name": "角島大橋",
+    "expected": "Yamaguchi",
+    "municipality": "下關",
+    "detected": [],
+    "pin": [
+      34.35253595965573,
+      130.88683397619633
+    ]
+  },
+  {
+    "key": "47-hedo",
+    "name": "邊戶岬",
+    "expected": "Okinawa",
+    "municipality": "国頭村",
+    "detected": [],
+    "pin": [
+      26.87166667,
+      128.26555556
+    ]
+  },
+  {
+    "key": "47-outer-maehama",
+    "name": "與那霸前濱海灘",
+    "expected": "Okinawa",
+    "municipality": "宮古島",
+    "detected": [],
+    "pin": [
+      24.73510742,
+      125.26185608
+    ]
+  },
+  {
+    "key": "47-outer-irabu-bridge",
+    "name": "伊良部大橋",
+    "expected": "Okinawa",
+    "municipality": "宮古島",
+    "detected": [],
+    "pin": [
+      24.79917,
+      125.23333
+    ]
+  },
+  {
+    "key": "47-outer-shimoji-17end",
+    "name": "下地島 17END",
+    "expected": "Okinawa",
+    "municipality": "宮古島",
+    "detected": [],
+    "pin": [
+      24.84230232,
+      125.14072418
+    ]
+  },
+  {
+    "key": "47-outer-yabiji",
+    "name": "八重干瀨珊瑚礁海上體驗",
+    "expected": "Okinawa",
+    "municipality": "宮古島",
+    "detected": [],
+    "pin": [
+      25,
+      125.267
+    ]
+  },
+  {
+    "key": "47-outer-kabira-boat",
+    "name": "川平灣玻璃底船",
+    "expected": "Okinawa",
+    "municipality": "石垣",
+    "detected": [],
+    "pin": [
+      24.4627537,
+      124.1440332
+    ]
+  },
+  {
+    "key": "47-outer-yubu",
+    "name": "由布島水牛車",
+    "expected": "Okinawa",
+    "municipality": "竹富町",
+    "detected": [],
+    "pin": [
+      24.34278,
+      123.93361
+    ]
+  },
+  {
+    "key": "47-outer-zamami-whale",
+    "name": "座間味港出發賞鯨",
+    "expected": "Okinawa",
+    "municipality": "座間味村",
+    "detected": [],
+    "pin": [
+      26.225444,
+      127.3015
+    ]
+  },
+  {
+    "key": "39-ashizuri",
+    "name": "足摺岬",
+    "expected": "Kochi",
+    "municipality": "土佐清水",
+    "detected": [],
+    "pin": [
+      32.72333333,
+      133.02
+    ]
+  },
+  {
+    "key": "39-muroto-cape",
+    "name": "室戶岬",
+    "expected": "Kochi",
+    "municipality": "室戸",
+    "detected": [],
+    "pin": [
+      33.24277778,
+      134.17638889
+    ]
+  },
+  {
+    "key": "37-chichibugahama",
+    "name": "父母濱",
+    "expected": "Kagawa",
+    "municipality": "三豐",
+    "detected": [],
+    "pin": [
+      34.18935217589044,
+      133.64849554285277
+    ]
+  },
+  {
+    "key": "37-angel-road",
+    "name": "天使之路",
+    "expected": "Kagawa",
+    "municipality": "土庄町",
+    "detected": [],
+    "pin": [
+      34.47719861,
+      134.1885138
+    ]
+  },
+  {
+    "key": "36-uzu-no-michi",
+    "name": "渦之道",
+    "expected": "Tokushima",
+    "municipality": "鳴門",
+    "detected": [],
+    "pin": [
+      34.237833,
+      134.647889
+    ]
+  }
+]

@@ -1,0 +1,522 @@
+[
+  {
+    "key": "27-kinutani-tenku",
+    "name": "絹谷幸二天空美術館",
+    "local": "絹谷幸二 天空美術館",
+    "city": "大阪",
+    "prefCode": "27",
+    "source": "https://osaka-info.jp/spot/koji-kinutani-tenku-art-museum/",
+    "status": "missing_verified_photo",
+    "reason": "CC 照片拍到現代展品；作品的獨立權利未確認。"
+  },
+  {
+    "key": "27-kamigata-ukiyoe",
+    "name": "上方浮世繪館",
+    "local": "上方浮世絵館",
+    "city": "大阪",
+    "prefCode": "27",
+    "source": "https://kamigata.jp/",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "27-duskin-museum",
+    "name": "Duskin 博物館（含 Mister Donut 展區）",
+    "local": "ダスキンミュージアム",
+    "city": "吹田",
+    "prefCode": "27",
+    "source": "https://osaka-info.jp/spot/duskin-museum/",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "27-konpeito-yao",
+    "name": "八尾金平糖博物館",
+    "local": "コンペイトウミュージアム やお",
+    "city": "八尾",
+    "prefCode": "27",
+    "source": "https://osaka-info.jp/spot/konpeito-museum/",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "solaniwa",
+    "name": "空庭溫泉",
+    "local": "空庭温泉 OSAKA BAY TOWER",
+    "city": "大阪",
+    "prefCode": "27",
+    "source": "https://osaka-info.jp/spot/solaniwa-onse-osaka-bay-tower/",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "27-Q3275446",
+    "name": "太陽之塔",
+    "local": "太陽の塔",
+    "city": "吹田",
+    "prefCode": "27",
+    "source": "https://osaka-info.jp/special/universal/course05/spot1/",
+    "status": "missing_verified_photo",
+    "reason": "照片中的現代雕塑仍須核對作品權利。"
+  },
+  {
+    "key": "28-nijigen-no-mori",
+    "name": "二次元之森",
+    "local": "ニジゲンノモリ",
+    "city": "淡路",
+    "prefCode": "28",
+    "source": "https://www.hyogo-tourism.jp/spot/detail_1067.html",
+    "status": "missing_verified_photo",
+    "reason": "主題場景有角色/IP 權利，未核得可替用照片。"
+  },
+  {
+    "key": "13-nihonbashi-cruise",
+    "name": "日本橋川遊船",
+    "local": "日本橋クルーズ",
+    "city": "東京",
+    "prefCode": "13",
+    "source": "https://www.nihonbashi-cruise.jp/",
+    "status": "missing_verified_photo",
+    "reason": "只核得原碼頭舊照，不是航程，也可能在施工期間誤導；已補官方移設提醒。"
+  },
+  {
+    "key": "12-NEW:onjuku-moon-desert-statue",
+    "name": "御宿月之沙漠紀念像",
+    "local": "月の沙漠記念像",
+    "city": "御宿町",
+    "prefCode": "12",
+    "source": "https://onjuku-kankou.com/spot/kinenzo/",
+    "status": "missing_verified_photo",
+    "reason": "紀念雕像的作品權利尚未核對。"
+  },
+  {
+    "key": "09-kinugawa-boat",
+    "name": "鬼怒川遊船",
+    "local": "鬼怒川ライン下り",
+    "city": "日光",
+    "prefCode": "09",
+    "source": "https://linekudari.com/",
+    "status": "missing_verified_photo",
+    "reason": "可授權候選只拍到卡車陸運遊船，不作航程照片。"
+  },
+  {
+    "key": "10-ikaho-kajika-bridge",
+    "name": "伊香保河鹿橋",
+    "local": "河鹿橋",
+    "city": "渋川",
+    "prefCode": "10",
+    "source": "https://gunma-kanko.jp/spots/166",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "10-konnyaku-park",
+    "name": "蒟蒻公園",
+    "local": "こんにゃくパーク",
+    "city": "甘楽町",
+    "prefCode": "10",
+    "source": "https://gunma-kanko.jp/spots/215",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "01-sapporo-gensen-park",
+    "name": "定山源泉公園",
+    "local": "定山源泉公園",
+    "city": "札幌",
+    "prefCode": "01",
+    "source": "https://jozankei.jp/en/spot/103/",
+    "status": "missing_verified_photo",
+    "reason": "候選以現代雕塑為主，未核得可替用的公園照片。"
+  },
+  {
+    "key": "01-higurashiyama-lookout",
+    "name": "日暮山展望台",
+    "local": "日暮山展望台",
+    "city": "七飯町",
+    "prefCode": "01",
+    "source": "https://www.hakobura.jp/spots/469",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "01-matsumae-han-yashiki",
+    "name": "松前藩屋敷",
+    "local": "松前藩屋敷",
+    "city": "松前町",
+    "prefCode": "01",
+    "source": "https://travel-matsumae.jp/spot/matsumaehanyashiki/",
+    "status": "missing_verified_photo",
+    "reason": "已找到官方照片，未查到該照片的再利用授權。"
+  },
+  {
+    "key": "01-asahikawa-design-center",
+    "name": "旭川設計中心",
+    "local": "旭川デザインセンター",
+    "city": "旭川",
+    "prefCode": "01",
+    "source": "https://asahikawadesign.com/access/",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "01-kawamura-ainu-museum",
+    "name": "川村兼人愛努紀念館",
+    "local": "川村カ子トアイヌ記念館",
+    "city": "旭川",
+    "prefCode": "01",
+    "source": "https://www.visit-hokkaido.jp/spot/detail_10229.html",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "01-yuhigaoka-lookout",
+    "name": "夕日丘展望台",
+    "local": "夕日ヶ丘展望台 (利尻富士町)",
+    "city": "利尻富士町",
+    "prefCode": "01",
+    "source": "https://www.north-hokkaido.com/spot/detail_1106.html",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "01-rebun-alpine-botanical-garden",
+    "name": "禮文島高山植物園",
+    "local": "礼文町高山植物園",
+    "city": "禮文町",
+    "prefCode": "01",
+    "source": "https://www.town.rebun.hokkaido.jp/hotnews/detail/00000176.html",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "01-tokachi-ecology",
+    "name": "十勝生態公園",
+    "local": "十勝エコロジーパーク",
+    "city": "音更町",
+    "prefCode": "01",
+    "source": "https://tokachi-ecopark.jp/",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "01-akan-cruise",
+    "name": "阿寒湖觀光遊船",
+    "local": "阿寒湖遊覧船",
+    "city": "釧路",
+    "prefCode": "01",
+    "source": "https://www.visit-hokkaido.jp/spot/detail_10247.html",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "40-fukuoka-city-craft",
+    "name": "博多傳統工藝館",
+    "local": "はかた伝統工芸館",
+    "city": "福岡",
+    "prefCode": "40",
+    "source": "https://yokanavi.com/spots/27178",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "40-mataichi-salt",
+    "name": "又一鹽工房「工房とったん」",
+    "local": "またいちの塩 工房とったん",
+    "city": "糸島",
+    "prefCode": "40",
+    "source": "https://www.crossroadfukuoka.jp/spot/10419",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "44-jigoku-steam",
+    "name": "地獄蒸工房鐵輪",
+    "local": "地獄蒸し工房 鉄輪",
+    "city": "別府",
+    "prefCode": "44",
+    "source": "https://beppu-tourism.com/experience/jigokumushikouboukannawa/",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "44-yukemuri-view",
+    "name": "湯煙展望台",
+    "local": "湯けむり展望台",
+    "city": "別府",
+    "prefCode": "44",
+    "source": "https://www.visit-oita.jp/spots/detail/5718",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "44-comico",
+    "name": "COMICO ART MUSEUM YUFUIN",
+    "local": "COMICO ART MUSEUM YUFUIN",
+    "city": "由布",
+    "prefCode": "44",
+    "source": "https://www.visit-oita.jp/spots/detail/9272",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "44-choujabaru",
+    "name": "長者原遊客中心",
+    "local": "長者原ビジターセンター",
+    "city": "九重町",
+    "prefCode": "44",
+    "source": "https://kujufanclub.com/chojabaru/",
+    "status": "missing_verified_photo",
+    "reason": "只核得由遊客中心眺望的山景；不以山景代替館舍。"
+  },
+  {
+    "key": "44-komatsu-jigoku",
+    "name": "小松地獄",
+    "local": "小松地獄",
+    "city": "九重町",
+    "prefCode": "44",
+    "source": "https://sujiyu-onsen.com/jigoku/",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "43-kioku-earthquake-museum",
+    "name": "熊本地震紀念博物館 KIOKU",
+    "local": "熊本地震震災ミュージアムKIOKU",
+    "city": "南阿蘇村",
+    "prefCode": "43",
+    "source": "https://kumamoto.guide/spots/detail/20234",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "43-kurokawa-nyuto-tegata",
+    "name": "黑川溫泉入湯手形體驗",
+    "local": "黒川温泉入湯手形",
+    "city": "南小国町",
+    "prefCode": "43",
+    "source": "https://kumamoto.guide/spots/detail/11922",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "43-seacruise-matsushima",
+    "name": "天草松島海上巡遊",
+    "local": "シークルーズ",
+    "city": "上天草",
+    "prefCode": "43",
+    "source": "https://kumamoto.guide/spots/detail/11529",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "43-kumagawa-river-cruise",
+    "name": "球磨川遊船",
+    "local": "球磨川くだり",
+    "city": "人吉",
+    "prefCode": "43",
+    "source": "https://kumamoto.guide/spots/detail/2773",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "43-mozo-ca-868",
+    "name": "人吉鐵道博物館 MOZOCA 868",
+    "local": "人吉鉄道ミュージアムMOZOCAステーション868",
+    "city": "人吉",
+    "prefCode": "43",
+    "source": "https://kumamoto.guide/spots/detail/12869",
+    "status": "missing_verified_photo",
+    "reason": "旅遊圖庫照片未授權任意重用。"
+  },
+  {
+    "key": "41-arita-imaemon",
+    "name": "今右衛門古陶磁美術館",
+    "local": "今右衛門古陶磁美術館",
+    "city": "有田町",
+    "prefCode": "41",
+    "source": "https://www.arita.jp/spot/post_14.html",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "41-imari-center",
+    "name": "伊萬里・有田燒傳統產業會館",
+    "local": "伊万里・有田焼伝統産業会館",
+    "city": "伊万里",
+    "prefCode": "41",
+    "source": "https://www.asobo-saga.jp/spots/detail/0375436d-70d1-4329-b622-a717489ca774",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "41-imari-bridge",
+    "name": "相生橋陶藝街景",
+    "local": "相生橋",
+    "city": "伊万里",
+    "prefCode": "41",
+    "source": "https://www.asobo-saga.jp/spots/detail/ce37b875-ab51-4287-9229-b80e6c081d87",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "46-kirishima-market",
+    "name": "霧島溫泉市場",
+    "local": "霧島温泉市場",
+    "city": "霧島",
+    "prefCode": "46",
+    "source": "https://www.kagoshima-kankou.com/guide/10097",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "46-kirishima-art-forest",
+    "name": "霧島藝術之森",
+    "local": "霧島アートの森",
+    "city": "湧水町",
+    "prefCode": "46",
+    "source": "https://www.kagoshima-kankou.com/guide/10165",
+    "status": "missing_verified_photo",
+    "reason": "候選雖拍到館舍，但前景現代裝置藝術顯眼，未確認獨立權利。"
+  },
+  {
+    "key": "45-sun-messe-nichinan",
+    "name": "日南太陽花園",
+    "local": "サンメッセ日南",
+    "city": "日南",
+    "prefCode": "45",
+    "source": "https://www.kanko-miyazaki.jp/spot/1072",
+    "status": "missing_verified_photo",
+    "reason": "圖中主體為摩艾仿製作品，作品權利尚未核對。"
+  },
+  {
+    "key": "45-obi-matsuo",
+    "name": "飫肥松尾之丸",
+    "local": "松尾の丸",
+    "city": "日南",
+    "prefCode": "45",
+    "source": "https://www.kanko-miyazaki.jp/spot/1080",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "22-acao-forest",
+    "name": "ACAO森林",
+    "local": "ACAO FOREST",
+    "city": "熱海",
+    "prefCode": "22",
+    "source": "https://www.hellonavi.jp/spot/1237",
+    "status": "missing_verified_photo",
+    "reason": "核得場地照片，但可見照片標明保留權利，未確認公開授權。"
+  },
+  {
+    "key": "16-shinminato-market",
+    "name": "新湊鮮魚市場廣場",
+    "local": "新湊きっときと市場",
+    "city": "射水",
+    "prefCode": "16",
+    "source": "https://www.info-toyama.com/attractions/80032",
+    "status": "missing_verified_photo",
+    "reason": "搜尋可見舊檔案頁，但原圖在 Wikimedia 未讀回；未當成可用。"
+  },
+  {
+    "key": "02-aomori-apple",
+    "name": "弘前蘋果公園",
+    "local": "弘前市りんご公園",
+    "city": "弘前",
+    "prefCode": "02",
+    "source": "https://aomori-tourism.com/spot/detail_234.html",
+    "status": "missing_verified_photo",
+    "reason": "已找到園內郵筒舊照，不代表園區；先保留缺照。"
+  },
+  {
+    "key": "05-tatsuko",
+    "name": "辰子像",
+    "local": "たつこ像",
+    "city": "仙北",
+    "prefCode": "05",
+    "source": "https://tazawako-kakunodate.com/spots/6051/",
+    "status": "missing_verified_photo",
+    "reason": "辰子像本體的作品權利尚未核對。"
+  },
+  {
+    "key": "05-taenoyu",
+    "name": "妙乃湯",
+    "local": "妙乃湯",
+    "city": "仙北",
+    "prefCode": "05",
+    "source": "https://taenoyu.com/access/",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "03-gosho",
+    "name": "御所湖廣域公園",
+    "local": "御所湖広域公園",
+    "city": "雫石町",
+    "prefCode": "03",
+    "source": "https://iwatetabi.jp/spots/4795/",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "03-kenji-museum",
+    "name": "宮澤賢治紀念館",
+    "local": "宮沢賢治記念館",
+    "city": "花巻",
+    "prefCode": "03",
+    "source": "https://iwatetabi.jp/spots/4950/",
+    "status": "missing_verified_photo",
+    "reason": "鄰近餐廳及伊哈托布中心不是紀念館；官方图库限用途。"
+  },
+  {
+    "key": "04-akiu-crafts",
+    "name": "秋保工藝之里",
+    "local": "秋保工芸の里",
+    "city": "仙台",
+    "prefCode": "04",
+    "source": "https://www.sentabi.jp/spots/6?lang=en",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "04-shiogama-market",
+    "name": "鹽釜水產物仲卸市場",
+    "local": "塩釜水産物仲卸市場",
+    "city": "塩竈",
+    "prefCode": "04",
+    "source": "https://www.miyagi-kankou.or.jp/theme/detail.php?id=15804",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "35-chofu-garden",
+    "name": "長府庭園",
+    "local": "長府庭園",
+    "city": "下關",
+    "prefCode": "35",
+    "source": "https://yamaguchi-tourism.jp/spot/detail_11060.html",
+    "status": "missing_verified_photo",
+    "reason": "官方相片有用途限制，未納入通用授權檔案。"
+  },
+  {
+    "key": "47-outer-zamami-whale",
+    "name": "座間味港出發賞鯨",
+    "local": "座間味村ホエールウォッチング",
+    "city": "座間味村",
+    "prefCode": "47",
+    "source": "https://zwwa.okinawa/tour/",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  },
+  {
+    "key": "39-shimanto-cruise",
+    "name": "四萬十川屋形船「四萬十之碧」",
+    "local": "四万十川観光遊覧船 屋形船 四万十の碧",
+    "city": "四万十",
+    "prefCode": "39",
+    "source": "https://kochi-tabi.jp/search_activity_plan.html?plan_id=0000235579&plan_ota=ha",
+    "status": "missing_verified_photo",
+    "reason": "本次未核得主體與再利用授權都可確認的照片。"
+  }
+]
