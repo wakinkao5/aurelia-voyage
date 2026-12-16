@@ -60,6 +60,7 @@ def main():
 
     hosts=collections.defaultdict(collections.deque)
     for u in sorted(sources,key=lambda x:(checks.get(x,{}).get('seen',''),x)):
+        if checks.get(u,{}).get('seen')==now: continue
         hosts[urlsplit(u).hostname].append(u)
     pending=list(selected)
     while hosts and len(pending)<max_sources:
