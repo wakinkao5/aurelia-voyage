@@ -945,3 +945,6 @@ html:has(body.av-interior){scrollbar-gutter:stable both-edges}
 @media(min-width:920px){.guide-cat-grid{gap:.62rem}.guide-cat-grid .guide-cat-tile{min-height:64px;font-size:.96rem;flex-direction:row;gap:.65rem}}
 
 .guide-cat-title small{font-size:.76rem;font-weight:500;color:#536c5a}
+.jp-catalog-placeholder{min-height:7rem;display:grid;place-items:center;background:#eaf1eb;color:#426452;border-radius:12px 12px 0 0}
+.jp-catalog-placeholder svg{width:54px;height:54px}
+.jp-placeholder-label{margin:.25rem .85rem .7rem;color:#466053;font-size:.75rem}

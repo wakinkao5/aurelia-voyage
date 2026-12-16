@@ -20,7 +20,7 @@ import {install,isInstalled,platform} from './install.js'
 import * as themes from './themes.js'
 import {homeIcon} from './home-icons.js'
 import {spotGuide} from './spot-guide.js'
-import {guideKey,indexGuide,loadGuide,prefectures} from './japan-guide.js'
+import {guideKey,indexGuide,guideIllustration,loadGuide,prefectures} from './japan-guide.js'
 import {favoriteDayIssue,placeFavorite,routeFavorite,saveFavorite,savedFavorite} from './favorite-items.js'
 import {mapPin,navigationUrl} from './travel-map.js'
 import {bindStopReorder,moveStop,orderWarning} from './stop-order.js'
@@ -697,7 +697,7 @@ function settings() {
   main.append(card(el('h2',{},t.install),
     isInstalled() ? el('p',{},t.installDone) : row(action(t.installNow,showInstall,{class:'primary'})),
     el('p',{},t.ios),el('p',{},t.android),el('p',{},t.offline)),
-    backupSettings(),card(el('h2',{},t.versionInfo),el('p',{},t.brand+' · '+t.version),
+    backupSettings(),card(el('h2',{},t.versionInfo),el('p',{},t.brand+' · '+t.version),el('p',{},'日本全國景點改為分區載入與分頁搜尋；缺照顯示分類示意。'),
       'serviceWorker' in navigator ? action(t.checkUpdate,() => checkUpdate(true)) : ''))
 }
 function backupSettings() {
@@ -1572,7 +1572,7 @@ function rainPanel(item,day,index){
     },{class:'primary',disabled:true})
     let options=[]
     function draw(){
-      const pool=selection.value==='guide'?[...curatedGuide,...(guideData?.basics??[])]:
+      const pool=selection.value==='guide'?[...curatedGuide,...(guideData?.basics??[]),...nationalVisuals.values()]:
         accountFavorites().filter(item=>item.kind!=='route').map(item=>item.place)
       options=rainyPlaces(item,day,pool,city.value).options.slice(0,30)
       const whole=mode.value==='whole'
@@ -1707,10 +1707,10 @@ function japanStopVisual(entry){
   const name=guideKey(entry.name),city=guideKey(entry.city)
   const id=String(entry.source??'').match(/^https:\/\/www\.wikidata\.org\/wiki\/(Q[1-9]\d*)$/)?.[1]
   if(id){
-    const known=[...curatedGuide,...(guideData?.basics??[])].find(x=>x.id===id&&x.names.includes(name)&&(!city||guideKey(x.city)===city))
+    const known=[...curatedGuide,...(guideData?.basics??[]),...nationalVisuals.values()].find(x=>x.id===id&&x.names.includes(name)&&(!city||guideKey(x.city)===city))
     if(known)return known
   }
-  const matches=city?[...curatedGuide,...(guideData?.basics??[])].filter(x=>x.destination==='日本'&&guideKey(x.city)===city&&x.names.includes(name)):[]
+  const matches=city?[...curatedGuide,...(guideData?.basics??[]),...nationalVisuals.values()].filter(x=>x.destination==='日本'&&guideKey(x.city)===city&&x.names.includes(name)):[]
   if(matches.length===1)return matches[0]
   return id?{id,photo:verifiedPhoto({id})}:null
 }
@@ -1868,7 +1868,8 @@ const markets={日本:'jp',香港:'hk',泰國:'th',新加坡:'sg',馬來西亞:'
 function photoGroup(s){
   return s.id?'jp-'+s.id.slice(-1):markets[s.destination]
 }
-function enrich(card,s){
+function enrich(card,s,removePlaceholder){
+  if(s.nationalRecord&&!s.legacyPhotoEligible)return
   const group=photoGroup(s)
   if(!group||s.photo)return
   if(!photoLoads.has(group)){
@@ -1881,6 +1882,7 @@ function enrich(card,s){
     const key=s.id||[s.destination,s.prefCode,s.city,s.name].join('|')
     if(card.isConnected&&Object.hasOwn(data,key)){
       s.photo=data[key]
+      removePlaceholder?.()
       attachPhoto(card,s.photo)
     }
   })
@@ -1906,12 +1908,12 @@ function guideCard(s,item=placeFavorite(s),mainCategoryLabel){
   const location=[s.destination,s.pref,s.city].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' ・ ')
   const link=(href,label)=>el('a',{href,target:'_blank',rel:'noopener noreferrer'},label+' ↗')
   const extra={'26|京都|清水寺':'https://www.kiyomizudera.or.jp/','27|箕面|勝尾寺':'https://katsuo-ji-temple.or.jp/seasons/map.php','26|京都|伏見稻荷大社':'https://inari.jp/trip/map01/'}[[s.prefCode,s.city,s.name].join('|')]
-  const summary=s.basic?null:s.intro.length>80?s.intro.slice(0,77).replace(/[，、。]?[^，、。]{0,18}$/,'')+'…':s.intro
+  const summary=s.basic?null:(s.intro||'').length>80?s.intro.slice(0,77).replace(/[，、。]?[^，、。]{0,18}$/,'')+'…':s.intro
   const details=el('details',{class:'av-detail'},el('summary',{},'查看詳細介紹'),
-    el('p',{},s.basic?location+' ・ '+s.tags.join('、')+'（Wikidata '+s.id+'）':s.intro),
+    el('p',{},s.nationalRecord?(s.intro||'資料由公開地點索引彙整。營業、開放或地址未核得時，請以現場或官方資訊為準。'):(s.basic?location+' ・ '+s.tags.join('、')+'（Wikidata '+s.id+'）':s.intro)),
     s.transport&&s.transport.length>46?el('p',{},s.transport):null,
-    s.local&&el('p',{},'日文名稱：'+s.local),mainCategoryLabel&&s.tags.length&&el('p',{class:'meta'},'原始標籤：'+s.tags.join('、')),s.duration&&el('p',{},'建議停留：'+s.duration),s.hours&&el('p',{},'營業與休館：'+s.hours),s.caution&&el('p',{},s.caution),
-    el('div',{},link(s.source,s.basic?'資料來源':'官方資訊'),
+    s.local&&el('p',{},'日文名稱：'+s.local),mainCategoryLabel&&s.tags.length&&el('p',{class:'meta'},'原始標籤：'+s.tags.join('、')),s.address&&el('p',{},'地址：'+s.address),s.duration&&el('p',{},'建議停留：'+s.duration),s.hours&&el('p',{},'營業與休館：'+s.hours),s.caution&&el('p',{},s.caution),
+    el('div',{},s.source&&link(s.source,s.basic?'資料來源':'官方資訊'),
       s.name==='尖沙咀海濱長廊'&&link('https://www.avenueofstars.com.hk/en/','沿線星光大道'),
       s.name==='國油雙峰塔'&&link('https://www.malaysia.travel/explore/petronas-twin-tower-orig','馬來西亞觀光局'),
       extra&&link(extra,'看官方照片'),
@@ -1925,13 +1927,43 @@ function guideCard(s,item=placeFavorite(s),mainCategoryLabel){
     navigationButton(s),
     action('＋ 加入行程',()=>addGuidePlace(s,{fromFavorites:view==='favorites'}),{class:'guide-add-place-button','aria-label':'加入行程：'+s.name}),details),favoriteButton(item))
   if(s.photo)attachPhoto(card,s.photo)
-  else enrich(card,s)
+  else if(s.nationalRecord){
+    const placeholder=el('div',{class:'jp-catalog-placeholder','aria-hidden':'true'},guideIllustration(s.tags))
+    const label=el('p',{class:'meta jp-placeholder-label'},'分類示意圖，非實景照片')
+    card.prepend(placeholder)
+    card.append(label)
+    if(s.legacyPhotoEligible){
+      const load=()=>{if(card.isConnected)enrich(card,s,()=>{placeholder.remove();label.remove()})}
+      if(typeof IntersectionObserver==='function'){
+        const io=new IntersectionObserver(items=>{if(items.some(item=>item.isIntersecting)){io.disconnect();load()}},{rootMargin:'180px'})
+        io.observe(card)
+        setTimeout(()=>io.disconnect(),15000)
+      }else setTimeout(load,0)
+    }
+  }else enrich(card,s)
   return card
 }
-let guideListener
-let guideData
-let guideLoad
 const curatedGuide=curatedCatalogue.map(indexGuide)
+let guideData,guideLoad
+const nationalVisuals=new Map()
+const publishedCurated=new Map(curatedGuide.map(place=>[place.key||place.id||place.name,place]))
+function nationalPlace(code,entry,manifest){
+  const [key,name,city,category,lat,lon,d]=entry
+  const a=manifest.areas[code], curated=d.curated?publishedCurated.get(key):null
+  const status=d.verification?'接駁狀態仍需依官方公告。':d.storefront?'獨立店面依開放地圖資料核對；營業資訊可能變動。':''
+  const tags=(d.tags?.length?d.tags:[guideCategories.find(x=>x.id===category)?.label]).filter(Boolean)
+  const sources=[...(curated?.officialSources||[]),...(d.verification?.sources||[]),d.official].filter(Boolean)
+  const place=indexGuide({...curated,key,id:curated?.id??(/^Q[1-9]\d*$/.test(key)?key:undefined),name,local:d.l||curated?.local,
+    aliases:d.aliases||[],destination:'日本',pref:a.name,prefCode:code,region:a.region,city,
+    tags:(curated?.tags?.length?curated.tags:tags),nationalRecord:true,legacyPhotoEligible:!!curated||/^Q[1-9]\d*$/.test(key),nationalCategory:category,basic:!curated,
+    pin:[lat,lon],address:d.address||curated?.address,photo:curated?.photo||d.photo,
+    intro:curated?.intro||d.intro||'',source:curated?.source||d.source,officialSources:[...new Set(sources)],
+    transport:curated?.transport||d.transport,hours:curated?.hours||d.hours,duration:curated?.duration||d.duration,
+    caution:status||curated?.caution,map:curated?.map||'https://www.google.com/maps/search/?api=1&query='+lat+','+lon})
+  nationalVisuals.set(key,place)
+  if(nationalVisuals.size>180)nationalVisuals.delete(nationalVisuals.keys().next().value)
+  return place
+}
 const favoriteRoutes=guideDayRoutes.map(route=>{
   const geography=routeGeography(route,curatedGuide)
   const item=routeFavorite(route,geography.region??'')
@@ -2059,19 +2091,22 @@ function encyclopedia() {
   pref.firstElementChild.textContent='全部都道府縣'
   prefectures.forEach((p,i)=>pref.options[i+1].textContent=p.name)
   const prefField=field('都道府縣',pref)
+  const region=select('guide-region',[''])
+  const regionField=field('日本區域',region)
   const city=select('guide-city',[''])
   const search=input('guide-search','',{type:'search',placeholder:'例如：二年坂、神社、維多利亞港'})
   search.maxLength=96
-  const filters=el('div',{class:'guide-filters'},field('目的地',destination),prefField,field('城市或地區',city))
+  const filters=el('div',{class:'guide-filters'},field('目的地',destination),regionField,prefField,field('城市或地區',city))
   const facets=el('div',{class:'guide-categories','aria-label':'景點主分類',role:'group'})
   const summary=el('p',{class:'guide-count',role:'status','aria-live':'polite'})
   const results=el('div',{class:'guide-results'})
   const routes=dayRoutePanel()
   const pageSize=24
-  let category='',subCategory='',limit=pageSize,loading=false,loadError=false,timer
+  let category='',subCategory='',offset=0,loading=false,loadError=false,timer,manifest,api,querySerial=0,lastCount=0
   const clear=action('清除篩選',()=>{
     destination.value=''
     pref.value=''
+    region.value=''
     search.value=''
     category=''
     subCategory=''
@@ -2079,23 +2114,10 @@ function encyclopedia() {
     cities(true)
     update()
   })
-  const more=action('顯示更多景點',()=>{
-    const target=limit
-    limit+=pageSize
-    refresh()
-    results.children[target]?.querySelector('h2')?.focus()
-  })
+  const back=action('上一頁',()=>{offset=Math.max(0,offset-pageSize);void refresh(true)})
+  const more=action('下一頁',()=>{if(offset+pageSize<lastCount){offset+=pageSize;void refresh(true)}})
   const retry=action('重新載入索引',()=>update())
-  const requestGuide=()=>{
-    if(guideLoad || guideData?.complete)return
-    loading=true
-    loadError=false
-    refresh()
-    guideLoad=loadGuide(curatedGuide).then(data=>{guideData=data}).catch(()=>{}).finally(()=>{
-      guideLoad=undefined
-      dispatchEvent(new Event('aurelia-guide-loaded'))
-    })
-  }
+  retry.hidden=true
   const marks={
     sightseeing:'M12 22s7-5.2 7-12a7 7 0 1 0-14 0c0 6.8 7 12 7 12Z M14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z',
     religion:'M3 7c5 2 13 2 18 0M4 11h16M7 8v13m10-13v13M7 15h10',
@@ -2137,7 +2159,7 @@ function encyclopedia() {
   const classifications=new WeakMap()
   function meta(spot){
     if(classifications.has(spot))return classifications.get(spot)
-    const result={blocked:isAdultPlace(spot),primary:classifyPlace(spot),original:originalTags(spot)}
+    const result={blocked:isAdultPlace(spot),primary:spot.nationalCategory||classifyPlace(spot),original:originalTags(spot)}
     classifications.set(spot,result)
     return result
   }
@@ -2163,15 +2185,25 @@ function encyclopedia() {
     subfilters.hidden=!category||!names.length
     if(subfilters.hidden)subfilters.open=false
   }
-  const extraCities=(code)=>[...new Set(guideData?.basics.filter(x=>x.prefCode===code&&x.city).map(x=>x.city))]
+  const extraCities=(code)=>Object.keys(manifest?.areas[code]?.cities||{})
   function cities(reset=false){
     const current=reset?'':city.value
     const japan=destination.value==='日本'
+    regionField.hidden=!japan
     prefField.hidden=!japan
+    if(!japan)region.value=''
+    const known=(manifest?.regions||[...new Set(prefectures.map(p=>p.region))])
+    const wasRegion=region.value,wasPref=pref.value
+    region.replaceChildren(el('option',{value:''},'全部區域'),...known.map(x=>el('option',{value:x},x)))
+    region.value=known.includes(wasRegion)?wasRegion:''
+    const prefList=prefectures.filter(x=>!region.value||x.region===region.value)
+    pref.replaceChildren(el('option',{value:''},'全部都道府縣'),...prefList.map(x=>el('option',{value:x.code},x.name)))
+    pref.value=japan&&prefList.some(x=>x.code===wasPref)?wasPref:''
+
     filters.classList.toggle('guide-filters-japan',japan)
     if(!japan)pref.value=''
     const available=japan
-      ? prefectures.filter(p=>!pref.value||p.code===pref.value).flatMap(p=>[...new Set([...p.cities,...extraCities(p.code),...curatedGuide.filter(x=>x.prefCode===p.code).map(x=>x.city)])].map(name=>[p.code+'|'+name,name,p.name]))
+      ? prefList.filter(p=>!pref.value||p.code===pref.value).flatMap(p=>[...new Set([...p.cities,...extraCities(p.code),...curatedGuide.filter(x=>x.prefCode===p.code).map(x=>x.city)])].map(name=>[p.code+'|'+name,name,p.name]))
       : curatedGuide.filter(x=>!destination.value||x.destination===destination.value).map(x=>[x.city,x.city,''])
     const unique=[...new Map(available.map(x=>[x[0],x])).values()]
     city.replaceChildren(el('option',{value:''},'全部城市'),...unique.map(([value,name,area])=>
@@ -2180,77 +2212,80 @@ function encyclopedia() {
   }
   destination.firstElementChild.textContent='全部目的地'
   const changeScope=()=>{subCategory='';subfilters.open=false;update()}
-  destination.onchange=()=>{pref.value='';cities(true);changeScope()}
+  destination.onchange=()=>{pref.value='';region.value='';cities(true);changeScope()}
+  region.onchange=()=>{pref.value='';cities(true);changeScope()}
   pref.onchange=()=>{cities(true);changeScope()}
   city.onchange=changeScope
   search.oninput=()=>{clearTimeout(timer);timer=setTimeout(update,125)}
   const getTerms=()=>search.value.trim().split(/[\s、，,]+/).map(guideKey).filter(Boolean)
   const isFiltering=()=>Boolean(getTerms().length||destination.value||city.value||category)
   const needJapan=()=>!destination.value||destination.value==='日本'
-  function update(){
-    limit=pageSize
-    const pending=needJapan()&&!guideData?.complete
-    if(pending){
-      if(!guideLoad)requestGuide()
-      else loading=true
-    }
-    refresh()
-  }
-  function refresh(){
+  function update(){offset=0;void refresh()}
+  async function refresh(focus=false){
+    const serial=++querySerial
     const [code,cityName]=city.value.includes('|')?city.value.split('|'):['',city.value]
     routes.update({country:destination.value,prefCode:pref.value||code,cities:cityName?[cityName]:[]})
     const terms=getTerms()
-    const index=needJapan()?[...curatedGuide,...(guideData?.basics??[])]:curatedGuide
-    const geoTerms=terms.length>1?terms.filter(term=>['名古屋','東京','京都','大阪','札幌','那霸','金澤','仙台'].some(city=>guideKey(city)===term)):[]
-    const scope=index.filter(spot=>
-      (!destination.value || spot.destination===destination.value) &&
-      (!pref.value || spot.prefCode===pref.value) &&
-      (!city.value || (city.value.includes('|') ? spot.prefCode+'|'+spot.city===city.value : spot.city===city.value)) &&
-      !meta(spot).blocked)
-    updateSubcategories(scope)
-    const matching=scope.filter(spot=>{
-      const kind=meta(spot)
-      if(category&&kind.primary!==category)return false
-      if(subCategory&&!kind.original.includes(subCategory))return false
-      const primary=guideKey(categoryLabels.get(kind.primary)||'')
-      return terms.every(term=>geoTerms.includes(term)?[spot.city,spot.pref].some(loc=>guideKey(loc)===term):
-        spot.searchable.some(item=>item.includes(term))||primary.includes(term))
+    const local=curatedGuide.filter(spot=>spot.destination!=='日本'&&
+      (!destination.value||destination.value===spot.destination)&&(!city.value||spot.city===cityName)&&!meta(spot).blocked)
+    const matching=local.filter(spot=>{
+      const type=meta(spot)
+      if(category&&type.primary!==category)return false
+      if(subCategory&&!type.original.includes(subCategory))return false
+      return terms.every(term=>spot.searchable.some(t=>t.includes(term))||guideKey(categoryLabels.get(type.primary)||'').includes(term))
     })
-    if(terms.length){
-      const rank=spot=>terms.reduce((score,term)=>score+(spot.names.includes(term)?6:
-        spot.names.some(n=>n.startsWith(term))?4:spot.names.some(n=>n.includes(term))?2:0),0)
-      matching.sort((a,b)=> (rank(b)-rank(a)) || (Number(!!a.basic)-Number(!!b.basic)) || ((b.weight||0)-(a.weight||0)))
-    }
-    const visible=matching.slice(0,limit)
+    const wantJapan=needJapan()
+    let j={total:0,records:[]}
     for(const [tag,button] of byTag)button.setAttribute('aria-pressed',String(tag===category))
     clear.hidden=!isFiltering()
-    more.hidden=visible.length>=matching.length
-    more.textContent='顯示更多景點（還有 '+(matching.length-visible.length).toLocaleString('zh-TW')+' 個）'
-    retry.hidden=!needJapan()||!loadError
-    const waiting=needJapan()&&loading
-    const incomplete=needJapan()&&loadError
-    summary.textContent=(matching.length?'找到 '+matching.length.toLocaleString('zh-TW')+' 個景點'+(matching.length>visible.length?'，目前顯示 '+visible.length+' 個':''):
-        waiting||incomplete?'':'找不到符合的景點，試試其他關鍵字或清除篩選。')+
-      (waiting?' 正在載入日本景點索引…':incomplete?' 部分日本景點資料未載入，請重試。':'')
+    retry.hidden=true
+    if(wantJapan){
+      loading=true
+      summary.textContent='正在查詢日本景點…'
+      back.disabled=true;more.disabled=true
+      try{
+        api||=await import('./national-guide.js')
+        if(!manifest){
+          const m=await api.catalogManifest()
+          if(!form.isConnected||serial!==querySerial)return
+          manifest=m
+          if(destination.value==='日本')cities()
+        }
+        const jpOffset=Math.max(0,offset-matching.length)
+        const jpLimit=pageSize-Math.min(pageSize,Math.max(0,matching.length-offset))
+        if(jpLimit>0||offset===0)j=await api.runCatalogQuery({pref:pref.value||code,region:region.value,city:cityName,category,
+          terms:subCategory?[...terms,subCategory]:terms,offset:jpOffset,limit:Math.max(1,jpLimit)})
+        else if(lastCount)j.total=lastCount-matching.length
+        else j=await api.runCatalogQuery({category,terms,offset:0,limit:1})
+      }catch{loadError=true}
+    }
+    if(!form.isConnected||serial!==querySerial)return
+    loading=false
+    const visible=[...matching.slice(offset,offset+pageSize),...j.records.map(([k,entry])=>nationalPlace(k,entry,manifest))].slice(0,pageSize)
+    updateSubcategories(visible)
+    lastCount=matching.length+j.total
+    back.disabled=false;more.disabled=false
+    back.hidden=offset===0
+    more.hidden=offset+pageSize>=lastCount
+    more.textContent='下一頁（還有 '+Math.max(0,lastCount-offset-pageSize).toLocaleString('zh-TW')+' 個）'
+    retry.hidden=!loadError
+    summary.textContent=(lastCount?'找到 '+lastCount.toLocaleString('zh-TW')+' 個景點，顯示第 '+(offset+1)+'–'+(offset+visible.length)+' 個':
+      loadError?'':'找不到符合的景點，試試其他關鍵字或清除篩選。')+
+      (loadError?' 日本資料未完整載入，可重試；離線時僅顯示已快取地區。':'')
+    loadError=false
     results.classList.toggle('guide-results-single',visible.length===1)
     results.replaceChildren(...visible.map(place=>guideCard(place,undefined,categoryLabels.get(meta(place).primary)||'分類待確認')))
+    if(focus)results.querySelector('h2')?.focus()
   }
   const form=el('form',{class:'guide-controls',onsubmit:event=>{event.preventDefault();clearTimeout(timer);update()}},
     el('div',{class:'guide-search'},field('搜尋景點',search),el('button',{type:'submit',class:'primary'},'搜尋')),
     filters,facets,subfilters)
-  main.append(form,routes.node,el('div',{class:'guide-result-head'},summary,clear,retry),results,row(more),
-    el('p',{class:'guide-footnote'},'精選介紹和日本景點索引持續擴充。索引資料來自 Wikidata。'+officialReference))
-  const onLoaded=()=>{
-    if(!form.isConnected)return
-    loading=false
-    loadError=!guideData?.complete
-    if(destination.value==='日本')cities()
-    refresh()
-  }
-  // The in-flight promise is shared; only the active guide subscribes.
-  window.removeEventListener('aurelia-guide-loaded',guideListener)
-  guideListener=onLoaded
-  window.addEventListener('aurelia-guide-loaded',guideListener)
+  main.append(form,routes.node,el('div',{class:'guide-result-head'},summary,clear,retry),results,row(back,more),
+    el('p',{class:'guide-footnote'},'日本景點資料：',
+      el('a',{href:'https://www.openstreetmap.org/copyright'},'© OpenStreetMap contributors'),
+      '（',el('a',{href:'https://opendatacommons.org/licenses/odbl/1-0/'},'ODbL 1.0'),'），',
+      el('a',{href:'./jp222/LICENSE.txt'},'資料使用條件'),
+      ' · ',el('a',{href:'./jp222/download.html'},'下載分區資料'), ' · Wikidata CC0。'+officialReference))
   cities()
   update()
 }

@@ -1,9 +1,10 @@
 importScripts('./release-worker.js')
 const prefix = 'aurelia-voyage-'
 const version = prefix + self.aureliaCacheVersion
+const catalogueCache=version+'-jp-catalogue'
 const scope = self.registration.scope
 const shell = new URL('./',scope).href
-const assets = ['./','./index.html','./style.css','./app.js','./trip-vault.js','./rain-plan.js','./short-invite.js','./today-trip.js','./day-route-cities.js','./favorite-items.js','./sync-lab/favorites.js','./av-sync-config.js','./sync-lab/browser-runtime.js','./sync-lab/operations-metrics.js','./sync-lab/operations-places.js','./sync-lab/operations-firestore.js','./sync-lab/joint-session.js','./sync-lab/joint-firestore.js','./sync-lab/joint-merge.js','./sync-lab/web-sdk.bundle.js','./sync-lab/auth.js','./sync-lab/email-link.js','./sync-lab/verified-session.js','./sync-lab/access-policy.js','./sync-lab/sync-core.js','./sync-lab/firestore-adapter.js','./sync-lab/local-state.js','./sync-lab/device-sync.js','./sync-lab/migration.js','./japan-index.js','./japan-planner.js','./japan-catalog.js','./japan-schedule.js','./japan-photo-additions.js','./japan-places-1.json.gz','./japan-places-2.json.gz','./japan-places-3.json.gz','./japan-places-4.json.gz','./japan-places-5.json.gz','./japan-places-6.json.gz','./japan-places-7.json.gz','./japan-places-8.json.gz','./japan-places-9.json.gz','./itinerary-pdf.js','./text.js','./release.js','./release-worker.js','./edition.js','./install.js','./themes.js','./home-icons.js','./toolbox.js','./share-link.js','./qr.js','./db.js','./schema.js','./travel-map.js','./stop-order.js','./destinations.json','./manifest.webmanifest','./logo.jpg','./av-sakura-source.webp','./plan-japan-anpanman.webp','./spot-guide.js','./japan-guide.js','./guide-categories.js','./guide-photo-index.js','./guide-day-routes.js','./guide-popular-japan.js','./guide-kansai-experiences.js','./kansai-import.js','./kansai-catalog.js','./kanto-import.js','./kanto-catalog.js','./hokkaido-import.js','./hokkaido-catalog.js','./hokkaido-season.js','./kyushu-import.js','./kyushu-catalog.js','./chubu-import.js','./chubu-catalog.js','./chubu-conditions.js','./tohoku-import.js','./tohoku-catalog.js','./tohoku-conditions.js','./west-japan-import.js','./west-japan-catalog.js','./west-japan-conditions.js','./av-world-masthead.svg','./world-earth.webp','./world-jp.webp','./world-kr.webp','./world-sg.webp','./world-th.webp','./world-hk.webp','./world-my.webp','./icon-192.png','./icon-512.png']
+const assets = ['./','./index.html','./style.css','./app.js','./trip-vault.js','./rain-plan.js','./short-invite.js','./today-trip.js','./day-route-cities.js','./favorite-items.js','./sync-lab/favorites.js','./av-sync-config.js','./sync-lab/browser-runtime.js','./sync-lab/operations-metrics.js','./sync-lab/operations-places.js','./sync-lab/operations-firestore.js','./sync-lab/joint-session.js','./sync-lab/joint-firestore.js','./sync-lab/joint-merge.js','./sync-lab/web-sdk.bundle.js','./sync-lab/auth.js','./sync-lab/email-link.js','./sync-lab/verified-session.js','./sync-lab/access-policy.js','./sync-lab/sync-core.js','./sync-lab/firestore-adapter.js','./sync-lab/local-state.js','./sync-lab/device-sync.js','./sync-lab/migration.js','./japan-index.js','./japan-planner.js','./japan-catalog.js','./japan-schedule.js','./japan-photo-additions.js','./japan-places-1.json.gz','./japan-places-2.json.gz','./japan-places-3.json.gz','./japan-places-4.json.gz','./japan-places-5.json.gz','./japan-places-6.json.gz','./japan-places-7.json.gz','./japan-places-8.json.gz','./japan-places-9.json.gz','./itinerary-pdf.js','./text.js','./release.js','./release-worker.js','./edition.js','./install.js','./themes.js','./home-icons.js','./toolbox.js','./share-link.js','./qr.js','./db.js','./schema.js','./travel-map.js','./stop-order.js','./destinations.json','./manifest.webmanifest','./logo.jpg','./av-sakura-source.webp','./plan-japan-anpanman.webp','./spot-guide.js','./japan-guide.js','./national-guide.js','./national-guide-worker.js','./guide-categories.js','./guide-photo-index.js','./guide-day-routes.js','./guide-popular-japan.js','./guide-kansai-experiences.js','./kansai-import.js','./kansai-catalog.js','./kanto-import.js','./kanto-catalog.js','./hokkaido-import.js','./hokkaido-catalog.js','./hokkaido-season.js','./kyushu-import.js','./kyushu-catalog.js','./chubu-import.js','./chubu-catalog.js','./chubu-conditions.js','./tohoku-import.js','./tohoku-catalog.js','./tohoku-conditions.js','./west-japan-import.js','./west-japan-catalog.js','./west-japan-conditions.js','./av-world-masthead.svg','./world-earth.webp','./world-jp.webp','./world-kr.webp','./world-sg.webp','./world-th.webp','./world-hk.webp','./world-my.webp','./icon-192.png','./icon-512.png']
 const assetURLs = new Set(assets.map(path=>new URL(path,scope).href))
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(version)
@@ -12,15 +13,39 @@ self.addEventListener('install', event => event.waitUntil((async () => {
 })()))
 self.addEventListener('activate', event => event.waitUntil((async () => {
   const cacheNames = await caches.keys()
-  const retired = cacheNames.filter(name=>name.startsWith(prefix) && name!==version)
+  const retired = cacheNames.filter(name=>name.startsWith(prefix) && name!==version && name!==catalogueCache)
   await Promise.all(retired.map(name=>caches.delete(name)))
   await self.clients.claim()
 })()))
 let photoWrites=Promise.resolve()
+let catalogueWrites=Promise.resolve()
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url)
   if (event.request.method !== 'GET' || !url.href.startsWith(scope)) return
   const relative=url.pathname.slice(new URL(scope).pathname.length)
+  const catalog=/^jp222\/(?:manifest|p[0-4]\d|s[1-9])\.json$/.test(relative)
+  if(catalog&&!url.search){
+    event.respondWith((async()=>{
+      const cache=await caches.open(catalogueCache)
+      const hit=await cache.match(event.request)
+      if(hit)return hit
+      const res=await fetch(event.request)
+      if(res.ok&&res.headers.get('content-type')?.includes('json')){
+        const copy=res.clone()
+        catalogueWrites=catalogueWrites.then(async()=>{
+          await cache.put(event.request,copy)
+          const keep=relative.startsWith('jp222/s')?3:6
+          if(relative!=='jp222/manifest.json'){
+            const keys=(await cache.keys()).filter(k=>new URL(k.url).pathname.startsWith(new URL('./jp222/'+relative.slice(6,7),scope).pathname))
+            await Promise.all(keys.slice(0,-keep).map(k=>cache.delete(k)))
+          }
+        }).catch(()=>{})
+        event.waitUntil(catalogueWrites)
+      }
+      return res
+    })())
+    return
+  }
   const index=/^photos\/(?:jp(?:-\d)?|th|kr|my|hk|sg)\.json$/.test(relative)
   const photo=/^(?:spot-media\/(?:av17[89]-\d{3}|av-photo2-[a-f0-9]{12}|Q[1-9]\d{0,12})|spot-[a-z-]+|photos\/[0-9a-f]{16}(?:-sm)?)\.webp$/.test(relative)
   if ((index||photo)&&!url.search) {
