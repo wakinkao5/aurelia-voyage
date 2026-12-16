@@ -57,7 +57,8 @@ const click=async txt=>(await until(()=>textButton(txt))).click()
 await import(new URL('app.js',root))
 assert.match(main(),/登入 AURELIA VOYAGE/)
 assert.ok(!main().includes('我的旅遊書'))
-assert.equal(document.querySelector('[name="account-password"]'),null)
+if(standalone)await click('使用 Email 登入連結')
+assert.equal(document.querySelector('[name="login-password"]'),null)
 document.querySelector('[name="account-email"]').value=mail
 if(standalone){
  document.querySelector('form').dispatchEvent(new Event('submit',{cancelable:true}))

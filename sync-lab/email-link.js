@@ -70,8 +70,8 @@ export function emailLinkLogin({sdk,auth,continueUrl,authDomain,projectId,emulat
       const email=saved()?.email
       if(!pending||!email)return
       if(auth.currentUser?.email && !same(tidy(auth.currentUser.email),email))return
-      try{await complete(email)}
-      catch(e){notice=String(e?.code??'email-link-error')}
+      try{await complete(email);return true}
+      catch(e){notice=String(e?.code??'email-link-error');return false}
     }
   }
 }

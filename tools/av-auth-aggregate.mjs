@@ -17,7 +17,7 @@ export function aggregate(users,writerUid,now=Date.now()){
   seen.add(u.localId);a.registered++;
   const creation=num(u.createdAt),login=num(u.lastLoginAt);
   if(creation&&creation<=now&&day(creation)>=regStart)inc(a.registrations,day(creation));
-  if(login&&login<=now&&(!creation||login>=creation)){
+  if(u.emailVerified===true&&login&&login<=now&&(!creation||login>=creation)){
    a.signedIn++;
    if(day(login)>=first)a.recentSignedIn++;
    if(day(login)>=first&&day(login)>=START&&day(login)<=today)inc(a.latestLogins,day(login));
@@ -49,7 +49,7 @@ async function run(){
   if(++iterations>30)throw Error('Auth page cap reached; refusing incomplete counts');
   const u=new URL('https://identitytoolkit.googleapis.com/v1/projects/'+path+'/accounts:batchGet');
   u.searchParams.set('maxResults','1000');
-  u.searchParams.set('fields','nextPageToken,users(localId,createdAt,lastLoginAt,disabled,email)');if(cursor)u.searchParams.set('nextPageToken',cursor);
+  u.searchParams.set('fields','nextPageToken,users(localId,createdAt,lastLoginAt,disabled,email,emailVerified)');if(cursor)u.searchParams.set('nextPageToken',cursor);
   const result=await request(u,{headers:browserHeaders(access)});
   if(result.users!=null&&!Array.isArray(result.users))throw Error('Unexpected Auth result');
   users.push(...(result.users??[]));cursor=result.nextPageToken??'';

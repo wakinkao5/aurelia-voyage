@@ -1,5 +1,6 @@
+import {loginEvent} from './auth-activity.js';
 import {ADMIN_EMAIL,FEATURES,taipeiDay,dateOffset,summarizeActivity} from './operations-metrics.js';
-const MEMBER_LIMIT=3000,DAY_LIMIT=6000;
+const MEMBER_LIMIT=3000,DAY_LIMIT=6000,LOGIN_LIMIT=6000;
 export const STATS_START='2026-12-14';
 const count=n=>Number.isSafeInteger(n)&&n>=0;
 export function reconcileAuthStats(snapshot,today,observed,now=Date.now()){
@@ -14,7 +15,7 @@ export function reconcileAuthStats(snapshot,today,observed,now=Date.now()){
  const trend=observed.trend.filter(d=>d.day>=STATS_START).map(d=>{
   // Last sign-in supplies only a lower bound. Never sum with client activity:
   // the same UID may exist in both datasets.
-  const lower=Math.max(d.active,known(published?.latestLogins,d.day));
+  const lower=d.active;
   return {day:d.day,active:lower||null,
     newMembers:published&&d.day>=published.registrationCoverageStart&&d.day<=through?known(published.registrations,d.day):null};
  });
@@ -23,14 +24,14 @@ export function reconcileAuthStats(snapshot,today,observed,now=Date.now()){
   published.registrationCoverageStart<=(first<STATS_START?STATS_START:first)?
   Object.entries(published.registrations).reduce((n,[day,v])=>n+(day>=first&&day<=through&&count(v)?v:0),0):null;
  return {authReady:!!published,registered:published?.registered??null,
-  signedIn:published?.signedIn??null,checkedAt:published?.checkedAt??null,
+  signedIn:observed.verifiedSeen||null,checkedAt:published?.checkedAt??null,
   newToday:through===today?known(published.registrations,today):null,newThisMonth:month,
-  dailyActive:trend.at(-1)?.active??null, active30Days:Math.max(observed.active30Days,
-   published?.recentSignedIn??0)||null, booksCreated:observed.booksCreated||null,trend};
+  dailyActive:trend.at(-1)?.active??null, active30Days:observed.active30Days||null, booksCreated:observed.booksCreated||null,trend};
 }
 
 export function operationsFirestore({sdk,db,auth}){
  let cache=null, pending=null;
+ const recentLoginEvents=new Set();
  const verified=()=>{
   const user=auth.currentUser;if(!user?.emailVerified)throw Error('verified-account-required');return user;
  };
@@ -52,16 +53,38 @@ export function operationsFirestore({sdk,db,auth}){
   const member=sdk.doc(db,'avOperationsMembers',uid);
   const activity=sdk.doc(db,'avOperationsActivity',day+'_'+uid);
   return sdk.runTransaction(db,async tx=>{
-    const [known,prior]=await Promise.all([tx.get(member),tx.get(activity)]);
+    const bookId=options.bookId;
+    const receipt=bookId?sdk.doc(db,'users',uid,'avOperationsBookCreated',bookId):null;
+    const bookRef=bookId?sdk.doc(db,'users',uid,'books',bookId):null;
+    const [known,prior,bookSeen,synced]=await Promise.all([tx.get(member),tx.get(activity),
+      receipt?tx.get(receipt):null,bookRef?tx.get(bookRef):null]);
+    if(bookSeen?.exists())return true;
+    if(bookRef&&!synced?.exists())return false;
     if(auth.currentUser?.uid!==uid)throw Error('session-changed');
     const old=prior.exists()?prior.data():{features:{},booksCreated:0,place:0};
     const book=options.bookCreated===true&&old.booksCreated<30;
+    if(receipt&&!book)return false;
     if(prior.exists()&&known.exists()&&!book&&old.features[feature]===true)return;
     if(!known.exists())tx.set(member,{day,firstSeen:sdk.serverTimestamp()});
     tx.set(activity,{uid,day,features:{...old.features,[feature]:true},
       booksCreated:old.booksCreated+(book?1:0),place:book&&options.place>0?options.place:old.place,
       updatedAt:sdk.serverTimestamp()});
+    if(receipt)tx.set(receipt,{recordedAt:sdk.serverTimestamp()});
+    return true;
   });
+ }
+ async function recordVerifiedLogin(method,device){
+  const user=verified();
+  const {claims}=await sdk.getIdTokenResult(user);
+  if(auth.currentUser?.uid!==user.uid||!auth.currentUser?.emailVerified)return false;
+  const event=loginEvent({user,claims,method,device});
+  if(!event||recentLoginEvents.has(event.key))return false;
+  recentLoginEvents.add(event.key);
+  try{
+    await sdk.setDoc(sdk.doc(db,'avOperationsLogins',event.key),{...event.data,recordedAt:sdk.serverTimestamp()});
+    cache=null;
+  }catch(e){recentLoginEvents.delete(event.key);throw e;}
+  return true;
  }
  async function report(){
   const user=verified();
@@ -70,19 +93,34 @@ export function operationsFirestore({sdk,db,auth}){
   if(cache?.uid===user.uid&&cache.today===today&&Date.now()-cache.at<90000)return cache.result;
   if(pending?.uid===user.uid)return pending.promise;
   const promise=(async()=>{
-    const [members,days,snapshot]=await Promise.all([
+    const [members,days,snapshot,logins]=await Promise.all([
       sdk.getDocsFromServer(sdk.query(sdk.collection(db,'avOperationsMembers'),sdk.limit(MEMBER_LIMIT+1))),
       sdk.getDocsFromServer(sdk.query(sdk.collection(db,'avOperationsActivity'),sdk.where('day','>=',dateOffset(today,-29)),sdk.where('day','<=',today),sdk.limit(DAY_LIMIT+1))),
-      sdk.getDocFromServer(sdk.doc(db,'avOperationsActivity','_auth_live')).then(d=>d.data()).catch(()=>null)
+      sdk.getDocFromServer(sdk.doc(db,'avOperationsActivity','_auth_live')).then(d=>d.data()).catch(()=>null),
+      sdk.getDocsFromServer(sdk.query(sdk.collection(db,'avOperationsLogins'),
+       sdk.where('authTime','>=',Math.floor(Date.parse(dateOffset(today,-29)+'T00:00:00+08:00')/1000)),
+       sdk.orderBy('authTime','desc'),sdk.limit(LOGIN_LIMIT+1))).catch(()=>null)
     ]);
     if(auth.currentUser?.uid!==user.uid||!auth.currentUser?.emailVerified||auth.currentUser.email?.toLowerCase()!==ADMIN_EMAIL)throw Error('session-changed');
-    const observed=summarizeActivity(days.docs.map(d=>d.data()),today,members.docs.map(d=>d.data()));
+    const activeRows=days.docs.map(d=>d.data());
+    const observed=summarizeActivity(activeRows,today,members.docs.map(d=>d.data()));
+    const loginRows=logins?.docs.map(d=>d.data()).filter(d=>d.uid&&d.email)??[];
+    const confirmed=new Set([...members.docs.map(d=>d.id),...loginRows.map(d=>d.uid)]);
+    observed.verifiedSeen=confirmed.size;
+    const summaryByUid=new Map();
+    for(const a of activeRows){
+      const row=summaryByUid.get(a.uid)??{lastActive:null,books30:0};
+      if(!row.lastActive||a.day>row.lastActive)row.lastActive=a.day;
+      row.books30+=Number.isSafeInteger(a.booksCreated)&&a.booksCreated>0?a.booksCreated:0;
+      summaryByUid.set(a.uid,row);
+    }
+    const history=loginRows.slice(0,100).map(d=>({...d,...summaryByUid.get(d.uid)}));
     const result={...observed,...reconcileAuthStats(snapshot,today,observed),
-      today,partial:members.size>MEMBER_LIMIT||days.size>DAY_LIMIT};
+      today,loginLedgerReady:!!logins,history,historyLimited:(logins?.size??0)>100,partial:members.size>MEMBER_LIMIT||days.size>DAY_LIMIT||(logins?.size??0)>LOGIN_LIMIT};
     cache={uid:user.uid,today,at:Date.now(),result};return result;
   })();
   pending={uid:user.uid,promise};
   try{return await promise;}finally{if(pending?.promise===promise)pending=null;}
  }
- return {observeMember,record,report};
+ return {observeMember,record,recordVerifiedLogin,report};
 }

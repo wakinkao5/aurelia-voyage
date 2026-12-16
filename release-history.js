@@ -1,6 +1,11 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.4.8',date:'2026-12-17',title:'會員登入與網站分享',material:true,notificationId:13,sections:{
+    '會員登入':['帳號必須由 Firebase 驗證。登入頁明確提供密碼與 Email 連結入口；舊裝置的本機旅遊書不會因更新而刪除。'],
+    '營運統計':['現有帳號、已觀測登入與每日活動分開，歷史資料不足時明確標示。'],
+    '分享網站':['LINE 分享使用正式站的品牌標題、介紹和封面，不再擷取載入提示。']
+  }},
   {version:'V2.4.7',date:'2026-12-16',title:'修正舊旅遊書的站間定位',material:true,notificationId:12,sections:{
     '交通定位':['舊匯入行程不用重匯：能讀取日本景點分區索引，以名稱、別名和識別碼配對；複合行程分別使用首尾定位，區域參考與未確認地點會標示。原始行程不會被改寫。']
   }},

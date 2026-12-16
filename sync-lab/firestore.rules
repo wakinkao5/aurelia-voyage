@@ -102,6 +102,41 @@ service cloud.firestore {
         d.registrations is map && d.registrations.size() <= 36 &&
         d.latestLogins is map && d.latestLogins.size() <= 30;
     }
+    // V2.4.8: immutable login events, separate from daily app activity.
+    match /avOperationsLogins/{key} {
+      allow get: if opsAdmin();
+      allow list: if opsAdmin() && request.query.limit != null && request.query.limit <= 6001;
+      allow create: if verified()
+        && request.resource.data.keys().hasAll(['uid','email','authTime','method','device','createdMillis','recordedAt'])
+        && request.resource.data.keys().hasOnly(['uid','email','authTime','method','device','createdMillis','recordedAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.authTime is int
+        && request.resource.data.authTime > 0
+        && request.resource.data.authTime == request.auth.token.auth_time
+        && request.resource.data.authTime * 1000 >= request.time.toMillis() - 300000
+        && request.resource.data.authTime * 1000 <= request.time.toMillis() + 30000
+        && key == request.auth.uid + '_' + string(request.auth.token.auth_time)
+        && request.resource.data.createdMillis is int
+        && request.resource.data.createdMillis >= 0
+        && request.resource.data.createdMillis <= request.resource.data.authTime * 1000 + 999
+        && request.resource.data.method in ['password','email-link']
+        && request.resource.data.device in ['phone','tablet','computer']
+        && request.resource.data.recordedAt == request.time;
+      allow update, delete: if false;
+    }
+
+    // Deduplicate app-created books without giving operators access to book data.
+    match /users/{uid}/avOperationsBookCreated/{bookId} {
+      allow get: if verified() && request.auth.uid == uid;
+      allow list, update, delete: if false;
+      allow create: if verified() && request.auth.uid == uid &&
+        bookId.matches('^[A-Za-z0-9_-]{1,80}$') &&
+        existsAfter(/databases/$(database)/documents/users/$(uid)/books/$(bookId)) &&
+        request.resource.data.keys().hasOnly(['recordedAt']) &&
+        request.resource.data.recordedAt == request.time;
+    }
+
     match /avOperationsActivity/{key} {
       allow create, update: if key == '_auth_live' && opsAggregateWriter() && opsAggregateValid();
 

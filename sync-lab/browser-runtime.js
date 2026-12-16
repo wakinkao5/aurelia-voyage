@@ -1,3 +1,4 @@
+import {deviceKind} from './auth-activity.js'
 import {feedbackFirestore} from '../av-feedback.js'
 import {updateNoticeFirestore} from './update-notices-firestore.js'
 import {operationsFirestore} from './operations-firestore.js'
@@ -55,6 +56,13 @@ export async function startSync(config,changed){
      if(key!==previous){previous=key;changed(mode)}
    }})
  const refreshIdentity=()=>session.refresh().catch(()=>null)
+ const identifyLogin=async (result,method)=>{
+   if(result?.uid && result.uid===auth.currentUser?.uid && session.mode().canSync){
+     const device=deviceKind(navigator.userAgent,globalThis.innerWidth,navigator.maxTouchPoints)
+     void operations.recordVerifiedLogin(method,device).catch(()=>{})
+   }
+   return result
+ }
  const transport=firestoreTransport({sdk,db:firestore,auth})
  let store
  const recordAccess=(uid)=>{
@@ -82,6 +90,30 @@ export async function startSync(config,changed){
    return joint.api
  }
  let retry
+ const bookPrefix=uid=>'aurelia-ops-created:'+uid+':'
+ const keyPattern=/^[A-Za-z0-9_-]{1,80}$/
+ let reportingBooks
+ async function flushBookCreates(){
+   const active=session.current()?.uid
+   if(!active||!session.mode().canSync)return
+   if(reportingBooks?.uid===active)return reportingBooks.promise
+   const prefix=bookPrefix(active)
+   const promise=(async()=>{
+     const keys=[]
+     for(let i=0;i<localStorage.length&&keys.length<30;i++){
+       const k=localStorage.key(i);if(k?.startsWith(prefix))keys.push(k)
+     }
+     for(const k of keys){
+       if(session.current()?.uid!==active||!session.mode().canSync)break
+       const id=k.slice(prefix.length), raw=Number(localStorage.getItem(k));
+       if(!keyPattern.test(id))continue
+       const place=Number.isSafeInteger(raw)&&raw>=0&&raw<=2147483647?raw:0
+       if(await operations.record('plan',{bookCreated:true,bookId:id,place}))localStorage.removeItem(k)
+     }
+   })().catch(()=>{}).finally(()=>{if(reportingBooks?.promise===promise)reportingBooks=null})
+   reportingBooks={uid:active,promise}
+   return promise
+ }
  let favorites
  function favoriteAccess(uid){
    if(session.current()?.uid!==uid)throw Error('verified-account-required')
@@ -96,20 +128,27 @@ export async function startSync(config,changed){
    link,refreshIdentity,operations,
    feedback:feedbackFirestore({sdk,db:firestore,auth}),
    updateNotices:updateNoticeFirestore({sdk,db:firestore,auth}),
-   login:(email,password)=>session.signIn(email,password),
+   login:async(email,password)=>identifyLogin(await session.signIn(email,password),'password'),
    register:(email,password)=>session.register(email,password),
+   queueBookCreated(id,place){
+     const uid=session.current()?.uid
+     if(!uid||!keyPattern.test(id))return
+     try{localStorage.setItem(bookPrefix(uid)+id,String(place))}catch{return}
+     void flushBookCreates()
+   },
    resetPassword:email=>identity.reset(email),
    resendVerification:()=>identity.resend(),
-   async completeLink(email){await session.signInWithLink(()=>link.complete(email))},
-   async completePastedLink(email,url){await session.signInWithLink(()=>link.completePasted(email,url))},
+   async completeLink(email){return identifyLogin(await session.signInWithLink(()=>link.complete(email)),'email-link')},
+   async completePastedLink(email,url){return identifyLogin(await session.signInWithLink(()=>link.completePasted(email,url)),'email-link')},
    logout:()=>session.signOut(),
    mode:session.mode,current:session.current,
    get email(){return auth.currentUser?.email??''},
    access:recordAccess,joint:jointAccess,favorites:favoriteAccess,
    async init(){
      await auth.authStateReady()
-     await link.tryComplete()
-     await refreshIdentity()
+     const usedLink=await link.tryComplete()
+     const restored=await refreshIdentity()
+     if(usedLink)await identifyLogin(restored,'email-link')
      sdk.onAuthStateChanged(auth,()=>void refreshIdentity())
      addEventListener('online',()=>void refreshIdentity())
      addEventListener('offline',()=>void refreshIdentity())
@@ -118,7 +157,7 @@ export async function startSync(config,changed){
      const s=session.current()
      if(!s || !session.mode().canSync)return Promise.resolve(null)
      if(retry?.uid===s.uid)return retry.promise
-     const promise=recordAccess(s.uid).refresh().finally(()=>{if(retry?.promise===promise)retry=null})
+     const promise=recordAccess(s.uid).refresh().then(result=>{void flushBookCreates();return result}).finally(()=>{if(retry?.promise===promise)retry=null})
      retry={uid:s.uid,promise}
      return promise
    }

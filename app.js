@@ -74,8 +74,8 @@ const legacyOwner = 'local-v1'
 // Keep the locally selected storage key so this update won't hide existing books.
 const profileEmail = localStorage.getItem('aurelia-local-email') || ''
 const localOwner = () => profileEmail ? 'email:'+profileEmail.toLowerCase() : legacyOwner
-let accountRuntime, accountStartupError=false, accountNotice=''
-const owner = () => avSyncConfig ? accountRuntime?.current()?.uid : localOwner()
+let accountRuntime, accountStartupError=false, accountNotice='', accountEntry='password'
+const owner = () => accountRuntime?.current()?.uid
 function syncAccess(account){
   if(!account || account!==owner())throw Error('verified-account-required')
   return accountRuntime.access(account)
@@ -88,14 +88,14 @@ const syncWrite=async (account,method,...payload)=>{
   if(result&&owner()===account)pushAfterWrite()
   return result
 }
-const db=avSyncConfig ? {
+const db={
   list:account=>syncAccess(account).list(),
   add:(account,value)=>syncWrite(account,'add',value),
   save:(account,value)=>syncWrite(account,'add',value),
   update:(account,id,revision,change)=>syncWrite(account,'update',id,revision,change),
   remove:(account,id,revision)=>syncWrite(account,'remove',id,revision),
   restore:(account,books)=>syncWrite(account,'restore',books)
-} : legacyDb
+}
 const countries = Object.keys(destinations)
 const otherPlace = '__other__'
 const japanCatalog=destinations.日本
@@ -369,7 +369,7 @@ async function render() {
   }
   if(view!=='favorites')drawFavorites=undefined
   if(view!=='plan')drawPlanFavorites=undefined
-  if(avSyncConfig && (!accountRuntime?.mode().features || accountRuntime?.link.pending)){
+  if(!accountRuntime?.mode().features || accountRuntime?.link.pending){
     nav.replaceChildren()
     document.querySelectorAll('body > .av-depth-back,body > .av-mobile-home').forEach(button=>button.remove())
     document.querySelectorAll('dialog[open]').forEach(dialog=>{dialog.close();dialog.remove()})
@@ -771,7 +771,8 @@ function accountPage(){
     main.append(card(el('p',{},'目前無法開啟登入，請確認網路後重試。'),action('重試',()=>location.reload())))
     return
   }
-  if(!accountRuntime.link.pending){
+  if(profileEmail)main.append(el('p',{class:'meta'},'如曾在舊版只填 Email，請先登入或完成驗證。原裝置的舊旅遊書不會清除；登入後可在「我的旅遊書 → 跨裝置同步」備份再搬移。'))
+  if(!accountRuntime.link.pending&&accountEntry==='password'){
     const email=input('login-email',accountRuntime.email||profileEmail,{type:'email',required:true,autocomplete:'email',inputmode:'email'})
     const password=input('login-password','',{type:'password',required:true,autocomplete:'current-password'})
     const hint=el('p',{class:'meta',role:'status'},accountNotice)
@@ -789,7 +790,7 @@ function accountPage(){
     const reset=action('忘記密碼',()=>{if(!email.reportValidity())return;return run(async()=>{await accountRuntime.resetPassword(email.value);hint.textContent='如帳號存在，將收到密碼重設信。'})})
     const resend=action('重新寄送驗證信',()=>run(async()=>{await accountRuntime.resendVerification();await announce('已寄送驗證信。')}))
     resend.hidden=!accountRuntime.email
-    main.append(card(form,row(register,reset),resend,hint))
+    main.append(card(form,row(register,reset),resend,action('使用 Email 登入連結',()=>{accountEntry='link';return render()}),hint))
     return
   }
   const link=accountRuntime.link
@@ -825,7 +826,7 @@ function accountPage(){
     }catch(e){hint.textContent=message(e?.code??e?.message)}
     finally{submit.disabled=false}
   }},field('Email',email),row(submit,finishing?action('返回重新寄送',()=>{
-    link.cancel();return render()
+    link.cancel();accountEntry='link';return render()
   }):null),hint)
   const pasted=input('pasted-email-link','',{type:'text',inputmode:'url',autocomplete:'off',autocapitalize:'none',spellcheck:'false',maxlength:8192,placeholder:'在這裡貼上連結'})
   const pasteSubmit=action('用這個連結登入',async()=>{
@@ -845,7 +846,7 @@ function accountPage(){
   if(!finishing)form.insertBefore(pasteDetails,hint)
   main.append(card(el('p',{},finishing?'請輸入收到這封登入信的 Email。':installedEntry
     ?'輸入 Email 寄信，將信裡的連結拷貝回這個 App。第一次才需要這樣做。'
-    :'輸入 Email 後，點信裡的一次性連結即可登入，不用設定密碼。'),form))
+    :'輸入 Email 後，點信裡的一次性連結即可登入，不用設定密碼。'),form,!finishing&&action('改用密碼登入',()=>{accountEntry='password';return render()})))
 }
 function operationsAllowed(){
   return accountRuntime?.email?.toLowerCase()===ADMIN_EMAIL && accountRuntime?.mode().canSync===true && Boolean(owner())
@@ -883,11 +884,25 @@ async function operationsPage(){
         :'尚未取得近期 Firebase Auth 自動統計，不使用人工快照或首次觀測數代替。'),
       r.checkedAt?el('div',{class:'av-ops-stamp'},el('span',{},'最近統計更新：'+checkedDay),el('span',{},timestamp)):null)
     const metrics=el('dl',{class:'av-ops-grid'},
-      metric('累計註冊會員',r.registered,'green'),metric('累計成功登入會員',r.signedIn,'blue'),
-      metric('今日新增會員',r.newToday,'rose'),metric('本月新增會員',r.newThisMonth,'gold'),
+      metric('累計註冊會員',r.registered,'green'),metric('累計成功登入會員（已觀測下限）',r.signedIn,'blue',true),
+      metric('今日新增會員',r.newToday,'rose'),metric('本月新增會員（依可取得紀錄）',r.newThisMonth,'gold'),
       metric('今日活躍會員（DAU）',r.dailyActive,'green',true),
       metric('近30日活躍會員（MAU）',r.active30Days,'blue',true),metric('近30日新建旅遊書',r.booksCreated,'violet',true))
     const parts=[header,metrics]
+    const loginDetails=el('details',{class:'av-ops-details'},el('summary',{},'會員成功登入紀錄（僅站長）'))
+    if(!r.loginLedgerReady)loginDetails.append(el('p',{},'登入事件尚無法讀取，不能用工作階段恢復記錄代替。'))
+    else if(!r.history.length)loginDetails.append(el('p',{},'目前沒有已記錄的新登入事件；這不代表該期間沒有人登入。'))
+    else{
+      const dateTime=ms=>new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',dateStyle:'short',timeStyle:'short'}).format(new Date(ms))
+      const deviceNames={phone:'手機',tablet:'平板',computer:'電腦'}
+      loginDetails.append(el('p',{class:'meta'},'只列明確完成驗證的登入；重新開啟 App 不會另計。裝置為類型估計。'+(r.historyLimited?' 顯示最近 100 筆。':'')),
+        ...r.history.map(h=>el('section',{class:'av-ops-login-entry',style:'overflow-wrap:anywhere;margin-block:12px'},
+          el('strong',{},h.email),el('div',{},'UID：'+h.uid),
+          el('div',{},'首次註冊（登入時回報）：'+(h.createdMillis?dateTime(h.createdMillis):'尚無資料')),
+          el('div',{},'登入：'+dateTime(h.authTime*1000)+'・'+(h.method==='email-link'?'Email 連結':'Email 密碼')+'・'+(deviceNames[h.device]||'未判定')),
+          el('div',{},'最近使用：'+(h.lastActive||'尚無資料')+'・近30日新建旅遊書（已記錄）：'+(h.lastActive?h.books30:'尚無資料')))))
+    }
+    parts.push(loginDetails)
     if(r.partial){
       parts.push(el('p',{role:'alert',class:'av-ops-empty'},'資料已超過本次查詢上限，暫不顯示不完整的統計。'))
     }else{
@@ -1177,10 +1192,10 @@ async function plan() {
         if (!saved) return status(t.saveFailed)
       } else {
         installFirstDraft(item)
-        await db.save(account,item)
-        if(accountRuntime?.mode().canSync && owner()===account){
-          void accountRuntime.operations.record('plan',{bookCreated:true,place:operationPlace(request)}).catch(()=>{})
-        }
+        const created=await db.save(account,item)
+        if(!created)return status(t.saveFailed)
+        if(owner()===account)accountRuntime.queueBookCreated(created,operationPlace(request))
+        if(accountRuntime?.mode().canSync && owner()===account)pushAfterWrite()
       }
       const savedId=existing?.id ?? item.id
       if (generation.error || generation.warning) draftNotices.set(savedId,generation.error || generation.warning)

@@ -29,14 +29,14 @@ test('expired marker and unverified email do not unlock',async()=>{
  assert.equal(await online.session.refresh(),null)
  assert.equal(online.marker.get(),null)
 })
-test('sign-out clears marker and ignores late verification results',async()=>{
+test('sign-out sets blocking sentinel and ignores late verification results',async()=>{
  let resolve
  const f=fake({refresh:()=>new Promise(r=>{resolve=r})})
  const pending=f.session.refresh()
  await f.session.signOut()
  resolve({uid:'a',emailVerified:true})
  assert.equal(await pending,null)
- assert.equal(f.marker.get(),null)
+ assert.deepEqual(f.marker.get(),{signedOutUid:'a'})
  assert.equal(f.session.mode().features,false)
 })
 
