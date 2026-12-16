@@ -1,0 +1,65 @@
+name: AV Japan standalone retail completion
+on:
+  push:
+    branches: ['dev/av-v2.1.1-japan']
+    paths: ['tools/av_intake/v211/retail_request.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: av-japan-standalone-retail
+  cancel-in-progress: false
+jobs:
+  shop:
+    if: github.ref == 'refs/heads/dev/av-v2.1.1-japan'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: tools
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: b2973b49120e8547c9533b73eee64e40410081d9
+          path: production-reference
+          persist-credentials: false
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ${{ runner.temp }}/av-jp-prepared
+          key: av211-jp-prepared-v2-japan-261214.osm.pbf
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ${{ runner.temp }}/av-retail-output
+          key: av-japan-retail-final-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: av-japan-retail-final-v1-
+      - name: Verify both existing candidate artifacts and exact filtered map inputs
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          jq -e '.mode == "candidate-only" and .limit == 1675' tools/av_intake/v211/retail_request.json
+          (cd "$RUNNER_TEMP/av-jp-prepared" && sha256sum -c ready.sha256)
+          for artifact in 16916806768 16945007478; do
+            curl -fsSL --connect-timeout 25 --max-time 160 --retry 2 -H "Authorization: Bearer ${TOKEN}" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/wakinkao5/aurelia-voyage/actions/artifacts/$artifact/zip" -o "$RUNNER_TEMP/$artifact.zip"
+          done
+          (cd "$RUNNER_TEMP"; printf '%s\n' '54fe905a233887046f8ff4024d218382d5b4e541b5781c840ca8cf5637b6ced5  16916806768.zip' '8e4a6e57c26ece7c825e0bce4add5ea48e7f8ae16d4da13a38e6536ae7256627  16945007478.zip' | sha256sum -c -)
+          node tools/av_intake/export_existing.mjs production-reference > "$RUNNER_TEMP/av-raw.jsonl"
+          node tools/av_intake/v211/export-tagged.mjs production-reference > "$RUNNER_TEMP/av-tagged.jsonl"
+          python tools/av_intake/v211/plan.py --raw "$RUNNER_TEMP/av-raw.jsonl" --tagged "$RUNNER_TEMP/av-tagged.jsonl" --out "$RUNNER_TEMP/base-counts" --commit b2973b49120e8547c9533b73eee64e40410081d9
+      - name: Select evidence-backed standalone shops only, with resumable licensing check
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/av-retail-venv"
+          "$RUNNER_TEMP/av-retail-venv/bin/pip" install --disable-pip-version-check 'osmium==4.2.0' 'shapely==2.1.2' 'Pillow==12.2.0'
+          "$RUNNER_TEMP/av-retail-venv/bin/python" -m av_intake.v211.retail_completion --seed "$RUNNER_TEMP/16916806768.zip" --gap "$RUNNER_TEMP/16945007478.zip" --reference "$RUNNER_TEMP/base-counts/baseline-valid.jsonl" --points "$RUNNER_TEMP/av-jp-prepared/points.pbf" --polygons "$RUNNER_TEMP/av-jp-prepared/polygons.pbf" --out "$RUNNER_TEMP/av-retail-output"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: av-japan-standalone-retail-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/av-retail-output
+            !${{ runner.temp }}/av-retail-output/raw-photo
+          retention-days: 14
+          if-no-files-found: warn
