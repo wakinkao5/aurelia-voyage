@@ -1,6 +1,11 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.3.0',date:'2026-12-16',title:'日本旅遊指南：小知識、月份須知與節慶購物',material:true,notificationId:2,sections:{
+    '日本旅遊指南':['在「探索世界」選日本，或從旅遊工具箱直接開啟同一套指南。'],
+    '旅遊小知識與月份':['按九大分類搜尋日常旅遊問答；一月至十二月可切換查氣候平年值、假日與出遊提醒。'],
+    '節慶與購物情報':['可按月份、地區及活動種類查找；未核實日期和已過期活動都有清楚標示。已快取的資料也能離線閱讀。']
+  }},
   {version:'V2.2.5',date:'2026-12-16',title:'匯率計算機手機版面修正',sections:{
     '重要修正':['匯率計算機改為獨立全螢幕，換算方向移入 4 欄 × 5 排按鍵，匯率移至底部。保留既有記憶匯率與離線功能。']
   }},

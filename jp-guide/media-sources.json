@@ -1,0 +1,118 @@
+{
+  "sapporo-snow": {
+    "image": "event-sapporo-snow.webp",
+    "aliases": [
+      "札幌雪祭",
+      "札幌冰雪"
+    ],
+    "imageCredit": {
+      "author": "Daigaku2051",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Sapporo_Snow_festival.JPG",
+      "note": "2007 年／歷屆活動資料；AV 縮放及轉檔"
+    }
+  },
+  "kyoto-gion": {
+    "image": "event-kyoto-gion.webp",
+    "aliases": [
+      "祇園祭"
+    ],
+    "imageCredit": {
+      "author": "Rodrigo2803",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Gion_Matsuri.jpg",
+      "note": "2014 年／歷屆活動資料；AV 縮放及轉檔"
+    }
+  },
+  "aomori-nebuta": {
+    "image": "event-aomori-nebuta.webp",
+    "aliases": [
+      "青森睡魔",
+      "青森睡魔祭",
+      "青森ねぶた"
+    ],
+    "imageCredit": {
+      "author": "Diego Molla",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Aomori_Nebuta_Festival.jpg",
+      "note": "2013 年／歷屆活動資料；AV 縮放及轉檔"
+    }
+  },
+  "sumidagawa": {
+    "image": "event-sumidagawa.webp",
+    "aliases": [
+      "隅田川煙火",
+      "隅田川花火"
+    ],
+    "imageCredit": {
+      "author": "桜庭シェリー",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Sumidagawa_Fireworks_Festival2012.jpg",
+      "note": "2012 年／歷屆活動資料；AV 縮放及轉檔"
+    }
+  },
+  "nagasaki-lantern": {
+    "image": "event-nagasaki-lantern.webp",
+    "aliases": [
+      "長崎燈會",
+      "長崎燈節",
+      "長崎蘭燈節",
+      "長崎ランタン"
+    ],
+    "imageCredit": {
+      "author": "Marufish",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Nagasaki_Lantern_Festival_%282631697736%29.jpg",
+      "note": "2006 年／歷屆活動資料；AV 縮放及轉檔"
+    }
+  },
+  "sendai-tanabata": {
+    "image": "event-sendai-tanabata.webp",
+    "aliases": [
+      "仙台七夕"
+    ],
+    "imageCredit": {
+      "author": "掬茶",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Sendai_Tanabata_2023b.jpg",
+      "note": "2023 年／歷屆活動資料；AV 縮放及轉檔"
+    }
+  },
+  "takayama-spring": {
+    "image": "event-takayama-spring.webp",
+    "aliases": [
+      "春之高山祭",
+      "春季高山祭",
+      "春の高山祭",
+      "山王祭"
+    ],
+    "imageCredit": {
+      "author": "Chme82",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Takayama_Matsuri-2017-5.jpg",
+      "note": "2017 年／歷屆活動資料；AV 縮放及轉檔"
+    }
+  },
+  "tokushima-awa": {
+    "image": "event-tokushima-awa.webp",
+    "aliases": [
+      "德島阿波舞",
+      "徳島市阿波おどり",
+      "德島阿波踊"
+    ],
+    "imageCredit": {
+      "author": "Asgatlat（Ceridwen 修正）",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Awa_odori.jpg",
+      "note": "歷屆 年／歷屆活動資料；AV 縮放及轉檔"
+    }
+  }
+}

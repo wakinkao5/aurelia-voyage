@@ -16,6 +16,7 @@ import {VERSION,book as validateBook,parse,snapshot,spot,spotFields,requestField
 import {decodeLink,drawQr,encodeLink,shareHash} from './share-link.js'
 import {toolboxCatalog,toolboxCountries,toolboxFor,toolboxIcons} from './toolbox.js'
 import {renderExchange} from './av-exchange.js'
+import {renderJapanGuideCards,renderJapanGuide} from './jp-travel-guide.js'
 import {renderFeedback,renderFeedbackAdmin} from './av-feedback.js'
 import {renderReleaseHistory,createUpdatePrompter} from './av-updates.js'
 import {install,isInstalled,platform} from './install.js'
@@ -287,7 +288,7 @@ async function render() {
     document.querySelectorAll('dialog[open]').forEach(dialog=>{dialog.close();dialog.remove()})
     updatePrompter.dismiss()
     draftNotices.clear()
-    document.body.classList.remove('av-home-spring','av-world-interior','av-plan-interior','av-encyclopedia','av-interior','av-books-interior','av-tools-interior','av-exchange-mode')
+    document.body.classList.remove('av-home-spring','av-world-interior','av-plan-interior','av-encyclopedia','av-interior','av-books-interior','av-tools-interior','av-exchange-mode','av-jp-guide')
     main.dataset.page='account'
     main.replaceChildren()
     document.querySelector('footer')?.setAttribute('hidden','')
@@ -308,6 +309,7 @@ async function render() {
   document.body.classList.toggle('av-interior',interiorPages.has(view))
   document.body.classList.toggle('av-books-interior',['books','book','today','invite'].includes(view))
   document.body.classList.toggle('av-tools-interior',view==='toolbox')
+  document.body.classList.toggle('av-jp-guide',view==='japanGuide')
   document.body.classList.toggle('av-exchange-mode',view==='exchange')
   document.body.classList.toggle('av-world-interior',view==='world')
   document.body.classList.toggle('av-plan-interior',view==='plan')
@@ -315,7 +317,7 @@ async function render() {
   brand.querySelector('.brand-copy small').textContent=illustratedHome || interiorPages.has(view) ?'旅遊顧問 · Travel Concierge':t.tagline
   removeEventListener('beforeunload',protectUnsavedContent)
   main.replaceChildren()
-  const page = {home,world,plan,encyclopedia,favorites:favoritesPage,books,today:todayPage,invite:invitePage,shared,toolbox,about,updates:updatesPage,contact:contactPage,exchange:exchangePage,settings,operations:operationsPage,restore:backupRestore,book:bookPage,share:sharePage}[view]
+  const page = {home,world,plan,encyclopedia,japanGuide:japanGuidePage,favorites:favoritesPage,books,today:todayPage,invite:invitePage,shared,toolbox,about,updates:updatesPage,contact:contactPage,exchange:exchangePage,settings,operations:operationsPage,restore:backupRestore,book:bookPage,share:sharePage}[view]
   await page()
   if(view==='home')checkReleaseNotice()
   if(['world','encyclopedia','favorites','plan'].includes(view))void refreshFavorites().catch(()=>{})
@@ -486,6 +488,21 @@ const worldScenes = {
   香港:['hk','維多利亞港與渡輪'],
   馬來西亞:['my','吉隆坡雙子星大樓與公園']
 }
+let jpGuideBack='world',jpGuideSection='knowledge',jpWorldReturn=false,jpGuideAttraction=null
+function openJapanGuide(back,initial='knowledge'){
+  jpGuideBack=back
+  jpGuideSection=initial
+  return go('japanGuide')
+}
+function japanGuidePage(){
+  main.append(renderJapanGuide({initial:jpGuideSection,onBack:()=>{
+    jpWorldReturn=jpGuideBack==='world'
+    return go(jpGuideBack)
+  },onFindPlaces:(query='')=>{
+    jpGuideAttraction=query||''
+    return go('encyclopedia')
+  }}))
+}
 function world() {
   main.append(el('div',{class:'world-intro'},
     el('p',{class:'world-eyebrow',lang:'en'},'Explore the world'),
@@ -493,12 +510,16 @@ function world() {
   const heroImage = el('img',{width:720,height:358,decoding:'async'})
   const scene = el('div',{class:'country-scene'},heroImage)
   const discoveries=el('section',{class:'world-discoveries'})
+  const jpGuideCards=renderJapanGuideCards(section=>openJapanGuide('world',section))
+  jpGuideCards.hidden=true
+  const initial=jpWorldReturn?{country:'日本'}:{}
+  jpWorldReturn=false
   const routes=dayRoutePanel()
   const next = action(['開始行程規劃',el('span',{'aria-hidden':'true'},'→')],() => {
     if(destinationsForm.valid())return go('plan',undefined,'working',destinationsForm.get())
   },
     {class:'primary world-next',disabled:true})
-  const destinationsForm = destinationFields({scope:'world',countries,onChange(selection,valid){
+  const destinationsForm = destinationFields({scope:'world',countries,initial,onChange(selection,valid){
     const [image,description] = worldScenes[selection.country] ?? ['earth','從太空俯瞰藍色地球']
     const src = './world-'+image+'.webp'
     if (heroImage.getAttribute('src')!==src) {
@@ -507,6 +528,7 @@ function world() {
     }
     next.disabled=!valid
     discoveries.replaceChildren()
+    jpGuideCards.hidden=selection.country!=='日本'
     routes.node.hidden=!selection.country
     routes.update(selection)
     if(selection.country){
@@ -517,7 +539,7 @@ function world() {
     }
   }})
   main.append(scene,el('section',{class:'card world-pickers','aria-labelledby':'world-picker-title'},
-    el('h2',{id:'world-picker-title'},'選擇旅遊目的地'),destinationsForm.node,row(next)),discoveries,routes.node)
+    el('h2',{id:'world-picker-title'},'選擇旅遊目的地'),destinationsForm.node,row(next)),jpGuideCards,discoveries,routes.node)
 }
 const ledgerTool=()=>toolboxCatalog.find(item=>item.id==='refund-ledger')
 function ledgerLink(contents,attrs={}){
@@ -549,6 +571,8 @@ function toolbox() {
   for(const option of scope.options)option.textContent=toolboxCountries[option.value]
   const summary=el('p',{class:'tool-directory-status',role:'status','aria-live':'polite'})
   const focused=el('section',{class:'tool-directory-section','aria-labelledby':'toolbox-specific-title'})
+  const jpGuideShortcut=el('div',{class:'jpg-tool-shortcut'},el('strong',{},'各國旅遊指南'),
+    action('開啟日本旅遊指南',()=>openJapanGuide('toolbox')))
   const official=(item,href,label)=>el('a',{class:'tool-directory-link',href,target:'_blank',rel:'noopener noreferrer',
     'aria-label':item.name+'：'+label+'（另開視窗）'},label,el('span',{'aria-hidden':'true'},' ↗'))
   const appLabel=(href,fallback)=>href.startsWith('https://apps.apple.com/')?'iPhone App':
@@ -570,6 +594,7 @@ function toolbox() {
     const country=toolboxCountries[scope.value]
     focused.replaceChildren(el('h2',{id:'toolbox-specific-title'},country+'專屬工具'),grid(specific))
     summary.textContent=country+'專屬工具 '+specific.length+' 項'
+    jpGuideShortcut.hidden=scope.value!=='JP'
   }
   scope.onchange=draw
   main.append(el('section',{class:'av-own-tools','aria-label':'AV 常用工具'},
@@ -579,7 +604,7 @@ function toolbox() {
     el('div',{class:'av-own-tool'},el('span',{class:'av-own-tool-icon','aria-hidden':'true'},directoryIcon('wallet')),
       el('div',{},el('strong',{},'旅遊記帳・快速分攤'),el('p',{},'開啟原有記帳系統，快速記錄與分攤。')),
       ledgerLink('開啟記帳／分攤',{class:'button'}))),
-    el('div',{class:'tool-directory-toolbar'},field('選擇國家或地區',scope),summary),focused,
+    el('div',{class:'tool-directory-toolbar'},field('選擇國家或地區',scope),summary),jpGuideShortcut,focused,
     el('section',{class:'tool-directory-section','aria-labelledby':'toolbox-common-title'},
       el('h2',{id:'toolbox-common-title'},'全球通用工具'),grid(toolboxFor('JP').global)),
     el('p',{class:'tool-directory-note'},'AV 只提供用途介紹和官方連結。服務地區與費用以各工具官方資訊為準。'))
@@ -2189,7 +2214,9 @@ function encyclopedia() {
     el('h1',{},t.encyclopedia),el('p',{class:'lead'},'依關鍵字、地區或類別找景點，不用先建立行程。'),
     avSyncConfig&&action('❤️ 我的最愛',()=>go('favorites'),{class:'favorite-entry'})))
   const places=[...new Set(curatedGuide.filter(place=>!isAdultPlace(place)).map(place=>place.destination).filter(Boolean))]
-  const destination=select('guide-destination',['',...places])
+  const guideQuery=jpGuideAttraction
+  jpGuideAttraction=null
+  const destination=select('guide-destination',['',...places],guideQuery===null?'':'日本')
   const pref=select('guide-pref',['',...prefectures.map(p=>p.code)])
   pref.firstElementChild.textContent='全部都道府縣'
   prefectures.forEach((p,i)=>pref.options[i+1].textContent=p.name)
@@ -2197,7 +2224,7 @@ function encyclopedia() {
   const region=select('guide-region',[''])
   const regionField=field('日本區域',region)
   const city=select('guide-city',[''])
-  const search=input('guide-search','',{type:'search',placeholder:'例如：二年坂、神社、維多利亞港'})
+  const search=input('guide-search',guideQuery??'',{type:'search',placeholder:'例如：二年坂、神社、維多利亞港'})
   search.maxLength=96
   const filters=el('div',{class:'guide-filters'},field('目的地',destination),regionField,prefField,field('城市或地區',city))
   const facets=el('div',{class:'guide-categories','aria-label':'景點主分類',role:'group'})

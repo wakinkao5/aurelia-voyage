@@ -1,0 +1,55 @@
+name: Japan travel guide candidate audit
+on:
+  push:
+    branches: ['staging/av-v2.3.0']
+    paths: ['jp-guide/**', 'tools/japan_guide_audit.py', '.github/workflows/japan-guide-audit.yml']
+  workflow_dispatch:
+    inputs:
+      fetch_sources:
+        description: Fetch a bounded batch of public evidence (no publishing)
+        type: boolean
+        required: true
+        default: false
+      max_sources:
+        description: Maximum new sources in this batch (1–30)
+        type: number
+        default: 20
+        required: true
+
+permissions:
+  contents: read
+concurrency:
+  group: japan-guide-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test the candidate audit
+        run: python3 -B -m unittest discover -s tools -p test_japan_guide_audit.py -v
+      - name: Audit Japan guide records
+        env:
+          FETCH_SOURCES: ${{ github.event_name == 'push' || inputs.fetch_sources }}
+          MAX_SOURCES: ${{ inputs.max_sources || 12 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--data jp-guide --output jp-guide-audit)
+          if [[ "$FETCH_SOURCES" == true ]]; then
+            [[ "$MAX_SOURCES" =~ ^[0-9]+$ ]] && (( MAX_SOURCES >= 1 && MAX_SOURCES <= 30 ))
+            args+=(--fetch --limit "$MAX_SOURCES" --timeout 5)
+          fi
+          python3 tools/japan_guide_audit.py "${args[@]}"
+      - name: Save audit metadata for human review
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: japan-guide-audit
+          path: jp-guide-audit/
+          retention-days: 7
+          if-no-files-found: warn
