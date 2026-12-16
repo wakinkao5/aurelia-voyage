@@ -3291,5 +3291,79 @@
     "umie Christmas Market"
   ],
   "verified": "2026-12-17"
+},
+{
+  "kind": "festival",
+  "country": "日本",
+  "region": "關西",
+  "verified": "2026-12-17",
+  "id": "jp-kyoto-manzoku-inari-new-year-rite-2027",
+  "title": "京都滿足稻荷神社歲旦祭",
+  "original": "満足稲荷神社 歳旦祭",
+  "prefecture": "京都府",
+  "city": "京都市",
+  "start": "2027-01-01",
+  "end": "2027-01-01",
+  "months": [
+    1
+  ],
+  "status": "announced",
+  "category": "傳統祭典",
+  "venue": "滿足稻荷神社",
+  "source": "京都市官方觀光 Navi",
+  "sourceUrl": "https://ja.kyoto.travel/event/single.php?event_id=16171",
+  "description": "元旦上午的年頭神事，祭典結束後有傳統藝能奉納。",
+  "detail": "日本時間 10:00 至 10:30，開放一般民眾觀禮。",
+  "transport": "地下鐵東西線東山站向北約 50 公尺。"
+},
+{
+  "kind": "festival",
+  "country": "日本",
+  "region": "關西",
+  "verified": "2026-12-17",
+  "id": "jp-kyoto-fushimi-fuku-meguri-2027",
+  "title": "京都伏見新春巡福",
+  "original": "京都伏見福めぐり",
+  "prefecture": "京都府",
+  "city": "京都市",
+  "start": "2027-01-01",
+  "end": "2027-01-15",
+  "months": [
+    1
+  ],
+  "status": "announced",
+  "category": "傳統祭典",
+  "venue": "長建寺、大黑寺、御香宮神社、藤森神社",
+  "source": "京都市官方觀光 Navi",
+  "sourceUrl": "https://ja.kyoto.travel/event/single.php?event_id=4357",
+  "description": "新春期間可走訪伏見四座社寺，集齊各地御朱印。順序不限，也可分日完成。",
+  "detail": "受理時間 09:00 至 16:00。首站的御朱印色紙 1,500 日圓，其餘三站各 500 日圓，共 3,000 日圓。色紙可能提早售完。",
+  "transport": "長建寺近京阪中書島站，藤森神社可由京阪墨染站步行約 7 分鐘。"
+},
+{
+  "kind": "festival",
+  "country": "日本",
+  "region": "關西",
+  "verified": "2026-12-17",
+  "id": "jp-kobe-nada-ramen-stamp-rally-2026-27",
+  "title": "神戶灘區拉麵集章活動",
+  "original": "神戸・灘ラーメンスタンプラリー",
+  "prefecture": "兵庫縣",
+  "city": "神戶市",
+  "start": "2026-11-04",
+  "end": "2027-01-31",
+  "months": [
+    11,
+    12,
+    1
+  ],
+  "status": "active",
+  "category": "其他特色活動",
+  "venue": "神戶市灘區參與拉麵店",
+  "source": "神戶官方觀光網站",
+  "sourceUrl": "https://www.feel-kobe.jp/event/38751/",
+  "description": "在灘區參與店家用餐後，可用手機掃描店內的 QR Code 集章。",
+  "detail": "共 32 家參與。用 Be Kobe Fun+ 加入活動；集滿 5 枚可參加抽獎，申請截止日為 2 月 7 日，與集章截止日不同。各店營業時間以其官方公告為準。",
+  "transport": "六甲道周邊為其中一個參與區域，請先核對店家名單。"
 }
 ]
