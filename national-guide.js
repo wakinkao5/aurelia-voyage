@@ -66,6 +66,21 @@ const shard=async id=>{
  if(!Array.isArray(data.osm)||!Array.isArray(data.reference))throw Error('catalog-shard-invalid')
  return [...data.reference,...data.osm]
 }
+export async function legacyRouteRows({cities=[],region='',codes=[]}={}){
+ const model=await catalogManifest()
+ const norm=s=>n(s).replace(/[市府縣]$/u,'').replace(/^東京都$/u,'東京')
+ const requested=new Set(cities.filter(x=>!/[→>]/.test(x)).map(norm).filter(Boolean))
+ const explicit=new Set(codes.filter(id=>Object.hasOwn(model.areas,id)))
+ if(!requested.size&&!explicit.size)return []
+ const ids=Object.keys(model.areas).filter(id=>{
+   const area=model.areas[id]
+   return explicit.has(id)||(!region||region===area.region||norm(region)===norm(area.name))&&
+     Object.keys(area.cities).some(city=>requested.has(norm(city)))
+ })
+ if(ids.length>8)return [] // Never search all 47 prefectures for an unscoped import.
+ return (await Promise.allSettled(ids.map(shard))).flatMap(r=>r.status==='fulfilled'?r.value:[])
+   .filter(row=>!requested.size||requested.has(norm(row[2]))||explicit.has(String(row[0]).slice(0,2)))
+}
 export async function queryCatalog({pref='',region='',city='',category='',terms=[],offset=0,limit=24}={}){
  const model=await catalogManifest()
  const ids=Object.keys(model.areas).filter(k=>(!pref||k===pref)&&(!region||model.areas[k].region===region))

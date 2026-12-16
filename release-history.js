@@ -2,7 +2,7 @@
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
   {version:'V2.4.7',date:'2026-12-16',title:'修正舊旅遊書的站間定位',material:true,notificationId:12,sections:{
-    '交通定位':['舊匯入行程不用重匯：可用核對過的單一地點查路；合併景點可先選端點，找不到也能另存座標。原始行程不會被改寫。']
+    '交通定位':['舊匯入行程不用重匯：能讀取日本景點分區索引，以名稱、別名和識別碼配對；複合行程分別使用首尾定位，區域參考與未確認地點會標示。原始行程不會被改寫。']
   }},
   {version:'V2.4.6',date:'2026-12-16',title:'內頁排版與旅遊工具箱微調',material:true,notificationId:11,sections:{
     '內頁':['返回鍵、標題與收藏入口對齊；靈感區改為燈泡、兩行提示和單一箭頭；個人旅遊書直接呈現，不再重複標題。'],

@@ -2028,6 +2028,13 @@ function renderDay(item,day,index,editable,{source,canEdit=false,protectedShare=
       (item.request.country==='日本'||day.stops.some(stop=>stop.country==='日本'))){
     const account=owner()
     mountFinalTransit({list:stopList,day,item,index,account,version:transitVersion,privateSource:source,venue:japanStopVisual,el,
+      routeRows:async(day,book)=>{
+        const api=await import('./national-guide.js')
+        const city=day.stops.map(stop=>stop.city).filter(Boolean)
+        const regions=[...new Set(day.stops.map(s=>s.region).filter(Boolean))]
+        return api.legacyRouteRows({cities:[...new Set(city)],codes:day.stops.flatMap(s=>[s.placeId,s.guideId,s.key,s.id].map(k=>String(k??'').match(/^(\d{2})-Q[1-9]\d*$/)?.[1]).filter(Boolean)),
+          region:regions.length===1?regions[0]:regions.length===0?book.request.region||'':''})
+      },
       isCurrent:()=>view==='book'&&openId===item.id&&currentVersion===mode&&owner()===account})
   }
   if (editable&&owner())section.append(rainPanel(item,day,index))
