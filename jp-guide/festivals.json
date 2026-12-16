@@ -3263,5 +3263,33 @@
     "transport": "從 JR 三宮站可搭神姫巴士 38 系統，約 35 分鐘。跨年散場請另查回程班次；有付費往返接駁，依官網公告。",
     "booking": "入場票價與接駁預約請見官方公告。",
     "detail": "12 月 31 日 20:00 開始，活動至 1 月 1 日 02:00。會場在神戶市北區大澤町上大澤 2150，出發前請先規劃凌晨散場的回程。"
-  }
+  },
+{
+  "kind": "festival",
+  "id": "jp-kobe-umie-christmas-market-2026-final",
+  "title": "神戶港區 umie 聖誕市集（12/18–25）",
+  "original": "ｕｍｉｅクリスマスマーケット",
+  "country": "日本",
+  "region": "關西",
+  "prefecture": "兵庫縣",
+  "city": "神戶市",
+  "start": "2026-12-18",
+  "end": "2026-12-25",
+  "months": [
+    12
+  ],
+  "status": "announced",
+  "category": "聖誕及跨年活動",
+  "venue": "神戶港區高濱岸壁",
+  "source": "神戶 Harborland umie 主辦公告",
+  "sourceUrl": "https://umie.jp/news/detail/14858",
+  "description": "高濱岸壁的聖誕市集，設有節慶雜貨、熱紅酒與季節餐點攤位。",
+  "detail": "此筆為本年度最後一段。平日 16:00–21:00，週六、週日 14:00–21:00；雨天照常，天候惡劣可能取消。",
+  "transport": "從 JR 神戶站步行約 10 分鐘。",
+  "aliases": [
+    "神戶聖誕市集",
+    "umie Christmas Market"
+  ],
+  "verified": "2026-12-17"
+}
 ]
