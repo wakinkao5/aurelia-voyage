@@ -126,8 +126,7 @@ jobs:
           set -euo pipefail
           if [[ -s report/report.json && -n "$REVIEW_KEY" ]]; then
             mkdir -p protected-report
-            printf %s
- "$REVIEW_KEY" | gpg --batch --pinentry-mode loopback --passphrase-fd 0 --symmetric --cipher-algo AES256 --output protected-report/report.json.gpg report/report.json
+            echo "$REVIEW_KEY" | gpg --batch --pinentry-mode loopback --passphrase-fd 0 --symmetric --cipher-algo AES256 --output protected-report/report.json.gpg report/report.json
           fi
       - name: Upload encrypted report
         if: always() && hashFiles('protected-report/report.json.gpg') != ''
