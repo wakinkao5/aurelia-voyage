@@ -1,0 +1,372 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid &&
+             request.auth.token.email_verified == true;
+    }
+    function validBook(uid,id) {
+      let r = request.resource.data;
+      return r.keys().hasOnly(['uid','book','revision','operationId','base','deleted']) &&
+             r.uid == uid && r.book is map && r.book.id == id &&
+             (!('deleted' in r) || (r.deleted == true &&
+               r.book.title == '已刪除的旅遊書' && r.book.working.size() == 0 &&
+               r.book.original.size() == 0 && r.book.notes == '')) &&
+             r.book.title is string && r.book.title.size() > 0 && r.book.title.size() <= 300 &&
+             r.book.working is list && r.book.working.size() <= 366 &&
+             r.revision is int && r.base is int && r.base >= 0 && r.revision == r.base+1 &&
+             r.operationId is string && r.operationId.matches('^[A-Za-z0-9_-]{1,128}$');
+    }
+    function receiptAfter(uid,id) {
+      let r = request.resource.data;
+      let path = /databases/$(database)/documents/users/$(uid)/receipts/$(r.operationId);
+      return !exists(path) && getAfter(path).data == r && r.book.id == id;
+    }
+    match /users/{uid}/favorites/{id} {
+      allow get, list, delete: if owner(uid);
+      allow create, update: if owner(uid) && id.matches('^fav_[A-Za-z0-9_-]{1,500}$') &&
+        request.resource.data.keys().hasOnly(['entry']) &&
+        request.resource.data.entry is string &&
+        request.resource.data.entry.size() > 0 && request.resource.data.entry.size() <= 24000;
+    }
+    match /users/{uid}/books/{id} {
+      allow read: if owner(uid);
+      allow create: if owner(uid) && validBook(uid,id) && request.resource.data.base == 0 && receiptAfter(uid,id);
+      allow update: if owner(uid) && validBook(uid,id) && request.resource.data.base == resource.data.revision && receiptAfter(uid,id);
+      allow delete: if false;
+    }
+    match /users/{uid}/receipts/{operationId} {
+      allow get: if owner(uid);
+      allow list, update, delete: if false;
+      allow create: if owner(uid) && request.resource.data.operationId == operationId &&
+        validBook(uid,request.resource.data.book.id) &&
+        getAfter(/databases/$(database)/documents/users/$(uid)/books/$(request.resource.data.book.id)).data == request.resource.data;
+    }
+
+    function verified() {
+      return request.auth != null && request.auth.token.email_verified == true &&
+        request.auth.token.email is string;
+    }
+    // Operational counters are isolated from all private and shared trip collections.
+    function opsVerified() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function opsAdmin() {
+      return opsVerified() && request.auth.token.email is string &&
+        request.auth.token.email.lower() == 'wakinkao5@gmail.com';
+    }
+    function opsPad(n) { return n < 10 ? '0' + string(n) : string(n); }
+    function opsDay() {
+      let t = request.time + duration.value(8, 'h');
+      return string(t.year()) + '-' + opsPad(t.month()) + '-' + opsPad(t.day());
+    }
+    function opsSelf(uid) { return opsVerified() && uid == request.auth.uid; }
+    function opsActivityKey() { return opsDay() + '_' + request.auth.uid; }
+    function opsMemberExists() {
+      return existsAfter(/databases/$(database)/documents/avOperationsMembers/$(request.auth.uid));
+    }
+    function opsValidActivity() {
+      let d = request.resource.data;
+      return d.keys().hasAll(['uid','day','features','booksCreated','place','updatedAt']) &&
+        d.keys().hasOnly(['uid','day','features','booksCreated','place','updatedAt']) &&
+        d.uid == request.auth.uid && d.day == opsDay() && d.updatedAt == request.time &&
+        d.features is map && d.features.keys().hasOnly(['home','explore','plan','guide','books','favorites','today','share','tools']) &&
+        d.features.size() > 0 && d.features.values().hasOnly([true]) &&
+        d.booksCreated is int && d.booksCreated >= 0 && d.booksCreated <= 30 &&
+        d.place is int && d.place >= 0 && d.place <= 2147483647 &&
+        (d.booksCreated > 0 || d.place == 0);
+    }
+    match /avOperationsMembers/{uid} {
+      allow get: if opsSelf(uid) || opsAdmin();
+      allow list: if opsAdmin() && request.query.limit != null && request.query.limit <= 3001;
+      allow create: if opsSelf(uid) &&
+        request.resource.data.keys().hasAll(['firstSeen','day']) &&
+        request.resource.data.keys().hasOnly(['firstSeen','day']) &&
+        request.resource.data.firstSeen == request.time && request.resource.data.day == opsDay();
+      allow update, delete: if false;
+    }
+    match /avOperationsActivity/{key} {
+      allow get: if opsAdmin() || (opsVerified() && key == opsActivityKey());
+      allow list: if opsAdmin() && request.query.limit != null && request.query.limit <= 6001;
+      allow create: if opsVerified() && key == opsActivityKey() && opsMemberExists() &&
+        opsValidActivity() && request.resource.data.booksCreated <= 1;
+      allow update: if opsVerified() && key == opsActivityKey() && opsMemberExists() &&
+        opsValidActivity() &&
+        request.resource.data.features.keys().hasAll(resource.data.features.keys()) &&
+        request.resource.data.booksCreated >= resource.data.booksCreated &&
+        request.resource.data.booksCreated <= resource.data.booksCreated + 1 &&
+        (request.resource.data.booksCreated == resource.data.booksCreated + 1 ||
+          request.resource.data.place == resource.data.place);
+      allow delete: if false;
+    }
+
+    function emailKey() { return request.auth.token.email.lower(); }
+    function jointPath(id) { return /databases/$(database)/documents/avJointBooks/$(id); }
+    // The original private backup ID is never included in the shared document.
+    match /users/{uid}/sharedSources/{sourceId} {
+      allow get, list: if owner(uid);
+      allow create: if owner(uid) &&
+        sourceId.matches('^[A-Za-z0-9_-]{1,80}$') &&
+        request.resource.data.keys().hasOnly(['jointId','sourceRevision']) &&
+        request.resource.data.jointId is string &&
+        request.resource.data.jointId.matches('^joint-[a-f0-9-]{36}$') &&
+        get(/databases/$(database)/documents/users/$(uid)/books/$(sourceId)).data.book.revision ==
+          request.resource.data.sourceRevision &&
+        !exists(jointPath(request.resource.data.jointId)) &&
+        getAfter(jointPath(request.resource.data.jointId)).data.ownerUid == uid &&
+        getAfter(jointPath(request.resource.data.jointId)).data.book.notes == '';
+      allow update, delete: if false;
+    }
+    function memberPath(id,uid) {
+      return /databases/$(database)/documents/avJointMembers/$(id + '_' + uid);
+    }
+    function invitePath(id,email) {
+      return /databases/$(database)/documents/avJointInvites/$(id + '_' + email);
+    }
+    function linkPath(code) {
+      return /databases/$(database)/documents/avJointLinks/$(code);
+    }
+    function linkCode(code) {
+      return code is string && code.matches('^[a-f0-9]{32}$');
+    }
+    function openLink(link) {
+      return link.acceptedUid == '' && activeJoint(link.bookId) &&
+        request.time < link.createdAt + duration.value(7,'d');
+    }
+    function linkMember(m) {
+      let link = get(linkPath(m.linkCode)).data;
+      return openLink(link) && link.bookId == m.bookId && link.role == m.role &&
+        getAfter(linkPath(m.linkCode)).data.acceptedUid == request.auth.uid;
+    }
+    function jointOwner(id) {
+      return verified() && get(jointPath(id)).data.ownerUid == request.auth.uid;
+    }
+    function activeJoint(id) { return get(jointPath(id)).data.deleted == false; }
+    function member(id) { return get(memberPath(id,request.auth.uid)).data.role in ['editor','viewer']; }
+    function memberRole(role) { return role in ['editor','viewer']; }
+    function validJoint(id,r) {
+      return id.matches('^joint-[a-f0-9-]{36}$') &&
+        r.keys().hasAll(['ownerUid','ownerEmail','book','revision','deleted','updatedAt','updatedBy','operation']) &&
+        r.keys().hasOnly(['ownerUid','ownerEmail','book','revision','deleted','updatedAt','updatedBy','operation','shareModel']) &&
+        (!('shareModel' in r) || (r.shareModel == 1 && r.book.notes == '')) &&
+        r.book is map && r.book.id == id && r.book.revision == r.revision &&
+        r.book.title is string && r.book.title.size() > 0 && r.book.title.size() <= 300 &&
+        r.book.notes is string && r.book.notes.size() <= 16000 &&
+        r.book.working is list && r.book.working.size() <= 366 &&
+        r.book.keys().hasOnly(['id','title','revision','updated','requestId','original','working','final','notes','request','received','suggestion','submitted']) &&
+        r.deleted is bool && r.revision is int && r.revision >= 1 &&
+        r.updatedBy == emailKey() && r.updatedAt == request.time && r.operation is string &&
+        r.operation.matches('^[a-f0-9-]{36}$');
+    }
+    match /avJointBooks/{id} {
+      allow get: if verified() && (resource.data.ownerUid == request.auth.uid ||
+        (resource.data.deleted == false && member(id)));
+      allow list: if verified() && resource.data.ownerUid == request.auth.uid;
+      allow create: if verified() && validJoint(id,request.resource.data) &&
+        request.resource.data.ownerUid == request.auth.uid &&
+        request.resource.data.ownerEmail == emailKey() &&
+        request.resource.data.revision == 1 && request.resource.data.deleted == false;
+      allow update: if verified() && resource.data.deleted == false &&
+        validJoint(id,request.resource.data) &&
+        request.resource.data.ownerUid == resource.data.ownerUid &&
+        request.resource.data.ownerEmail == resource.data.ownerEmail &&
+        request.resource.data.get('shareModel',0) == resource.data.get('shareModel',0) &&
+        request.resource.data.revision == resource.data.revision + 1 &&
+        ((resource.data.ownerUid == request.auth.uid &&
+          (request.resource.data.deleted == false ||
+            request.resource.data.book.keys().hasOnly(['id','title','revision','working','notes']) &&
+            request.resource.data.book.title == '已刪除的共同旅遊書' &&
+            request.resource.data.book.working.size() == 0 && request.resource.data.book.notes == '')) ||
+          (get(memberPath(id,request.auth.uid)).data.role == 'editor' &&
+           request.resource.data.deleted == false &&
+           request.resource.data.book.diff(resource.data.book).affectedKeys()
+             .hasOnly(['working','notes','revision','updated'])));
+      allow delete: if false;
+    }
+    match /avJointMembers/{key} {
+      allow get,list: if verified() && (resource.data.uid == request.auth.uid ||
+        jointOwner(resource.data.bookId) ||
+        (activeJoint(resource.data.bookId) && member(resource.data.bookId)));
+      allow create: if verified() &&
+        request.resource.data.keys().hasOnly(['bookId','uid','role','linkCode']) &&
+        request.resource.data.uid == request.auth.uid &&
+        key == request.resource.data.bookId + '_' + request.auth.uid &&
+        activeJoint(request.resource.data.bookId) &&
+        get(jointPath(request.resource.data.bookId)).data.ownerUid != request.auth.uid &&
+        memberRole(request.resource.data.role) &&
+        (('linkCode' in request.resource.data)
+          ? linkCode(request.resource.data.linkCode) && linkMember(request.resource.data)
+          : get(invitePath(request.resource.data.bookId,emailKey())).data.state == 'pending' &&
+            request.resource.data.role == get(invitePath(request.resource.data.bookId,emailKey())).data.role &&
+            getAfter(invitePath(request.resource.data.bookId,emailKey())).data.acceptedUid == request.auth.uid &&
+            getAfter(invitePath(request.resource.data.bookId,emailKey())).data.state == 'accepted');
+      allow update: if jointOwner(resource.data.bookId) && activeJoint(resource.data.bookId) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role']) &&
+        memberRole(request.resource.data.role);
+      allow delete: if jointOwner(resource.data.bookId);
+    }
+    match /avJointLinks/{code} {
+      allow get: if verified() && (resource.data.ownerUid == request.auth.uid ||
+        resource.data.acceptedUid == request.auth.uid || openLink(resource.data));
+      allow list: if verified() && resource.data.ownerUid == request.auth.uid;
+      allow create: if verified() && linkCode(code) &&
+        jointOwner(request.resource.data.bookId) && activeJoint(request.resource.data.bookId) &&
+        request.resource.data.keys().hasOnly(['ownerUid','bookId','role','createdAt','acceptedUid','acceptedEmail']) &&
+        request.resource.data.ownerUid == request.auth.uid &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.acceptedUid == '' && request.resource.data.acceptedEmail == '' &&
+        memberRole(request.resource.data.role);
+      allow update: if verified() && openLink(resource.data) &&
+        resource.data.ownerUid != request.auth.uid &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['acceptedUid','acceptedEmail']) &&
+        request.resource.data.acceptedUid == request.auth.uid &&
+        request.resource.data.acceptedEmail == emailKey() &&
+        !exists(memberPath(resource.data.bookId,request.auth.uid)) &&
+        getAfter(memberPath(resource.data.bookId,request.auth.uid)).data.linkCode == code &&
+        getAfter(memberPath(resource.data.bookId,request.auth.uid)).data.role == resource.data.role;
+      allow delete: if verified() && resource.data.ownerUid == request.auth.uid &&
+        resource.data.acceptedUid == '';
+    }
+    match /avJointInvites/{key} {
+      allow get,list: if verified() && (resource.data.email == emailKey() || resource.data.ownerUid == request.auth.uid);
+      allow create: if verified() && jointOwner(request.resource.data.bookId) && activeJoint(request.resource.data.bookId) &&
+        request.resource.data.keys().hasOnly(['bookId','ownerUid','ownerEmail','title','email','role','state','acceptedUid']) &&
+        request.resource.data.email is string && request.resource.data.email.size() <= 254 &&
+        request.resource.data.email.matches('^[^/@ ]+@[^/@ ]+$') &&
+        request.resource.data.email == request.resource.data.email.lower() &&
+        request.resource.data.email != emailKey() &&
+        key == request.resource.data.bookId + '_' + request.resource.data.email &&
+        request.resource.data.title == get(jointPath(request.resource.data.bookId)).data.book.title &&
+        request.resource.data.ownerUid == request.auth.uid && request.resource.data.ownerEmail == emailKey() &&
+        request.resource.data.state == 'pending' && request.resource.data.acceptedUid == '' &&
+        memberRole(request.resource.data.role);
+      allow update: if verified() && activeJoint(resource.data.bookId) && resource.data.state == 'pending' &&
+        ((jointOwner(resource.data.bookId) && memberRole(request.resource.data.role) &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role'])) ||
+         (resource.data.email == emailKey() && request.resource.data.state == 'accepted' &&
+          request.resource.data.acceptedUid == request.auth.uid &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state','acceptedUid']) &&
+          !exists(memberPath(resource.data.bookId,request.auth.uid)) &&
+          getAfter(memberPath(resource.data.bookId,request.auth.uid)).data.role == resource.data.role));
+      allow delete: if jointOwner(resource.data.bookId);
+    }
+
+    // Feedback is isolated from private books, stored text only, and guarded by
+    // a per-verified-account atomic lock (minimum 60s, at most 5 per Taipei day).
+    function feedbackLock(uid) {
+      return /databases/$(database)/documents/avFeedbackLimits/$(uid);
+    }
+    function feedbackPath(key) {
+      return /databases/$(database)/documents/avFeedback/$(key);
+    }
+    function feedbackId(id) {
+      return id is string && id.matches('^[a-f0-9]{32}$');
+    }
+    function feedbackOwnedKey(key) {
+      return verified() && request.auth.uid.matches('^[A-Za-z0-9_-]{1,128}$') &&
+        key.matches('^' + request.auth.uid + '_[a-f0-9]{32}$');
+    }
+    function feedbackCategories(c) {
+      return c is list && c.size() > 0 && c.size() <= 7 && c.toSet().size() == c.size() &&
+        c.hasOnly(['destination','place','correction','tool','feature','bug','other']);
+    }
+    function feedbackValidCreate(f, uid) {
+      return f.keys().hasAll(['ownerUid','email','categories','message','wantsReply','createdAt','updatedAt','state']) &&
+        f.keys().hasOnly(['ownerUid','email','categories','message','wantsReply','createdAt','updatedAt','state']) &&
+        f.ownerUid == uid && f.email == request.auth.token.email.lower() && f.email.size() <= 254 &&
+        feedbackCategories(f.categories) && f.message is string && f.message.size() > 0 &&
+        f.message.size() <= 2000 && f.message.matches('(?s).*\\S.*') &&
+        f.wantsReply is bool && f.createdAt == request.time && f.updatedAt == request.time &&
+        f.state == 'pending';
+    }
+    function feedbackGateValid(g) {
+      return g.keys().hasAll(['lastId','day','count','at']) &&
+        g.keys().hasOnly(['lastId','day','count','at']) &&
+        feedbackId(g.lastId) && g.day == opsDay() && g.count is int &&
+        g.count >= 1 && g.count <= 5 && g.at == request.time;
+    }
+    function feedbackFreshRow(uid, id) {
+      let path = feedbackPath(uid + '_' + id);
+      return !exists(path) && getAfter(path).data.createdAt == request.time;
+    }
+    function feedbackDifferent(uid, old, next) {
+      let previous = get(feedbackPath(uid + '_' + old.lastId)).data;
+      let incoming = getAfter(feedbackPath(uid + '_' + next.lastId)).data;
+      return request.time >= old.at + duration.value(1,'d') ||
+        incoming.message != previous.message || incoming.wantsReply != previous.wantsReply ||
+        incoming.categories.toSet() != previous.categories.toSet();
+    }
+    function feedbackLinkedLock(key) {
+      let gate = getAfter(feedbackLock(request.auth.uid)).data;
+      return gate.at == request.time && key == request.auth.uid + '_' + gate.lastId;
+    }
+    match /avFeedbackLimits/{uid} {
+      allow get: if owner(uid);
+      allow list, delete: if false;
+      allow create: if owner(uid) && verified() &&
+        feedbackGateValid(request.resource.data) && request.resource.data.count == 1 &&
+        feedbackFreshRow(uid,request.resource.data.lastId);
+      allow update: if owner(uid) && verified() &&
+        feedbackGateValid(request.resource.data) &&
+        request.time >= resource.data.at + duration.value(60,'s') &&
+        request.resource.data.count == (request.resource.data.day == resource.data.day ? resource.data.count + 1 : 1) &&
+        request.resource.data.lastId != resource.data.lastId &&
+        feedbackFreshRow(uid,request.resource.data.lastId) &&
+        feedbackDifferent(uid,resource.data,request.resource.data);
+    }
+    match /avFeedback/{key} {
+      allow get: if opsAdmin() || feedbackOwnedKey(key);
+      allow list: if request.query.limit != null &&
+        ((opsAdmin() && request.query.limit <= 301) ||
+          (verified() && request.query.limit <= 26 && resource.data.ownerUid == request.auth.uid));
+      allow create: if feedbackOwnedKey(key) &&
+        feedbackValidCreate(request.resource.data,request.auth.uid) && feedbackLinkedLock(key);
+      allow update: if opsAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state','updatedAt']) &&
+        request.resource.data.updatedAt == request.time &&
+        request.resource.data.state in ['pending','active','done','declined'];
+      allow delete: if false;
+    }
+    match /avFeedbackNotes/{key} {
+      allow get: if opsAdmin();
+      allow list, delete: if false;
+      allow create, update: if opsAdmin() && exists(feedbackPath(key)) &&
+        request.resource.data.keys().hasAll(['note','updatedAt']) &&
+        request.resource.data.keys().hasOnly(['note','updatedAt']) &&
+        request.resource.data.note is string && request.resource.data.note.size() <= 2000 &&
+        request.resource.data.updatedAt == request.time;
+    }
+
+    // Release notification settings are private and separate from trip data.
+    match /avUpdateNoticeStates/{uid} {
+      function validNotice() {
+        let r = request.resource.data;
+        return r.keys().hasAll(['enabled','cursor','lastDay','introSeen','updatedAt']) &&
+          r.keys().hasOnly(['enabled','cursor','lastDay','introSeen','updatedAt']) &&
+          r.enabled is bool && r.cursor is int && r.cursor >= 0 && r.cursor <= 2147483647 &&
+          r.lastDay is string && (r.lastDay == '' || r.lastDay.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')) &&
+          r.introSeen is bool && r.updatedAt == request.time;
+      }
+      function firstNotice() {
+        let r = request.resource.data;
+        return r.enabled && r.cursor > 0 && r.lastDay == opsDay() && r.introSeen;
+      }
+      function initialDisable() {
+        let r = request.resource.data;
+        return !r.enabled && r.cursor == 0 && r.lastDay == '' && !r.introSeen;
+      }
+      function laterNotice() {
+        let r = request.resource.data;
+        return resource.data.enabled && r.enabled && r.cursor > resource.data.cursor &&
+          resource.data.lastDay < opsDay() && r.lastDay == opsDay() && r.introSeen;
+      }
+      function noticePreferenceOnly() {
+        return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['enabled','updatedAt']) &&
+          request.resource.data.enabled != resource.data.enabled;
+      }
+      allow get: if owner(uid);
+      allow list, delete: if false;
+      allow create: if owner(uid) && validNotice() && (firstNotice() || initialDisable());
+      allow update: if owner(uid) && validNotice() && (laterNotice() || noticePreferenceOnly());
+    }
+  }
+}

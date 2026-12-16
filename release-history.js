@@ -1,6 +1,12 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.4.3',date:'2026-12-16',title:'旅伴旅遊書與每日 PDF 手冊',material:true,notificationId:8,sections:{
+    '旅伴共享':['新邀請共用同一份行程，原始備份、私人備註與裝置憑證不跟著分享。舊同名旅遊書保留，可先查看差異。'],
+    '分享與 PDF':['可分開分享 PDF、下載 PDF 或分享行程連結。封面獨立，每日另起一頁；合法相符的實景照才會嵌入。'],
+    '逐段交通':['可從個人正式版前往設定當日交通。PDF 將此裝置上已核對的交通和待查詢項目分開。'],
+    '營運資訊':['手機統計卡片更精簡；尚未核實的會員統計不以固定數字代替。']
+  }},
   {version:'V2.4.1',date:'2026-12-16',title:'旅遊手冊 PDF、逐段交通及旅伴邀請',material:true,notificationId:7,sections:{
     '逐段交通':['日本行程的個人正式版可在兩站之間查看交通建議和導航。你在此裝置核對並儲存的交通資料可離線查看；即時班次和車資仍需連網查詢。'],
     'PDF 旅遊手冊':['A4 封面、照片、頁碼與可選取文字；只在有合法且相符的照片時嵌入，並保留來源與授權。同一裝置已儲存的逐段交通可匯出。'],
