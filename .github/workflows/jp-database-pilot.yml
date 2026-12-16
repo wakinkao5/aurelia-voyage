@@ -1,0 +1,18 @@
+name: AV Japan photo and detail validation
+on:
+  workflow_dispatch:
+    inputs:
+      record_budget:
+        type: choice
+        options: ['5000', '3000']
+        default: '5000'
+      archived_floor:
+        type: string
+        default: ''
+permissions: {}
+jobs:
+  production-guard:
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Japan intake is enabled only on the dedicated staging ref.'
