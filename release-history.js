@@ -1,6 +1,11 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.3.5',date:'2026-12-16',title:'手機工具箱與電腦操作版面優化',material:true,notificationId:5,sections:{
+    '手機工具箱':['國家選擇與旅遊指南改成精簡單行，第一屏直接看到工具。手機首頁維持原樣。'],
+    '電腦版':['首頁六張功能卡整齊排列；匯率計算機仍可從工具箱開啟。放大操作文字及景點分類，景點百科四個適用的地區欄位改成同排。'],
+    '景點卡片':['景點名稱與地圖導航並排，原有詳細資訊及加入行程操作不變。']
+  }},
   {version:'V2.3.4',date:'2026-12-16',title:'手機導航、旅遊書與工具箱整理',material:true,notificationId:4,sections:{
     '手機操作':['主要內頁保留 AV 橫幅及返回首頁，讓內容更早出現；電腦版導覽不變。'],
     '旅遊書與工具箱':['優先顯示個人和共同旅遊書，收合跨裝置同步及匯入說明。工具箱的匯率與記帳捷徑移至底部。'],

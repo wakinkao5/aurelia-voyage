@@ -659,7 +659,8 @@ function toolbox() {
   const summary=el('p',{class:'tool-directory-status',role:'status','aria-live':'polite'})
   const focused=el('section',{class:'tool-directory-section','aria-labelledby':'toolbox-specific-title'})
   const jpGuideShortcut=el('div',{class:'jpg-tool-shortcut'},el('strong',{},'各國旅遊指南'),
-    action('開啟日本旅遊指南',()=>openJapanGuide('toolbox')))
+    action([el('span',{class:'av-tool-guide-desktop'},'開啟日本旅遊指南'),
+      el('span',{class:'av-tool-guide-mobile'},'各國旅遊指南・日本 →')],()=>openJapanGuide('toolbox')))
   const official=(item,href,label)=>el('a',{class:'tool-directory-link',href,target:'_blank',rel:'noopener noreferrer',
     'aria-label':item.name+'：'+label+'（另開視窗）'},label,el('span',{'aria-hidden':'true'},' ↗'))
   const appLabel=(href,fallback)=>href.startsWith('https://apps.apple.com/')?'iPhone App':
@@ -679,7 +680,8 @@ function toolbox() {
   function draw(){
     const {specific}=toolboxFor(scope.value)
     const country=toolboxCountries[scope.value]
-    focused.replaceChildren(el('h2',{id:'toolbox-specific-title'},country+'專屬工具'),grid(specific))
+    focused.replaceChildren(el('h2',{id:'toolbox-specific-title'},country+'專屬工具',
+      el('span',{class:'av-tool-count-mobile'},' · '+specific.length+' 項')),grid(specific))
     summary.textContent=country+'專屬工具 '+specific.length+' 項'
     jpGuideShortcut.hidden=scope.value!=='JP'
   }
@@ -1958,7 +1960,13 @@ function spotCard(entry, print=false, showSource=true, country='') {
   if(print)return desc
   const destination=entry.country||country
   const place=destination==='日本'?japanStopVisual(entry):curatedGuide.find(x=>x.destination===destination&&x.name===entry.name&&x.city===entry.city)
-  desc.append(...[navigationButton({...entry,country:destination},place)].filter(Boolean))
+  const title=desc.firstElementChild
+  const navLink=navigationButton({...entry,country:destination},place)
+  if(navLink){
+    const header=el('div',{class:'av-spot-heading'})
+    title.replaceWith(header)
+    header.append(title,navLink)
+  }
   const card=el('div',{class:'book-spot-visual av-place'},desc)
   if(image)attachPhoto(card,{src:image,alt:entry.name})
   else if(place?.photo)attachPhoto(card,place.photo)
@@ -2146,11 +2154,11 @@ function guideCard(s,item=placeFavorite(s),mainCategoryLabel){
       s.officialSources?.map((href,index)=>link(href,'官方參考 '+(index+2))),s.map&&link(s.map,'地圖')))
   details.ontoggle=()=>{details.firstChild.textContent=details.open?'收合詳細介紹':'查看詳細介紹'}
   const card=el('article',{class:'guide-spot av-place'},el('div',{class:'guide-spot-copy'},
-    el('p',{class:'guide-location'},location),el('h2',{tabindex:'-1'},s.name),
+    el('p',{class:'guide-location'},location),el('div',{class:'av-spot-heading'},
+      el('h2',{tabindex:'-1'},s.name),navigationButton(s)),
     el('div',{class:'guide-labels'},(mainCategoryLabel?[mainCategoryLabel]:s.tags).map(tag=>el('span',{},tag))),
     summary&&el('p',{class:'guide-desc'},summary),
     s.transport?el('p',{class:'guide-transit'},el('strong',{},'交通　'),s.transport.length>46?s.transport.slice(0,43)+'…':s.transport):null,
-    navigationButton(s),
     action('＋ 加入行程',()=>addGuidePlace(s,{fromFavorites:view==='favorites'}),{class:'guide-add-place-button','aria-label':'加入行程：'+s.name}),details),favoriteButton(item))
   if(s.photo)attachPhoto(card,s.photo)
   else if(s.nationalRecord){

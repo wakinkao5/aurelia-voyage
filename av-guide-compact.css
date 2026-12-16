@@ -83,3 +83,55 @@ body > .av-mobile-home{display:none}
 .av-tool-mini-grid .av-tool-mini{display:flex;min-height:44px;min-width:0;align-items:center;justify-content:center;gap:.35rem;padding:.36rem .4rem;text-align:center;white-space:normal;color:#214938;background:#e9f5ef;border:1px solid #b9d5c4;border-radius:.7rem}
 .av-tool-mini-grid .av-tool-mini:nth-child(2){background:#f3edf9;border-color:#d2c4e0;color:#4c3765}
 .av-tool-mini-grid svg{width:1.05em;height:1.05em;flex:none}
+
+/* V2.3.5: responsive tools, accessible desktop controls and inline navigation. */
+.av-tool-guide-mobile,.av-tool-count-mobile{display:none}
+.av-place .av-spot-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.45rem;margin:.12rem 0 .4rem}
+.av-place .av-spot-heading :is(h2,h3){margin:0;min-width:0;overflow-wrap:anywhere}
+.av-place .av-spot-heading .map-navigation{white-space:nowrap;justify-content:center;min-width:max-content;align-self:center}
+.guide-spot:not(:has(>img.guide-photo))>.guide-spot-copy .guide-location{min-height:32px;margin-bottom:0}
+@media screen and (max-width:767px){
+  #main[data-page=toolbox]{padding-top:.55rem}
+  #main[data-page=toolbox]>.av-interior-intro{margin:0 0 .45rem}
+  #main[data-page=toolbox]>.av-interior-intro h1{margin:0}
+  #main[data-page=toolbox]>.av-interior-intro .lead,
+  #main[data-page=toolbox] .tool-directory-status,
+  #main[data-page=toolbox] .jpg-tool-shortcut>strong,
+  #main[data-page=toolbox] .av-tool-guide-desktop{display:none}
+  #main[data-page=toolbox] .tool-directory-toolbar{margin:0;padding:0;border:0;background:none;display:block}
+  #main[data-page=toolbox] .tool-directory-toolbar label{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.6rem;width:100%}
+  #main[data-page=toolbox] .tool-directory-toolbar select{margin:0;width:100%}
+  #main[data-page=toolbox] .jpg-tool-shortcut:not([hidden]){display:block;margin:.32rem 0;padding:0;border:0;background:none}
+  #main[data-page=toolbox] .jpg-tool-shortcut button{width:100%;justify-content:space-between;text-align:left;background:#eaf6ee;border-color:#b8d2bd;color:#244d37;font-size:1rem}
+  #main[data-page=toolbox] :is(.av-tool-guide-mobile,.av-tool-count-mobile){display:inline}
+  #main[data-page=toolbox] .tool-directory-toolbar+.jpg-tool-shortcut+.tool-directory-section{margin-top:.45rem}
+  #main[data-page=toolbox] .tool-directory-section h2{margin-bottom:.4rem}
+}
+@media screen and (min-width:768px) and (hover:hover) and (pointer:fine){
+  .av-home-spring #main{padding:clamp(.65rem,2.4vh,1.3rem) 0}
+  .av-home-spring .av-travel-entrance{width:min(86vw,1100px)}
+  .av-home-spring .av-travel-grid{grid-auto-rows:clamp(104px,17vh,152px);gap:clamp(.65rem,1.55vh,1.15rem)}
+  .av-home-spring .av-travel-grid>.av-travel-card{
+    grid-column:auto;width:100%;height:100%;min-height:0;
+    grid-template-columns:minmax(0,35%) minmax(0,1fr) 1.7rem;
+    padding:.45rem clamp(.65rem,1.5vw,1.2rem);column-gap:clamp(.4rem,1vw,1rem);
+  }
+  .av-home-spring .av-travel-grid>.tile-exchange{display:none}
+  .av-home-spring .av-travel-grid>.av-travel-card .av-tile-art{height:clamp(70px,12vh,108px);width:100%;max-width:100%}
+  .av-home-spring .av-travel-grid .av-tile-text strong{white-space:normal;font-size:clamp(1.3rem,2.6vw,2.35rem)}
+  .av-home-spring .av-travel-grid .av-tile-text>span{white-space:normal;padding:0;font-size:clamp(.85rem,1.24vw,1.12rem)}
+  .av-home-spring .av-travel-grid .av-tile-arrow{position:static;align-self:center}
+  body #nav:not(:empty)>button{font-size:1.35rem}
+  #main:not([data-page=exchange],[data-page=home]) :is(button:not(.favorite-heart,.guide-cat-tile),.button),
+  #main:not([data-page=exchange],[data-page=home]) :is(select,input[type=search]),
+  dialog:not(.av-exchange-dialog) :is(button,select,input[type=search]){font-size:1.2rem}
+  #main:not([data-page=exchange],[data-page=home]) :is(.tool-directory-icon,.guide-add-place-button) svg{scale:1.2}
+  #main:not([data-page=exchange],[data-page=home]) .favorite-heart{font-size:1.98rem}
+  #main[data-page=encyclopedia] .guide-controls label{font-size:1.2rem}
+  #main[data-page=encyclopedia] .guide-filters{width:100%}
+  #main[data-page=encyclopedia] .guide-filters.guide-filters-japan{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #main[data-page=encyclopedia] .guide-filters select{min-height:50px}
+  #main[data-page=encyclopedia] .guide-cat-grid .guide-cat-tile[data-guide-category]{font-size:1.35rem;min-height:72px;padding-block:.25rem}
+  #main[data-page=encyclopedia] .guide-cat-tile[data-guide-category] svg{width:29px;height:29px}
+  #main:not([data-page=exchange],[data-page=home]) .av-spot-heading .map-navigation{font-size:1.056rem}
+}
