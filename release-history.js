@@ -1,6 +1,9 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.2.5',date:'2026-12-16',title:'匯率計算機手機版面修正',sections:{
+    '重要修正':['匯率計算機改為獨立全螢幕，換算方向移入 4 欄 × 5 排按鍵，匯率移至底部。保留既有記憶匯率與離線功能。']
+  }},
   {version:'V2.2.4',date:'2026-12-16',title:'找景點、算匯率、提建議更方便',material:true,notificationId:1,sections:{
     '新增功能':['首頁新增旅遊記帳與 AV 匯率計算機。匯率可自行固定，計算機可離線使用。','新增更新說明、可控制的會員更新通知，以及「與我聯絡」意見回饋。'],
     '介面改善':['景點百科按查詢範圍均衡排列；輸入關鍵字時優先顯示相符結果。','工具箱改用雙欄卡片，點開即可查看工具用途和官方連結。','關於我們新增資料備份提醒，保留 AURELIA VOYAGE 與 AV 品牌。'],

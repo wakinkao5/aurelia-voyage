@@ -287,7 +287,7 @@ async function render() {
     document.querySelectorAll('dialog[open]').forEach(dialog=>{dialog.close();dialog.remove()})
     updatePrompter.dismiss()
     draftNotices.clear()
-    document.body.classList.remove('av-home-spring','av-world-interior','av-plan-interior','av-encyclopedia','av-interior','av-books-interior','av-tools-interior')
+    document.body.classList.remove('av-home-spring','av-world-interior','av-plan-interior','av-encyclopedia','av-interior','av-books-interior','av-tools-interior','av-exchange-mode')
     main.dataset.page='account'
     main.replaceChildren()
     document.querySelector('footer')?.setAttribute('hidden','')
@@ -308,6 +308,7 @@ async function render() {
   document.body.classList.toggle('av-interior',interiorPages.has(view))
   document.body.classList.toggle('av-books-interior',['books','book','today','invite'].includes(view))
   document.body.classList.toggle('av-tools-interior',view==='toolbox')
+  document.body.classList.toggle('av-exchange-mode',view==='exchange')
   document.body.classList.toggle('av-world-interior',view==='world')
   document.body.classList.toggle('av-plan-interior',view==='plan')
   document.body.classList.toggle('av-encyclopedia',['encyclopedia','favorites'].includes(view))
@@ -344,7 +345,7 @@ function home() {
       el('span',{class:'av-tile-text'},el('strong',{},title),el('span',{},description)),
       el('span',{class:'av-tile-arrow','aria-hidden':'true'},'→')]
     const attrs={class:'av-travel-card tile-'+key,'aria-label':title}
-    return key==='ledger'?ledgerLink(contents,attrs):action(contents,()=>go('exchange'),attrs)
+    return key==='ledger'?ledgerLink(contents,attrs):action(contents,openExchange,attrs)
   }
   grid.append(quickCard('ledger','旅遊記帳','消費・退稅・分攤','wallet'),
     quickCard('exchange','匯率計算機','海外購物・快速換算','exchange'))
@@ -574,7 +575,7 @@ function toolbox() {
   main.append(el('section',{class:'av-own-tools','aria-label':'AV 常用工具'},
     el('div',{class:'av-own-tool'},el('span',{class:'av-own-tool-icon','aria-hidden':'true'},directoryIcon('exchange')),
       el('div',{},el('strong',{},'AV 匯率計算機'),el('p',{},'固定匯率、雙向換算，離線也能使用。')),
-      action('開啟計算機',()=>go('exchange'),{class:'primary'})),
+      action('開啟計算機',openExchange,{class:'primary'})),
     el('div',{class:'av-own-tool'},el('span',{class:'av-own-tool-icon','aria-hidden':'true'},directoryIcon('wallet')),
       el('div',{},el('strong',{},'旅遊記帳・快速分攤'),el('p',{},'開啟原有記帳系統，快速記錄與分攤。')),
       ledgerLink('開啟記帳／分攤',{class:'button'}))),
@@ -595,7 +596,12 @@ function about() {
       el('p',{},'感謝您的理解與配合。'),
       action('前往備份與還原',()=>go('settings'),{class:'primary'})))
 }
-function exchangePage(){main.append(renderExchange())}
+let exchangeReturn='home'
+function openExchange(){
+  exchangeReturn=view==='toolbox'?'toolbox':'home'
+  return go('exchange')
+}
+function exchangePage(){main.append(renderExchange({onBack:()=>go(exchangeReturn)}))}
 function updatesPage(){main.append(renderReleaseHistory({getContext:updateContext}))}
 function contactPage(){main.append(renderFeedback({runtime:accountRuntime}))}
 function accountPage(){
