@@ -1,3 +1,5 @@
+import {feedbackFirestore} from '../av-feedback.js'
+import {updateNoticeFirestore} from './update-notices-firestore.js'
 import {operationsFirestore} from './operations-firestore.js'
 import {jointFirestore} from './joint-firestore.js'
 import {jointSession} from './joint-session.js'
@@ -85,6 +87,8 @@ export async function startSync(config,changed){
  }
  return {
    link,refreshIdentity,operations,
+   feedback:feedbackFirestore({sdk,db:firestore,auth}),
+   updateNotices:updateNoticeFirestore({sdk,db:firestore,auth}),
    login:(email,password)=>session.signIn(email,password),
    register:(email,password)=>session.register(email,password),
    resetPassword:email=>identity.reset(email),

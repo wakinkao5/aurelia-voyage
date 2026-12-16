@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0e4436">
+  <title>更新說明｜AURELIA VOYAGE</title>
+  <link rel="icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./av-updates.css">
+</head>
+<body class="av-public-release">
+  <header class="av-public-release-brand"><a href="./index.html">AURELIA VOYAGE</a></header>
+  <main id="public-release"><p role="status">正在載入更新說明…</p></main>
+  <noscript><p>請開啟 JavaScript 查看 AV 更新說明。</p></noscript>
+  <script type="module">
+    import {renderReleaseHistory} from './av-updates.js';
+    document.querySelector('#public-release').replaceChildren(renderReleaseHistory());
+  </script>
+</body>
+</html>
