@@ -5,3 +5,10 @@
 .av-final-transit a{color:#1b5644;font-weight:600;display:inline-flex;align-items:center;min-height:2rem}
 .av-leg-details{margin:.4rem 0 0}
 .av-leg-details>summary{cursor:pointer;color:#285949;padding:.25rem 0}
+
+.av-final-transit{padding:.28rem .65rem;margin:.25rem 0 .3rem .45rem;background:transparent}
+.av-final-transit>summary{cursor:pointer;padding:.26rem 0;overflow-wrap:anywhere}
+.av-final-transit[open]{background:#f1f8f4}
+.av-trip-tabs{gap:.35rem;flex-wrap:wrap;margin-bottom:.7rem}
+.av-trip-tabs [aria-current=page]{background:#1e5042;color:#fff}
+.av-legacy-export-entry{padding:.55rem 0;border-top:1px solid #d9e3db;overflow-wrap:anywhere}

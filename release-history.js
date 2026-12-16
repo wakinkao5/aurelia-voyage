@@ -1,6 +1,11 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.4.4',date:'2026-12-16',title:'旅遊書專注行程，操作更精簡',material:true,notificationId:9,sections:{
+    '旅遊書':['開啟旅遊書優先顯示唯讀行程，編輯才顯示增刪、排序及智慧行程操作。旅伴與進階管理收合在旅遊書資訊。'],
+    '逐段交通':['兩站之間顯示交通摘要，詳細資料和路線查詢可點開。不把未核對的車次或費用當成正式資訊。'],
+    '舊憑證':['已取消新增與管理憑證。舊資料不刪除；請在原裝置、原帳號到「設定 → 進階設定 → 匯出舊憑證」取回。']
+  }},
   {version:'V2.4.3',date:'2026-12-16',title:'旅伴旅遊書與每日 PDF 手冊',material:true,notificationId:8,sections:{
     '旅伴共享':['新邀請共用同一份行程，原始備份、私人備註與裝置憑證不跟著分享。舊同名旅遊書保留，可先查看差異。'],
     '分享與 PDF':['可分開分享 PDF、下載 PDF 或分享行程連結。封面獨立，每日另起一頁；合法相符的實景照才會嵌入。'],

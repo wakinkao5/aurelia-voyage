@@ -1,5 +1,3 @@
-export const credentialTypes=['機票及登機憑證','飯店住宿','交通票券','景點門票','餐廳預約','一日遊及其他預約']
-export const credentialFileLimit=15*1024*1024
 const openDatabase=()=>new Promise((resolve,reject)=>{
   const request=indexedDB.open('aurelia-trip-vault',1)
   request.onupgradeneeded=()=>{
@@ -24,30 +22,65 @@ export function tripVault(uid,bookId){
   const change=(store,record)=>run(store,'readwrite',os=>os.put({...record,uid,bookId}))
   const remove=(store,id)=>run(store,'readwrite',os=>os.delete([uid,bookId,id]))
   return {
-    credentials:()=>run('credentials','readonly',os=>os.index('book').getAll([uid,bookId])),
-    putCredential:record=>change('credentials',record),
-    removeCredential:id=>remove('credentials',id),
     rain:id=>run('rain','readonly',os=>os.get([uid,bookId,id])),
     putRain:record=>change('rain',record),
     clearRain:id=>remove('rain',id)
   }
 }
 
-export async function credentialAttachment(file){
-  if(!file?.size||file.size>credentialFileLimit)throw Error('credential-file-size')
-  const bytes=new Uint8Array(await file.slice(0,12).arrayBuffer())
-  const header=String.fromCharCode(...bytes)
-  const mime=header.startsWith('%PDF-')?'application/pdf':
-    bytes[0]===255&&bytes[1]===216&&bytes[2]===255?'image/jpeg':
-    header.startsWith('\u0089PNG\r\n\u001a\n')?'image/png':
-    header.startsWith('RIFF')&&header.slice(8)==='WEBP'?'image/webp':
-    /^GIF8[79]a/.test(header)?'image/gif':''
-  if(!mime)throw Error('credential-file-type')
-  return new File([file],file.name,{type:mime,lastModified:file.lastModified})
-}
 
-export function dayCredentials(items,day){
-  const names=new Set(day.stops.map(stop=>stop.name))
-  return items.filter(item=>(item.itineraryDate?item.itineraryDate===day.date:
-    item.stop?true:Boolean(item.date&&item.date===day.date))&&(!item.stop||names.has(item.stop)))
+// Version 1 keys and stored Files are retained without migration. Exports are
+// device- and account-local, including records whose original book is absent.
+async function legacyRead(uid,operation){
+  if(!uid)throw Error('vault-account-required')
+  const db=await openDatabase()
+  try{return await new Promise((resolve,reject)=>{
+    const tx=db.transaction('credentials','readonly')
+    const getResult=operation(tx.objectStore('credentials'))
+    tx.oncomplete=()=>resolve(getResult())
+    tx.onabort=()=>reject(tx.error??Error('vault-storage'))
+  })}finally{db.close()}
+}
+export function legacyCredentialIndex(uid){
+  return legacyRead(uid,store=>{
+    const entries=[]
+    const scan=store.openCursor(IDBKeyRange.bound([uid],[uid,[]],false,true))
+    scan.onsuccess=()=>{
+      const cur=scan.result
+      if(!cur)return
+      const {uid:author,bookId,id,title,date}=cur.value
+      if(author===uid)entries.push({bookId,id,title,date})
+      cur.continue()
+    }
+    return ()=>entries.sort((a,b)=>String(b.date??'').localeCompare(String(a.date??'')))
+  })
+}
+async function recordFor(uid,bookId,id){
+  const result=await legacyRead(uid,store=>{
+    const request=store.get([uid,bookId,id])
+    return ()=>request.result
+  })
+  if(!result||result.uid!==uid||!(result.file instanceof Blob))throw Error('vault-record-unavailable')
+  return result
+}
+const safeName=(value,fallback)=>String(value||fallback).replace(/[^\p{L}\p{N} ._－-]/gu,'_').slice(0,115).replace(/^[. ]+|[. ]+$/g,'')||fallback
+export async function legacyCredentialAttachment(uid,bookId,id){
+  const {file}=await recordFor(uid,bookId,id)
+  // Keep exact bytes, but derive a safe suffix from the original validated MIME.
+  const suffix={'application/pdf':'.pdf','image/jpeg':'.jpg','image/png':'.png','image/webp':'.webp','image/gif':'.gif'}[file.type]??'.bin'
+  const original=String(file.name??'').replace(/\.[^.]+$/,'')
+  return new File([file],safeName(original,'av-attachment')+suffix,{type:file.type,lastModified:file.lastModified})
+}
+export async function legacyCredentialBackup(uid,bookId,id){
+  const {title,type,date,time,number,notes,itineraryDate,stop,file}=await recordFor(uid,bookId,id)
+  const data=await new Promise((resolve,reject)=>{
+    const reader=new FileReader()
+    reader.onload=()=>resolve(reader.result)
+    reader.onerror=()=>reject(reader.error)
+    reader.readAsDataURL(file)
+  })
+  return new File([JSON.stringify({kind:'aurelia-legacy-credential',schema:1,
+    title,type,date,time,number,notes,itineraryDate,stop,
+    attachment:{name:file.name,type:file.type,data}},null,2)],
+    safeName(title,'av-credential')+'-backup.json',{type:'application/json'})
 }

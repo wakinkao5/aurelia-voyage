@@ -118,7 +118,7 @@ export async function freezeTransitForFinal(account,item,days){
   }))
 }
 
-export function mountFinalTransit({list,day,item,index,account,privateSource,venue,el,isCurrent}){
+export function mountFinalTransit({list,day,item,index,account,version='final',privateSource,venue,el,isCurrent}){
   const stops=[...list.querySelectorAll(':scope > .stop')]
   const model={country:item.request?.country,defaultMode:item.request?.transportMode,venue}
   const paint=record=>{
@@ -131,8 +131,10 @@ export function mountFinalTransit({list,day,item,index,account,privateSource,ven
         leg.minutes?leg.minutes+' 分鐘':'',leg.fare?'車資 '+leg.fare:'',leg.transfer?'轉乘：'+leg.transfer:'',leg.note].filter(Boolean)
       const route=link('查詢交通路線 ↗',leg.href),map=link('地圖導航 ↗',leg.map)
       const official=link('JR 西日本 ↗',leg.official)
-      stops[leg.to].before(el('aside',{class:'av-final-transit','aria-label':'到 '+day.stops[leg.to].name+' 的交通'},
-        el('strong',{},'↓ ',leg.suggested?'可先查：':'',leg.mode),
+      const quick=[leg.confirmed&&leg.minutes?leg.minutes+' 分鐘':'',leg.confirmed&&leg.fare?'車資 '+leg.fare:''].filter(Boolean)
+      stops[leg.to].before(el('details',{class:'av-final-transit','aria-label':'到 '+day.stops[leg.to].name+' 的交通'},
+        el('summary',{},'交通：'+(leg.confirmed||leg.official?leg.mode:'待查詢')+(quick.length?' · '+quick.join(' · '):'')),
+        !leg.confirmed&&!leg.official&&el('p',{class:'meta'},'可先查：'+leg.mode),
         details.length&&el('p',{},details.join(' · ')),
         el('p',{class:'meta'},leg.confirmed?'此裝置已儲存 · 旅客自行核對':'交通時間與車資請另查'),
         (route||map||official)&&el('div',{class:'av-final-transit-links'},route,map,official,el('span',{class:'meta'},'即時查詢需網路'))))
@@ -140,5 +142,5 @@ export function mountFinalTransit({list,day,item,index,account,privateSource,ven
   }
   // renderDay returns the detached section; paint after bookPage appends it.
   queueMicrotask(()=>paint(null))
-  storedTransit(account,item,day,index,'final',privateSource).then(value=>{if(value)paint(value)}).catch(()=>{})
+  storedTransit(account,item,day,index,version,privateSource).then(value=>{if(value)paint(value)}).catch(()=>{})
 }
