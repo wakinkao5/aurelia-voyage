@@ -8,7 +8,7 @@ import {jointSession} from './joint-session.js'
 const require=createRequire(process.env.AV_TEST_SDK_PACKAGE||import.meta.url)
 const {initializeTestEnvironment,assertFails}=require('@firebase/rules-unit-testing')
 const sdk=require('firebase/firestore')
-const env=await initializeTestEnvironment({projectId:'demo-av-sync-lab',firestore:{host:'127.0.0.1',port:8098,
+const env=await initializeTestEnvironment({projectId:'demo-av-binding-only',firestore:{host:'127.0.0.1',port:8098,
  rules:await readFile(new URL('./firestore.rules',import.meta.url),'utf8')}})
 const memory=()=>{
  let current

@@ -52,7 +52,8 @@ export function routeStore(account,item,day,index,version){
   }
 }
 
-const comparable=day=>JSON.stringify((day?.stops??[]).map(({jointKey,note,...stop})=>stop))
+const comparable=day=>JSON.stringify((day?.stops??[]).map(({jointKey,note,...stop})=>
+  Object.fromEntries(Object.entries(stop).sort(([a],[b])=>a.localeCompare(b)))))
 export async function storedTransit(account,item,day,index,version,privateSource){
   const exact=await storedTransitForBook(account,item,day,index,version)
   if(exact||!privateSource||!day?.date)return exact

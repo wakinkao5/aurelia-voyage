@@ -1799,7 +1799,7 @@ async function bookPage() {
       main.append(el('p',{class:'meta'},'本機草稿依景點位置分組，不查即時班次或營業資訊。景點底資料：',
         el('a',{href:'https://www.wikidata.org/wiki/Wikidata:Licensing',target:'_blank',rel:'noopener noreferrer'},'Wikidata（CC0）'),'。'))
     if (draftNotices.has(item.id)) main.append(el('p',{class:'meta',role:'status'},draftNotices.get(item.id)))
-    main.append(el('p',{class:'meta'},officialReference),...days.map((day,index)=>renderDay(item,day,index,mode==='working'&&canEdit,{source,canEdit})))
+    main.append(el('p',{class:'meta'},officialReference),...days.map((day,index)=>renderDay(item,day,index,mode==='working'&&canEdit,{source,canEdit,protectedShare:!!joint?.privateNotes})))
   }
   if (mode==='working'&&canEdit) {
     const note = area('notes',source?.notes??item.notes,{rows:3,placeholder:'例如：飯店先寄放行李、回程提早 3 小時到機場'})
@@ -1943,7 +1943,7 @@ function rainPanel(item,day,index){
   return drawer
 }
 
-function renderDay(item,day,index,editable,{source,canEdit=false}={}) {
+function renderDay(item,day,index,editable,{source,canEdit=false,protectedShare=false}={}) {
   const date = input('date',day.date,{type:'date'})
   const theme = input('theme',day.theme)
   const title=t.day+' '+(index+1)+(day.date ? ' · '+day.date : '')+(day.theme ? ' · '+day.theme : '')
@@ -2057,7 +2057,7 @@ function renderDay(item,day,index,editable,{source,canEdit=false}={}) {
         try {await update((stops,all) => all[Number(move.value)].stops.push(stops.splice(i,1)[0]))}
         catch {status(t.saveFailed)}
       }
-      panel.append(el('div',{class:'stop-actions'},row(action(t.editStop,() => editSpot(panel,entry,values => update(stops=>{stops[i]=values}))),
+      panel.append(el('div',{class:'stop-actions'},row(action(t.editStop,() => editSpot(panel,entry,values => update(stops=>{stops[i]=values}),{hidePrivate:protectedShare})),
         action(t.up,()=>applyOrder(i,i-1),{disabled:i===0}),
         action(t.down,()=>applyOrder(i,i+1),{disabled:i===day.stops.length-1}),
         action(t.removeStop,() => update(stops=>stops.splice(i,1)),{class:'danger'})),move))
@@ -2078,12 +2078,12 @@ function renderDay(item,day,index,editable,{source,canEdit=false}={}) {
   }
   if (editable&&owner())section.append(rainPanel(item,day,index))
   if (editable) section.append(row(action(t.addStop,() =>
-    editSpot(section,{},values => persist(item,draft=>draft.working[index].stops.push(values))))))
+    editSpot(section,{},values => persist(item,draft=>draft.working[index].stops.push(values)),{hidePrivate:protectedShare}))))
   return section
 }
-function editSpot(parent,entry,save) {
+function editSpot(parent,entry,save,{hidePrivate=false}={}) {
   parent.querySelector(':scope > form')?.remove()
-  const form = el('form',{class:'card'},el('div',{class:'grid'},spotFields.map(key =>
+  const form = el('form',{class:'card'},el('div',{class:'grid'},spotFields.filter(key=>!hidePrivate||key!=='note').map(key =>
     field(t.spots[key],key==='crowd' ? select(key,['',...Object.keys(t.crowdLevels)],entry[key]) : ['intro','history','culture','story','highlights','note','crowdNote'].includes(key)
       ? area(key,entry[key]) : input(key,entry[key],{required:key==='name'}))),
     field('導航地址',input('address',entry.address??'',{maxlength:300}))))
