@@ -3,6 +3,7 @@ import {ADMIN_EMAIL,taipeiDay,operationPlace} from './sync-lab/operations-metric
 import {credentialTypes,credentialAttachment,dayCredentials,tripVault} from './trip-vault.js'
 import {rainyPlaces,rainStop,rainSignature} from './rain-plan.js'
 import {makeSmartPanel} from './av-smart-panel.js'
+import {buildTransitLegs,freezeTransitForFinal,mountFinalTransit,storedTransit} from './av-trip-transit.js'
 import {createJapanInspiration} from './av-inspiration.js'
 import {inviteHash,inviteLink,inviteMessage,lineInvite} from './short-invite.js'
 import {curatedCatalogue} from './japan-catalog.js'
@@ -29,7 +30,16 @@ import {spotGuide} from './spot-guide.js'
 import {guideKey,indexGuide,guideIllustration,loadGuide,prefectures} from './japan-guide.js'
 import {favoriteDayIssue,placeFavorite,routeFavorite,saveFavorite,savedFavorite} from './favorite-items.js'
 import {mapPin,navigationUrl} from './travel-map.js'
-import {bindStopReorder,moveStop,orderWarning} from './stop-order.js'
+import {bindStopReorder,moveStop,orderWarning,reorderFingerprint} from './stop-order.js'
+
+// One in-memory undo per account/book, only while the reordered day's exact
+// content is still current. No history exported, synced, or written to disk.
+const orderUndo=new Map()
+function putOrderUndo(key,value){
+  orderUndo.delete(key)
+  if(value)orderUndo.set(key,value)
+  if(orderUndo.size>12)orderUndo.delete(orderUndo.keys().next().value)
+}
 import {shiftDate,tripToday} from './today-trip.js'
 import {matchesRouteCity,routeGeography} from './day-route-cities.js'
 
@@ -1760,11 +1770,14 @@ async function bookPage() {
   if (mode==='working'&&canEdit) {
     const note = area('notes',item.notes,{rows:3,placeholder:'例如：飯店先寄放行李、回程提早 3 小時到機場'})
     main.append(row(action(t.addDay,()=>persist(item,draft=>draft.working.push({date:'',theme:'',stops:[]}))),
-      canManage&&days.some(day=>day.stops.length) ? action(t.saveFinal,()=>{
-        if (confirm(t.finalConfirm)) return persist(item,draft=>{
+      canManage&&days.some(day=>day.stops.length) ? action(t.saveFinal,async()=>{
+        if (!confirm(t.finalConfirm))return
+        if(await persist(item,draft=>{
           draft.notes=note.value
           draft.final=structuredClone(draft.working)
-        },'final')
+        },'final')){
+          await freezeTransitForFinal(account,item,days).catch(()=>{})
+        }
       },{class:'primary'}) : ''),
       el('section',{class:'card trip-note'},field(t.notes,note),row(action(t.save,()=>persist(item,draft=>{draft.notes=note.value})))))
   } else if (['working','final'].includes(mode) && item.notes) main.append(card(el('h2',{},t.notes),el('p',{},item.notes)))
@@ -1905,7 +1918,7 @@ function renderDay(item,day,index,editable) {
       [days[index],days[index+delta]]=[days[index+delta],days[index]]
     }),{disabled:!item.working[index+delta]})):[])))
   if (!day.stops.length) section.append(el('p',{class:'meta'},t.noSpots))
-  if(owner()&&(item.request.country==='日本'||day.stops.some(stop=>stop.country==='日本'))&&day.stops.length){
+  if(editable&&owner()&&(item.request.country==='日本'||day.stops.some(stop=>stop.country==='日本'))&&day.stops.length){
     const account=owner(),expected=JSON.stringify(day.stops)
     section.append(makeSmartPanel({item,day,index,editable,account,version:currentVersion,helpers:{el,action,field,input,select,row},
       isCurrent:()=>view==='book'&&openId===item.id&&owner()===account,
@@ -1936,23 +1949,57 @@ function renderDay(item,day,index,editable) {
   const stopList=el('div',{class:'daily-stops'})
   section.append(stopList)
   let savingOrder=false
-  async function applyOrder(from,to){
-    if(savingOrder||!stopList.isConnected||!editable)return
-    if(hasUnsavedContent()){status('請先儲存或取消本頁編輯，再調整景點順序。');return}
-    const account=owner(), scrollY=window.scrollY
+  const displayedOrder=reorderFingerprint(day)
+  const dragAccount=owner()
+  const undoKey=JSON.stringify([dragAccount,item.id])
+  const onOrderView=()=>owner()===dragAccount&&openId===item.id&&view==='book'&&currentVersion==='working'
+  const existingUndo=editable&&orderUndo.get(undoKey)
+  async function saveOrder(nextStops,record,{focus=null}={}){
+    if(savingOrder||!stopList.isConnected||!editable||!onOrderView())return false
+    if(hasUnsavedContent()){
+      status('請先儲存或取消本頁編輯，再調整景點順序。')
+      return false
+    }
+    const y=window.scrollY
+    const previous=orderUndo.get(undoKey)
+    putOrderUndo(undoKey,record)
     savingOrder=true
+    let saved=false,changed=false
     try{
-      await persist(item,draft=>{
+      saved=await persist(item,draft=>{
         const target=draft.working[index]
-        if(!target||!moveStop(target.stops,from,to))throw Error('order-changed')
+        if(!target||reorderFingerprint(target)!==displayedOrder){changed=true;throw Error('order-changed')}
+        target.stops=nextStops
       })
-      if(owner()===account&&openId===item.id&&view==='book')window.scrollTo(0,scrollY)
-    } catch {status(t.saveFailed)}
-    finally {savingOrder=false}
+      if(saved&&onOrderView()){
+        window.scrollTo({top:y,behavior:'instant'})
+        if(focus!==null)
+          main.querySelector(`[data-order-day="${index}"] > [data-reorder-stop="${focus}"] .stop-order-handle`)?.focus({preventScroll:true})
+      }
+    }catch{status(changed?'行程已更新，請重新開啟旅遊書後再排序。':t.saveFailed)}
+    finally{
+      if(!saved)putOrderUndo(undoKey,previous)
+      savingOrder=false
+    }
+    return saved
   }
-  if(editable&&day.stops.length>1)bindStopReorder(stopList,applyOrder)
+  async function applyOrder(from,to,{focusHandle=false}={}){
+    const before=structuredClone(day.stops),next=structuredClone(day.stops)
+    if(!moveStop(next,from,to))return
+    return saveOrder(next,{index,before,after:reorderFingerprint({...day,stops:next})},{focus:focusHandle?to:null})
+  }
+  if(existingUndo&&existingUndo.index===index&&existingUndo.after===displayedOrder){
+    section.insertBefore(el('div',{class:'row stop-order-undo'},
+      el('p',{class:'meta'},'景點順序已調整。'),
+      action('復原排序',()=>saveOrder(structuredClone(existingUndo.before),null))),stopList)
+  }
+  stopList.dataset.orderDay=String(index)
+  const hasGrip=editable&&day.stops.length>1&&bindStopReorder(stopList,applyOrder)
   for (const [i,entry] of day.stops.entries()) {
-    const panel = el('article',{class:'stop','data-reorder-stop':i},spotCard(entry,false,false,item.request.country))
+    const grip=hasGrip?el('button',{class:'stop-order-handle',type:'button',
+      'aria-label':'拖曳排序：'+entry.name,title:'按住拖曳；手機請長按。也可按 Alt 加方向鍵。'},
+      el('span',{class:'stop-order-dots','aria-hidden':'true'})):null
+    const panel = el('article',{class:'stop','data-reorder-stop':i},spotCard(entry,false,false,item.request.country,grip))
     if (editable) {
       const update = task => persist(item,draft => task(draft.working[index].stops,draft.working))
       const move = el('select',{'aria-label':t.move},
@@ -1963,14 +2010,18 @@ function renderDay(item,day,index,editable) {
         try {await update((stops,all) => all[Number(move.value)].stops.push(stops.splice(i,1)[0]))}
         catch {status(t.saveFailed)}
       }
-      if(day.stops.length>1)panel.prepend(el('button',{class:'stop-order-handle',type:'button',
-        'aria-label':'拖曳排序：'+entry.name,title:'手機長按拖曳，或按 Alt 加方向鍵'},'⠿ 拖曳'))
       panel.append(el('div',{class:'stop-actions'},row(action(t.editStop,() => editSpot(panel,entry,values => update(stops=>{stops[i]=values}))),
         action(t.up,()=>applyOrder(i,i-1),{disabled:i===0}),
         action(t.down,()=>applyOrder(i,i+1),{disabled:i===day.stops.length-1}),
         action(t.removeStop,() => update(stops=>stops.splice(i,1)),{class:'danger'})),move))
     }
     stopList.append(panel)
+  }
+  if(currentVersion==='final'&&item.final?.[index]===day&&day.stops.length>1&&
+      (item.request.country==='日本'||day.stops.some(stop=>stop.country==='日本'))){
+    const account=owner()
+    mountFinalTransit({list:stopList,day,item,index,account,venue:japanStopVisual,el,
+      isCurrent:()=>view==='book'&&openId===item.id&&currentVersion==='final'&&owner()===account})
   }
   if (editable&&owner())section.append(rainPanel(item,day,index))
   if (editable) section.append(row(action(t.addStop,() =>
@@ -2016,7 +2067,7 @@ function navigationButton(place,matched){
   return href?el('a',{href,target:'_blank',rel:'noopener noreferrer',class:'button map-navigation',
     'aria-label':'地圖導航：'+place.name},'地圖導航 ↗'):null
 }
-function spotCard(entry, print=false, showSource=true, country='') {
+function spotCard(entry, print=false, showSource=true, country='',orderGrip=null) {
   const image = !print && entry.photoCredit && url(entry.photo)
   const crowd = Object.hasOwn(t.crowdLevels,entry.crowd) ? entry.crowd : 'unknown'
   const desc = el('div',{},el('h3',{},entry.name,crowd!=='unknown'&&' ',crowd!=='unknown'&&el('span',{class:'crowd crowd-'+crowd},t.crowdLevels[crowd])),
@@ -2031,10 +2082,10 @@ function spotCard(entry, print=false, showSource=true, country='') {
   const place=destination==='日本'?japanStopVisual(entry):curatedGuide.find(x=>x.destination===destination&&x.name===entry.name&&x.city===entry.city)
   const title=desc.firstElementChild
   const navLink=navigationButton({...entry,country:destination},place)
-  if(navLink){
-    const header=el('div',{class:'av-spot-heading'})
+  if(navLink||orderGrip){
+    const header=el('div',{class:orderGrip?'av-spot-heading has-order-handle':'av-spot-heading'})
     title.replaceWith(header)
-    header.append(title,navLink)
+    header.append(...[orderGrip,title,navLink].filter(Boolean))
   }
   const card=el('div',{class:'book-spot-visual av-place'},desc)
   if(image)attachPhoto(card,{src:image,alt:entry.name})
@@ -2617,7 +2668,7 @@ async function invitePage(){
       .sort((a,b)=>b.createdAt-a.createdAt)
     links.replaceChildren(...active.map(record=>{
       const href=inviteLink(location.href,record.code)
-      const address=input('short-invite-link',href,{readonly:true})
+      const address=input('companion-invite-link',href,{readonly:true})
       return card(el('h2',{},roleLabel(record.role)+'邀請'),field('邀請連結',address),
         row(el('a',{class:'button primary',href:lineInvite(inviteMessage(item,record.role,href)),
           target:'_blank',rel:'noopener noreferrer',referrerpolicy:'no-referrer'},'LINE 分享'),
@@ -2633,10 +2684,10 @@ async function invitePage(){
     }))
   }
   main.append(row(action('返回我的旅遊書',()=>go('books'))),
-    card(el('p',{},'選擇權限後建立短網址。每個連結限一位旅伴使用，七天內有效。旅伴加入後，可在「旅伴管理」調整權限。'),
+    card(el('p',{},'選擇權限後建立 AV 邀請連結。每個連結限一位旅伴使用，七天內有效。邀請憑證不交給短網址服務。旅伴加入後，可在「旅伴管理」調整權限。'),
       !isJoint(id)&&el('p',{},'第一次邀請會建立共同旅遊書副本。之後請在共同旅遊書更新行程。'),
       field('邀請權限',permission),
-      row(jointAction('產生短網址',async()=>{
+      row(jointAction('產生邀請連結',async()=>{
         if(!accountRuntime.mode().canSync)throw Error('joint-online-required')
         const api=jointApi(account)
         const role=permission.value
@@ -2691,7 +2742,64 @@ async function sharePage() {
   }
   let pdfPromise
   const getPdf=()=>pdfPromise??=(async()=>{
-    const blob=await makeItineraryPdf(shared,shared.working)
+    const exportingFinal=hasStops(item.final)
+    const rawDays=exportingFinal?item.final:item.working
+    const safePhoto=photo=>{
+      if(!photo?.src||!photo.credit||!photo.creditUrl||!photo.license||!photo.licenseUrl)return null
+      if(!/^\.\/(?:spot-media|photos)\/[a-z0-9_./-]+\.(?:webp|jpe?g|png)$/i.test(photo.src)||
+        /示意|插畫|illustration/i.test(photo.alt??''))return null
+      return photo
+    }
+    const pdfCity=value=>guideKey(value??'').replace(/市$/,'')
+    const photoFor=stop=>{
+      // Reject arbitrary addresses and unmatched Wikidata references. Use
+      // verified catalogue photography with an exact place and city match.
+      if((stop.country||item.request.country)!=='日本'||!stop.city)return null
+      const city=pdfCity(stop.city),name=guideKey(stop.name)
+      const match=japanStopVisual(stop)
+      if(match?.names?.includes(name)&&pdfCity(match.city)===city){
+        const photo=safePhoto(verifiedPhoto(match)??match.photo)
+        if(photo)return photo
+      }
+      const options=curatedGuide.filter(p=>p.destination==='日本'&&pdfCity(p.city)===city&&p.names.includes(name))
+      if(options.length===1){
+        const photo=safePhoto(verifiedPhoto(options[0])??options[0].photo)
+        if(photo)return photo
+      }
+      const id=stop.source?.match(/^https:\/\/www\.wikidata\.org\/wiki\/(Q[1-9]\d*)$/)?.[1]
+      const exact=id&&safePhoto(verifiedPhoto({id}))
+      return exact&&guideKey(exact.alt?.replace(/實景照片$/,''))===name?exact:null
+    }
+    const coverFor=(book,days)=>{
+      const representative={'京都':['26','京都','清水寺'],'大阪':['27','大阪','梅田藍天大廈空中庭園'],
+        '東京':['13','東京','東京鐵塔'],'小樽':['01','小樽','小樽運河']}
+      const planned=[...new Set(days.flatMap(day=>day.stops.filter(s=>(s.country||book.request.country)==='日本').map(s=>pdfCity(s.city))).filter(Boolean))]
+      const requested=book.request.country==='日本'&&Array.isArray(book.request.cities)?book.request.cities.map(pdfCity):[]
+      for(const city of [...planned,...requested]){
+        if(!Object.hasOwn(representative,city))continue
+        const [prefCode,cityName,name]=representative[city]
+        const photo=safePhoto(verifiedPhoto({prefCode,city:cityName,name}))
+        if(photo)return photo
+      }
+      for(const day of days){
+        for(const stop of day.stops){const photo=photoFor(stop);if(photo)return photo}
+      }
+      return null
+    }
+    const dateFields={start:item.request.start,end:item.request.end}
+    const blob=await makeItineraryPdf({...shared,request:{...shared.request,...dateFields}},shared.working,{
+      photoFor,coverFor,
+      legsFor:async (_,index)=>{
+        const day=rawDays[index]
+        if(!day||!account)return []
+        const record=await storedTransit(account,item,day,index,exportingFinal?'final':'working')
+        if(!record)return []
+        const legs=[]
+        for(const leg of buildTransitLegs(day,{record,venue:japanStopVisual,country:item.request.country,defaultMode:item.request.transportMode})){
+          if(!leg.skip&&leg.confirmed)legs[leg.from]={...leg,mode:leg.suggested?'':leg.mode}
+        }
+        return legs
+      }})
     const safeName=item.title.replace(/[\\/:*?"<>|\u0000-\u001f]/g,' ').trim().slice(0,90)
     return new File([blob],(safeName||'AV 旅遊行程')+'.pdf',{type:'application/pdf'})
   })().catch(error=>{pdfPromise=undefined;throw error})
@@ -2776,7 +2884,7 @@ async function sharePage() {
   const pdfOption=action('下載 PDF',event=>{chooseShare(event.currentTarget);return pdfDownload(event)},
     {'aria-pressed':'false'})
   shareButtons.push(sharePdfOption,pdfOption,makeLink)
-  main.append(card(el('p',{},'PDF 和分享連結只包含行程副本，不含原始需求或私人備註。'),
+  main.append(card(el('p',{},'PDF 和分享連結不含旅遊書的私人備註。PDF 另包含這台裝置已儲存的逐段交通，分享前可先下載檢查。'),
     el('p',{class:'meta'},'傳給老師或旅伴時，請選「分享 PDF」。要傳可開啟的行程網頁，再另外選「分享行程連結」。'),
     row(sharePdfOption,pdfOption,supportsLink&&makeLink),exportStatus,pdfPanel,output))
   main.append(el('article',{id:'print'},el('h1',{},item.title),el('p',{},metadata(item)),

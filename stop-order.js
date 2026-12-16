@@ -26,80 +26,127 @@ export function orderWarning(stops){
   return ''
 }
 
+/* Convert a visual gap in the list, which still contains the source card, to
+   the final array index after removing that card. */
+export const reorderDestination=(from,gap,count)=>
+  Number.isInteger(from)&&Number.isInteger(gap)&&from>=0&&from<count&&gap>=0&&gap<=count
+    ?gap-Number(gap>from):-1
+
+export const reorderFingerprint=day=>JSON.stringify(
+  [day.jointKey??'',day.date??'',day.stops],
+  (_key,value)=>value&&typeof value==='object'&&!Array.isArray(value)
+    ?Object.fromEntries(Object.keys(value).sort().map(key=>[key,value[key]])):value)
+
 export function bindStopReorder(list,commit){
+  if(typeof window.PointerEvent!=='function')return false
   let held,frame
   const panels=()=>[...list.querySelectorAll(':scope > [data-reorder-stop]')]
+  const clearLine=()=>{
+    if(held?.line){held.line.classList.remove('stop-drop-before','stop-drop-after');held.line=null}
+  }
   function highlight(){
     if(!held?.active)return
+    const {x,y,ghost,from}=held
+    const width=ghost.offsetWidth,height=ghost.offsetHeight
+    ghost.style.transform='translate('+Math.max(5,Math.min(x+12,window.innerWidth-width-5))+'px,'+
+      Math.max(4,Math.min(y-height-12,window.innerHeight-height-4))+'px)'
     const rect=list.getBoundingClientRect()
-    const inside=held.x>=rect.left-24&&held.x<=rect.right+24&&held.y>=rect.top-24&&held.y<=rect.bottom+24
+    const inside=x>=rect.left-20&&x<=rect.right+20&&y>=rect.top-22&&y<=rect.bottom+22
     const choices=inside?panels():[]
-    const closest=choices.find(panel=>held.y<=panel.getBoundingClientRect().bottom)??choices.at(-1)
-    const index=closest?Number(closest.dataset.reorderStop):-1
-    if(index===held.to)return
-    list.querySelector('.stop-drop-target')?.classList.remove('stop-drop-target')
-    if(index>=0&&index!==held.from)closest.classList.add('stop-drop-target')
-    held.to=index
+    let gap=-1
+    if(choices.length){
+      gap=choices.findIndex(panel=>{
+        const b=panel.getBoundingClientRect()
+        return y<b.top+b.height/2
+      })
+      if(gap<0)gap=choices.length
+    }
+    if(gap===held.gap)return
+    clearLine()
+    held.gap=gap
+    held.to=reorderDestination(from,gap,choices.length)
+    if(held.to<0||held.to===from)return
+    held.line=choices[gap]??choices.at(-1)
+    held.line.classList.add(gap<choices.length?'stop-drop-before':'stop-drop-after')
   }
   function scrollTick(){
     if(!held?.active)return
-    const upper=held.y<70,lower=held.y>window.innerHeight-70
-    if(upper||lower)window.scrollBy({top:upper?-15:15,behavior:'instant'})
+    if(!list.isConnected){end(false);return}
+    const {x,y}=held,rect=list.getBoundingClientRect()
+    const edge=Math.min(76,window.innerHeight*.15)
+    if(x>=rect.left-20&&x<=rect.right+20){
+      const amount=y<edge?-(edge-y):y>window.innerHeight-edge?y-(window.innerHeight-edge):0
+      if(amount)window.scrollBy({top:Math.sign(amount)*Math.min(22,Math.round(Math.abs(amount)*.3)),behavior:'instant'})
+    }
     highlight()
     frame=requestAnimationFrame(scrollTick)
   }
   function activate(){
-    if(!held||held.active)return
+    if(!held||held.active||!held.handle.isConnected)return
     held.active=true
-    held.handle.closest('[data-reorder-stop]')?.classList.add('stop-dragging')
+    held.source.classList.add('stop-dragging')
     list.classList.add('stop-list-dragging')
+    const ghost=document.createElement('div')
+    ghost.className='av-order-ghost';ghost.setAttribute('aria-hidden','true')
+    ghost.textContent=held.source.querySelector('.av-spot-heading h3')?.textContent?.trim()||'移動景點'
+    held.ghost=ghost;document.body.append(ghost)
     scrollTick()
   }
-  function end(event,drop){
-    if(!held||held.pointer!==event.pointerId)return
+  function end(drop){
+    if(!held)return
     if(drop&&held.active)highlight()
-    const {handle,pointer,from,to,active,timer}=held
+    const {handle,source,pointer,from,to,active,timer,ghost}=held
+    clearLine()
     held=null
-    clearTimeout(timer)
-    cancelAnimationFrame(frame)
-    handle.closest('[data-reorder-stop]')?.classList.remove('stop-dragging')
-    list.querySelector('.stop-drop-target')?.classList.remove('stop-drop-target')
+    clearTimeout(timer);cancelAnimationFrame(frame)
+    source.classList.remove('stop-dragging')
     list.classList.remove('stop-list-dragging')
+    ghost?.remove()
     if(handle.hasPointerCapture(pointer))handle.releasePointerCapture(pointer)
-    if(drop&&active&&to>=0&&to!==from)void commit(from,to)
+    if(drop&&active&&to>=0&&to!==from)void commit(from,to,{focusHandle:true})
   }
   list.addEventListener('pointerdown',event=>{
     const handle=event.target.closest('.stop-order-handle')
-    if(!handle||held||!event.isPrimary||event.button!==0)return
-    const panel=handle.closest('[data-reorder-stop]')
-    if(!panel||panel.parentElement!==list)return
-    const from=Number(panel.dataset.reorderStop)
-    held={handle,from,to:from,pointer:event.pointerId,x:event.clientX,y:event.clientY,
-      startX:event.clientX,startY:event.clientY,touch:event.pointerType==='touch',active:false}
-    handle.setPointerCapture(event.pointerId)
-    if(held.touch)held.timer=setTimeout(activate,360)
+    if(!handle||held||!event.isPrimary||event.button!==0||handle.disabled)return
+    const source=handle.closest('[data-reorder-stop]')
+    if(!source||source.parentElement!==list)return
+    try{handle.setPointerCapture(event.pointerId)}catch{return}
+    const from=Number(source.dataset.reorderStop)
+    held={handle,source,from,to:from,pointer:event.pointerId,x:event.clientX,y:event.clientY,
+      startX:event.clientX,startY:event.clientY,touch:event.pointerType!=='mouse',active:false}
+    if(held.touch)held.timer=setTimeout(activate,350)
   })
   list.addEventListener('pointermove',event=>{
     if(!held||held.pointer!==event.pointerId)return
-    held.x=event.clientX
-    held.y=event.clientY
-    if(!held.active&&Math.hypot(held.x-held.startX,held.y-held.startY)>8){
-      if(held.touch){end(event,false);return}
-      activate()
+    const delta=held.y-event.clientY
+    held.x=event.clientX;held.y=event.clientY
+    if(!held.active&&!held.pan&&Math.hypot(held.x-held.startX,held.y-held.startY)>9){
+      if(!held.touch)activate()
+      else{clearTimeout(held.timer);held.pan=true}
     }
-    highlight()
+    // A swipe that begins directly on the grip scrolls instead of activating
+    // a drag; the rest of each card still uses ordinary native touch scrolling.
+    if(held.pan)window.scrollBy({top:delta,behavior:'instant'})
+    if(held.active)highlight()
   })
-  list.addEventListener('pointerup',event=>end(event,true))
-  list.addEventListener('pointercancel',event=>end(event,false))
-  list.addEventListener('lostpointercapture',event=>end(event,false))
+  list.addEventListener('pointerup',event=>{
+    if(held?.pointer!==event.pointerId)return
+    held.x=event.clientX;held.y=event.clientY
+    end(true)
+  })
+  for(const name of ['pointercancel','lostpointercapture'])list.addEventListener(name,event=>{
+    if(held?.pointer===event.pointerId)end(false)
+  })
   list.addEventListener('contextmenu',event=>{
     if(event.target.closest('.stop-order-handle'))event.preventDefault()
   })
   list.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&held){event.preventDefault();end(false);return}
     if(!event.target.closest('.stop-order-handle')||!event.altKey||!['ArrowUp','ArrowDown'].includes(event.key))return
     event.preventDefault()
     const from=Number(event.target.closest('[data-reorder-stop]').dataset.reorderStop)
     const to=from+(event.key==='ArrowUp'?-1:1)
-    if(to>=0&&to<panels().length)void commit(from,to)
+    if(to>=0&&to<panels().length)void commit(from,to,{focusHandle:true})
   })
+  return true
 }

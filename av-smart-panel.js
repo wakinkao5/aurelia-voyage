@@ -3,6 +3,7 @@ import {mapPin,validPin} from './travel-map.js'
 import {japanVisitRules} from './japan-schedule.js'
 import {rainStop} from './rain-plan.js'
 import {isAdultPlace} from './guide-categories.js'
+import {confirmedTransit,routeStore,buildTransitLegs} from './av-trip-transit.js'
 
 const modes={mixed:'大眾運輸／步行',walk:'步行',subway:'地鐵',rail:'JR／其他鐵路',bus:'公車',shinkansen:'新幹線',taxi:'計程車',drive:'自駕'}
 const statuses={green:'綠色｜目前安排合理',orange:'橘色｜較緊湊或資料待確認',red:'紅色｜可能無法完成'}
@@ -29,27 +30,11 @@ function staticTimetableHint(a,b){
   return {label:'京都站 ↔ 大阪站：可查 JR 京都線；未確認指定日期班次、車資或轉乘。',href:'https://www.westjr.co.jp/travel-information/en/plan-your-trip/routes-schedule/'}
 }
 
-function onDevice(account,item,day,index,version){
-  const id=JSON.stringify([account,item.id,version,day.jointKey??(day.date&&item.working?.filter(x=>x.date===day.date).length===1?day.date:[day.date,index])])
-  return async function(method,value){
-    const db=await new Promise((resolve,reject)=>{
-      const req=indexedDB.open('av-smart-local',1)
-      req.onupgradeneeded=()=>req.result.createObjectStore('dayAnalyses')
-      req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)
-    })
-    try{return await new Promise((resolve,reject)=>{
-      const tx=db.transaction('dayAnalyses',method==='get'?'readonly':'readwrite'),store=tx.objectStore('dayAnalyses')
-      const req=method==='get'?store.get(id):store.put(value,id)
-      tx.oncomplete=()=>resolve(req.result);tx.onabort=tx.onerror=()=>reject(tx.error)
-    })}finally{db.close()}
-  }
-}
-
 export function makeSmartPanel({item,day,index,editable,account,version='working',helpers,isCurrent,venue,catalog,commit}){
   const {el,action,field,input,select,row}=helpers
   const panel=el('details',{class:'card av-smart-panel'},el('summary',{},'智慧交通與行程檢查'))
   const analysis=el('div',{class:'av-smart-result','aria-live':'polite'}),notice=el('p',{role:'status',class:'meta'})
-  const local=onDevice(account,item,day,index,version)
+  const local=routeStore(account,item,day,index,version)
   const request=item.request??{}, firstCity=day.stops[0]?.city??''
   const allowed=Object.keys(modes)
   const defaultMode=prefCodes[request.transportMode]??(allowed.includes(request.transportMode)?request.transportMode:'mixed')
@@ -106,7 +91,8 @@ export function makeSmartPanel({item,day,index,editable,account,version='working
   const optionsHaveEndpoint=(location,control)=>location&&control.value!==''
   function readSettings(){
     return {fingerprint,mode:mode.value,start:dailyStart.value,end:dailyEnd.value,origin:origin.value,destination:dest.value,
-      meal:meal.value,buffer:buffer.value,outbound:outbound.value,inbound:inbound.value,marks:marks.map(m=>[m.fixed.value,m.keep.checked,m.stay.value,m.leg.value,m.hours.value,m.closed.checked])}
+      meal:meal.value,buffer:buffer.value,outbound:outbound.value,inbound:inbound.value,marks:marks.map(m=>[m.fixed.value,m.keep.checked,m.stay.value,m.leg.value,m.hours.value,m.closed.checked]),
+      confirmedLegs:marks.slice(1).map(m=>m.transit?confirmedTransit({...Object.fromEntries(Object.entries(m.transit).map(([key,c])=>[key,c.value])),minutes:m.leg.value}):null)}
   }
   function renderControls(){
     for(const [i,stop] of day.stops.entries()){
@@ -114,12 +100,24 @@ export function makeSmartPanel({item,day,index,editable,account,version='working
       const fixed=input('smart-f'+i,known??'',{type:'time'}),keep=input('smart-lock'+i,'yes',{type:'checkbox',checked:!!known}),
         hours=input('smart-hours'+i,'',{placeholder:'09:00–17:00',maxlength:18}),closed=input('smart-closed'+i,'yes',{type:'checkbox',disabled:!day.date}),
         stay=input('smart-stay'+i,'',{type:'number',min:0,max:600}),leg=input('smart-leg'+i,'',{type:'number',min:0,max:960})
-      marks.push({fixed,keep,stay,leg,hours,closed})
+      const from=day.stops[i-1]
+      const eligible=i>0&&!buildTransitLegs({stops:[from,stop]}).some(edge=>edge.skip)
+      const method=select('smart-leg-mode'+i,['',...allowed],'')
+      method.options[0].textContent='未確認'
+      allowed.forEach((n,j)=>{method.options[j+1].textContent=modes[n]})
+      const transit=eligible?{mode:method,fromStation:input('smart-from-station'+i,'',{maxlength:80}),
+        toStation:input('smart-to-station'+i,'',{maxlength:80}),fare:input('smart-fare'+i,'',{maxlength:60}),
+        transfer:input('smart-transfer'+i,'',{maxlength:160}),note:input('smart-transport-note'+i,'',{maxlength:160})}:null
+      marks.push({fixed,keep,stay,leg,hours,closed,transit})
       entryFields.append(el('section',{class:'av-smart-stop'},
         el('strong',{},locationLabel(stop,i)),el('div',{class:'av-smart-fields'},
           field('固定預約時間',fixed),field('停留覆寫（分鐘）',stay),i?field('從前站交通（已查到的分鐘）',leg):null,
           field('已核實的開放時段',hours),el('label',{class:'check'},closed,'所選日期已確認休館'),
-          el('label',{class:'check'},keep,'固定這一站的順序'))))
+          el('label',{class:'check'},keep,'固定這一站的順序')),
+        transit&&el('details',{class:'av-leg-details'},el('summary',{},'記錄已核對的站間交通'),
+          el('p',{class:'meta'},'只填已查到的資料。以下內容可顯示於個人正式版並匯入 PDF，請勿填寫私人資料。'),
+          el('div',{class:'av-smart-fields'},field('交通方式',transit.mode),field('出發車站',transit.fromStation),
+          field('抵達車站',transit.toStation),field('車資（含幣別）',transit.fare),field('轉乘',transit.transfer),field('交通注意事項',transit.note)))))
     }
     details.append(el('p',{class:'meta'},'09:00–18:00、休息 60 分鐘及交通緩衝 15 分鐘為初始規劃值，可以修改。填入外部查到的交通分鐘才能完整評估；不是班表。住宿名稱可用於查詢；要納入距離計算可填經緯度。'),
       index===0&&request.arrivalTime?el('p',{class:'meta'},'已記錄抵達 '+request.arrivalTime+'。請另外填入通關、移動後能開始遊覽的時間。'):null,
@@ -162,7 +160,7 @@ export function makeSmartPanel({item,day,index,editable,account,version='working
         if(!await commit(stops=>proposal.order.map(i=>stops[i])))notice.textContent='尚未儲存，請重新開啟旅遊書。'
         else {
           await local('put',{...settings,fingerprint:JSON.stringify(proposal.order.map(i=>day.stops[i])),outbound:'',inbound:'',
-            marks:proposal.order.map(i=>[...settings.marks[i].slice(0,3),'',...settings.marks[i].slice(4)])}).catch(()=>{})
+            marks:proposal.order.map(i=>[...settings.marks[i].slice(0,3),'',...settings.marks[i].slice(4)]),confirmedLegs:[]}).catch(()=>{})
         }
       }
       catch(e){notice.textContent=e.message||'暫時無法儲存。'}finally{busy=false}
@@ -191,6 +189,8 @@ export function makeSmartPanel({item,day,index,editable,account,version='working
     if(saved.fingerprint===fingerprint)for(const [i,m] of marks.entries()){
       const prev=saved.marks?.[i]
       if(prev){m.fixed.value=prev[0];m.keep.checked=!!prev[1];m.stay.value=prev[2];m.leg.value=prev[3];m.hours.value=prev[4]??'';m.closed.checked=!!prev[5]}
+      const previous=saved.confirmedLegs?.[i-1]
+      if(m.transit&&previous)for(const [key,control] of Object.entries(m.transit))control.value=previous[key]??''
     }
   }
   function nearby(){
@@ -254,7 +254,7 @@ export function makeSmartPanel({item,day,index,editable,account,version='working
           if(captured===revision&&isCurrent())notice.textContent='已儲存至此裝置，可離線查看。'
         }catch{notice.textContent='本次分析仍可查看，但裝置無法儲存。'}
       },{class:'primary'})),notice,analysis,nearby())
-    for(const control of [mode,...details.querySelectorAll('input')])control.addEventListener('input',()=>{settingsVersion++;revision++;analysis.replaceChildren();notice.textContent='設定已變更，請重新分析。'})
+    for(const control of [mode,...details.querySelectorAll('input,select')])control.addEventListener('input',()=>{settingsVersion++;revision++;analysis.replaceChildren();notice.textContent='設定已變更，請重新分析。'})
     try{restoreFrom=await local('get');if(!panel.isConnected||!isCurrent()||revision)return
       restore(restoreFrom)
       if(restoreFrom?.fingerprint===fingerprint&&restoreFrom?.stamp){

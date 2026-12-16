@@ -1,167 +1,392 @@
-// Browser-only PDF: Canvas uses the device's CJK fonts; JPEG pages are embedded
-// directly so PDF readers do not need the font or an online service.
-const W=595,H=842,SCALE=2,LEFT=36,RIGHT=W-LEFT,BOTTOM=H-54
-const C={ink:'#19322e',green:'#164939',dark:'#203635',muted:'#435d59',line:'#d4e2db',pale:'#ebf4ef'}
+// AV travel handbook. Photos are real PDF image objects; the CJK text painted
+// with the device's fonts has a positioned, searchable Unicode text layer.
+const W=595.28,H=841.89,SCALE=1.65,L=35,R=W-L,BOTTOM=H-48
+const COLOR={ink:'#17352e',green:'#215949',jade:'#e9f3ee',pale:'#fbf5eb',sand:'#876331',line:'#d6e3dc',muted:'#47635c'}
 const FONT='"PingFang TC","Noto Sans CJK TC","Microsoft JhengHei","Hiragino Sans","Noto Sans CJK JP",sans-serif'
-const fields=[
- ['duration','建議停留'],['intro','簡介'],['highlights','景點亮點'],['transport','交通方式'],
- ['meal','餐飲建議'],['cost','預估費用'],['hours','開放時間'],['price','門票'],
- ['caution','注意事項'],['history','歷史'],['culture','文化'],['story','故事'],['source','參考資料']
-]
-const clean=value=>typeof value==='string'?value.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,'').trim():''
-const encoder=new TextEncoder()
-const bytes=s=>encoder.encode(s)
-
-function pdfFromJpegs(images){
- const fragments=[];let length=0
- const add=value=>{const part=typeof value==='string'?bytes(value):value;fragments.push(part);length+=part.byteLength}
- const offsets=[0]
- const begin=id=>{offsets[id]=length;add(id+' 0 obj\n')}
- const end=()=>add('endobj\n')
- add('%PDF-1.4\n');add(new Uint8Array([37,226,227,207,211,10]))
- begin(1);add('<< /Type /Catalog /Pages 2 0 R >>\n');end()
- begin(2);add('<< /Type /Pages /Count '+images.length+' /Kids ['+images.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>\n');end()
- images.forEach((jpeg,i)=>{
-  const id=3+i*3
-  begin(id);add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+W+' '+H+'] /Resources << /XObject << /Im '+(id+1)+' 0 R >> >> /Contents '+(id+2)+' 0 R >>\n');end()
-  begin(id+1);add('<< /Type /XObject /Subtype /Image /Width '+W*SCALE+' /Height '+H*SCALE+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.byteLength+' >>\nstream\n')
-  add(jpeg);add('\nendstream\n');end()
-  const drawing='q\n'+W+' 0 0 '+H+' 0 0 cm\n/Im Do\nQ\n'
-  begin(id+2);add('<< /Length '+bytes(drawing).byteLength+' >>\nstream\n'+drawing+'endstream\n');end()
- })
- const start=length
- add('xref\n0 '+offsets.length+'\n0000000000 65535 f \n')
- for(const offset of offsets.slice(1))add(String(offset).padStart(10,'0')+' 00000 n \n')
- add('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n')
- return new Blob(fragments,{type:'application/pdf'})
-}
-
-// Preserve stop-specific content, and lift fields shared by every stop into one note.
+const fields=[['address','地址'],['duration','建議停留'],['intro','簡介'],['highlights','景點亮點'],['transport','行程原註｜交通'],['meal','餐飲建議'],['cost','預估費用'],['hours','開放時間'],['price','門票'],['caution','注意事項'],['note','行程備註'],['history','歷史'],['culture','文化'],['story','故事'],['source','參考資料']]
+const text=s=>typeof s==='string'?s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,'').trim():''
+const unique=v=>[...new Set(v.map(text).filter(Boolean))]
+const utf8=s=>new TextEncoder().encode(s)
+const num=n=>(+n.toFixed(3)).toString()
+const hex=n=>n.toString(16).toUpperCase().padStart(2,'0')
+const unicode=s=>s.split('').map(c=>c.charCodeAt(0).toString(16).toUpperCase().padStart(4,'0')).join('')
+const sourceUrl=s=>{try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password&&u.href.length<2000?u.href:''}catch{return ''}}
+const citationUrl=s=>sourceUrl(s)
+const pdfString=s=>'('+s.replace(/[()\\]/g,'\\$&')+')'
+const place=s=>unique([s?.country,s?.region,s?.city]).join('・')
+const timeout=(task,ms)=>new Promise(resolve=>{
+ const timer=setTimeout(()=>resolve(null),ms)
+ Promise.resolve().then(task).then(v=>{clearTimeout(timer);resolve(v)},()=>{clearTimeout(timer);resolve(null)})
+})
 export function commonItineraryNotes(days){
  const stops=days.flatMap(day=>Array.isArray(day?.stops)?day.stops:[])
  const shared=new Map()
  if(stops.length<2)return shared
  for(const [key,label] of fields){
   if(!['source','cost','caution','duration'].includes(key))continue
-  const value=clean(stops[0]?.[key])
-  if(value&&stops.every(stop=>clean(stop?.[key])===value))
-   shared.set(key,{label,value})
+  const value=text(stops[0]?.[key])
+  if(value&&stops.every(stop=>text(stop?.[key])===value))shared.set(key,{label,value})
  }
  return shared
 }
-const stopPlace=stop=>['country','region','city'].map(key=>clean(stop?.[key])).filter(Boolean).join('・')
+function imageUrl(value){
+ try{
+  const u=new URL(value,import.meta.url),site=new URL(import.meta.url)
+  const local=u.origin===site.origin&&u.pathname.startsWith(site.pathname.slice(0,site.pathname.lastIndexOf('/')+1))
+  const media=u.protocol==='https:'&&['upload.wikimedia.org','thumb.wikimedia.org'].includes(u.hostname)&&u.pathname.startsWith('/wikipedia/commons/')
+  return (local||media)&&!u.username&&!u.password?u.href:''
+ }catch{return ''}
+}
+const jpeg=(canvas,quality)=>new Promise((resolve,reject)=>canvas.toBlob(b=>b?.type==='image/jpeg'?b.arrayBuffer().then(resolve,reject):reject(Error('圖片轉換失敗')),'image/jpeg',quality))
+async function loadPhoto(meta,logo=false){
+ const from=imageUrl(meta?.src),credit=text(meta?.credit),license=text(meta?.license)
+ const creditUrl=citationUrl(meta?.creditUrl),licenseUrl=citationUrl(meta?.licenseUrl)
+ if(!from||(!logo&&(!credit||!license||!creditUrl||!licenseUrl||meta?.illustration||meta?.isIllustration||/示意|插畫|illustration|AI 生成/i.test(text(meta?.alt)))))return null
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),2600)
+ let object
+ try{
+  const response=await fetch(from,{referrerPolicy:'no-referrer',credentials:'omit',redirect:'error',signal:controller.signal})
+  if(!response.ok||Number(response.headers.get('content-length'))>8e6)return null
+  const blob=await response.blob()
+  if(!/^image\/(?:jpeg|png|webp|avif)$/i.test(blob.type)||blob.size>8e6)return null
+  object=URL.createObjectURL(blob)
+  const image=new Image()
+  const ready=await timeout(()=>new Promise((resolve,reject)=>{
+   image.onload=()=>resolve(true);image.onerror=reject;image.src=object
+  }),2400)
+  if(!ready||!image.naturalWidth||image.naturalWidth*image.naturalHeight>24e6)return null
+  const factor=Math.min(1,(logo?220:1050)/Math.max(image.naturalWidth,image.naturalHeight))
+  const canvas=document.createElement('canvas')
+  canvas.width=Math.max(1,Math.round(image.naturalWidth*factor));canvas.height=Math.max(1,Math.round(image.naturalHeight*factor))
+  const c=canvas.getContext('2d',{alpha:false});if(!c)return null
+  c.fillStyle='#fff';c.fillRect(0,0,canvas.width,canvas.height);c.drawImage(image,0,0,canvas.width,canvas.height)
+  return {jpg:await jpeg(canvas,.82),w:canvas.width,h:canvas.height,meta:{alt:text(meta.alt),credit,license,creditUrl,licenseUrl},key:from}
+ }catch{return null}
+ finally{clearTimeout(timer);if(object)URL.revokeObjectURL(object)}
+}
+export function itineraryLegText(leg){
+ if(!leg||leg.confirmed===false)return ''
+ const data=[text(leg.mode),[text(leg.fromStation),text(leg.toStation)].filter(Boolean).join(' → ')]
+ if(Number.isFinite(leg.minutes)&&leg.minutes>=0)data.push('預估 '+leg.minutes+' 分鐘')
+ else if(text(leg.minutes))data.push('預估 '+text(leg.minutes))
+ if((typeof leg.fare==='number'&&Number.isFinite(leg.fare)&&leg.fare>=0)||text(leg.fare))data.push('預估費用 '+leg.fare)
+ if(text(leg.transfer))data.push('轉乘：'+text(leg.transfer))
+ if(text(leg.note))data.push(text(leg.note))
+ return data.filter(Boolean).join('　｜　')
+}
 
-export async function makeItineraryPdf(book,days){
- if(!Array.isArray(days)||!days.length)throw new Error('沒有可下載的行程')
- await document.fonts?.ready
- const canvas=document.createElement('canvas');canvas.width=W*SCALE;canvas.height=H*SCALE;canvas.lang='zh-Hant'
- const ctx=canvas.getContext('2d',{alpha:false})
- if(!ctx)throw new Error('此裝置無法產生 PDF')
- ctx.scale(SCALE,SCALE);ctx.textBaseline='top'
- const title=clean(book?.title)||'旅遊行程'
- const shared=commonItineraryNotes(days)
- let y=0,bodyStart=0,page=0,chapter=''
- const images=[]
- const font=(size,bold=false)=>{ctx.font=(bold?'700 ':'400 ')+size+'px '+FONT}
- const print=(value,x,top,size,colour,bold=false)=>{
-  font(size,bold);ctx.fillStyle=colour;ctx.fillText(value,x,top)
+function pdf(pages){
+ const chunks=[],offsets=[0];let byte=0,id=1
+ const push=x=>{const b=typeof x==='string'?utf8(x):x;chunks.push(b);byte+=b.byteLength}
+ const reserve=()=>id++
+ const write=(id,body)=>{offsets[id]=byte;push(id+' 0 obj\n');body();push('\nendobj\n')}
+ const object=(id,s)=>write(id,()=>push(s))
+ const stream=(id,content,properties='')=>write(id,()=>{
+  const data=typeof content==='string'?utf8(content):content
+  push('<< '+properties+' /Length '+data.byteLength+' >>\nstream\n');push(data);push('\nendstream')
+ })
+ const catalog=reserve(),tree=reserve(),proc=reserve()
+ push('%PDF-1.4\n');push(new Uint8Array([37,226,227,207,211,10]))
+ // Type 3 placeholder glyphs have proper advances and ToUnicode maps; the
+ // visible appearance remains in the raster background, avoiding missing
+ // CJK glyphs in viewers without the producing device's fonts.
+ stream(proc,'1000 0 0 -220 1000 1000 d1\n')
+ const chars=new Map(),sets=[]
+ for(const page of pages)for(const row of page.words)for(const ch of row.value){
+  if(chars.has(ch))continue
+  const i=chars.size, f=Math.floor(i/250),code=i%250+1
+  if(!sets[f])sets[f]=[]
+  sets[f].push(ch);chars.set(ch,{f,code})
  }
- const wrap=(value,width,size,bold=false)=>{
-  font(size,bold)
-  const out=[]
-  for(const paragraph of value.split(/\r?\n/)){
-   let line=''
-   for(const cp of paragraph){
-    if(line&&ctx.measureText(line+cp).width>width){out.push(line);line=cp}
-    else line+=cp
+ const fonts=sets.map((set,f)=>{
+  const cmap=reserve(),font=reserve(),list=set.map((_,i)=>'/g'+(i+1))
+  const map=set.map((c,i)=>'<'+hex(i+1)+'> <'+unicode(c)+'>')
+  const ranges=[]
+  for(let i=0;i<map.length;i+=100){
+   const slice=map.slice(i,i+100)
+   ranges.push(slice.length+' beginbfchar\n'+slice.join('\n')+'\nendbfchar')
+  }
+  stream(cmap,'/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /AVText'+f+' def\n/CMapType 2 def\n1 begincodespacerange\n<01> <FA>\nendcodespacerange\n'+ranges.join('\n')+'\nendcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n')
+  object(font,'<< /Type /Font /Subtype /Type3 /Name /F'+f+' /FontBBox [0 -220 1000 1000] /FontMatrix [0.001 0 0 0.001 0 0] /CharProcs << '+list.map(n=>n+' '+proc+' 0 R').join(' ')+' >> /Encoding << /Type /Encoding /Differences [1 '+list.join(' ')+'] >> /FirstChar 1 /LastChar '+set.length+' /Widths ['+set.map(()=>1000).join(' ')+'] /Resources << >> /ToUnicode '+cmap+' 0 R >>')
+  return font
+ })
+ const images=new Map()
+ function image(jpg,w,h,key){
+  if(key&&images.has(key))return images.get(key)
+  const o=reserve();stream(o,jpg,'/Type /XObject /Subtype /Image /Width '+w+' /Height '+h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode')
+  if(key)images.set(key,o)
+  return o
+ }
+ const kids=pages.map(page=>{
+  const pid=reserve(),content=reserve(),pbg=image(page.jpeg,page.w,page.h)
+  let gfx='q '+num(W)+' 0 0 '+num(H)+' 0 0 cm /Bg Do Q\n'
+  const pics=page.photos.map((draw,j)=>{
+   const ref=image(draw.pic.jpg,draw.pic.w,draw.pic.h,draw.pic.key)
+   gfx+='q '+[draw.w,0,0,draw.h,draw.x,H-draw.y-draw.h].map(num).join(' ')+' cm /P'+j+' Do Q\n'
+   return '/P'+j+' '+ref+' 0 R'
+  })
+  const fontRefs=new Set()
+  for(const word of page.words){
+   gfx+='BT 3 Tr 1 0 0 1 '+num(word.x)+' '+num(H-word.y)+' Tm\n'
+   let last=-1
+   Array.from(word.value).forEach((c,i)=>{
+    const {f,code}=chars.get(c)
+    if(last!==f){gfx+='/F'+f+' '+num(word.size)+' Tf\n';fontRefs.add(f);last=f}
+    const adjust=Math.round(1000-1000*word.widths[i]/word.size)
+    gfx+='[<'+hex(code)+'> '+adjust+'] TJ '
+   })
+   gfx+='\nET\n'
+  }
+  const annots=page.links.map(a=>{
+   const link=reserve(),rect=[a.x,H-a.y-a.h,a.x+a.w,H-a.y].map(num).join(' ')
+   object(link,'<< /Type /Annot /Subtype /Link /Rect ['+rect+'] /Border [0 0 0] /A << /S /URI /URI '+pdfString(a.href)+' >> >>')
+   return link+' 0 R'
+  })
+  const resources='/XObject << /Bg '+pbg+' 0 R '+pics.join(' ')+' >> /Font << '+[...fontRefs].map(f=>'/F'+f+' '+fonts[f]+' 0 R').join(' ')+' >>'
+  stream(content,gfx)
+  object(pid,'<< /Type /Page /Parent '+tree+' 0 R /MediaBox [0 0 '+num(W)+' '+num(H)+'] /Resources << '+resources+' >> /Contents '+content+' 0 R /Annots ['+annots.join(' ')+'] >>')
+  return pid+' 0 R'
+ })
+ object(tree,'<< /Type /Pages /Count '+kids.length+' /Kids ['+kids.join(' ')+'] >>')
+ object(catalog,'<< /Type /Catalog /Pages '+tree+' 0 R /Lang (zh-Hant) >>')
+ const at=byte
+ push('xref\n0 '+id+'\n0000000000 65535 f \n')
+ for(let i=1;i<id;i++)push(String(offsets[i]).padStart(10,'0')+' 00000 n \n')
+ push('trailer\n<< /Size '+id+' /Root '+catalog+' 0 R >>\nstartxref\n'+at+'\n%%EOF\n')
+ return new Blob(chunks,{type:'application/pdf'})
+}
+
+const STYLES={
+ title:{s:14,g:5,c:COLOR.ink,b:true},body:{s:10.5,g:5,c:COLOR.ink},
+ meta:{s:9.5,g:4,c:COLOR.muted},caption:{s:8.5,g:3.5,c:COLOR.muted},
+ transit:{s:10,g:4,c:COLOR.green,b:true},key:{s:11,g:4,c:COLOR.green,b:true}
+}
+export async function makeItineraryPdf(book,days,options={}){
+ if(!Array.isArray(days)||!days.length)throw Error('沒有可下載的行程')
+ if(days.length>100)throw Error('行程資料過大，無法建立 PDF')
+ await timeout(()=>document.fonts?.ready,1500)
+ const canvas=document.createElement('canvas');canvas.width=Math.ceil(W*SCALE);canvas.height=Math.ceil(H*SCALE);canvas.lang='zh-Hant'
+ const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)throw Error('此裝置無法產生 PDF')
+ ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0)
+ ctx.textBaseline='alphabetic'
+ if('lang' in ctx)ctx.lang='zh-Hant'
+ const title=text(book?.title)||'旅遊行程',request=book?.request??{},shared=commonItineraryNotes(days)
+ const rawDay=day=>Array.isArray(day?.stops)?day.stops:[]
+ const ymd=t=>/^\d{4}-\d{2}-\d{2}$/.test(text(t))?text(t):''
+ const dates=days.map(d=>ymd(d.date)).filter(Boolean).sort()
+ const begin=ymd(request.start)||dates[0]||'',finish=ymd(request.end)||dates.at(-1)||''
+ const range=[begin,finish].filter((x,i,a)=>x&&a.indexOf(x)===i).join(' 至 ')
+ const all=days.flatMap(rawDay)
+ const primary=unique([request.city,...(Array.isArray(request.cities)?request.cities:[]),...all.map(p=>p.city)]).slice(0,10)
+ const nations=unique([request.country,...all.map(p=>p.country)])
+ const bookWhere=[nations.join('・'),primary.join('・')].filter(Boolean).join('　｜　')
+ const pages=[],imageCache=new Map()
+ let y=0,section='',sheet=0,words=[],photos=[],links=[],bodyStart=0
+ const font=(s,b)=>{ctx.font=(b?'700 ':'400 ')+s+'px '+FONT}
+ const fill=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+ function write(value,x,top,s,c=COLOR.ink,b=false,link=''){
+  if(!value)return
+  font(s,b)
+  const baseline=top+s*.88
+  ctx.fillStyle=c;ctx.fillText(value,x,baseline)
+  let n=0
+  words.push({value,x,y:baseline,size:s,widths:Array.from(value,c=>{
+   const w=ctx.measureText(c).width;n+=w;return w
+  })})
+  if(link)links.push({x,y:top,w:n,h:s+3,href:link})
+ }
+ function wrap(raw,maxWidth,s,b){
+  font(s,b);const out=[]
+  for(const paragraph of raw.split(/\r?\n/)){
+   let segment='',width=0
+   for(const char of paragraph){
+    const size=ctx.measureText(char).width
+    if(segment&&width+size>maxWidth){out.push(segment);segment='';width=0}
+    segment+=char;width+=size
    }
-   out.push(line)
+   if(segment)out.push(segment)
   }
   return out
  }
- const line=(x1,x2,at)=>{ctx.fillStyle=C.line;ctx.fillRect(x1,at,x2-x1,1)}
- function startPage(){
-  if(++page>100)throw new Error('行程資料過大，無法建立 PDF')
-  ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H)
-  ctx.fillStyle=C.green;ctx.fillRect(0,0,W,8)
-  print('AURELIA VOYAGE  /  旅遊行程',LEFT,25,10,C.muted,true)
-  const titleLines=wrap(title,RIGHT-LEFT,23,true),parts=titleLines.slice(0,2)
-  parts.forEach((part,i)=>print(i===1&&titleLines.length>2?Array.from(part).slice(0,-1).join('')+'…':part,LEFT,44+i*30,23,C.green,true))
-  y=44+parts.length*30+8
-  line(LEFT,RIGHT,y);y+=17;bodyStart=y
+ const line=(x1,x2,y)=>fill(x1,y,x2-x1,.8,COLOR.line)
+ function start(isCover=false){
+  if(++sheet>100)throw Error('行程資料過大，無法建立 PDF')
+  words=[];photos=[];links=[]
+  fill(0,0,W,H,'#fff')
+  fill(0,0,W,7,COLOR.green)
+  if(isCover){y=bodyStart=44;return}
+  write('AURELIA VOYAGE',L,24,11,COLOR.green,true)
+  const top=wrap(title,220,9,true)[0]??''
+  write(top===title?top:top+'…',R-224,25,9,COLOR.muted,true)
+  line(L,R,44)
+  y=bodyStart=56
  }
- async function endPage(){
-  line(LEFT,RIGHT,H-42)
-  print('AURELIA VOYAGE',LEFT,H-32,9,C.muted)
-  const pageLabel='第 '+page+' 頁'
-  font(9);print(pageLabel,RIGHT-ctx.measureText(pageLabel).width,H-32,9,C.muted)
-  const blob=await new Promise((resolve,reject)=>canvas.toBlob(value=>value?resolve(value):reject(new Error('頁面轉換失敗')),'image/jpeg',0.88))
-  if(blob.type!=='image/jpeg')throw new Error('此裝置無法將行程轉為 PDF')
-  images.push(await blob.arrayBuffer())
+ async function end(){
+  line(L,R,H-38)
+  write('AURELIA VOYAGE　｜　旅行手冊',L,H-29,8,COLOR.muted)
+  const p=String(sheet).padStart(2,'0')
+  font(9,true);write(p,R-ctx.measureText(p).width,H-29,9,COLOR.green,true)
+  pages.push({jpeg:await jpeg(canvas,.78),w:canvas.width,h:canvas.height,words,photos,links})
  }
- function dayHeader(value){
-  const parts=wrap(value,RIGHT-LEFT-20,13,true).slice(0,3)
-  ctx.fillStyle=C.pale;ctx.fillRect(LEFT,y,RIGHT-LEFT,parts.length*18+14)
-  ctx.fillStyle=C.green;ctx.fillRect(LEFT,y,3,parts.length*18+14)
-  parts.forEach((part,i)=>print(part,LEFT+10,y+7+i*18,13,C.green,true))
-  y+=parts.length*18+22
+ function bar(value){
+  const lines=wrap(value,R-L-20,12,true)
+  const h=lines.length*16+12
+  fill(L,y,R-L,h,COLOR.jade);fill(L,y,3,h,COLOR.green)
+  lines.forEach((part,i)=>write(part,L+10,y+6+i*16,12,COLOR.green,true))
+  y+=h+9
  }
- async function pageBreak(withChapter=false){
-  await endPage();startPage()
-  if(withChapter&&chapter)dayHeader(chapter+'（續）')
+ async function next(withHeading=false){
+  await end();start()
+  if(withHeading&&section)bar(section+'（續）')
  }
- async function draw(lines,{indent=0,size=11,colour=C.dark,bold=false}={}){
-  const step=size+6
-  for(const txt of lines){
-   if(y+step>BOTTOM)await pageBreak(true)
-   print(txt,LEFT+indent,y,size,colour,bold);y+=step
+ const sized=(pic,maxWidth,maxHeight)=>{
+  const k=Math.min(maxWidth/pic.w,maxHeight/pic.h)
+  return {w:pic.w*k,h:pic.h*k}
+ }
+ function drawPicture(pic,maxw,maxh,x,top){
+  const dim=sized(pic,maxw,maxh)
+  photos.push({pic,w:dim.w,h:dim.h,x:x+(maxw-dim.w)/2,y:top})
+  return dim.h
+ }
+ function creditRows(pic,width,caption){
+  const {credit,license,creditUrl,licenseUrl}=pic.meta
+  const lines=wrap((caption?caption+'　｜　':'')+credit,width,8.5)
+  return [...lines.map(value=>({value,link:creditUrl})),{value:license+'　｜　PDF 中縮放及壓縮',link:licenseUrl}]
+ }
+ function credit(pic,width,x,caption){
+  for(const item of creditRows(pic,width,caption)){
+   write(item.value,x,y,8.5,COLOR.muted,false,item.link);y+=12
   }
  }
- function makeStop(stop,j,theme,commonPlace){
-  const heading=[String(j+1).padStart(2,'0')+'　'+clean(stop?.name),clean(stop?.time)].filter(Boolean).join('　')
-  const titleLines=wrap(heading,RIGHT-LEFT-16,13,true)
-  const place=commonPlace?'':stopPlace(stop)
-  const placeLines=place?wrap(place,RIGHT-LEFT-24,10):[]
-  const detailLines=fields.flatMap(([key,label])=>{
-   const value=clean(stop?.[key])
-   if(shared.has(key)||(key==='intro'&&theme&&['建議區域：'+theme,'建議區域: '+theme].includes(value)))return []
-   return value?wrap(label+'：'+value,RIGHT-LEFT-24,11):[]
-  })
-  return {titleLines,placeLines,detailLines,height:titleLines.length*19+placeLines.length*16+detailLines.length*17+18}
+ const maxPhotoDays=40
+ const getPhoto=meta=>{
+  const key=imageUrl(meta?.src)
+  if(!key)return Promise.resolve(null)
+  if(!imageCache.has(key))imageCache.set(key,loadPhoto(meta))
+  return imageCache.get(key)
  }
- startPage()
+ const getMeta=(s,i,j)=>typeof options.photoFor==='function'?timeout(()=>options.photoFor(s,i,j),1800):null
+ const queue=async(day,i)=>{
+  if(i>=maxPhotoDays||!options.photoFor)return []
+  const stops=rawDay(day), entries=stops.map((s,j)=>({s,j})).slice(0,12)
+  const metas=await Promise.all(entries.map(({s,j})=>getMeta(s,i,j)))
+  return entries.flatMap(({s,j},k)=>metas[k]?.src?[{meta:metas[k],s,j}]:[]).slice(0,5)
+ }
+ const choosePhotos=async candidates=>{
+  const table=new Map();const seen=new Set()
+  // Try up to five matched files in case the most representative is unavailable.
+  for(const b of candidates){
+   if(table.size>=2)break
+   const pic=await getPhoto(b.meta)
+   if(!pic||seen.has(pic.key))continue
+   seen.add(pic.key);table.set(b.j,pic)
+  }
+  return table
+ }
+ const logoPromise=loadPhoto({src:'./logo.jpg'},true)
+ const coverMetaPromise=typeof options.coverFor==='function'?timeout(()=>options.coverFor(book,days),1800):null
+ const firstMeta=queue(days[0],0)
+ const firstPhotos=firstMeta.then(choosePhotos)
+ const coverPhoto=(await getPhoto(await coverMetaPromise))||[...(await firstPhotos).values()][0]||null
+ const logo=await logoPromise
+ start(true)
+ fill(L,45,R-L,697,COLOR.pale);fill(L,45,5,697,COLOR.green)
+ if(logo)drawPicture(logo,55,44,L+20,62)
+ write('AURELIA VOYAGE',L+(logo?87:21),67,17,COLOR.green,true)
+ write('旅遊手冊　｜　TRAVEL HANDBOOK',L+(logo?88:22),90,10,COLOR.sand,true)
+ y=126
+ const titleLines=wrap(title,R-L-48,31,true)
+ for(const part of titleLines.slice(0,5)){
+  write(part,L+22,y,31,COLOR.green,true);y+=39
+ }
+ y+=7
+ for(const part of wrap(bookWhere,R-L-48,13,true).slice(0,3)){
+  write(part,L+22,y,13,COLOR.ink,true);y+=18
+ }
+ write([range,days.length+' 天'].filter(Boolean).join('　｜　'),L+22,y+5,12,COLOR.sand,true)
+ y+=39
+ if(coverPhoto){
+  y+=drawPicture(coverPhoto,R-L-42,Math.min(340,BOTTOM-y-64),L+21,y)+9
+  credit(coverPhoto,R-L-44,L+22,coverPhoto.meta.alt)
+ }else{
+  line(L+22,R-22,y+18);write('行程・景點・逐段交通',L+22,y+37,13,COLOR.sand)
+ }
+ await end();start()
+ async function drawLines(lines,style,x=L+10){
+  for(const value of lines){
+   if(y+style.s+style.g>BOTTOM)await next(true)
+   write(value,x,y,style.s,style.c,style.b);y+=style.s+style.g
+  }
+ }
+ const rowText=(s,style,width=R-L-23)=>wrap(s,width,style.s,style.b)
+ let incoming=null
  for(const [i,day] of days.entries()){
-  const rawStops=Array.isArray(day?.stops)?day.stops:[]
-  const theme=clean(day?.theme),firstPlace=stopPlace(rawStops[0])
-  const commonPlace=rawStops.length>1&&firstPlace&&rawStops.every(stop=>stopPlace(stop)===firstPlace)?firstPlace:''
-  const label=['第 '+(i+1)+' 天',clean(day?.date),theme].filter(Boolean).join('　')
-  const stops=rawStops.map((stop,j)=>makeStop(stop,j,theme,commonPlace))
-  const headerHeight=Math.min(wrap(label,RIGHT-LEFT-20,13,true).length,3)*18+22
-  const estimated=headerHeight+stops.reduce((sum,s)=>sum+s.height,0)+17
-  // Keep whole days together when they fit on a fresh sheet.
-  if(y>bodyStart&&(y+112>BOTTOM||(estimated<=BOTTOM-bodyStart&&y+estimated>BOTTOM)))await pageBreak()
-  chapter=label;dayHeader(chapter)
-  if(commonPlace){await draw(wrap(commonPlace,RIGHT-LEFT-24,10),{indent:8,size:10,colour:C.muted});y+=5}
-  if(!stops.length){await draw(['尚未安排景點'],{indent:8,colour:C.muted});y+=10}
-  for(const [j,stop] of stops.entries()){
-   // Longer-than-page stops stream across pages, normal stops stay intact.
-   if(y>bodyStart+headerHeight&&(y+Math.min(stop.titleLines.length,3)*19+31>BOTTOM||
-      (stop.height<=BOTTOM-bodyStart-headerHeight-18&&y+stop.height>BOTTOM)))await pageBreak(true)
-   await draw(stop.titleLines,{indent:8,size:13,colour:C.ink,bold:true});y+=3
-   await draw(stop.placeLines,{indent:12,size:10,colour:C.muted})
-   await draw(stop.detailLines,{indent:12})
-   y+=6
-   if(j<stops.length-1&&y+8<BOTTOM){line(LEFT+8,RIGHT-8,y);y+=9}
+  const stops=rawDay(day),theme=text(day.theme),cities=unique(stops.map(s=>s.city)).join('・')
+  const isPrepared=i===0?firstPhotos:incoming
+  incoming=i+1<days.length?queue(days[i+1],i+1).then(choosePhotos):null
+  const art=await isPrepared??new Map()
+  const legs=typeof options.legsFor==='function'?await timeout(()=>options.legsFor(day,i),1500):null
+  const label=['第 '+(i+1)+' 天',text(day.date),cities,theme&&theme!==cities?theme:''].filter(Boolean).join('　｜　')
+  const cards=stops.map((s,j)=>{
+   const before=itineraryLegText(legs?.[j-1])
+   const titleRows=rowText([String(j+1).padStart(2,'0'),text(s.time),text(s.name)].filter(Boolean).join('　'),STYLES.title)
+   const info=[place(s)].filter(Boolean).flatMap(value=>rowText(value,STYLES.meta))
+   const paragraphs=fields.flatMap(([key,label])=>{
+    const value=text(s[key])
+    if(!value||shared.has(key)||(key==='intro'&&theme&&['建議區域：'+theme,'建議區域: '+theme].includes(value)))return []
+    return (label+'：'+value).split(/\r?\n/)
+   })
+   const picture=art.get(j),picW=184,picMaxH=120
+   const pictureH=picture?sized(picture,picW,picMaxH).h+7+12*creditRows(picture,picW,'').length:0
+   const step=STYLES.body.s+STYLES.body.g
+   const narrow=picture?Math.floor(pictureH/step):0, rows=[]
+   font(STYLES.body.s,false)
+   for(const paragraph of paragraphs){
+    let current='',width=0
+    for(const cp of paragraph){
+     const w=ctx.measureText(cp).width
+     const limit=rows.length<narrow?R-L-picW-35:R-L-23
+     if(current&&width+w>limit){rows.push(current);current='';width=0}
+     current+=cp;width+=w
+    }
+    if(current)rows.push(current)
+   }
+   const details=rows.slice(narrow),alongside=rows.slice(0,narrow)
+   const legRows=before?rowText('逐段交通　'+before,STYLES.transit,R-L-35):[]
+   const anchor=titleRows.length*19+info.length*13.5+pictureH+Math.min(details.length,2)*step+legRows.length*14+19
+   return {titleRows,info,details,alongside,picture,picW,picMaxH,legRows,anchor}
+  })
+  const barHeight=wrap(label,R-L-20,12,true).length*16+21
+  if(y+barHeight+Math.min(cards[0]?.anchor??40,395)>BOTTOM&&y>bodyStart)await next()
+  section=label;bar(label)
+  if(!cards.length){await drawLines(['尚未安排景點'],STYLES.meta);y+=10;continue}
+  for(const {titleRows,info,details,alongside,picture,picW,picMaxH,legRows,anchor} of cards){
+   if(y+Math.min(anchor,395)>BOTTOM&&y>bodyStart+55)await next(true)
+   if(legRows.length){
+    const h=legRows.length*14+10
+    if(y+h+32>BOTTOM)await next(true)
+    fill(L+8,y,R-L-16,h,COLOR.pale)
+    legRows.forEach((value,k)=>write(value,L+14,y+5+k*14,10,COLOR.green,true));y+=h+8
+   }
+   await drawLines(titleRows,STYLES.title)
+   await drawLines(info,STYLES.meta)
+   if(picture){
+    const initial=y,x=R-10-picW
+    y+=drawPicture(picture,picW,picMaxH,x,y)+4
+    credit(picture,picW,x,'');const floor=y+3;y=initial
+    await drawLines(alongside,STYLES.body)
+    y=Math.max(y,floor)
+   }
+   await drawLines(details,STYLES.body)
+   if(y+11<BOTTOM){line(L+9,R-9,y+2);y+=9}
   }
-  y+=17
+  y+=10
  }
  if(shared.size){
-  const labels=[...shared.values()].flatMap(({label,value})=>wrap(label+'：'+value,RIGHT-LEFT-24,11))
-  if(y+60+labels.length*17>BOTTOM)await pageBreak()
-  chapter='全程共用資訊'
-  dayHeader(chapter)
-  await draw(labels,{indent:8})
+  const rows=[...shared.values()].flatMap(({label,value})=>rowText(label+'：'+value,STYLES.body))
+  if(y+82>BOTTOM)await next()
+  section='全程共用資訊';bar(section);await drawLines(rows,STYLES.body)
  }
- await endPage()
- return pdfFromJpegs(images)
+ await end()
+ return pdf(pages)
 }

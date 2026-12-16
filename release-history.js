@@ -1,6 +1,11 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.4.1',date:'2026-12-16',title:'旅遊手冊 PDF、逐段交通及旅伴邀請',material:true,notificationId:7,sections:{
+    '逐段交通':['日本行程的個人正式版可在兩站之間查看交通建議和導航。你在此裝置核對並儲存的交通資料可離線查看；即時班次和車資仍需連網查詢。'],
+    'PDF 旅遊手冊':['A4 封面、照片、頁碼與可選取文字；只在有合法且相符的照片時嵌入，並保留來源與授權。同一裝置已儲存的逐段交通可匯出。'],
+    '排序與邀請':['編輯版本可從景點名稱旁的六點把手拖曳，也可上移、下移或復原。旅伴仍使用 AV 原站邀請連結。']
+  }},
   {version:'V2.4',date:'2026-12-16',title:'日本自由行智慧交通與每日分析',material:true,notificationId:6,sections:{
     '我的旅遊書':['比較原順序與建議順序、檢查時間衝突、看站間交通與附近替代；只在你確認後才修改編輯版。'],
     '行程規劃':['沒有目的地想法時，用月份、天數與偏好挑選日本城市；既有日本一鍵排程及離線資料仍可使用。']

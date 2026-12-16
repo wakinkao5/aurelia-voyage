@@ -823,13 +823,37 @@ html:has(body.av-interior){scrollbar-gutter:stable both-edges}
 
 .map-navigation{min-height:44px;width:fit-content;padding:.38rem .65rem;font-size:.88rem;font-weight:700;text-decoration:none}
 .map-navigation:focus-visible,.stop-order-handle:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.book-spot-visual .av-spot-heading.has-order-handle{
+ grid-template-columns:auto minmax(0,1fr) auto;column-gap:.42rem
+}
 .stop-order-handle{
- min-height:44px;padding:.35rem .7rem;margin:0 0 .45rem;cursor:grab;touch-action:none;
- user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-size:.84rem
+ display:grid;place-items:center;box-sizing:border-box;width:36px;height:44px;min-height:44px;
+ padding:0;margin:0;cursor:grab;touch-action:none;border-radius:.58rem;color:#456459;
+ background:transparent;border:1px solid transparent;font:700 1.17rem/1 system-ui,sans-serif;
+ user-select:none;-webkit-user-select:none;-webkit-touch-callout:none
+}
+.stop-order-handle:hover,.stop-order-handle:focus-visible{background:#edf5ef;border-color:#c9dcd1}
+.stop-order-dots{
+ width:12px;height:18px;pointer-events:none;
+ background:radial-gradient(circle,currentColor 1.35px,transparent 1.65px) 0 0/6px 6px
 }
 .stop-list-dragging .stop-order-handle{cursor:grabbing}
-.stop-dragging{opacity:.65}
-.stop-drop-target{outline:2px solid #285c7e;outline-offset:2px;border-radius:.35rem}
+.stop-dragging{opacity:.55}
+.daily-stops > [data-reorder-stop]{position:relative}
+.daily-stops > .stop-drop-before::before,.daily-stops > .stop-drop-after::after{
+ content:"";position:absolute;left:0;right:0;z-index:2;height:4px;border-radius:2px;
+ background:#286a56;box-shadow:0 0 0 2px #e5f5ec;pointer-events:none
+}
+.daily-stops > .stop-drop-before::before{top:-4px}
+.daily-stops > .stop-drop-after::after{bottom:-4px}
+.av-order-ghost{
+ position:fixed;top:0;left:0;z-index:20;pointer-events:none;padding:.38rem .6rem;
+ max-width:min(14rem,calc(100vw - 20px));border:1px solid #89aa9b;border-radius:.55rem;
+ color:#173f33;background:#f0faf4;box-shadow:0 3px 15px #153c3426;
+ overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:.84rem;font-weight:700
+}
+.stop-order-undo{margin:.42rem 0;align-items:center}
+.stop-order-undo p{margin:0}
 .stop-order-warning{color:#794214;font-size:.9rem;font-weight:650}
 
 .credential-form,
