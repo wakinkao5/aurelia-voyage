@@ -10,6 +10,12 @@ on:
       - tools/av_intake/**
       - .github/workflows/jp-database-pilot.yml
   workflow_dispatch:
+    inputs:
+      record_budget:
+        description: '5,000 normally; 3,000 when source or runner limited'
+        type: choice
+        options: ['5000', '3000']
+        default: '5000'
 permissions:
   contents: read
 concurrency:
@@ -18,7 +24,7 @@ concurrency:
 jobs:
   audit-and-pilot:
     runs-on: ubuntu-latest
-    timeout-minutes: 82
+    timeout-minutes: 123
     env:
       PYTHONPATH: tools
     steps:
@@ -27,51 +33,112 @@ jobs:
           persist-credentials: false
       - name: Audit published catalogue and prepare the fixed 900-place pilot
         run: python3 tools/jp_database/audit.py --out "$RUNNER_TEMP/av-audit" | tee -a "$GITHUB_STEP_SUMMARY"
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/av-jp-pilot
-          key: av-jp-db-v233-900-${{ github.run_id }}-${{ github.run_attempt }}
+          key: av-jp-db-v233-900-restore-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: av-jp-db-v233-900-
       - name: Install image encoder
         run: python3 -m pip install 'Pillow==12.0.0'
-      - name: Run joint photo and details intake
+      - name: Verify the restored checkpoint and prepare continuation
+        id: prepare
         run: |
           set -euo pipefail
           state="$RUNNER_TEMP/av-jp-pilot"
           python3 - "$state" <<'PY'
-          import pathlib,sqlite3,sys
+          import json,pathlib,sqlite3,sys
           path=pathlib.Path(sys.argv[1])/'checkpoint.sqlite'
-          if not path.is_file(): raise SystemExit('Checkpoint cache missing; no restart permitted.')
+          floor=int(json.loads(pathlib.Path('tools/jp_database/verified-pilot.json').read_text())['last_completed_processed'])
+          if not path.is_file(): raise SystemExit('Missing checkpoint; no restart permitted.')
           with sqlite3.connect(path.as_uri()+'?mode=ro',uri=True) as db:
-              count=db.execute('select count(*) from work').fetchone()[0]
-          if count < 7163: raise SystemExit(f'Checkpoint too old ({count}); no restart permitted.')
-          print(f'Continuation checkpoint: {count} existing records')
+              count=int(db.execute('select count(*) from work').fetchone()[0])
+          if count < floor: raise SystemExit(f'Old checkpoint {count} < {floor}; no restart permitted.')
+          print(f'Continuation checkpoint: {count}')
           PY
-          work_total() {
+          mkdir -p "$state/night-reports"
+          cat > "$RUNNER_TEMP/av-run-block.sh" <<'BASH'
+          set -euo pipefail
+          state="$RUNNER_TEMP/av-jp-pilot"
+          test ! -f "$RUNNER_TEMP/av-enrichment-limit" || exit 0
+          totals() {
             python3 - "$state/checkpoint.sqlite" <<'PY'
           import sqlite3,sys
           with sqlite3.connect(sys.argv[1]) as db:
               print(*db.execute("select count(*),coalesce(sum(tries),0) from work").fetchone())
           PY
           }
-          mkdir -p "$state/night-reports"
-          previous="$(work_total)"
-          for batch in $(seq 1 12); do
-            echo "Starting bounded 500-record candidate batch $batch (checkpoint: $previous)" | tee -a "$GITHUB_STEP_SUMMARY"
-            python3 -m jp_database.pilot --audit "$RUNNER_TEMP/av-audit" --out "$state" --seconds 330 --mode bulk --batch-limit 500 --reviewed-pilot tools/jp_database/verified-pilot.json | tee -a "$GITHUB_STEP_SUMMARY"
-            cp "$state/report.json" "$state/night-reports/batch-$batch.json"
-            current="$(work_total)"
-            if [ "$previous" = "$current" ]; then
-              echo 'No checkpoint advancement; retained data, stop without restart.' | tee -a "$GITHUB_STEP_SUMMARY"
+          read -r start tries <<< "$(totals)"
+          before="$start $tries"
+          for part in $(seq 1 4); do
+            read -r current _ <<< "$(totals)"
+            remaining=$((1000 - current + start))
+            if (( remaining <= 0 )); then break; fi
+            (( remaining <= 500 )) || remaining=500
+            if [ "$(du -sm "$state" | cut -f1)" -ge 900 ]; then
+              echo 'Storage guard: save checkpoint; no further requests in this run.' | tee -a "$GITHUB_STEP_SUMMARY"
+              touch "$RUNNER_TEMP/av-enrichment-limit"
               break
             fi
-            previous="$current"
-            if [ "$(du -sm "$state" | cut -f1)" -gt 900 ]; then
-              echo 'Candidate cache reached local storage guard; retained checkpoint.' | tee -a "$GITHUB_STEP_SUMMARY"
+            python3 -m jp_database.pilot --audit "$RUNNER_TEMP/av-audit" --out "$state" --seconds 330 --mode bulk --batch-limit "$remaining" --reviewed-pilot tools/jp_database/verified-pilot.json | tee -a "$GITHUB_STEP_SUMMARY"
+            cp "$state/report.json" "$state/night-reports/${GITHUB_RUN_ID}-${1}-${part}.json"
+            after="$(totals)"
+            if [ "$before" = "$after" ]; then
+              echo 'No checkpoint advancement; retain progress.' | tee -a "$GITHUB_STEP_SUMMARY"
+              touch "$RUNNER_TEMP/av-enrichment-limit"
               break
             fi
+            before="$after"
             sleep 4
           done
+          echo "Durable block $1 checkpoint: $(totals)" | tee -a "$GITHUB_STEP_SUMMARY"
+          BASH
+      - name: Continue checkpoint block 1
+        id: block1
+        run: bash "$RUNNER_TEMP/av-run-block.sh" 1
+      - name: Save durable checkpoint 1
+        if: ${{ always() && steps.prepare.outcome == 'success' && (steps.block1.outcome == 'success' || steps.block1.outcome == 'failure') }}
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/av-jp-pilot
+          key: av-jp-db-v233-900-${{ github.run_id }}-${{ github.run_attempt }}-block1
+      - name: Continue checkpoint block 2
+        id: block2
+        run: bash "$RUNNER_TEMP/av-run-block.sh" 2
+      - name: Save durable checkpoint 2
+        if: ${{ always() && steps.prepare.outcome == 'success' && (steps.block2.outcome == 'success' || steps.block2.outcome == 'failure') }}
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/av-jp-pilot
+          key: av-jp-db-v233-900-${{ github.run_id }}-${{ github.run_attempt }}-block2
+      - name: Continue checkpoint block 3
+        id: block3
+        run: bash "$RUNNER_TEMP/av-run-block.sh" 3
+      - name: Save durable checkpoint 3
+        if: ${{ always() && steps.prepare.outcome == 'success' && (steps.block3.outcome == 'success' || steps.block3.outcome == 'failure') }}
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/av-jp-pilot
+          key: av-jp-db-v233-900-${{ github.run_id }}-${{ github.run_attempt }}-block3
+      - name: Continue checkpoint block 4
+        id: block4
+        if: ${{ inputs.record_budget != '3000' }}
+        run: bash "$RUNNER_TEMP/av-run-block.sh" 4
+      - name: Save durable checkpoint 4
+        if: ${{ always() && inputs.record_budget != '3000' && steps.prepare.outcome == 'success' && (steps.block4.outcome == 'success' || steps.block4.outcome == 'failure') }}
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/av-jp-pilot
+          key: av-jp-db-v233-900-${{ github.run_id }}-${{ github.run_attempt }}-block4
+      - name: Continue checkpoint block 5
+        id: block5
+        if: ${{ inputs.record_budget != '3000' }}
+        run: bash "$RUNNER_TEMP/av-run-block.sh" 5
+      - name: Save durable checkpoint 5
+        if: ${{ always() && inputs.record_budget != '3000' && steps.prepare.outcome == 'success' && (steps.block5.outcome == 'success' || steps.block5.outcome == 'failure') }}
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/av-jp-pilot
+          key: av-jp-db-v233-900-${{ github.run_id }}-${{ github.run_attempt }}-block5
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
