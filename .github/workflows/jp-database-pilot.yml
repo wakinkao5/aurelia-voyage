@@ -6,6 +6,7 @@ on:
       - tools/jp_database/audit.py
       - tools/jp_database/catalogue-profile.mjs
       - tools/jp_database/pilot.py
+      - tools/jp_database/verified-pilot.json
       - tools/av_intake/**
       - .github/workflows/jp-database-pilot.yml
   workflow_dispatch:
@@ -34,7 +35,12 @@ jobs:
       - name: Install image encoder
         run: python3 -m pip install 'Pillow==12.0.0'
       - name: Run joint photo and details intake
-        run: python3 -m jp_database.pilot --audit "$RUNNER_TEMP/av-audit" --out "$RUNNER_TEMP/av-jp-pilot" --seconds 1740 | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          if [ -f tools/jp_database/verified-pilot.json ]; then
+            python3 -m jp_database.pilot --audit "$RUNNER_TEMP/av-audit" --out "$RUNNER_TEMP/av-jp-pilot" --seconds 1260 --mode bulk --batch-limit 500 --reviewed-pilot tools/jp_database/verified-pilot.json | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            python3 -m jp_database.pilot --audit "$RUNNER_TEMP/av-audit" --out "$RUNNER_TEMP/av-jp-pilot" --seconds 1740 | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

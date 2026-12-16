@@ -15,13 +15,15 @@ def main():
     a=p.parse_args()
     pilot=[r['key'] for r in load(a.audit/'pilot.zip')]
     if len(pilot)!=900: p.error('expected 900 unique pilot selections')
+    hold=[]
     if a.mode=='bulk':
         if not a.reviewed_pilot or not a.reviewed_pilot.is_file():p.error('nationwide execution requires the passed pilot QA record')
         gate=json.loads(a.reviewed_pilot.read_text())
         if gate.get('result')!='passed' or gate.get('sample_size')!=900 or not gate.get('evidence_url'):p.error('invalid pilot QA record')
+        hold=gate.get('hold_ids',[])
     started=time.monotonic()
     result=run(SimpleNamespace(input=a.audit/'eligible-national.zip',out=a.out,limit=a.batch_limit,
-         mode=a.mode,seconds=a.seconds,baseline_map=None,pilot_keys=pilot,joint=True,prioritized=True))
+         mode=a.mode,seconds=a.seconds,baseline_map=None,pilot_keys=pilot,joint=True,prioritized=True,hold=hold))
     candidates=json.loads((a.out/'details-candidates.json').read_text())
     print(json.dumps({'photo_run':result,'detail_candidates':len(candidates),
             'stage_seconds':round(time.monotonic()-started,2),'production_writes':0},ensure_ascii=False))

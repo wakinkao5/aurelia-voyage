@@ -1,0 +1,11 @@
+{
+  "result": "passed",
+  "scope": "collection only; never auto-publish",
+  "sample_size": 900,
+  "matched_candidates": 183,
+  "detail_candidates": 268,
+  "spot_check_count": 28,
+  "evidence_url": "https://github.com/wakinkao5/aurelia-voyage/actions/runs/49731884308",
+  "review_cautions": ["Legacy closed attraction Q11381116 is quarantined", "A subject-linked artwork or old exhibition image is not automatically a usable scene photo", "Manual evidence is required for release; full sample precision is not established"],
+  "hold_ids": ["Q11381116"]
+}

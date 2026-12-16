@@ -216,7 +216,12 @@ def run(args):
     seen={m.get('source_sha1') or m.get('downloaded_sha256') for m in existing.values()}
     seen|={json.loads(m).get('source_sha1') or json.loads(m).get('downloaded_sha256') for m, in db.execute("SELECT media FROM work WHERE state='matched'")}
     previous={k:(s,t) for k,s,t in db.execute('SELECT key,state,tries FROM work')}
-    todo=[r for r in selected if previous.get(r['key'],('',0))[0] not in {'matched','no_eligible_photo'}
+    hold=set(getattr(args,'hold',[]))
+    if hold:
+        db.executemany("UPDATE work SET state='withheld' WHERE key=?",((k,) for k in hold))
+        db.executemany("DELETE FROM detail WHERE key=?",((k,) for k in hold))
+        db.commit()
+    todo=[r for r in selected if r['key'] not in hold and previous.get(r['key'],('',0))[0] not in {'matched','no_eligible_photo'}
           and previous.get(r['key'],('',0))[1]<2]
     if args.limit and args.mode!='pilot':todo=todo[:args.limit]
     order=[r['key'] for r in selected]; started=time.monotonic()
@@ -267,6 +272,8 @@ def run(args):
             f=next((f for x in claim(e,'P18') if (f:=commons.filename(x)) and not LOGO.search(f)),None)
             for r,mode in lst:
                 if entity_match(r,e):
+                    if any(claim(e,'P576')):
+                        ev(r['key'],mode,'closed_entity_review');continue
                     detail(r,q,e)
                     if f:requests[r['key']]=(f,'https://www.wikidata.org/wiki/'+q+'#P18',mode)
                 else:ev(r['key'],mode,'identity_mismatch')
