@@ -410,13 +410,14 @@ async function render() {
   removeEventListener('beforeunload',protectUnsavedContent)
   main.replaceChildren()
   if(mobileHubPages.has(view)){
-    const bar=el('div',{class:'av-hub-heading'},
+    const shortcuts=view==='encyclopedia'&&avSyncConfig
+    const bar=el('div',{class:'av-hub-heading'+(shortcuts?' has-favorite':'')},
       action('‹ 返回首頁',()=>{
         if(view==='plan'&&hasUnsavedContent()&&!confirm('目前有尚未儲存的修改。確定返回首頁？'))return
         return go('home')
       },{class:'av-hub-home'}),
       el('h1',{},t[view]),
-      view==='encyclopedia'&&avSyncConfig&&action('❤️ 我的最愛',()=>go('favorites'),{class:'favorite-entry'}))
+      shortcuts&&action([directoryIcon('favorite'),'我的最愛'],()=>go('favorites'),{class:'favorite-entry'}))
     main.append(bar)
   }
   if(compactPage&&view!=='japanGuide'){
@@ -671,7 +672,7 @@ function directoryIcon(kind){
   for(const [k,v] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',
     'stroke-width':'1.65','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',focusable:'false'}))svg.setAttribute(k,v)
   const path=document.createElementNS(ns,'path')
-  path.setAttribute('d',kind==='exchange'?'M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm1 4h8M8 12h1m5 0h2m-8 4h1m5 0h2':toolboxIcons[kind])
+  path.setAttribute('d',kind==='favorite'?'M20.9 8.6c0 4.5-8.9 9.6-8.9 9.6s-8.9-5.1-8.9-9.6a4.7 4.7 0 0 1 8.9-2.1 4.7 4.7 0 0 1 8.9 2.1Z':kind==='exchange'?'M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm1 4h8M8 12h1m5 0h2m-8 4h1m5 0h2':toolboxIcons[kind])
   svg.append(path)
   return svg
 }
@@ -686,14 +687,26 @@ const toolboxShort=Object.freeze({
   catchtable:'餐廳訂位與候位',wowpass:'旅遊支付與換匯',everland:'園區地圖與設施',
   'lotte-world':'園區地圖與設施',cwa:'台灣天氣與警特報'
 })
+const toolboxDisplayNames={
+  'google-maps':'Google 地圖','apple-maps':'Apple 地圖',uber:'Uber 叫車','google-translate':'Google 翻譯',
+  'google-lens':'Google 智慧鏡頭',trifa:'旅遊 eSIM',klook:'客路旅遊',kkday:'旅遊體驗・KKday',
+  jorudan:'日本乘換案內',tabelog:'日本美食評價',go:'日本計程車',innn:'機場接送',payke:'日本商品查詢',
+  'visit-japan-web':'日本入境申報','tokyo-disney':'東京迪士尼','usj':'日本環球影城',
+  'refund-ledger':'旅遊退稅記帳','naver-map':'韓國地圖・NAVER','kakao-map':'韓國地圖・Kakao',
+  'kakao-t':'韓國叫車',papago:'韓文翻譯', 'subway-korea':'韓國地鐵','catchtable':'韓國餐廳訂位',
+  wowpass:'韓國旅遊支付',everland:'愛寶樂園','lotte-world':'樂天世界',cwa:'中央氣象署'
+}
 function toolbox() {
-  const scope=select('toolbox-country',Object.keys(toolboxCountries),'JP')
-  for(const option of scope.options)option.textContent=toolboxCountries[option.value]
-  const summary=el('p',{class:'tool-directory-status',role:'status','aria-live':'polite'})
+  const key='av.toolbox.country.v1'
+  const countries=Object.keys(toolboxCountries)
+  let selection='JP'
+  try{const previous=localStorage.getItem(key);if(countries.includes(previous))selection=previous}catch{}
+  const scope=select('toolbox-country',countries,selection)
+  scope.setAttribute('aria-label','選擇國家或地區')
+  const flags={JP:'🇯🇵',KR:'🇰🇷',TW:'🇹🇼'}
+  for(const option of scope.options)option.textContent=flags[option.value]+' '+toolboxCountries[option.value]
   const focused=el('section',{class:'tool-directory-section','aria-labelledby':'toolbox-specific-title'})
-  const jpGuideShortcut=el('div',{class:'jpg-tool-shortcut'},el('strong',{},'各國旅遊指南'),
-    action([el('span',{class:'av-tool-guide-desktop'},'開啟日本旅遊指南'),
-      el('span',{class:'av-tool-guide-mobile'},'各國旅遊指南・日本 →')],()=>openJapanGuide('toolbox')))
+  const jpGuideShortcut=action('旅遊指南',()=>openJapanGuide('toolbox'),{class:'av-tool-guide-246'})
   const official=(item,href,label)=>el('a',{class:'tool-directory-link',href,target:'_blank',rel:'noopener noreferrer',
     'aria-label':item.name+'：'+label+'（另開視窗）'},label,el('span',{'aria-hidden':'true'},' ↗'))
   const appLabel=(href,fallback)=>href.startsWith('https://apps.apple.com/')?'iPhone App':
@@ -702,9 +715,11 @@ function toolbox() {
     el('summary',{class:'tool-directory-summary'},
       el('span',{class:'tool-directory-card-heading'},
         el('span',{class:'tool-directory-icon','aria-hidden':'true'},directoryIcon(item.kind)),
-        el('span',{class:'tool-directory-card-title'},item.name)),
-      el('span',{class:'tool-directory-short'},toolboxShort[item.id])),
+        el('span',{class:'tool-directory-card-title'},toolboxDisplayNames[item.id]??item.name)),
+      el('span',{class:'tool-directory-short'},toolboxShort[item.id]),
+      el('span',{class:'av-tool-arrow','aria-hidden':'true'})),
     el('div',{class:'tool-directory-panel'},
+      el('p',{class:'av-tool-full-name'},[toolboxDisplayNames[item.id]!==item.name&&toolboxDisplayNames[item.id],item.name].filter(Boolean).join(' · ')),
       el('p',{class:'tool-directory-description'},item.description),
       el('p',{class:'tool-directory-scope'},'適用：'+item.detail),
       el('div',{class:'tool-directory-links'},
@@ -712,18 +727,17 @@ function toolbox() {
   const grid=items=>el('div',{class:'tool-directory-grid'},...items.map(itemCard))
   function draw(){
     const {specific}=toolboxFor(scope.value)
-    const country=toolboxCountries[scope.value]
-    focused.replaceChildren(el('h2',{id:'toolbox-specific-title'},country+'專屬工具',
-      el('span',{class:'av-tool-count-mobile'},' · '+specific.length+' 項')),grid(specific))
-    summary.textContent=country+'專屬工具 '+specific.length+' 項'
-    jpGuideShortcut.hidden=scope.value!=='JP'
+    focused.replaceChildren(el('h2',{id:'toolbox-specific-title'},'專屬工具',
+      el('small',{class:'av-tool-count-246'},specific.length+' 項')),grid(specific))
+    jpGuideShortcut.disabled=scope.value!=='JP'
+    jpGuideShortcut.title=jpGuideShortcut.disabled?'旅遊指南目前僅提供日本':'開啟日本旅遊指南'
   }
-  scope.onchange=draw
+  scope.onchange=()=>{try{localStorage.setItem(key,scope.value)}catch{};draw()}
   const exchange=action('AV 匯率計算機',openExchange,{class:'av-tool-mini primary'})
   exchange.prepend(directoryIcon('exchange'))
   const ledger=ledgerLink('旅遊記帳／快速分攤',{class:'av-tool-mini button'})
   ledger.prepend(directoryIcon('wallet'))
-  main.append(el('div',{class:'tool-directory-toolbar'},field('選擇國家或地區',scope),summary),jpGuideShortcut,focused,
+  main.append(el('div',{class:'av-tool-country-246'},scope,jpGuideShortcut),focused,
     el('section',{class:'tool-directory-section','aria-labelledby':'toolbox-common-title'},
       el('h2',{id:'toolbox-common-title'},'全球通用工具'),grid(toolboxFor('JP').global)),
     el('p',{class:'tool-directory-note'},'AV 只提供用途介紹和官方連結。服務地區與費用以各工具官方資訊為準。'),
@@ -1329,8 +1343,7 @@ async function books() {
   const mine=library.owned
   const shared=joint.records.filter(r=>r.role!=='owner')
   if (view!=='books'||owner()!==account||!currentHeading?.isConnected)return
-  const personal=el('section',{class:'av-personal-books','aria-labelledby':'av-personal-books-title'},
-    el('h2',{id:'av-personal-books-title'},'個人旅遊書'))
+  const personal=el('section',{class:'av-personal-books','aria-label':'個人旅遊書'})
   if (!library.privateBooks.length&&!mine.length) personal.append(el('p',{},t.noBooks))
   personal.append(el('div',{class:'grid'},library.privateBooks.sort((a,b)=>b.updated.localeCompare(a.updated)).map(item =>
     card(el('h3',{},item.title),el('p',{class:'meta'},metadata(item)),

@@ -1,6 +1,10 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.4.6',date:'2026-12-16',title:'內頁排版與旅遊工具箱微調',material:true,notificationId:11,sections:{
+    '內頁':['返回鍵、標題與收藏入口對齊；靈感區改為燈泡、兩行提示和單一箭頭；個人旅遊書直接呈現，不再重複標題。'],
+    '旅遊工具箱':['國旗選單與旅遊指南並列，記住上次國家。工具卡優先顯示中文，完整名稱及連結可展開。']
+  }},
   {version:'V2.4.5',date:'2026-12-16',title:'五大內頁與逐段交通',material:true,notificationId:10,sections:{
     '五大內頁':['返回首頁和頁名同列。探索世界的地球圖變矮，旅遊靈感更容易辨認，景點百科的我的最愛移到上方。搜尋模式保留原位。'],
     '逐段交通':['有明確座標的兩站，可查 OpenStreetMap 步行或自駕路徑，並將查詢結果儲存到這台裝置。大眾運輸班次與車資仍需另查。']

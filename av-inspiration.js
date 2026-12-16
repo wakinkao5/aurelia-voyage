@@ -81,7 +81,13 @@ export function createJapanInspiration({getSelection=()=>({}),onChoose=()=>{}}={
  const button=(text,fn)=>{const b=node('button',text,{type:'button'});b.addEventListener('click',fn);return b};
  const panel=node('details','',{class:'card av-japan-inspiration'});
  const summary=node('summary','');
- summary.append(node('strong','還沒想好去哪裡？'),node('span','點此探索旅遊靈感',{class:'av-inspiration-caption'}));
+ const ns='http://www.w3.org/2000/svg', bulb=doc.createElementNS(ns,'svg'), line=doc.createElementNS(ns,'path');
+ for(const [k,v] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.65','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'av-inspiration-bulb'}))bulb.setAttribute(k,v);
+ line.setAttribute('d','M9 18h6m-5 3h4m-6-7a6 6 0 1 1 8 0c-.7.7-1 1.5-1 2H9c0-.5-.3-1.3-1-2Z');
+ bulb.append(line);
+ const words=node('span','',{class:'av-inspiration-words'});
+ words.append(node('strong','還沒想好去哪裡？'),node('span','點此探索旅遊靈感',{class:'av-inspiration-caption'}));
+ summary.append(bulb,words,node('span','',{class:'av-inspiration-chevron','aria-hidden':'true'}));
  panel.append(summary);
  const wrap=node('div');
  const note=node('p','以 AV 既有景點分類與日本月曆推薦方向，不代表當日營業或即時花況。',{class:'meta'});

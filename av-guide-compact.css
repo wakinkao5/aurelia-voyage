@@ -170,3 +170,44 @@ body > .av-mobile-home{display:none}
 @media (max-width:375px){
  #main[data-page=encyclopedia]>.av-hub-heading .favorite-entry{margin-left:0}
 }
+
+/* V2.4.6: polish only, scoped to the five hub headers and affected controls. */
+#main>.av-hub-heading{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.35rem .55rem}
+#main>.av-hub-heading:not(.has-favorite){padding-inline-end:24px}
+#main>.av-hub-heading:not(.has-favorite) h1{justify-self:end}
+#main>.av-hub-heading.has-favorite{grid-template-columns:auto minmax(0,1fr) auto}
+#main>.av-hub-heading.has-favorite h1{justify-self:center}
+#main>.av-hub-heading.has-favorite .favorite-entry{display:inline-flex;align-items:center;gap:.25rem;justify-self:end;margin:0;padding:.15rem 0 .15rem .2rem;border:0;box-shadow:none;background:transparent;color:#215747;font-size:.94rem}
+#main>.av-hub-heading.has-favorite .favorite-entry svg{width:17px;height:17px;flex:none}
+#main .av-japan-inspiration{padding:0;margin:.38rem 0 .48rem}
+#main .av-japan-inspiration>summary{display:flex;align-items:center;gap:.55rem;list-style:none;margin:0;padding:.18rem .65rem;min-height:58px;line-height:1.14;cursor:pointer}
+#main .av-japan-inspiration>summary::marker{content:''}
+#main .av-japan-inspiration>summary::-webkit-details-marker{display:none}
+#main .av-japan-inspiration>div{padding:.35rem .65rem .65rem}
+#main .av-inspiration-bulb{inline-size:20px;block-size:20px;color:#42634c;flex:none}
+#main .av-inspiration-words{flex:1;min-width:0}
+#main .av-inspiration-caption{margin:.12rem 0 0}
+#main .av-inspiration-caption::after,#main .av-japan-inspiration[open] .av-inspiration-caption::after{content:none}
+#main .av-inspiration-chevron,.av-tool-arrow{display:inline-block;inline-size:.48rem;block-size:.48rem;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);flex:none}
+#main .av-japan-inspiration[open] .av-inspiration-chevron,.tool-directory-card[open] .av-tool-arrow{transform:rotate(225deg)}
+#main[data-page=books] .av-personal-books>.grid:first-child{margin-top:0}
+#main[data-page=toolbox] .av-tool-country-246{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.48rem;align-items:center;margin:0 0 .48rem}
+#main[data-page=toolbox] .av-tool-country-246 :is(select,button){margin:0;min-height:44px}
+#main[data-page=toolbox] .av-tool-guide-246{color:#5b3a7c;background:#f1e9fa;border-color:#cdb9e4}
+#main[data-page=toolbox] #toolbox-specific-title{display:flex;align-items:center;justify-content:space-between}
+#main[data-page=toolbox] .av-tool-count-246{font-size:.83rem;color:#634881;font-weight:600}
+#main[data-page=toolbox] .tool-directory-grid{gap:clamp(.26rem,1.2vw,.49rem);align-items:stretch}
+#main[data-page=toolbox] .tool-directory-summary{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:.35rem;row-gap:.17rem;align-content:center;min-height:64px;padding:.38rem .55rem  .38rem .55rem;list-style:none}
+#main[data-page=toolbox] .tool-directory-summary::after,#main[data-page=toolbox] .tool-directory-summary::before{content:none}
+#main[data-page=toolbox] .tool-directory-summary::-webkit-details-marker{display:none}
+#main[data-page=toolbox] .tool-directory-summary::marker{content:''}
+#main[data-page=toolbox] .tool-directory-card-heading{grid-area:1/1;min-width:0}
+#main[data-page=toolbox] .tool-directory-short{grid-area:2/1;min-width:0;overflow-wrap:anywhere}
+#main[data-page=toolbox] .av-tool-arrow{grid-area:1/2/3/3;align-self:center}
+#main[data-page=toolbox] .tool-directory-icon svg{width:19px;height:19px}
+#main[data-page=toolbox] .av-tool-full-name{font-weight:650}
+@media(max-width:359px){
+ #main>.av-hub-heading.has-favorite{column-gap:.3rem}
+ #main>.av-hub-heading.has-favorite .av-hub-home{padding-inline:.45rem}
+ #main>.av-hub-heading.has-favorite .favorite-entry{gap:.16rem}
+}
