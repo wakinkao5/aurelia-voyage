@@ -16,6 +16,9 @@ on:
         type: choice
         options: ['5000', '3000']
         default: '5000'
+      archived_floor:
+        type: string
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -25,8 +28,12 @@ jobs:
   audit-and-pilot:
     runs-on: ubuntu-latest
     timeout-minutes: 123
+    if: github.ref == 'refs/heads/staging/av-jp-database-enrichment'
+    outputs:
+      next_floor: ${{ steps.seal.outputs.next_floor }}
     env:
       PYTHONPATH: tools
+      ARCHIVED_FLOOR: ${{ inputs.archived_floor }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -46,9 +53,13 @@ jobs:
           set -euo pipefail
           state="$RUNNER_TEMP/av-jp-pilot"
           python3 - "$state" <<'PY'
-          import json,pathlib,sqlite3,sys
+          import json,os,pathlib,sqlite3,sys
           path=pathlib.Path(sys.argv[1])/'checkpoint.sqlite'
           floor=int(json.loads(pathlib.Path('tools/jp_database/verified-pilot.json').read_text())['last_completed_processed'])
+          requested=os.getenv('ARCHIVED_FLOOR','')
+          if requested:
+              if not requested.isascii() or not requested.isdecimal() or not floor <= int(requested) <= 49944: raise SystemExit('Invalid checkpoint floor.')
+              floor=int(requested)
           if not path.is_file(): raise SystemExit('Missing checkpoint; no restart permitted.')
           with sqlite3.connect(path.as_uri()+'?mode=ro',uri=True) as db:
               count=int(db.execute('select count(*) from work').fetchone()[0])
@@ -57,8 +68,12 @@ jobs:
           PY
           # The prior completed artifact retains media and reports at the verified floor.
           read -r restored floor < <(python3 - "$state" <<'PY'
-          import json,pathlib,sqlite3,sys
+          import json,os,pathlib,sqlite3,sys
           floor=int(json.loads(pathlib.Path('tools/jp_database/verified-pilot.json').read_text())['last_completed_processed'])
+          requested=os.getenv('ARCHIVED_FLOOR','')
+          if requested:
+              if not requested.isascii() or not requested.isdecimal() or not floor <= int(requested) <= 49944: raise SystemExit('Invalid checkpoint floor.')
+              floor=int(requested)
           with sqlite3.connect(pathlib.Path(sys.argv[1])/'checkpoint.sqlite') as db:
               print(db.execute('select count(*) from work').fetchone()[0],floor)
           PY
@@ -71,6 +86,7 @@ jobs:
             done
             echo 'Resumed from verified archived floor; retained SQLite, started a fresh candidate media bundle.'
           fi
+          echo "$restored" > "$RUNNER_TEMP/av-start-count"
           mkdir -p "$state/night-reports"
           cat > "$RUNNER_TEMP/av-run-block.sh" <<'BASH'
           set -euo pipefail
@@ -156,13 +172,46 @@ jobs:
         with:
           path: ${{ runner.temp }}/av-jp-pilot
           key: av-jp-db-v233-900-${{ github.run_id }}-${{ github.run_attempt }}-block5
+      - name: Check photo provenance and actual saved bytes
+        if: ${{ steps.prepare.outcome == 'success' }}
+        run: |
+          python3 - "$RUNNER_TEMP/av-jp-pilot" <<'PY'
+          import hashlib,json,pathlib,re,sqlite3,sys
+          from urllib.parse import urlsplit
+          p=pathlib.Path(sys.argv[1])
+          allowed={'commons.wikimedia.org','www.city.kakegawa.shizuoka.jp'}
+          def https(url):
+              try:
+                  u=urlsplit(url or '')
+                  return u.scheme=='https' and not (u.username or u.password) and u.hostname
+              except ValueError:
+                  return False
+          results={'portable_files_present':0,'metadata_and_bytes_passed':0,'rights_or_hash_review':[],'subject_visual_review':[],'published':0}
+          with sqlite3.connect(p/'checkpoint.sqlite') as db:
+              for key,raw in db.execute("select key,media from work where state='matched'"):
+                  m=json.loads(raw); path=m.get('local_file','')
+                  if not re.fullmatch(r'media/[0-9a-f]{20}\.webp',path) or not (p/path).is_file(): continue
+                  results['portable_files_present']+=1
+                  right=https(m.get('license_url'))
+                  good=bool(m.get('author') and m.get('license') and m.get('match_method')
+                     and https(m.get('subject_link')) and https(m.get('source')) in allowed and right
+                     and hashlib.sha256((p/path).read_bytes()).hexdigest()==m.get('derived_sha256'))
+                  if good:
+                      results['metadata_and_bytes_passed']+=1
+                      results['subject_visual_review'].append(key)
+                  else: results['rights_or_hash_review'].append(key)
+          (p/'photo-quality.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
+          print('Photo metadata + bytes passed:',results['metadata_and_bytes_passed'], '; subject and publication review pending:',len(results['subject_visual_review']))
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        id: archive
         if: always()
         with:
           name: av-japan-audit-and-unpublished-candidates
           path: |
             ${{ runner.temp }}/av-audit/audit.json
             ${{ runner.temp }}/av-jp-pilot/report.json
+            ${{ runner.temp }}/av-jp-pilot/photo-quality.json
             ${{ runner.temp }}/av-jp-pilot/details-candidates.json
             ${{ runner.temp }}/av-jp-pilot/patch.json
             ${{ runner.temp }}/av-jp-pilot/pilot-manifest.json
@@ -170,3 +219,38 @@ jobs:
             ${{ runner.temp }}/av-jp-pilot/night-reports/
             ${{ runner.temp }}/av-jp-pilot/media/
           retention-days: 7
+      - name: Seal an advancing checkpoint after archive upload
+        id: seal
+        if: ${{ success() && steps.archive.outputs.artifact-id != '' && (steps.block1.outputs.entered == 'true' || steps.block2.outputs.entered == 'true' || steps.block3.outputs.entered == 'true' || steps.block4.outputs.entered == 'true' || steps.block5.outputs.entered == 'true') }}
+        run: |
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import json,os,pathlib,sqlite3,sys
+          tmp=pathlib.Path(sys.argv[1]); p=tmp/'av-jp-pilot'
+          start=int((tmp/'av-start-count').read_text())
+          with sqlite3.connect(p/'checkpoint.sqlite') as db:
+              current=db.execute('select count(*) from work').fetchone()[0]
+          report=json.loads((p/'report.json').read_text())
+          print(f'Archived checkpoint {start} -> {current}, queryable scope {report["assigned"]}')
+          if current > start and current < report['assigned']:
+              with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+                  print(f'next_floor={current}',file=f)
+          PY
+  dispatch-successor:
+    needs: audit-and-pilot
+    if: ${{ github.ref == 'refs/heads/staging/av-jp-database-enrichment' && needs.audit-and-pilot.outputs.next_floor != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write
+    steps:
+      - name: Queue just one successor on the staging ref
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FLOOR: ${{ needs.audit-and-pilot.outputs.next_floor }}
+          BUDGET: ${{ inputs.record_budget || '5000' }}
+        run: |
+          set -euo pipefail
+          [[ "$FLOOR" =~ ^[0-9]+$ ]]
+          [[ "$BUDGET" = 5000 || "$BUDGET" = 3000 ]]
+          gh workflow run jp-database-pilot.yml --repo "$GITHUB_REPOSITORY" --ref staging/av-jp-database-enrichment -f "archived_floor=$FLOOR" -f "record_budget=$BUDGET"
+          echo "Queued successor from archived checkpoint $FLOOR." >> "$GITHUB_STEP_SUMMARY"
