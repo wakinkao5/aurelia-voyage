@@ -104,5 +104,16 @@ assert.equal(books.length,1)
 assert.equal(books[0].data().book.title,title)
 assert.equal(books[0].data().book.notes,'合成測試')
 console.log('PASS: actual PWA in DOM simulation: '+(standalone?'installed-app send + paste':'browser callback')+', verified login, synthetic import and cloud read by another device')
+let loginDocs=[];
+for(let check=0;check<25;check++){
+ const response=await realFetch('http://127.0.0.1:8089/v1/projects/demo-av-sync-lab/databases/(default)/documents/avOperationsLogins',{headers:{Authorization:'Bearer owner'}});
+ assert.equal(response.ok,true);loginDocs=(await response.json()).documents??[];
+ if(loginDocs.some(x=>x.fields.email.stringValue===mail))break;
+ await new Promise(resolve=>setTimeout(resolve,150));
+}
+const realLogin=loginDocs.filter(x=>x.fields.email.stringValue===mail);
+assert.equal(realLogin.length,1);
+assert.equal(realLogin[0].fields.method.stringValue,'email-link');
+console.log('PASS: real Firebase emulator app login creates exactly one private verified event');
 window.close()
 process.exit(0)

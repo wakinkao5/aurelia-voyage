@@ -81,7 +81,10 @@ export function operationsFirestore({sdk,db,auth}){
   if(!event||recentLoginEvents.has(event.key))return false;
   recentLoginEvents.add(event.key);
   try{
-    await sdk.setDoc(sdk.doc(db,'avOperationsLogins',event.key),{...event.data,recordedAt:sdk.serverTimestamp()});
+    await sdk.runTransaction(db,async tx=>{
+      if(auth.currentUser?.uid!==user.uid)throw Error('session-changed');
+      tx.set(sdk.doc(db,'avOperationsLogins',event.key),{...event.data,recordedAt:sdk.serverTimestamp()});
+    });
     cache=null;
   }catch(e){recentLoginEvents.delete(event.key);throw e;}
   return true;
