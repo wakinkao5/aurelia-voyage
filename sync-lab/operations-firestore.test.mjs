@@ -20,6 +20,15 @@ try {
  await env.clearFirestore();
  await env.withSecurityRulesDisabled(async c=>sdk.setDoc(sdk.doc(c.firestore(),'users',uid,'books','sample'),{book:{id:'sample'}}));
  const client=stats(ordinary,uid,'member@example.test');
+ const snapshotPath=db=>sdk.doc(db,'avOperationsActivity','_auth_snapshot');
+ const sample={kind:'auth-aggregate-v1',signedIn:4,registered:4,checkedAt:'2026-12-16T09:58:00Z'};
+ await env.withSecurityRulesDisabled(async c=>sdk.setDoc(snapshotPath(c.firestore()),sample));
+ await r.assertFails(sdk.getDocFromServer(snapshotPath(ordinary)));
+ await r.assertFails(sdk.setDoc(snapshotPath(ordinary),sample));
+ await r.assertSucceeds(client.observeMember());
+ await r.assertSucceeds(client.observeMember());
+ assert.equal((await sdk.getDocFromServer(row(ordinary))).exists(),false);
+ assert.equal((await sdk.getDocFromServer(member(ordinary))).exists(),true);
  await r.assertSucceeds(client.record('home'));
  await r.assertSucceeds(client.record('home'));
  await r.assertSucceeds(client.record('plan',{bookCreated:true,place:1001}));
@@ -50,6 +59,7 @@ try {
  await r.assertSucceeds(list(admin,'avOperationsActivity'));
  const dashboard=await stats(admin,'owner-synthetic',ADMIN_EMAIL).report();
  assert.equal(dashboard.observedMembers,1);
+ assert.deepEqual(dashboard.authSnapshot,{signedIn:4,registered:4,checkedAt:sample.checkedAt});
  assert.equal(dashboard.partial,false);
  console.log('PASS: verified owner dashboard; member/anonymous/unverified aggregate denial; schema/UID/date protections; metric dedup/book reporting; no owner access to private trip');
 } finally {await env.cleanup();}

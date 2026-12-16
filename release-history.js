@@ -1,6 +1,11 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.3.4',date:'2026-12-16',title:'手機導航、旅遊書與工具箱整理',material:true,notificationId:4,sections:{
+    '手機操作':['主要內頁保留 AV 橫幅及返回首頁，讓內容更早出現；電腦版導覽不變。'],
+    '旅遊書與工具箱':['優先顯示個人和共同旅遊書，收合跨裝置同步及匯入說明。工具箱的匯率與記帳捷徑移至底部。'],
+    '會員統計':['登入核實後獨立記錄已觀測會員，並與 Firebase 有效會員總數分開標示。']
+  }},
   {version:'V2.3.3',date:'2026-12-16',title:'大阪冬季活動與手機月曆改善',material:true,notificationId:3,sections:{
     '日本旅遊指南':['補充大阪、京都冬季活動，修正跨月、跨地區及歷史活動篩選。'],
     '手機操作':['月份縮成一排可橫滑的實景縮圖；深層頁保留返回與品牌，讓內容更早出現。']

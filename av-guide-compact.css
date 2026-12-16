@@ -71,3 +71,15 @@
     main[data-page=world] .jpg-entry small{font-size:.77rem;line-height:1.2}
   }
 }
+
+body > .av-mobile-home{display:none}
+@media screen and (max-width:767px){
+  body:has(#main:is([data-page=world],[data-page=plan],[data-page=encyclopedia],[data-page=books],[data-page=toolbox])) #nav{display:none}
+  body > .av-mobile-home{display:inline-flex;align-items:center}
+}
+#main[data-page=books] :is(.av-cloud-books,.single-trip-import)>summary{cursor:pointer;min-height:44px;padding:.55rem 0;font-weight:700}
+.av-import-example{max-width:100%;overflow:auto;padding:.7rem;background:#f1f6f3;border-radius:.55rem}
+.av-tool-mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:.8rem 0}
+.av-tool-mini-grid .av-tool-mini{display:flex;min-height:44px;min-width:0;align-items:center;justify-content:center;gap:.35rem;padding:.36rem .4rem;text-align:center;white-space:normal;color:#214938;background:#e9f5ef;border:1px solid #b9d5c4;border-radius:.7rem}
+.av-tool-mini-grid .av-tool-mini:nth-child(2){background:#f3edf9;border-color:#d2c4e0;color:#4c3765}
+.av-tool-mini-grid svg{width:1.05em;height:1.05em;flex:none}

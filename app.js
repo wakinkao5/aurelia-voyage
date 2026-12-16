@@ -204,6 +204,7 @@ function heading(title,desc) {
   if (['books','book','toolbox'].includes(view)) main.append(el('div',{class:'av-interior-intro'},...elements))
   else main.append(...elements)
 }
+const mobileHubPages=new Set(['world','plan','encyclopedia','books','toolbox'])
 const deepPages=new Set(['japanGuide','favorites','today','book','invite','shared','share','restore','operations','updates','contact','about','settings'])
 const defaultParent={japanGuide:'world',favorites:'encyclopedia',today:'books',book:'books',invite:'books',
   shared:'books',share:'books',restore:'settings',operations:'settings',updates:'home',contact:'home',about:'home',settings:'home'}
@@ -354,7 +355,7 @@ async function render() {
   if(view!=='plan')drawPlanFavorites=undefined
   if(avSyncConfig && (!accountRuntime?.mode().features || accountRuntime?.link.pending)){
     nav.replaceChildren()
-    document.querySelector('body > .av-depth-back')?.remove()
+    document.querySelectorAll('body > .av-depth-back,body > .av-mobile-home').forEach(button=>button.remove())
     document.querySelectorAll('dialog[open]').forEach(dialog=>{dialog.close();dialog.remove()})
     updatePrompter.dismiss()
     draftNotices.clear()
@@ -368,7 +369,7 @@ async function render() {
     return
   }
   document.querySelector('footer')?.removeAttribute('hidden')
-  document.querySelector('body > .av-depth-back')?.remove()
+  document.querySelectorAll('body > .av-depth-back,body > .av-mobile-home').forEach(button=>button.remove())
   nav.replaceChildren(...(view==='home' ? [] : [
     action(t.home,() => go('home')), ...publicNav.map(({key,index}) => action(t[key],() => go(key),{
       'data-winter-icon':index,'aria-current':(view===key || key==='books' && ['book','today'].includes(view)) ? 'page' : null
@@ -392,6 +393,8 @@ async function render() {
   brand.querySelector('.brand-copy small').textContent=illustratedHome || interiorPages.has(view) ?'旅遊顧問 · Travel Concierge':t.tagline
   removeEventListener('beforeunload',protectUnsavedContent)
   main.replaceChildren()
+  if(mobileHubPages.has(view)&&!compactPage)
+    nav.before(action('‹ 返回首頁',()=>goDepthBack('home'),{class:'av-depth-back av-mobile-home'}))
   if(compactPage&&view!=='japanGuide'){
     const parent=parentViews.at(-1)?.view||defaultParent[view]||'home'
     const back=action('‹ 返回'+(backLabels[parent]||'上一頁'),()=>goDepthBack(),{class:'av-depth-back'})
@@ -681,17 +684,15 @@ function toolbox() {
     jpGuideShortcut.hidden=scope.value!=='JP'
   }
   scope.onchange=draw
-  main.append(el('section',{class:'av-own-tools','aria-label':'AV 常用工具'},
-    el('div',{class:'av-own-tool'},el('span',{class:'av-own-tool-icon','aria-hidden':'true'},directoryIcon('exchange')),
-      el('div',{},el('strong',{},'AV 匯率計算機'),el('p',{},'固定匯率、雙向換算，離線也能使用。')),
-      action('開啟計算機',openExchange,{class:'primary'})),
-    el('div',{class:'av-own-tool'},el('span',{class:'av-own-tool-icon','aria-hidden':'true'},directoryIcon('wallet')),
-      el('div',{},el('strong',{},'旅遊記帳・快速分攤'),el('p',{},'開啟原有記帳系統，快速記錄與分攤。')),
-      ledgerLink('開啟記帳／分攤',{class:'button'}))),
-    el('div',{class:'tool-directory-toolbar'},field('選擇國家或地區',scope),summary),jpGuideShortcut,focused,
+  const exchange=action('AV 匯率計算機',openExchange,{class:'av-tool-mini primary'})
+  exchange.prepend(directoryIcon('exchange'))
+  const ledger=ledgerLink('旅遊記帳／快速分攤',{class:'av-tool-mini button'})
+  ledger.prepend(directoryIcon('wallet'))
+  main.append(el('div',{class:'tool-directory-toolbar'},field('選擇國家或地區',scope),summary),jpGuideShortcut,focused,
     el('section',{class:'tool-directory-section','aria-labelledby':'toolbox-common-title'},
       el('h2',{id:'toolbox-common-title'},'全球通用工具'),grid(toolboxFor('JP').global)),
-    el('p',{class:'tool-directory-note'},'AV 只提供用途介紹和官方連結。服務地區與費用以各工具官方資訊為準。'))
+    el('p',{class:'tool-directory-note'},'AV 只提供用途介紹和官方連結。服務地區與費用以各工具官方資訊為準。'),
+    el('section',{class:'av-tool-mini-grid','aria-label':'AV 常用工具'},exchange,ledger))
   draw()
 }
 function about() {
@@ -825,10 +826,13 @@ async function operationsPage(){
     const header=el('div',{class:'av-ops-head'},
       el('p',{class:'av-ops-date'},'統計日期（台灣時間）：'+(r.today||'—')),
       el('p',{class:'av-ops-owner'},'站長身分：'+accountRuntime.email),
-      el('p',{class:'av-ops-range'},'統計自2026/12/15起，不含此前未觀測資料'))
+      el('p',{class:'av-ops-range'},'活動及首次觀測統計自 2026/12/15 起，不補列此前活躍紀錄。'),
+      el('p',{class:'av-ops-range'},r.authSnapshot
+        ?'Firebase 核對快照：'+number(r.authSnapshot.signedIn)+' 位曾登入（共 '+number(r.authSnapshot.registered)+' 位註冊）；核對日期 '+dateText(r.authSnapshot.checkedAt)+'。非即時數字。'
+        :'Firebase 註冊及曾登入會員總數尚未核對。下方是已觀測會員，不等同全部註冊會員。'))
     const metrics=el('dl',{class:'av-ops-grid'},
-      metric('累計使用會員',r.observedMembers,'green'),metric('今日首次使用會員',r.newToday,'rose'),
-      metric('本月首次使用會員',r.newThisMonth,'gold'),metric('今日活躍會員（DAU）',r.dailyActive,'green'),
+      metric('累計已觀測會員',r.observedMembers,'green'),metric('今日首次觀測會員',r.newToday,'rose'),
+      metric('本月首次觀測會員',r.newThisMonth,'gold'),metric('今日活躍會員（DAU）',r.dailyActive,'green'),
       metric('近30日活躍會員（MAU）',r.active30Days,'blue'),metric('近30日新建旅遊書',r.booksCreated,'violet'))
     const parts=[header,metrics]
     if(r.partial){
@@ -844,7 +848,7 @@ async function operationsPage(){
         const max=levels[0], n=days.length
         const sampledLabels=new Set([0,n-1,...(n>4?[Math.round((n-1)/3),Math.round((n-1)*2/3)]:days.map((_,i)=>i))])
         const legend=el('div',{class:'av-ops-legend'},
-          el('span',{class:'is-active'},'每日活躍會員'),el('span',{class:'is-new'},'首次使用會員'))
+          el('span',{class:'is-active'},'每日活躍會員'),el('span',{class:'is-new'},'首次觀測會員'))
         const bars=el('div',{class:'av-ops-bars'},days.map(d=>el('div',{class:'av-ops-day',
           title:d.day+'｜活躍 '+number(d.active)+' 人；首次 '+number(d.newMembers)+' 人'},
           el('i',{class:'is-active',style:'height:'+(d.active/max*100)+'%'}),
@@ -858,7 +862,7 @@ async function operationsPage(){
         const trendTable=el('details',{class:'av-ops-details'},
           el('summary',{},'展開每日詳細數字'),
           el('table',{class:'av-ops-table'},
-            el('thead',{},el('tr',{},['統計日期','活躍會員','首次使用會員'].map(t=>el('th',{scope:'col'},t)))),
+            el('thead',{},el('tr',{},['統計日期','活躍會員','首次觀測會員'].map(t=>el('th',{scope:'col'},t)))),
             el('tbody',{},[...days].reverse().map(d=>el('tr',{},
               el('th',{scope:'row'},d.day),el('td',{},number(d.active)),el('td',{},number(d.newMembers)))))))
         chart.append(legend,area,trendTable)
@@ -1211,18 +1215,21 @@ async function books() {
   const mine=joint.records.filter(r=>r.role==='owner')
   const shared=joint.records.filter(r=>r.role!=='owner')
   if (view!=='books'||owner()!==account||!currentHeading?.isConnected)return
-  main.append(row(action('今日行程',()=>go('today'),{class:'primary'}),action(t.plan,() => go('plan'))))
-  if (!records.length&&!mine.length) main.append(el('p',{},t.noBooks))
-  if(syncPanel)main.append(syncPanel)
-  if(joint.invites.length)main.append(jointInvitations(joint.invites))
-  main.append(singleTripImport())
-  main.append(el('div',{class:'grid'},records.sort((a,b)=>b.updated.localeCompare(a.updated)).map(item =>
-    card(el('h2',{},item.title),el('p',{class:'meta'},metadata(item)),
+  const personal=el('section',{class:'av-personal-books','aria-labelledby':'av-personal-books-title'},
+    el('h2',{id:'av-personal-books-title'},'個人旅遊書'))
+  if (!records.length&&!mine.length) personal.append(el('p',{},t.noBooks))
+  personal.append(el('div',{class:'grid'},records.sort((a,b)=>b.updated.localeCompare(a.updated)).map(item =>
+    card(el('h3',{},item.title),el('p',{class:'meta'},metadata(item)),
       row(action(t.open,() => go('book',item.id,'summary')),avSyncConfig&&inviteButton(item),
         action('刪除',()=>confirmBookRemoval(account,item),{class:'danger','aria-label':'刪除 '+item.title+' '+(item.request.start||'日期未定')}))))))
-  if(mine.length)main.append(el('div',{class:'grid'},mine.map(jointCard)))
-  if(avSyncConfig)main.append(el('section',{},el('h2',{},'共同旅遊書'),
+  if(mine.length)personal.append(el('div',{class:'grid'},mine.map(jointCard)))
+  main.append(personal)
+  if(avSyncConfig)main.append(el('section',{class:'av-shared-books','aria-labelledby':'av-shared-books-title'},
+    el('h2',{id:'av-shared-books-title'},'共同旅遊書'),
+    joint.invites.length&&jointInvitations(joint.invites),
     shared.length?el('div',{class:'grid'},shared.map(jointCard)):el('p',{class:'meta'},'接受旅伴邀請後，旅遊書會出現在這裡。')))
+  if(syncPanel)main.append(syncPanel)
+  main.append(singleTripImport())
   // Render the on-device books immediately. A slow online refresh must not
   // keep the user from opening the itinerary already saved on this device.
   if(avSyncConfig&&accountRuntime.mode().canSync&&Date.now()-lastJointList>=45000){
@@ -1349,7 +1356,7 @@ async function todayPage(){
     priority[a.state]-priority[b.state]||
     (a.state==='upcoming'?a.countdown-b.countdown:a.state==='past'?b.last.localeCompare(a.last):0)||
     String(b.book.updated).localeCompare(String(a.book.updated)))
-  const chooser=select('today-book',available.map(item=>item.book.id),available[0].book.id)
+  const chooser=select('today-book',available.map(item=>item.book.id),available.find(entry=>entry.book.id===openId)?.book.id??available[0].book.id)
   available.forEach((item,index)=>{chooser.options[index].textContent=item.book.title})
   const panel=el('div',{class:'today-itinerary'})
   let picked='',drawId=0
@@ -1390,7 +1397,7 @@ async function todayPage(){
 async function cloudBooksPanel(account){
  const api=syncAccess(account), info=await api.status()
  const label=!info.online?'離線：可查看已存旅遊書與本機票券；修改連線後再同步。地圖導航、即時資訊及邀請需網路。':info.pending.length?'有修改待同步。':'已連線，可以同步旅遊書。'
- const panel=card(el('h2',{},'跨裝置同步'),el('p',{role:'status'},label),
+ const panel=el('details',{class:'card av-cloud-books'},el('summary',{},'跨裝置同步'),el('p',{role:'status'},label),
    row(action('立即同步',async()=>{
     try{
       if(navigator.onLine&&!accountRuntime.mode().canSync)await accountRuntime.refreshIdentity()
@@ -1454,9 +1461,15 @@ function singleTripImport() {
   const file=input('single-trip','',{id:inputId,type:'file',accept:'.json,application/json','aria-describedby':'single-trip-help'})
   const feedback=el('p',{class:'meta',role:'status','aria-live':'polite'})
   const preview=el('div',{class:'single-trip-preview',hidden:true})
-  const fileHelp='有 AV 單本行程檔（.json）可直接選取。只有 PDF、Word、Excel 或文字？把原始行程傳給棉花糖轉成 AV 檔，再回這裡匯入。'
+  const fileHelp='只支援 20 MB 以下的 AV 單本行程 JSON（.json）。格式需包含 kind: aurelia-trip、schema: 1 和有效的 book（識別碼、標題、版本、original／working 行程陣列）。'
+  const example={kind:'aurelia-trip',schema:1,book:{id:'example-kyoto',title:'京都一日遊（格式範例）',revision:1,original:[],
+    working:[{date:'2027-01-01',stops:[{name:'京都車站'}]}]}}
+  const examplePanel=el('details',{},el('summary',{},'查看 JSON 格式範例'),el('pre',{class:'av-import-example'},JSON.stringify(example,null,2)))
   const form=el('form',{class:'single-trip-form'},
-    el('p',{id:'single-trip-help'},fileHelp),el('p',{class:'meta'},avSyncConfig?'新增到登入帳號，不會覆蓋既有旅遊書，也不會公開。':'只新增到這台裝置，不覆蓋既有旅遊書，也不會公開。'),
+    el('p',{id:'single-trip-help'},fileHelp),
+    el('p',{},'選擇檔案 → 檢查行程檔 → 確認書名及天數 → 確認新增旅遊書。'),
+    el('p',{},'PDF、Word、Excel、CSV 或純文字不能直接匯入；AV 整批 JSON 備份請到「設定 → 還原備份」。'),examplePanel,
+    el('p',{class:'meta'},avSyncConfig?'新增到登入帳號，不會覆蓋既有旅遊書，也不會公開。':'只新增到這台裝置，不覆蓋既有旅遊書，也不會公開。'),
     field('選擇 AV 單本行程檔',file),row(el('button',{type:'submit',class:'primary'},'檢查行程檔')),feedback,preview)
   let gate=0
   file.onchange=()=>{gate++;preview.hidden=true;preview.replaceChildren();feedback.textContent=''}
@@ -1667,6 +1680,7 @@ async function bookPage() {
   if (!item) return go('books')
   heading(item.title,metadata(item))
   const mode = currentVersion
+  if(mode==='summary')main.append(row(action('查看今日行程',()=>go('today',item.id))))
   main.append(row(action(t.previous,()=>mode==='summary'
     ? item.requestId ? go('plan',item.id) : go('books')
     : go('book',item.id,'summary')),

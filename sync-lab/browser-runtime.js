@@ -42,9 +42,16 @@ export async function startSync(config,changed){
  }
  const online=()=>navigator.onLine
  const identity=emailAuth(sdk,auth,config.continueUrl)
- let previous=''
+ let previous='',observed=null
  const session=verifiedSession({identity,currentUser:()=>auth.currentUser,online,marker,
-   changed(mode){const key=mode.view+'|'+(auth.currentUser?.uid??'')
+   changed(mode){const uid=auth.currentUser?.uid
+     if(!mode.canSync||!uid)observed=null
+     else if(observed?.uid!==uid){
+       const attempt={uid}
+       observed=attempt
+       void operations.observeMember().catch(()=>{if(observed===attempt)observed=null})
+     }
+     const key=mode.view+'|'+(uid??'')
      if(key!==previous){previous=key;changed(mode)}
    }})
  const refreshIdentity=()=>session.refresh().catch(()=>null)
