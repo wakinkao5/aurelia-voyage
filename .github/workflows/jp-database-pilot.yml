@@ -3,7 +3,9 @@ on:
   push:
     branches: [staging/av-jp-database-enrichment]
     paths:
-      - tools/jp_database/**
+      - tools/jp_database/audit.py
+      - tools/jp_database/catalogue-profile.mjs
+      - tools/jp_database/pilot.py
       - tools/av_intake/**
       - .github/workflows/jp-database-pilot.yml
   workflow_dispatch:
