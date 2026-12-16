@@ -55,11 +55,28 @@ jobs:
           if count < floor: raise SystemExit(f'Old checkpoint {count} < {floor}; no restart permitted.')
           print(f'Continuation checkpoint: {count}')
           PY
+          # The prior completed artifact retains media and reports at the verified floor.
+          read -r restored floor < <(python3 - "$state" <<'PY'
+          import json,pathlib,sqlite3,sys
+          floor=int(json.loads(pathlib.Path('tools/jp_database/verified-pilot.json').read_text())['last_completed_processed'])
+          with sqlite3.connect(pathlib.Path(sys.argv[1])/'checkpoint.sqlite') as db:
+              print(db.execute('select count(*) from work').fetchone()[0],floor)
+          PY
+          )
+          if [ "$restored" = "$floor" ]; then
+            for folder in media cache night-reports; do
+              if [ -d "$state/$folder" ]; then
+                mv "$state/$folder" "$RUNNER_TEMP/av-prior-$folder"
+              fi
+            done
+            echo 'Resumed from verified archived floor; retained SQLite, started a fresh candidate media bundle.'
+          fi
           mkdir -p "$state/night-reports"
           cat > "$RUNNER_TEMP/av-run-block.sh" <<'BASH'
           set -euo pipefail
           state="$RUNNER_TEMP/av-jp-pilot"
           test ! -f "$RUNNER_TEMP/av-enrichment-limit" || exit 0
+          echo 'entered=true' >> "$GITHUB_OUTPUT"
           totals() {
             python3 - "$state/checkpoint.sqlite" <<'PY'
           import sqlite3,sys
@@ -96,7 +113,7 @@ jobs:
         id: block1
         run: bash "$RUNNER_TEMP/av-run-block.sh" 1
       - name: Save durable checkpoint 1
-        if: ${{ always() && steps.prepare.outcome == 'success' && (steps.block1.outcome == 'success' || steps.block1.outcome == 'failure') }}
+        if: ${{ always() && steps.prepare.outcome == 'success' && steps.block1.outputs.entered == 'true' }}
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/av-jp-pilot
@@ -105,7 +122,7 @@ jobs:
         id: block2
         run: bash "$RUNNER_TEMP/av-run-block.sh" 2
       - name: Save durable checkpoint 2
-        if: ${{ always() && steps.prepare.outcome == 'success' && (steps.block2.outcome == 'success' || steps.block2.outcome == 'failure') }}
+        if: ${{ always() && steps.prepare.outcome == 'success' && steps.block2.outputs.entered == 'true' }}
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/av-jp-pilot
@@ -114,7 +131,7 @@ jobs:
         id: block3
         run: bash "$RUNNER_TEMP/av-run-block.sh" 3
       - name: Save durable checkpoint 3
-        if: ${{ always() && steps.prepare.outcome == 'success' && (steps.block3.outcome == 'success' || steps.block3.outcome == 'failure') }}
+        if: ${{ always() && steps.prepare.outcome == 'success' && steps.block3.outputs.entered == 'true' }}
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/av-jp-pilot
@@ -124,7 +141,7 @@ jobs:
         if: ${{ inputs.record_budget != '3000' }}
         run: bash "$RUNNER_TEMP/av-run-block.sh" 4
       - name: Save durable checkpoint 4
-        if: ${{ always() && inputs.record_budget != '3000' && steps.prepare.outcome == 'success' && (steps.block4.outcome == 'success' || steps.block4.outcome == 'failure') }}
+        if: ${{ always() && inputs.record_budget != '3000' && steps.prepare.outcome == 'success' && steps.block4.outputs.entered == 'true' }}
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/av-jp-pilot
@@ -134,7 +151,7 @@ jobs:
         if: ${{ inputs.record_budget != '3000' }}
         run: bash "$RUNNER_TEMP/av-run-block.sh" 5
       - name: Save durable checkpoint 5
-        if: ${{ always() && inputs.record_budget != '3000' && steps.prepare.outcome == 'success' && (steps.block5.outcome == 'success' || steps.block5.outcome == 'failure') }}
+        if: ${{ always() && inputs.record_budget != '3000' && steps.prepare.outcome == 'success' && steps.block5.outputs.entered == 'true' }}
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/av-jp-pilot
