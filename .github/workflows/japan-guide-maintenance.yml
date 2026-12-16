@@ -3,14 +3,11 @@ on:
   push:
     branches: ['staging/av-v2.3.1']
   schedule:
-    - cron: '0 3 1 * *'
-      timezone: 'Asia/Taipei'
-    - cron: '0 4 1 * *'
-      timezone: 'Asia/Taipei'
-    - cron: '0 3 * * 1'
-      timezone: 'Asia/Taipei'
-    - cron: '30 4 * * *'
-      timezone: 'Asia/Taipei'
+    # GitHub cron in UTC. The monthly jobs check that it is the first in Taipei.
+    - cron: '0 19 28-31 * *'
+    - cron: '0 20 28-31 * *'
+    - cron: '0 19 * * 0'
+    - cron: '30 20 * * *'
   workflow_dispatch:
     inputs:
       country:
@@ -95,10 +92,10 @@ jobs:
           if [[ "$EVENT" == schedule && "$REF" == refs/heads/main ]]; then
             ACTION=publish
             case "$CRON" in
-              '0 3 1 * *') TYPE=knowledge ;;
-              '0 4 1 * *') TYPE=months ;;
-              '0 3 * * 1') TYPE=activities ;;
-              '30 4 * * *') TYPE=expiry ;;
+              '0 19 28-31 * *') [[ $(TZ=Asia/Taipei date +%d) == 01 ]] || exit 0; TYPE=knowledge ;;
+              '0 20 28-31 * *') [[ $(TZ=Asia/Taipei date +%d) == 01 ]] || exit 0; TYPE=months ;;
+              '0 19 * * 0') TYPE=activities ;;
+              '30 20 * * *') TYPE=expiry ;;
               *) exit 1 ;;
             esac
           elif [[ "$EVENT" == workflow_dispatch && "$REF" == refs/heads/main ]]; then
