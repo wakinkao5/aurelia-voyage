@@ -1,0 +1,47 @@
+name: AV Japan photo and detail validation
+on:
+  push:
+    branches: [staging/av-jp-database-enrichment]
+    paths:
+      - tools/jp_database/**
+      - tools/av_intake/**
+      - .github/workflows/jp-database-pilot.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: av-japan-database-pilot
+  cancel-in-progress: false
+jobs:
+  audit-and-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 37
+    env:
+      PYTHONPATH: tools
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Audit published catalogue and prepare the fixed 900-place pilot
+        run: python3 tools/jp_database/audit.py --out "$RUNNER_TEMP/av-audit" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/av-jp-pilot
+          key: av-jp-db-v233-900-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: av-jp-db-v233-900-
+      - name: Install image encoder
+        run: python3 -m pip install 'Pillow==12.0.0'
+      - name: Run joint photo and details intake
+        run: python3 -m jp_database.pilot --audit "$RUNNER_TEMP/av-audit" --out "$RUNNER_TEMP/av-jp-pilot" --seconds 1740 | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: av-japan-audit-and-unpublished-candidates
+          path: |
+            ${{ runner.temp }}/av-audit/audit.json
+            ${{ runner.temp }}/av-jp-pilot/report.json
+            ${{ runner.temp }}/av-jp-pilot/details-candidates.json
+            ${{ runner.temp }}/av-jp-pilot/patch.json
+            ${{ runner.temp }}/av-jp-pilot/pilot-manifest.json
+            ${{ runner.temp }}/av-jp-pilot/media/
+          retention-days: 7
