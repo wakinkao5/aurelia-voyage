@@ -1,6 +1,10 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.4',date:'2026-12-16',title:'日本自由行智慧交通與每日分析',material:true,notificationId:6,sections:{
+    '我的旅遊書':['比較原順序與建議順序、檢查時間衝突、看站間交通與附近替代；只在你確認後才修改編輯版。'],
+    '行程規劃':['沒有目的地想法時，用月份、天數與偏好挑選日本城市；既有日本一鍵排程及離線資料仍可使用。']
+  }},
   {version:'V2.3.5',date:'2026-12-16',title:'手機工具箱與電腦操作版面優化',material:true,notificationId:5,sections:{
     '手機工具箱':['國家選擇與旅遊指南改成精簡單行，第一屏直接看到工具。手機首頁維持原樣。'],
     '電腦版':['首頁六張功能卡整齊排列；匯率計算機仍可從工具箱開啟。放大操作文字及景點分類，景點百科四個適用的地區欄位改成同排。'],

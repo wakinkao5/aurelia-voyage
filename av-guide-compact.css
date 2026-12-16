@@ -135,3 +135,17 @@ body > .av-mobile-home{display:none}
   #main[data-page=encyclopedia] .guide-cat-tile[data-guide-category] svg{width:29px;height:29px}
   #main:not([data-page=exchange],[data-page=home]) .av-spot-heading .map-navigation{font-size:1.056rem}
 }
+
+/* V2.4: collapsed, scoped panels; existing trip and planner remain unchanged. */
+.av-smart-panel,.av-japan-inspiration{margin-block:.8rem;background:#eff7f0;border-color:#b8caba;color:#234b3b}
+.av-smart-panel summary,.av-japan-inspiration summary{min-height:44px;padding:.36rem 0;font-weight:750}
+.av-smart-fields,.av-smart-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:.45rem 0}
+.av-smart-panel label{min-width:0}
+.av-smart-panel .av-smart-stop{padding:.55rem;border-top:1px solid #ceded1}
+.av-smart-panel .av-smart-status{font-weight:750;padding:.56rem .65rem;border-radius:.6rem;background:#dfefe0}
+.av-smart-panel .is-orange{background:#f9e9cd;color:#644206}
+.av-smart-panel .is-red{background:#f6dedf;color:#812f38}
+.av-smart-panel .av-smart-legs li{margin-bottom:.7rem}
+.av-smart-panel .av-smart-legs p{margin:.1rem 0}
+.av-smart-panel>details{padding:.55rem .7rem}
+@media(max-width:480px){.av-smart-fields{grid-template-columns:minmax(0,1fr)}}

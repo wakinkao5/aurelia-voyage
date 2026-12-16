@@ -126,6 +126,12 @@ const isDate=x=>/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&n
 const dayMs=86400000
 function sameName(spot,text){return [spot[1],spot[7],spot[1]==='金閣寺'?'鹿苑寺':'',...(spot[9]?.aliases??[])].filter(Boolean).some(n=>key(n)===key(text))}
 const interests={
+ '美食':['特色美食','美食','餐廳','市場','拉麵','海鮮','咖啡','甜點'],
+ '購物':['購物','商店街','百貨公司','購物中心','市場','商圈'],
+ '浪漫散步':['公園','庭園','展望台','展望','夜景','散策','步道'],
+ '溫泉放鬆':['溫泉','足湯','溫泉街','湯屋','浴場'],
+ '經典景點':['寺院','神社','古蹟','城郭','世界遺產','展望台'],
+ '深度自由行':['傳統工藝','文化體驗','博物館','市場','地方美食','老街'],
  '歷史文化':['寺院','神社','古蹟','城郭','世界遺產'],
  '自然風景':['庭園','公園','瀑布','觀景點','國家公園'],
  '藝術展館':['美術館','博物館'],
@@ -211,6 +217,7 @@ export async function makeJapanPlan(req,loader=loadRegion,favorites=[]){
  const arrival=String(req.arrivalTime??'')
  const h=/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(arrival)?Number(arrival.slice(0,2))*60+Number(arrival.slice(3)):null
  const mode=japanTransportMode(req)
+ const leaving=/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(req.departureTime??'')?Number(req.departureTime.slice(0,2))*60+Number(req.departureTime.slice(3)):null
  const remaining=days-copies.length
  const baseCount=Math.floor(remaining/copies.length), extra=remaining%copies.length
  const basis=start?Date.parse(start):end?Date.parse(end)-(days-1)*dayMs:NaN
@@ -246,6 +253,8 @@ export async function makeJapanPlan(req,loader=loadRegion,favorites=[]){
      const onWestJapan=westJapanRegions.has(japanIndex[d.code][1])
      const transfer=japanTravelLabel(j===0?copies[i-1]:null,d,mode)
      const window=japanDayWindow(dated.length===0?h:null,transfer.minutes,req.pace)
+     // A user-selected departure is protected by a conservative, explicit buffer.
+     if(dated.length===days-1&&leaving!==null)window.closes=Math.min(window.closes,leaving-180)
      const reservedWalk=p=>{
        const plannedDate=d.code==='27'?osakaHolidayWalkDate(p):''
        return plannedDate&&plannedDate>=firstDate&&plannedDate<=lastDate
@@ -294,7 +303,7 @@ export async function makeJapanPlan(req,loader=loadRegion,favorites=[]){
        pin:p.slice(3,5),address:p[9]?.address,
        intro:p[9]?.intro||'景點類型：'+p[5],
        time:japanSlotTime(slot),
-       transport:[p[9]?.transport,index>0?'從上一站'+(mode==='car'?'（自駕／步行）':'（大眾運輸／步行）')+'估約 '+slot.travel+' 分鐘，請查實際路線與班次。':''].filter(Boolean).join(' '),
+       transport:[p[9]?.transport,index>0?'從上一站'+(mode==='car'?'（自駕／步行）':'（大眾運輸／步行）')+'排程先預留 '+slot.travel+' 分鐘（不是實際車程），請另查路線與班次。':''].filter(Boolean).join(' '),
        duration:(slot.visit.estimated?'暫估 ':'排程預留 ')+slot.visit.minutes+' 分鐘'+(p[9]?.duration?'（景點建議 '+p[9].duration+'）':''),
        caution:[p[9]?.caution,slot.rule.note,
        onChubu&&chubuTravelNote(p[9],date,d.city,index===0),

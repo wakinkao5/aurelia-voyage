@@ -127,7 +127,7 @@ export const zh = {
   sources:'資料來源',photoSource:'照片來源',accountLocal:'本機使用',requestId:'需求編號',rev:'版本',updated:'更新',day:'Day',
   noOfficial:'尚未儲存正式版。',noOriginal:'尚未收到原始建議。',noSpots:'這一天尚未加入景點。',lookup:'搜尋景點',
   fields:{natural:'自然語言旅遊需求',progress:'目前行程規劃進度',departure:'出發地點',country:'旅遊國家或地區',
-    region:'旅遊區域',cities:'主要旅遊城市',customCities:'自訂城市',start:'預計出發日期',arrivalTime:'預計抵達時間',end:'預計返回日期',
+    region:'旅遊區域',cities:'主要旅遊城市',customCities:'自訂城市',start:'預計出發日期',departureTime:'離開時間（當地）',transportMode:'主要交通方式',arrivalTime:'預計抵達時間',end:'預計返回日期',
     flexible:'日期尚未確定',days:'旅遊天數',nights:'住宿晚數',people:'旅遊人數',companions:'同行成員及年齡需求',
     budget:'每人預算（NT$）',includes:'預算包含項目',airline:'航空公司偏好',lodging:'住宿偏好',interests:'旅遊興趣',
     must:'必去景點與想做的事',avoid:'不想去或想避開的安排',pace:'旅遊節奏',special:'其他特殊需求'},
@@ -135,6 +135,6 @@ export const zh = {
     culture:'文化背景',story:'景點故事',highlights:'觀賞特色',duration:'建議停留時間',time:'建議時間',transport:'交通方式',meal:'餐飲建議',cost:'預估費用',caution:'注意事項',hours:'參考營業時間',
     price:'參考門票',source:'資料來源 HTTPS 網址',photo:'代表照片 HTTPS 網址',photoCredit:'照片來源及授權',note:'個人備註'},
   progress:['尚未規劃','已有初步想法','已有行程草稿'],pace:['悠閒','適中','緊湊'],
-  interests:['歷史文化','自然風景','藝術展館','親子景點','攝影','城市散步','特色體驗'],includes:['機票','住宿','餐費','交通','景點門票'],
+  interests:['歷史文化','自然風景','藝術展館','親子景點','攝影','城市散步','特色體驗','美食','購物','浪漫散步','溫泉放鬆','經典景點','深度自由行'],includes:['機票','住宿','餐費','交通','景點門票'],
   saveFailed:'儲存失敗，請保留目前頁面並重試。',requirements:'原始旅遊需求',usedLocal:'目前此裝置使用本機模式。'
 }

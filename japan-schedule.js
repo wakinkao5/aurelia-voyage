@@ -70,7 +70,7 @@ export function japanVisitMinutes(point) {
 export function japanTransportMode(request) {
   const detail=[request.transportMode,request.special,request.natural].filter(Boolean).join(' ')
   const asksPublic=/不自駕|非自駕|不租車|大眾運輸|公共交通|搭電車|搭公車/.test(detail)
-  if(request.transportMode==='car')return 'car'
+  if(['car','drive','taxi'].includes(request.transportMode))return 'car'
   if(request.transportMode==='transit'||asksPublic)return 'transit'
   return /自駕|租車|開車/.test(detail)?'car':'transit'
 }

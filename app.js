@@ -2,6 +2,8 @@ import {guideCategories,classifyPlace,isAdultPlace,originalTags} from './guide-c
 import {ADMIN_EMAIL,taipeiDay,operationPlace} from './sync-lab/operations-metrics.js'
 import {credentialTypes,credentialAttachment,dayCredentials,tripVault} from './trip-vault.js'
 import {rainyPlaces,rainStop,rainSignature} from './rain-plan.js'
+import {makeSmartPanel} from './av-smart-panel.js'
+import {createJapanInspiration} from './av-inspiration.js'
 import {inviteHash,inviteLink,inviteMessage,lineInvite} from './short-invite.js'
 import {curatedCatalogue} from './japan-catalog.js'
 import {guideDayRoutes} from './guide-day-routes.js'
@@ -561,6 +563,18 @@ function destinationFields({scope,countries,initial={},onChange,required=false})
   return {
     node:el('div',{class:'grid'},field(required ? requiredLabel(t.fields.country) : t.fields.country,country),regionWrap,cityWrap),
     get,valid,
+    choose(selection){
+      if(!countries.includes(selection.country))return
+      country.value=selection.country
+      clearCities()
+      for(const name of selection.cities??[])selectedCities.add(name)
+      const avail=selection.country==='日本'?japanAreaOptions.find(a=>a.label===selection.region||a.value===selection.region):null
+      const target=selection.country==='日本'&&selection.prefCode
+        ?japanAreaOptions.find(a=>a.value===selection.prefecture)?.value??avail?.value??selection.region
+        :avail?.value??selection.region
+      updateRegions({region:target})
+      if(customCityEnabled){customCities.value=[...selectedCities].join('、');selectedCities.clear();notify()}
+    },
     focusInvalid(){(!country.value ? country : !region.value ? region : !regionValue() ? customRegion : customCityEnabled ? customCities : city).focus()}
   }
 }
@@ -968,12 +982,16 @@ async function plan() {
   const extra = el('section',{class:'plan-extra',hidden:true},el('div',{class:'grid'},
     field(t.fields.progress,select('progress',['',...t.progress],requestData.progress)),fieldInput('departure'),
     fieldInput('end',{type:'date'}),
+    fieldInput('departureTime',{type:'time',step:60,title:'離境航班或列車的當地出發時間'}),
+    field(t.fields.transportMode,select('transportMode',['','mixed','walk','subway','rail','bus','shinkansen','taxi','drive'],requestData.transportMode)), 
     el('label',{class:'check'},input('flexible','yes',{type:'checkbox',checked:Boolean(requestData.flexible)}),t.fields.flexible),
     fieldInput('nights',{type:'number',min:0}),
     fieldInput('companions'),options('includes'),fieldInput('airline'),fieldInput('lodging'),options('interests'),
     field(t.fields.must,area('must',requestData.must ?? '',{placeholder:t.mustExample,maxlength:16000})),
     field(t.fields.avoid,area('avoid',requestData.avoid ?? '',{maxlength:16000})),el('p',{class:'meta'},t.planningHint),
     field(t.fields.pace,select('pace',['',...t.pace],requestData.pace)),field(t.fields.special,area('special',requestData.special))))
+  const preferredTransport=extra.querySelector('[name=transportMode]')
+  ;['未指定','大眾運輸／步行','步行','地鐵','JR／鐵路','公車','新幹線','計程車','自駕'].forEach((label,i)=>{preferredTransport.options[i].textContent=label})
   const simple = action(t.simpleSearch,()=>setMode(false),{'aria-pressed':'true'})
   const detail = action(t.detailSearch,()=>setMode(true),{'aria-pressed':'false'})
   function setMode(detailed) {
@@ -981,7 +999,7 @@ async function plan() {
     simple.setAttribute('aria-pressed',String(!detailed))
     detail.setAttribute('aria-pressed',String(detailed))
   }
-  if (existing && ['progress','departure','end','flexible','nights','companions','includes','airline','lodging','interests','must','avoid','pace','special'].some(key=>requestData[key]?.length)) setMode(true)
+  if (existing && ['progress','departure','end','departureTime','transportMode','flexible','nights','companions','includes','airline','lodging','interests','must','avoid','pace','special'].some(key=>requestData[key]?.length)) setMode(true)
   const days = input('days',requestData.days ?? '',{type:'number',min:1,required:true})
   const feedback = el('p',{class:'form-feedback',role:'alert'})
   const favoriteOptions=el('div',{class:'plan-favorite-options'})
@@ -1015,6 +1033,31 @@ async function plan() {
   form.append(submit)
   if (existing) form.append(action(t.previous,()=>go('book',existing.id,'summary')))
   form.append(el('p',{class:'meta'},t.localTravelNotice))
+  if(!existing){
+    const startField=form.elements.namedItem('start')
+    const inspiration=createJapanInspiration({
+      getSelection:()=>({...destinationsForm.get(),start:startField.value,days:days.value}),
+      onChoose:choice=>{
+        if(owner()!==id||view!=='plan'||!form.isConnected)return
+        const chosen=destinationsForm.get()
+        if(chosen.country&&chosen.country!=='日本'&&!confirm('目前已有其他國家，是否改為日本？'))return
+        if(chosen.cities.length&&!chosen.cities.includes(choice.city)&&!confirm('要將目前目的地改為「'+choice.city+'」嗎？日期、天數與其他欄位不變。'))return
+        if(!chosen.cities.includes(choice.city))destinationsForm.choose(choice)
+        if(!startField.value&&choice.start)startField.value=choice.start
+        if(!days.value&&choice.days)days.value=String(choice.days)
+        const known={food:'美食',shopping:'購物',culture:'歷史文化',nature:'自然風景',family:'親子景點',romance:'浪漫散步',onsen:'溫泉放鬆',photo:'攝影',classic:'經典景點',deep:'深度自由行'}
+        if(Array.isArray(choice.preferences)){
+          const match=choice.preferences.map(x=>known[x]).filter(Boolean)
+          for(const control of extra.querySelectorAll('[name=interests]'))if(match.includes(control.value))control.checked=true
+        }
+        destinationPanel.open=false
+        if(choice.preferences?.length)setMode(true)
+        status('已選定「'+choice.city+'」。請接續填寫詳細行程需求。')
+        title.focus()
+      }
+    })
+    form.prepend(inspiration)
+  }
   form.addEventListener('invalid',event=>{
     if (extra.contains(event.target)) setMode(true)
     if (destinationPanel.contains(event.target)) destinationPanel.open=true
@@ -1862,6 +1905,32 @@ function renderDay(item,day,index,editable) {
       [days[index],days[index+delta]]=[days[index+delta],days[index]]
     }),{disabled:!item.working[index+delta]})):[])))
   if (!day.stops.length) section.append(el('p',{class:'meta'},t.noSpots))
+  if(owner()&&(item.request.country==='日本'||day.stops.some(stop=>stop.country==='日本'))&&day.stops.length){
+    const account=owner(),expected=JSON.stringify(day.stops)
+    section.append(makeSmartPanel({item,day,index,editable,account,version:currentVersion,helpers:{el,action,field,input,select,row},
+      isCurrent:()=>view==='book'&&openId===item.id&&owner()===account,
+      venue:stop=>japanStopVisual(stop),
+      catalog:async (stop,category)=>{
+        const local=[...curatedGuide,...(guideData?.basics??[]),...nationalVisuals.values()]
+        const matched=japanStopVisual(stop)
+        if(!matched?.prefCode||!matched.city)return local
+        try{
+          const api=await import('./national-guide.js')
+          const m=await api.catalogManifest()
+          const j=await api.queryCatalog({pref:matched.prefCode,city:matched.city,category,limit:30})
+          return [...local,...j.records.map(([code,entry])=>nationalPlace(code,entry,m))]
+        }catch{return local}
+      },
+      commit:async make=>{
+        if(!editable||view!=='book'||openId!==item.id||owner()!==account)return false
+        if(hasUnsavedContent())throw Error('請先儲存或取消本頁的其他修改。')
+        return persist(item,draft=>{
+          const target=draft.working[index]
+          if(!target||target.date!==day.date||JSON.stringify(target.stops)!==expected)throw Error('這一天已更新，請重新分析，不會覆蓋他人修改。')
+          target.stops=make(target.stops)
+        })
+      }}))
+  }
   const note=orderWarning(day.stops)
   if(note)section.append(el('p',{class:'stop-order-warning',role:'status'},note))
   const stopList=el('div',{class:'daily-stops'})
@@ -2723,7 +2792,7 @@ let updateReady = false
 function hasUnsavedContent() {
   if(main.querySelector('.stop-list-dragging'))return true
   return [...main.querySelectorAll('input,textarea,select')].some(field=>{
-    if (field.disabled || field.type==='hidden' || field.closest('.rain-plan')) return false
+    if (field.disabled || field.type==='hidden' || field.closest('.rain-plan,.av-smart-panel')) return false
     if (field.type==='file') return Boolean(field.files?.length)
     if (field.type==='checkbox' || field.type==='radio') return field.checked!==field.defaultChecked
     if (!field.options) return field.value!==field.defaultValue
