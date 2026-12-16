@@ -1,8 +1,8 @@
 name: Japan event candidate discovery
 on:
   push:
-    branches: ['staging/av-v2.3.3']
-    paths: ['tools/guide_event_discovery.py','.github/workflows/japan-event-intake.yml']
+    branches: ['staging/av-v2.3.3','staging/av-jp-event-sources']
+    paths: ['tools/guide_event_discovery.py','tools/guide_event_seeds.py','.github/workflows/japan-event-intake.yml']
   schedule:
     - cron: '22 19 * * *'
   workflow_dispatch:
