@@ -1,3 +1,4 @@
+import {browseQuality} from './guide-browse-quality.js'
 const ROOT=new URL('./jp222/',import.meta.url)
 const cache=new Map()
 const file=(path)=> {
@@ -22,6 +23,44 @@ const n=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/
 const cityMatches=(a,b)=>!b||n(a)===n(b)
 const counted=(object,cat)=>cat?(object?.[cat]||0):Object.values(object??{}).reduce((a,b)=>a+b,0)
 const labels={sightseeing:'觀光景點',religion:'宗教文化',nature:'自然景觀',leisure:'休閒娛樂',food:'特色美食',cafe:'咖啡甜點',shop:'特色商店',shopping:'購物商圈',experience:'旅遊體驗'}
+// Geography is the first-level sort only when browsing, never for keyword matches.
+const anchors={北海道:'01',東北:'04',關東:'13',中部:'23',關西:'26',中國:'34',四國:'37',九州:'40',沖繩:'47'}
+const photo=d=>Boolean(d.photo && (typeof d.photo==='string'||d.photo.src||d.photo.url))
+const spotQuality=([key,,,,,,d])=>{
+  const flags=browseQuality[key]||0
+  return Number(Boolean(flags&2)||photo(d))*16+Number(Boolean(flags&1)||Boolean(d.intro))*12
+    +Number(Boolean(d.curated))*18+Number(Boolean(flags&4))*8
+    +Number(Boolean(d.address))*3+Number(Boolean(d.official))*2+Number(Boolean(d.transport))+Number(Boolean(d.hours))
+}
+const byQuality=(a,b)=>spotQuality(b)-spotQuality(a)||(a[0]<b[0]?-1:a[0]>b[0]?1:0)
+const stableGroups=(model,ids)=>model.regions.map(region=>{
+  const codes=ids.filter(k=>model.areas[k].region===region)
+  const first=codes.indexOf(anchors[region])
+  if(first>0)codes.unshift(...codes.splice(first,1))
+  return codes
+}).filter(group=>group.length)
+function browseSelection(model,ids,sizes,offset,limit){
+  // Nested round-robin: one region per turn and a different prefecture on
+  // each return to that region, skipping exhausted groups without gaps.
+  const groups=stableGroups(model,ids).map(codes=>({codes,next:0}))
+  const used=new Map(ids.map(id=>[id,0]))
+  const picked=[]
+  let skipped=0
+  while(groups.length&&picked.length<limit){
+    const group=groups.shift()
+    let selection
+    for(let i=0;i<group.codes.length;i++){
+      const k=group.codes[group.next++%group.codes.length]
+      const index=used.get(k)
+      if(index<(sizes.get(k)||0)){selection=[k,index];break}
+    }
+    if(!selection)continue
+    groups.push(group)
+    used.set(selection[0],selection[1]+1)
+    if(skipped++>=offset)picked.push(selection)
+  }
+  return picked
+}
 const shard=async id=>{
  const data=await file('p'+id+'.json')
  if(!Array.isArray(data.osm)||!Array.isArray(data.reference))throw Error('catalog-shard-invalid')
@@ -30,8 +69,8 @@ const shard=async id=>{
 export async function queryCatalog({pref='',region='',city='',category='',terms=[],offset=0,limit=24}={}){
  const model=await catalogManifest()
  const ids=Object.keys(model.areas).filter(k=>(!pref||k===pref)&&(!region||model.areas[k].region===region))
- limit=Math.min(36,Math.max(1,Number(limit)||24))
- offset=Math.max(0,Number(offset)||0)
+ limit=Math.min(36,Math.max(1,Math.floor(Number(limit)||24)))
+ offset=Math.max(0,Math.floor(Number(offset)||0))
  const legalCity=(k,place)=>ids.includes(k)&&cityMatches(place,city)
  terms=terms.map(n).filter(Boolean).slice(0,10)
  let order=[],total=0
@@ -46,7 +85,10 @@ export async function queryCatalog({pref='',region='',city='',category='',terms=
    }
    let matched=[]
    for(let i=0;i<regionIds.length;i+=3)matched.push(...(await Promise.all(regionIds.slice(i,i+3).map(queryStage))).flat())
-   const score=txt=>terms.reduce((sum,t)=>{const first=txt.split(' ',1)[0];return sum+(first===t?6:first.startsWith(t)?4:first.includes(t)?2:0)},0)
+   const score=txt=>{
+     const [name,...other]=txt.split(' ')
+     return terms.reduce((sum,t)=>sum+(name===t?16:name.startsWith(t)?12:name.includes(t)?8:other.includes(t)?4:0),0)
+   }
    matched=matched.map(row=>[row,score(row[4])]).sort((a,b)=>b[1]-a[1]||a[0][1].localeCompare(b[0][1])).map(x=>x[0])
    total=matched.length
    const chosen=matched.slice(offset,offset+limit)
@@ -58,18 +100,32 @@ export async function queryCatalog({pref='',region='',city='',category='',terms=
    }
    order=chosen.map(([code,key])=>[code,resolved.get(key)]).filter(x=>x[1])
  }else{
-   let skip=offset
-   for(const id of ids){
-      const a=model.areas[id]
-      const counts=city?Object.entries(a.cities).filter(([key])=>cityMatches(key,city)).map(([,v])=>v):[a.counts]
-      const size=counts.reduce((acc,c)=>acc+counted(c,category),0)
-      total+=size
-      if(!size||order.length>=limit)continue
-      if(skip>=size){skip-=size;continue}
-      const records=(await shard(id)).filter(([, ,place,cat])=>legalCity(id,place)&&(!category||cat===category))
-      order.push(...records.slice(skip,skip+limit-order.length).map(r=>[id,r]))
-      skip=0
+   const sizes=new Map(ids.map(id=>{
+     const a=model.areas[id]
+     const counts=city?Object.entries(a.cities).filter(([key])=>cityMatches(key,city)).map(([,v])=>v):[a.counts]
+     return [id,counts.reduce((acc,c)=>acc+counted(c,category),0)]
+   }))
+   total=[...sizes.values()].reduce((sum,v)=>sum+v,0)
+   if(offset>=total)return {total,records:[]}
+   // A very small materialized slice uses the exact same scheduler and
+   // stable ordering, so phone users don't need ~20 shards for page one.
+   if(!pref&&!city&&!region&&offset+limit<=48){
+     try{
+       const quick=await file('b1.json')
+       const rows=quick.total===model.total&&quick.order===1&&quick.results[category||'all']
+       if(Array.isArray(rows)&&rows.length>=Math.min(total,offset+limit))return {total,records:rows.slice(offset,offset+limit)}
+     }catch{/* regenerate the same results from authoritative shards */}
    }
+   const picks=browseSelection(model,ids,sizes,offset,limit)
+   const selected=[...new Set(picks.map(x=>x[0]))]
+   const resolved=new Map()
+   for(let i=0;i<selected.length;i+=6){
+     await Promise.all(selected.slice(i,i+6).map(async id=>{
+       const records=(await shard(id)).filter(([, ,place,cat])=>legalCity(id,place)&&(!category||cat===category))
+       resolved.set(id,records.sort(byQuality))
+     }))
+   }
+   order=picks.map(([id,index])=>[id,resolved.get(id)?.[index]]).filter(x=>x[1])
  }
  return {total,records:order}
 }

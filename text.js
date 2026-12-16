@@ -82,7 +82,7 @@ export const zh = {
   mustExample:'例如：賞櫻、卡丁車、銀座名店；固定預約請附日期與時間。',
   planningHint:'日本行程可在需求寫「自駕」或「大眾運輸」。要指定各城市日期，請在需求逐行填寫，例如「京都：2026-12-24 至 2026-12-27」。',
   crowdLevels:{low:'預估人潮較少',medium:'預估人潮偏多',high:'預估人潮較多',unknown:'人潮待確認'},
-  brand:'AURELIA VOYAGE',tagline:'BESPOKE TRAVEL CONCIERGE',company:'金曜國際旅遊顧問',version:release.label,
+  brand:'AURELIA VOYAGE',tagline:'BESPOKE TRAVEL CONCIERGE',company:'',version:release.label,
   plan:'行程規劃',encyclopedia:'景點百科',books:'我的旅遊書',shared:'匯入旅伴的行程',about:'關於我們',
   world:'探索世界',home:'首頁',toolbox:'旅遊工具箱',settings:'設定',versionInfo:'版本資訊',
   installNow:'安裝至手機主畫面',installLater:'暫不安裝',installOffer:'將旅遊書加入主畫面？',

@@ -14,7 +14,10 @@ import {avSyncConfig} from './av-sync-config.js'
 import {VERSION,book as validateBook,parse,snapshot,spot,spotFields,requestFields,url} from './schema.js'
 
 import {decodeLink,drawQr,encodeLink,shareHash} from './share-link.js'
-import {toolboxCountries,toolboxFor,toolboxIcons} from './toolbox.js'
+import {toolboxCatalog,toolboxCountries,toolboxFor,toolboxIcons} from './toolbox.js'
+import {renderExchange} from './av-exchange.js'
+import {renderFeedback,renderFeedbackAdmin} from './av-feedback.js'
+import {renderReleaseHistory,createUpdatePrompter} from './av-updates.js'
 import {install,isInstalled,platform} from './install.js'
 
 import * as themes from './themes.js'
@@ -215,8 +218,24 @@ brand.querySelector('button').replaceChildren(el('img',{src:'./logo.jpg',alt:t.b
   sceneCrop([151,11,126,112],'av-ref-mark'))
 brand.append(sceneCrop([0,0,150,130],'av-ref-header-left'),sceneCrop([820,0,716,131],'av-ref-header-right'))
 const footer = document.querySelector('#footer')
-footer.append(action(t.about,() => go('about')), action(t.settings,() => go('settings')),
-  action(t.version,() => go('settings')))
+footer.append(el('nav',{class:'av-footer-links','aria-label':'網站資訊'},
+  action(t.about,()=>go('about')),action('更新說明',()=>go('updates')),
+  action('與我聯絡',()=>go('contact')),action(t.settings,()=>go('settings'))),
+  el('p',{class:'av-footer-version'},t.brand+' · '+t.version))
+const updateContext=()=>{
+  const uid=owner()
+  return uid&&accountRuntime?.mode().canSync&&accountRuntime?.updateNotices
+    ? {uid,api:accountRuntime.updateNotices} : null
+}
+const updatePrompter=createUpdatePrompter({
+  getContext:updateContext,openHistory:()=>go('updates'),openContact:()=>go('contact')
+})
+function checkReleaseNotice(){
+  if(document.visibilityState==='visible'&&!pendingHash&&!document.querySelector('dialog[open]'))
+    void Promise.resolve().then(()=>updatePrompter.check()).catch(()=>{})
+}
+addEventListener('online',checkReleaseNotice)
+document.addEventListener('visibilitychange',checkReleaseNotice)
 async function showInstall() {
   const device = platform()
   const result = install()
@@ -266,6 +285,7 @@ async function render() {
   if(avSyncConfig && (!accountRuntime?.mode().features || accountRuntime?.link.pending)){
     nav.replaceChildren()
     document.querySelectorAll('dialog[open]').forEach(dialog=>{dialog.close();dialog.remove()})
+    updatePrompter.dismiss()
     draftNotices.clear()
     document.body.classList.remove('av-home-spring','av-world-interior','av-plan-interior','av-encyclopedia','av-interior','av-books-interior','av-tools-interior')
     main.dataset.page='account'
@@ -294,8 +314,9 @@ async function render() {
   brand.querySelector('.brand-copy small').textContent=illustratedHome || interiorPages.has(view) ?'旅遊顧問 · Travel Concierge':t.tagline
   removeEventListener('beforeunload',protectUnsavedContent)
   main.replaceChildren()
-  const page = {home,world,plan,encyclopedia,favorites:favoritesPage,books,today:todayPage,invite:invitePage,shared,toolbox,about,settings,operations:operationsPage,restore:backupRestore,book:bookPage,share:sharePage}[view]
+  const page = {home,world,plan,encyclopedia,favorites:favoritesPage,books,today:todayPage,invite:invitePage,shared,toolbox,about,updates:updatesPage,contact:contactPage,exchange:exchangePage,settings,operations:operationsPage,restore:backupRestore,book:bookPage,share:sharePage}[view]
   await page()
+  if(view==='home')checkReleaseNotice()
   if(['world','encyclopedia','favorites','plan'].includes(view))void refreshFavorites().catch(()=>{})
 }
 function home() {
@@ -318,6 +339,15 @@ function home() {
       el('span',{'aria-hidden':'true',class:'av-tile-arrow'},'→')],()=>go(key),
       {class:'av-travel-card tile-'+key,'aria-label':t[key],'data-icon':index})
   }))
+  const quickCard=(key,title,description,kind)=> {
+    const contents=[el('span',{class:'av-tile-art av-quick-art','aria-hidden':'true'},directoryIcon(kind)),
+      el('span',{class:'av-tile-text'},el('strong',{},title),el('span',{},description)),
+      el('span',{class:'av-tile-arrow','aria-hidden':'true'},'→')]
+    const attrs={class:'av-travel-card tile-'+key,'aria-label':title}
+    return key==='ledger'?ledgerLink(contents,attrs):action(contents,()=>go('exchange'),attrs)
+  }
+  grid.append(quickCard('ledger','旅遊記帳','消費・退稅・分攤','wallet'),
+    quickCard('exchange','匯率計算機','海外購物・快速換算','exchange'))
   main.append(el('div',{class:'av-ref-streets','aria-hidden':'true'},
     sceneCrop([0,130,242,668],'av-ref-street-left'),
     sceneCrop([1292,130,244,734],'av-ref-street-right'),
@@ -488,29 +518,51 @@ function world() {
   main.append(scene,el('section',{class:'card world-pickers','aria-labelledby':'world-picker-title'},
     el('h2',{id:'world-picker-title'},'選擇旅遊目的地'),destinationsForm.node,row(next)),discoveries,routes.node)
 }
+const ledgerTool=()=>toolboxCatalog.find(item=>item.id==='refund-ledger')
+function ledgerLink(contents,attrs={}){
+  return el('a',{href:ledgerTool().href,target:'_blank',rel:'noopener noreferrer',...attrs},contents)
+}
+function directoryIcon(kind){
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg')
+  for(const [k,v] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',
+    'stroke-width':'1.65','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',focusable:'false'}))svg.setAttribute(k,v)
+  const path=document.createElementNS(ns,'path')
+  path.setAttribute('d',kind==='exchange'?'M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm1 4h8M8 12h1m5 0h2m-8 4h1m5 0h2':toolboxIcons[kind])
+  svg.append(path)
+  return svg
+}
+const toolboxShort=Object.freeze({
+  'google-maps':'查地點與交通','apple-maps':'地圖與路線導航',uber:'叫車與區域查詢',
+  'google-translate':'翻譯文字與對話','google-lens':'拍照辨識與翻譯',trifa:'旅遊 eSIM 方案',
+  klook:'景點票券與體驗',kkday:'在地體驗與票券',jorudan:'日本電車轉乘',
+  tabelog:'餐廳評價與菜單',go:'日本計程車叫車',innn:'日本機場接送',payke:'刷條碼看中文',
+  'visit-japan-web':'日本入境與海關','tokyo-disney':'園區地圖與排隊',usj:'園區地圖與排隊',
+  'refund-ledger':'消費、退稅與分攤','naver-map':'韓國地圖與交通','kakao-map':'地圖與轉乘查詢',
+  'kakao-t':'韓國叫車與交通',papago:'韓文翻譯','subway-korea':'韓國地鐵轉乘',
+  catchtable:'餐廳訂位與候位',wowpass:'旅遊支付與換匯',everland:'園區地圖與設施',
+  'lotte-world':'園區地圖與設施',cwa:'台灣天氣與警特報'
+})
 function toolbox() {
-  heading(t.toolbox,'依目的地查找實用工具，全球通用工具固定列在下方。')
+  heading(t.toolbox,'依目的地找工具，全球通用工具固定列在下方。')
   const scope=select('toolbox-country',Object.keys(toolboxCountries),'JP')
   for(const option of scope.options)option.textContent=toolboxCountries[option.value]
   const summary=el('p',{class:'tool-directory-status',role:'status','aria-live':'polite'})
   const focused=el('section',{class:'tool-directory-section','aria-labelledby':'toolbox-specific-title'})
-  function icon(item){
-    const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg')
-    for(const [k,v] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',
-      'stroke-width':'1.65','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',focusable:'false'}))svg.setAttribute(k,v)
-    const path=document.createElementNS(ns,'path')
-    path.setAttribute('d',toolboxIcons[item.kind]);svg.append(path)
-    return el('span',{class:'tool-directory-icon','aria-hidden':'true'},svg)
-  }
   const official=(item,href,label)=>el('a',{class:'tool-directory-link',href,target:'_blank',rel:'noopener noreferrer',
     'aria-label':item.name+'：'+label+'（另開視窗）'},label,el('span',{'aria-hidden':'true'},' ↗'))
-  const appLabel=href=>href.startsWith('https://apps.apple.com/')?'iPhone App':'Android App'
-  const itemCard=item=>el('article',{class:'tool-directory-card','data-tool-id':item.id,'data-tool-kind':item.kind},
-    el('div',{class:'tool-directory-card-heading'},icon(item),el('h3',{},item.name)),
-    el('p',{class:'tool-directory-description'},item.description),
-    el('p',{class:'tool-directory-scope'},'適用：'+item.detail),
-    el('div',{class:'tool-directory-links'},
-      official(item,item.href,item.alt?appLabel(item.href):item.linkLabel),item.alt&&official(item,item.alt,appLabel(item.alt))))
+  const appLabel=(href,fallback)=>href.startsWith('https://apps.apple.com/')?'iPhone App':
+    href.startsWith('https://play.google.com/')?'Android App':fallback
+  const itemCard=item=>el('details',{class:'tool-directory-card','data-tool-id':item.id,'data-tool-kind':item.kind},
+    el('summary',{class:'tool-directory-summary'},
+      el('span',{class:'tool-directory-card-heading'},
+        el('span',{class:'tool-directory-icon','aria-hidden':'true'},directoryIcon(item.kind)),
+        el('span',{class:'tool-directory-card-title'},item.name)),
+      el('span',{class:'tool-directory-short'},toolboxShort[item.id])),
+    el('div',{class:'tool-directory-panel'},
+      el('p',{class:'tool-directory-description'},item.description),
+      el('p',{class:'tool-directory-scope'},'適用：'+item.detail),
+      el('div',{class:'tool-directory-links'},
+        official(item,item.href,appLabel(item.href,item.linkLabel)),item.alt&&official(item,item.alt,appLabel(item.alt,item.linkLabel)))))
   const grid=items=>el('div',{class:'tool-directory-grid'},...items.map(itemCard))
   function draw(){
     const {specific}=toolboxFor(scope.value)
@@ -519,20 +571,37 @@ function toolbox() {
     summary.textContent=country+'專屬工具 '+specific.length+' 項'
   }
   scope.onchange=draw
-  const common=toolboxFor('JP').global
-  main.append(el('div',{class:'tool-directory-toolbar'},field('選擇國家或地區',scope),summary),
-    focused,el('section',{class:'tool-directory-section','aria-labelledby':'toolbox-common-title'},
-      el('h2',{id:'toolbox-common-title'},'全球通用工具'),grid(common)),
+  main.append(el('section',{class:'av-own-tools','aria-label':'AV 常用工具'},
+    el('div',{class:'av-own-tool'},el('span',{class:'av-own-tool-icon','aria-hidden':'true'},directoryIcon('exchange')),
+      el('div',{},el('strong',{},'AV 匯率計算機'),el('p',{},'固定匯率、雙向換算，離線也能使用。')),
+      action('開啟計算機',()=>go('exchange'),{class:'primary'})),
+    el('div',{class:'av-own-tool'},el('span',{class:'av-own-tool-icon','aria-hidden':'true'},directoryIcon('wallet')),
+      el('div',{},el('strong',{},'旅遊記帳・快速分攤'),el('p',{},'開啟原有記帳系統，快速記錄與分攤。')),
+      ledgerLink('開啟記帳／分攤',{class:'button'}))),
+    el('div',{class:'tool-directory-toolbar'},field('選擇國家或地區',scope),summary),focused,
+    el('section',{class:'tool-directory-section','aria-labelledby':'toolbox-common-title'},
+      el('h2',{id:'toolbox-common-title'},'全球通用工具'),grid(toolboxFor('JP').global)),
     el('p',{class:'tool-directory-note'},'AV 只提供用途介紹和官方連結。服務地區與費用以各工具官方資訊為準。'))
   draw()
 }
 function about() {
   heading(t.about)
-  main.append(card(el('h2',{},t.company),el('p',{},t.aboutIntro),el('p',{},t.thirdParty)))
+  main.append(card(el('h2',{},t.brand),el('p',{},t.aboutIntro),el('p',{},t.thirdParty)),
+    el('section',{class:'card av-backup-notice','aria-labelledby':'av-backup-title'},
+      el('h2',{id:'av-backup-title'},'重要提醒｜資料保存與備份'),
+      el('p',{},'AURELIA VOYAGE（AV 旅遊規劃）提供旅遊規劃、行程管理及跨裝置同步服務，但不另外提供使用者資料及旅遊行程的備份與復原服務。'),
+      el('p',{},'請使用者定期自行備份重要行程、旅遊書及相關資料，避免因誤刪、裝置故障或其他不可預期因素造成資料遺失。'),
+      el('p',{},'跨裝置同步不等同於資料備份，請妥善保存個人重要旅遊資料。'),
+      el('p',{},'感謝您的理解與配合。'),
+      action('前往備份與還原',()=>go('settings'),{class:'primary'})))
 }
+function exchangePage(){main.append(renderExchange())}
+function updatesPage(){main.append(renderReleaseHistory({getContext:updateContext}))}
+function contactPage(){main.append(renderFeedback({runtime:accountRuntime}))}
 function accountPage(){
   heading('登入 AURELIA VOYAGE',inviteHash(pendingHash)?
     '登入已驗證的帳號後，即可接受旅伴邀請。':'用同一個已驗證的 Email，手機和 Mac 就能看到同一本旅遊書。')
+  main.append(el('a',{class:'av-public-update-link',href:'./updates.html'},'查看公開更新說明'))
   if(accountStartupError||!accountRuntime){
     main.append(card(el('p',{},'目前無法開啟登入，請確認網路後重試。'),action('重試',()=>location.reload())))
     return
@@ -624,7 +693,7 @@ async function operationsPage(){
   const uid=owner()
   const panel=card(el('p',{role:'status'},'正在讀取營運統計…'))
   panel.classList.add('av-ops-board')
-  main.append(panel)
+  main.append(panel,renderFeedbackAdmin({runtime:accountRuntime}))
   try{
     const r=await accountRuntime.operations.report()
     if(view!=='operations'||owner()!==uid||!operationsAllowed())return
@@ -725,12 +794,12 @@ function settings() {
   main.append(card(el('h2',{},t.install),
     isInstalled() ? el('p',{},t.installDone) : row(action(t.installNow,showInstall,{class:'primary'})),
     el('p',{},t.ios),el('p',{},t.android),el('p',{},t.offline)),
-    backupSettings(),card(el('h2',{},t.versionInfo),el('p',{},t.brand+' · '+t.version),el('p',{},'景點九宮格換上九種柔和配色；旅遊工具箱新增日本、韓國及台灣分類。'),
+    backupSettings(),card(el('h2',{},t.versionInfo),el('p',{},t.brand+' · '+t.version),action('更新說明及通知設定',()=>go('updates')),
       'serviceWorker' in navigator ? action(t.checkUpdate,() => checkUpdate(true)) : ''))
 }
 function backupSettings() {
   const hint=el('p',{class:'meta',role:'status'})
-  return card(el('h2',{},'備份與還原'),el('p',{},'換裝置前，可先下載全部旅遊書，再用備份檔還原。備份含私人備註，請自行保管。'),
+  return card(el('h2',{},'備份與還原'),el('p',{},'此檔備份目前帳號可讀取的自有旅遊書，包括私人備註。它不是會員帳號、共同旅遊書權限、邀請或票券原始附件的完整備份；請另行保存重要附件。'),
     row(action('備份全部旅遊書',async()=>{
       const account=owner()
       const records=await db.list(account)
