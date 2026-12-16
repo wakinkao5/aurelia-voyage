@@ -1,0 +1,38 @@
+name: AV Japan restaurant and food candidate audit
+on:
+  push:
+    branches: [staging/av-jp-food-quality]
+    paths: ['tools/jp_food/**','.github/workflows/jp-food-quality.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: av-jp-food-quality
+  cancel-in-progress: false
+jobs:
+  food-candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        with:
+          path: food-state
+          key: av-jp-food-quality-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: av-jp-food-quality-v1-
+      - name: Verify test fixture
+        run: cd tools/jp_food && python3 audit_test.py
+      - name: Continue bounded Japanese restaurant batches
+        run: |
+          set -euo pipefail
+          mkdir -p food-state
+          python3 -u tools/jp_food/audit.py --catalog jp222 --checkpoint food-state/checkpoint.sqlite --run --limit 400 --network-budget 12 --continuous 54 | tee -a food-state/night.jsonl
+          tail -n 1 food-state/night.jsonl >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: av-japan-food-review-not-published
+          path: food-state/
+          retention-days: 5

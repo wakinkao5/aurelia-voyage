@@ -1,0 +1,26 @@
+{
+  "av21-0037be2569c0d9b0170e486a": {
+    "url": "https://www.kitakaro.com/ext/tenpo/kitakaro_l.html",
+    "name": "KITAKARO L",
+    "city": "札幌市",
+    "address": "北1条西17丁目1"
+  },
+  "av21-f68fffb530f8b846e14b3dc5": {
+    "url": "https://www.kitakaro.com/ext/tenpo/sapporohonkan.html",
+    "name": "北菓楼札幌本館",
+    "city": "札幌市",
+    "address": "北1条西5丁目1-2"
+  },
+  "av21-3a5a55bdc32de0950dd11b00": {
+    "url": "https://ichiran.com/shop/kinki/kyoto-kawaramachi/",
+    "name": "京都河原町店",
+    "city": "京都市",
+    "address": "蛸薬師通新京極東入裏寺町598"
+  },
+  "01-asahikawa-ramen-village": {
+    "url": "https://www.ramenmura.com/",
+    "name": "あさひかわラーメン村",
+    "city": "旭川市",
+    "address": "永山11条4丁目119-48"
+  }
+}
