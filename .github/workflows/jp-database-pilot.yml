@@ -18,7 +18,7 @@ concurrency:
 jobs:
   audit-and-pilot:
     runs-on: ubuntu-latest
-    timeout-minutes: 37
+    timeout-minutes: 82
     env:
       PYTHONPATH: tools
     steps:
@@ -36,11 +36,42 @@ jobs:
         run: python3 -m pip install 'Pillow==12.0.0'
       - name: Run joint photo and details intake
         run: |
-          if [ -f tools/jp_database/verified-pilot.json ]; then
-            python3 -m jp_database.pilot --audit "$RUNNER_TEMP/av-audit" --out "$RUNNER_TEMP/av-jp-pilot" --seconds 1260 --mode bulk --batch-limit 500 --reviewed-pilot tools/jp_database/verified-pilot.json | tee -a "$GITHUB_STEP_SUMMARY"
-          else
-            python3 -m jp_database.pilot --audit "$RUNNER_TEMP/av-audit" --out "$RUNNER_TEMP/av-jp-pilot" --seconds 1740 | tee -a "$GITHUB_STEP_SUMMARY"
-          fi
+          set -euo pipefail
+          state="$RUNNER_TEMP/av-jp-pilot"
+          python3 - "$state" <<'PY'
+          import pathlib,sqlite3,sys
+          path=pathlib.Path(sys.argv[1])/'checkpoint.sqlite'
+          if not path.is_file(): raise SystemExit('Checkpoint cache missing; no restart permitted.')
+          with sqlite3.connect(path.as_uri()+'?mode=ro',uri=True) as db:
+              count=db.execute('select count(*) from work').fetchone()[0]
+          if count < 7163: raise SystemExit(f'Checkpoint too old ({count}); no restart permitted.')
+          print(f'Continuation checkpoint: {count} existing records')
+          PY
+          work_total() {
+            python3 - "$state/checkpoint.sqlite" <<'PY'
+          import sqlite3,sys
+          with sqlite3.connect(sys.argv[1]) as db:
+              print(*db.execute("select count(*),coalesce(sum(tries),0) from work").fetchone())
+          PY
+          }
+          mkdir -p "$state/night-reports"
+          previous="$(work_total)"
+          for batch in $(seq 1 12); do
+            echo "Starting bounded 500-record candidate batch $batch (checkpoint: $previous)" | tee -a "$GITHUB_STEP_SUMMARY"
+            python3 -m jp_database.pilot --audit "$RUNNER_TEMP/av-audit" --out "$state" --seconds 330 --mode bulk --batch-limit 500 --reviewed-pilot tools/jp_database/verified-pilot.json | tee -a "$GITHUB_STEP_SUMMARY"
+            cp "$state/report.json" "$state/night-reports/batch-$batch.json"
+            current="$(work_total)"
+            if [ "$previous" = "$current" ]; then
+              echo 'No checkpoint advancement; retained data, stop without restart.' | tee -a "$GITHUB_STEP_SUMMARY"
+              break
+            fi
+            previous="$current"
+            if [ "$(du -sm "$state" | cut -f1)" -gt 900 ]; then
+              echo 'Candidate cache reached local storage guard; retained checkpoint.' | tee -a "$GITHUB_STEP_SUMMARY"
+              break
+            fi
+            sleep 4
+          done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -51,5 +82,7 @@ jobs:
             ${{ runner.temp }}/av-jp-pilot/details-candidates.json
             ${{ runner.temp }}/av-jp-pilot/patch.json
             ${{ runner.temp }}/av-jp-pilot/pilot-manifest.json
+            ${{ runner.temp }}/av-jp-pilot/checkpoint.sqlite
+            ${{ runner.temp }}/av-jp-pilot/night-reports/
             ${{ runner.temp }}/av-jp-pilot/media/
           retention-days: 7
