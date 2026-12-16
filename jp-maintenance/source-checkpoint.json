@@ -1,0 +1,18 @@
+{
+  "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html": {
+    "status": "fetched",
+    "httpStatus": 200,
+    "sha256": "565ed19991424566812ce202196adc2a5f7932d9e607940ce28df76456413e43",
+    "firstSeen": "2026-12-16T05:08:20.502782+00:00",
+    "attemptAt": "2026-12-16T05:08:20.502782+00:00",
+    "lastRetrievedAt": "2026-12-16T05:08:20.502782+00:00"
+  },
+  "https://www8.cao.go.jp/chosei/shukujitsu/syukujitsu.csv": {
+    "status": "fetched",
+    "httpStatus": 200,
+    "sha256": "cec37a743c96995cdb9cb52b685c9003634682a9b0e1a640a6b9b96881fe964a",
+    "firstSeen": "2026-12-16T05:08:20.502782+00:00",
+    "attemptAt": "2026-12-16T05:08:20.502782+00:00",
+    "lastRetrievedAt": "2026-12-16T05:08:20.502782+00:00"
+  }
+}

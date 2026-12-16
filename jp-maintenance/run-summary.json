@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "country": "JP",
+  "runAt": "2026-12-16T05:08:20.502782+00:00",
+  "type": "months",
+  "asOf": "2026-12-16",
+  "status": "ok",
+  "datasetCounts": {
+    "knowledge": 100,
+    "months": 12,
+    "festivals": 100,
+    "shopping": 50
+  },
+  "checked": 12,
+  "withSourceResponse": 12,
+  "sourcesAttempted": 2,
+  "sourceFailures": 0,
+  "deferred": 0,
+  "expired": 0,
+  "new": 0,
+  "modified": 0,
+  "safeChanges": 1,
+  "pendingReview": 0,
+  "rejected": 0,
+  "elapsedSeconds": 3.767,
+  "errors": [],
+  "lastPublishedAt": "2026-12-16T05:08:20.502782+00:00",
+  "runId": "49723828466"
+}
