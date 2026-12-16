@@ -126,7 +126,8 @@ const ownCard=row=>node('details',{class:'av-feedback-row'},
  paragraph(displayTime(row.createdAt),{class:'av-feedback-meta'}),paragraph(row.message,{class:'av-feedback-message'}));
 
 export function renderFeedback({runtime}={}){
- const section=node('section',{class:'av-feedback card','aria-label':'使用者意見回饋'});
+ const section=node('section',{class:'av-feedback card','aria-labelledby':'av-feedback-title'},
+   node('h1',{id:'av-feedback-title'},'意見回饋'));
  const uid=runtime?.current?.()?.uid,email=runtime?.email;
  if(!uid||!email||!runtime?.feedback){
    section.append(paragraph('登入並驗證 Email 後，即可送出意見及查看自己的回饋。'));return section;

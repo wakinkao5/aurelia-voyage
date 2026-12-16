@@ -1,6 +1,10 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.3.2',date:'2026-12-16',title:'旅遊規劃內頁使用一致版型',sections:{
+    '操作體驗':['統一內頁標題、按鈕、篩選欄與卡片的比例。保留原有首頁、雙欄工具箱、全螢幕匯率計算機及九宮格景點分類。'],
+    '資料保留':['原有景點、旅遊指南及個人行程不變。']
+  }},
   {version:'V2.3.1',date:'2026-12-16',title:'日本旅遊資訊定期核對',sections:{
     '日本旅遊指南':['後台定期檢查官方資料與活動期限。未確認的日期、稅費與規定不會直接改寫。'],
     '月份旅遊須知':['在日本月份指南可展開查看內閣府公布的當年假日日期。']
