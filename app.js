@@ -1,4 +1,5 @@
 import {guideCategories,classifyPlace,isAdultPlace,originalTags} from './guide-categories.js'
+import {linkedLibrary,compareLegacy} from './sync-lab/joint-binding.js'
 import {ADMIN_EMAIL,taipeiDay,operationPlace} from './sync-lab/operations-metrics.js'
 import {credentialTypes,credentialAttachment,dayCredentials,tripVault} from './trip-vault.js'
 import {rainyPlaces,rainStop,rainSignature} from './rain-plan.js'
@@ -11,6 +12,7 @@ import {guideDayRoutes} from './guide-day-routes.js'
 import {verifiedPhoto} from './guide-photo-index.js'
 import {zh as t} from './text.js'
 import {japanAreaOptions,japanLocationError,japanPlanAllowsPlace,makeJapanPlan} from './japan-planner.js'
+import {landmarkPdfPhoto} from './av-pdf-landmarks.js'
 import {makeItineraryPdf} from './itinerary-pdf.js'
 import * as legacyDb from './db.js'
 import {avSyncConfig} from './av-sync-config.js'
@@ -113,6 +115,7 @@ addEventListener('hashchange', () => {
   if (pendingHash) void go('shared')
   else if (view==='shared') void go('books')
 })
+let transitFocus=null
 let openId
 let currentPlanSeed
 let statusTimer
@@ -847,24 +850,28 @@ async function operationsPage(){
       ['guide','景點百科',2,'green'],['books','我的旅遊書',3,'gold'],['favorites','收藏','♡','rose'],
       ['today','今日行程','◷','gold'],['share','分享與邀請',4,'blue'],['tools','旅遊工具箱',5,'violet']
     ]
-    const metric=(label,n,tone)=>el('div',{class:'av-ops-metric tone-'+tone},
-      el('dt',{},label),el('dd',{},r.partial?'—':number(n)))
+    const metric=(label,n,tone,observed=false)=>el('div',{class:'av-ops-metric tone-'+tone},
+      el('dt',{},label),el('dd',{class:(observed&&r.partial)||n==null?'av-ops-status':''},(observed&&r.partial)||n==null?'尚無資料':number(n)))
+    const timestamp=r.checkedAt?new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(r.checkedAt)):null
+    const checkedDay=r.checkedAt?new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',dateStyle:'short'}).format(new Date(r.checkedAt)):null
     const header=el('div',{class:'av-ops-head'},
       el('p',{class:'av-ops-date'},'統計日期（台灣時間）：'+(r.today||'—')),
       el('p',{class:'av-ops-owner'},'站長身分：'+accountRuntime.email),
-      el('p',{class:'av-ops-range'},'活動及首次觀測統計自 2026/12/15 起，不補列此前活躍紀錄。'),
-      el('p',{class:'av-ops-range'},r.authSnapshot
-        ?'Firebase 核對快照：'+number(r.authSnapshot.signedIn)+' 位曾登入（共 '+number(r.authSnapshot.registered)+' 位註冊）；核對日期 '+dateText(r.authSnapshot.checkedAt)+'。非即時數字。'
-        :'Firebase 註冊及曾登入會員總數尚未核對。下方是已觀測會員，不等同全部註冊會員。'))
+      el('p',{class:'av-ops-range'},'統計起始日：2026/12/14（台灣時間）。歷史活躍僅列有紀錄的人數下限，未知不當成 0。'),
+      el('p',{class:'av-ops-range'},r.authReady
+        ?'會員數依 Firebase Auth 目前仍有帳號的會員統計，不含匿名、系統及已刪除的帳號。'
+        :'尚未取得近期 Firebase Auth 自動統計，不使用人工快照或首次觀測數代替。'),
+      r.checkedAt?el('div',{class:'av-ops-stamp'},el('span',{},'最近統計更新：'+checkedDay),el('span',{},timestamp)):null)
     const metrics=el('dl',{class:'av-ops-grid'},
-      metric('累計已觀測會員',r.observedMembers,'green'),metric('今日首次觀測會員',r.newToday,'rose'),
-      metric('本月首次觀測會員',r.newThisMonth,'gold'),metric('今日活躍會員（DAU）',r.dailyActive,'green'),
-      metric('近30日活躍會員（MAU）',r.active30Days,'blue'),metric('近30日新建旅遊書',r.booksCreated,'violet'))
+      metric('累計註冊會員',r.registered,'green'),metric('累計成功登入會員',r.signedIn,'blue'),
+      metric('今日新增會員',r.newToday,'rose'),metric('本月新增會員',r.newThisMonth,'gold'),
+      metric('今日活躍會員（DAU）',r.dailyActive,'green',true),
+      metric('近30日活躍會員（MAU）',r.active30Days,'blue',true),metric('近30日新建旅遊書',r.booksCreated,'violet',true))
     const parts=[header,metrics]
     if(r.partial){
       parts.push(el('p',{role:'alert',class:'av-ops-empty'},'資料已超過本次查詢上限，暫不顯示不完整的統計。'))
     }else{
-      const days=r.trend.filter(d=>d.day>='2026-12-15')
+      const days=r.trend
       const chart=el('section',{class:'av-ops-section','aria-labelledby':'av-ops-trend-title'},
         el('h2',{id:'av-ops-trend-title'},'30日會員成長與活躍'))
       if(days.length){
@@ -874,11 +881,11 @@ async function operationsPage(){
         const max=levels[0], n=days.length
         const sampledLabels=new Set([0,n-1,...(n>4?[Math.round((n-1)/3),Math.round((n-1)*2/3)]:days.map((_,i)=>i))])
         const legend=el('div',{class:'av-ops-legend'},
-          el('span',{class:'is-active'},'每日活躍會員'),el('span',{class:'is-new'},'首次觀測會員'))
+          el('span',{class:'is-active'},'已核實活躍會員下限'),el('span',{class:'is-new'},'新增會員（現存帳號）'))
         const bars=el('div',{class:'av-ops-bars'},days.map(d=>el('div',{class:'av-ops-day',
           title:d.day+'｜活躍 '+number(d.active)+' 人；首次 '+number(d.newMembers)+' 人'},
-          el('i',{class:'is-active',style:'height:'+(d.active/max*100)+'%'}),
-          el('i',{class:'is-new',style:'height:'+(d.newMembers/max*100)+'%'}))))
+          el('i',{class:'is-active',style:'height:'+((d.active??0)/max*100)+'%'}),
+          el('i',{class:'is-new',style:'height:'+((d.newMembers??0)/max*100)+'%'}))))
         const area=el('div',{class:'av-ops-chart','aria-hidden':'true'},
           el('span',{class:'av-ops-axis-unit'},'人'),
           el('div',{class:'av-ops-axis'},levels.map(level=>el('span',{},number(level)))),
@@ -888,7 +895,7 @@ async function operationsPage(){
         const trendTable=el('details',{class:'av-ops-details'},
           el('summary',{},'展開每日詳細數字'),
           el('table',{class:'av-ops-table'},
-            el('thead',{},el('tr',{},['統計日期','活躍會員','首次觀測會員'].map(t=>el('th',{scope:'col'},t)))),
+            el('thead',{},el('tr',{},['統計日期','活躍會員','新增會員（現存帳號）'].map(t=>el('th',{scope:'col'},t)))),
             el('tbody',{},[...days].reverse().map(d=>el('tr',{},
               el('th',{scope:'row'},d.day),el('td',{},number(d.active)),el('td',{},number(d.newMembers)))))))
         chart.append(legend,area,trendTable)
@@ -1150,6 +1157,8 @@ async function jointEntry(id){
 const jointError=error=>({
   'joint-online-required':'請連上網路後再管理旅伴。',
   'joint-already-member':'對方已是旅伴，可在下方調整權限。',
+  'joint-legacy-review':'已找到同名的舊共享版本。為避免覆蓋差異，兩份都已保留，未另建副本。',
+  'joint-sync-first':'請先完成原始旅遊書的跨裝置同步，再建立邀請。',
   'joint-revoked':'這份邀請或旅遊書已撤銷。'
 }[error?.message]??'操作未完成，請確認網路與旅伴權限。')
 function jointAction(label,task,attrs={}){
@@ -1166,11 +1175,25 @@ function inviteButton(book){
 }
 function jointCard(entry){
   const {book,role,count,ownerEmail,updatedAt}=entry
-  return card(el('h3',{},book.title),
-    el('p',{class:'meta'},[ownerEmail,count+' 人',jointRole[role],dateText(updatedAt)].filter(Boolean).join(' · ')),
+  return card(el('h3',{},book.title,el('span',{class:'meta av-shared-badge'},'旅伴共享')),
+    el('p',{class:'meta'},[ownerEmail,count>0&&count+' 人',jointRole[role],dateText(updatedAt)].filter(Boolean).join(' · ')),
     entry.waiting&&el('p',{class:'meta'},'有修改待同步'),
     entry.conflicts.length&&el('p',{role:'status'},'有待核對的離線修改'),
     row(action(t.open,()=>go('book',book.id,'summary')),role==='owner'&&inviteButton(book)))
+}
+function legacyBookReview(item,entries){
+  if(!entries.length)return null
+  const labels={title:'名稱',request:'旅行設定',original:'原始版',working:'編輯版',final:'正式版'}
+  return el('details',{class:'card av-legacy-review'},el('summary',{},'查看同名舊共享版本（唯讀）'),
+    ...entries.map(entry=>{
+      const x=compareLegacy(item,entry)
+      return el('div',{},el('p',{},'原書第 '+x.sourceRevision+' 版，編輯行程 '+x.sourceDays+' 天／'+x.sourceStops+
+        ' 站；舊共享第 '+x.sharedRevision+' 版，'+x.sharedDays+' 天／'+x.sharedStops+' 站。'),
+        el('p',{class:'meta'},x.changes.length?'差異：'+x.changes.map(k=>labels[k]).join('、')+'。兩份已保留。':
+          '可分享欄位相同，但舊版沒有原書識別紀錄，不能僅憑同名或內容相同合併。'),
+        el('p',{class:'meta'},x.waiting?'此共享版有修改尚待同步或核對。':'舊共享版最近同步：'+dateText(x.sharedUpdated)),
+        row(action('查看舊共享版',()=>go('book',entry.book.id,'summary'))))
+    }))
 }
 function jointInvitations(invites){
   if(!invites.length)return null
@@ -1199,12 +1222,7 @@ function companions(item,entry){
   const body=el('div')
   panel.append(body)
   if(!entry){
-    body.append(el('p',{},'建立共同旅遊書後，可邀請旅伴查看或編輯。原有旅遊書會保留在私人書庫。'),
-      jointAction('建立共同旅遊書',async()=>{
-        if(!confirm('將這本旅遊書（包含行程與備註）複製到共同書庫？建立後再選擇要邀請的旅伴。'))return
-        const id=await jointApi().create(item)
-        await go('book',id,'summary')
-      },{class:'primary'}))
+    body.append(el('p',{},'可從原書邀請旅伴。私人備註與本機憑證不會交給旅伴。'),inviteButton(item))
     return panel
   }
   body.append(el('p',{class:'meta'},[jointRole[entry.role],entry.count+' 人','最後修改 '+entry.updatedBy,dateText(entry.updatedAt)].join(' · ')),
@@ -1257,7 +1275,12 @@ function companions(item,entry){
 async function currentBook(id=openId) {
   if(avSyncConfig&&isJoint(id))return (await jointEntry(id))?.book
   const records = await db.list(owner())
-  return records.find(item => item.id===id)
+  const mine=records.find(item=>item.id===id)
+  if(mine&&avSyncConfig){
+    const state=await jointApi().snapshot()
+    return linkedLibrary(records,state.records,state.bindings).matches.get(id)?.book??mine
+  }
+  return mine
 }
 async function books() {
   heading(t.books,avSyncConfig?'旅遊書儲存在登入帳號，連線時可跨裝置同步；離線修改會保留在本機。':t.bookIntro)
@@ -1267,21 +1290,23 @@ async function books() {
   if (view!=='books'||owner()!==account||!currentHeading?.isConnected)return
   const syncPanel=avSyncConfig?await cloudBooksPanel(account):null
   const joint=avSyncConfig?await jointApi(account).snapshot():{records:[],invites:[]}
-  const mine=joint.records.filter(r=>r.role==='owner')
+  const library=linkedLibrary(records,joint.records,joint.bindings)
+  const mine=library.owned
   const shared=joint.records.filter(r=>r.role!=='owner')
   if (view!=='books'||owner()!==account||!currentHeading?.isConnected)return
   const personal=el('section',{class:'av-personal-books','aria-labelledby':'av-personal-books-title'},
     el('h2',{id:'av-personal-books-title'},'個人旅遊書'))
-  if (!records.length&&!mine.length) personal.append(el('p',{},t.noBooks))
-  personal.append(el('div',{class:'grid'},records.sort((a,b)=>b.updated.localeCompare(a.updated)).map(item =>
+  if (!library.privateBooks.length&&!mine.length) personal.append(el('p',{},t.noBooks))
+  personal.append(el('div',{class:'grid'},library.privateBooks.sort((a,b)=>b.updated.localeCompare(a.updated)).map(item =>
     card(el('h3',{},item.title),el('p',{class:'meta'},metadata(item)),
+      legacyBookReview(item,library.legacyFor(item)),
       row(action(t.open,() => go('book',item.id,'summary')),avSyncConfig&&inviteButton(item),
         action('刪除',()=>confirmBookRemoval(account,item),{class:'danger','aria-label':'刪除 '+item.title+' '+(item.request.start||'日期未定')}))))))
   if(mine.length)personal.append(el('div',{class:'grid'},mine.map(jointCard)))
   main.append(personal)
   if(avSyncConfig)main.append(el('section',{class:'av-shared-books','aria-labelledby':'av-shared-books-title'},
     el('h2',{id:'av-shared-books-title'},'共同旅遊書'),
-    joint.invites.length&&jointInvitations(joint.invites),
+    joint.invites.length>0&&jointInvitations(joint.invites),
     shared.length?el('div',{class:'grid'},shared.map(jointCard)):el('p',{class:'meta'},'接受旅伴邀請後，旅遊書會出現在這裡。')))
   if(syncPanel)main.append(syncPanel)
   main.append(singleTripImport())
@@ -1318,9 +1343,9 @@ function credentialDayLabels(book){
   const days=(book.working.length?book.working:book.final??book.original)
   return [...new Set(days.map(day=>day.date).filter(Boolean))]
 }
-function credentialPanel(book){
+function credentialPanel(book,privateId=book.id){
   const account=owner()
-  const storage=tripVault(account,book.id)
+  const storage=tripVault(account,privateId)
   const list=el('div',{class:'credential-list'})
   const editor=el('div')
   const info=el('p',{role:'status'})
@@ -1398,9 +1423,10 @@ async function todayPage(){
   const marker=main.firstElementChild
   const account=owner()
   const privateBooks=await db.list(account)
-  const shared=avSyncConfig?(await jointApi(account).snapshot()).records.map(record=>record.book):[]
+  const shared=avSyncConfig?await jointApi(account).snapshot():{records:[]}
   if(!marker?.isConnected||view!=='today'||owner()!==account)return
-  const trips=[...privateBooks,...shared]
+  const library=linkedLibrary(privateBooks,shared.records,shared.bindings)
+  const trips=[...library.privateBooks,...shared.records.map(record=>record.book)]
   main.append(row(action('返回我的旅遊書',()=>go('books'))))
   if(!trips.length){
     main.append(card(el('p',{},'還沒有可查看的旅遊書。')))
@@ -1438,7 +1464,7 @@ async function todayPage(){
         spotCard(entry,false,false,overview.country))))):[card(el('p',{},'這一天尚未安排景點。'))]
     panel.replaceChildren(info,controls,...itinerary)
     if(book.notes)panel.append(card(el('h2',{},t.notes),el('p',{},book.notes)))
-    if(account)void tripVault(account,book.id).credentials().then(records=>{
+    if(account)void tripVault(account,library.byJoint.get(book.id)?.id??book.id).credentials().then(records=>{
       if(!panel.isConnected||token!==drawId||owner()!==account)return
       const related=dayCredentials(records,{date:chosen,stops:matches.flatMap(day=>day.stops)})
       if(related.length)panel.append(card(el('h2',{},'今日相關憑證'),related.map(record=>
@@ -1727,8 +1753,13 @@ function pendingDraftNotice(item) {
 async function bookPage() {
   const id = openId
   const account = owner()
-  const joint=avSyncConfig&&isJoint(id)?await jointEntry(id):null
-  const item=joint?.book??await currentBook(id)
+  const state=avSyncConfig?await jointApi(account).snapshot():{records:[]}
+  const library=linkedLibrary(await db.list(account),state.records,state.bindings)
+  const redirect=library.matches.get(id)
+  if(redirect&&view==='book'&&openId===id&&owner()===account)return go('book',redirect.book.id,currentVersion)
+  const joint=state.records.find(r=>r.book.id===id)
+  const source=library.byJoint.get(id)
+  const item=joint?.book??library.privateBooks.find(b=>b.id===id)
   const canEdit=!joint||joint.role!=='viewer'
   const canManage=!joint||joint.role==='owner'
   if (view!=='book' || openId!==id || owner()!==account) return
@@ -1743,7 +1774,10 @@ async function bookPage() {
       action(t[key],()=>go('book',item.id,key),{'aria-current':mode===key ? 'page' : null})),
     canManage?action(t.share,()=>go('share',item.id,mode)):null))
   if(avSyncConfig&&mode==='summary')main.append((!joint||joint.role==='owner')?row(inviteButton(item)):el('div'),companions(item,joint))
-  if(mode==='summary'&&account)main.append(credentialPanel(item))
+  if(mode==='summary'&&account)main.append(credentialPanel(item,source?.id))
+  if(source&&mode==='summary')main.append(card(el('p',{class:'meta'},'行程由你與旅伴共用同一份。原始私人備份不會隨邀請傳送。'),
+    action('下載我的原始備份',()=>download(new File([JSON.stringify({kind:'aurelia-trip',schema:VERSION,book:source})],source.title+'-私人備份.json',{type:'application/json'})))))
+
   if(joint?.conflicts.length)main.append(...jointConflicts(item,joint))
   main.append(requestSummary(item,mode==='summary'))
   const days = item[mode] ?? []
@@ -1765,23 +1799,29 @@ async function bookPage() {
       main.append(el('p',{class:'meta'},'本機草稿依景點位置分組，不查即時班次或營業資訊。景點底資料：',
         el('a',{href:'https://www.wikidata.org/wiki/Wikidata:Licensing',target:'_blank',rel:'noopener noreferrer'},'Wikidata（CC0）'),'。'))
     if (draftNotices.has(item.id)) main.append(el('p',{class:'meta',role:'status'},draftNotices.get(item.id)))
-    main.append(el('p',{class:'meta'},officialReference),...days.map((day,index)=>renderDay(item,day,index,mode==='working'&&canEdit)))
+    main.append(el('p',{class:'meta'},officialReference),...days.map((day,index)=>renderDay(item,day,index,mode==='working'&&canEdit,{source,canEdit})))
   }
   if (mode==='working'&&canEdit) {
-    const note = area('notes',item.notes,{rows:3,placeholder:'例如：飯店先寄放行李、回程提早 3 小時到機場'})
+    const note = area('notes',source?.notes??item.notes,{rows:3,placeholder:'例如：飯店先寄放行李、回程提早 3 小時到機場'})
     main.append(row(action(t.addDay,()=>persist(item,draft=>draft.working.push({date:'',theme:'',stops:[]}))),
       canManage&&days.some(day=>day.stops.length) ? action(t.saveFinal,async()=>{
         if (!confirm(t.finalConfirm))return
         if(await persist(item,draft=>{
-          draft.notes=note.value
+          if(!joint?.privateNotes)draft.notes=note.value
           draft.final=structuredClone(draft.working)
         },'final')){
           await freezeTransitForFinal(account,item,days).catch(()=>{})
         }
       },{class:'primary'}) : ''),
-      el('section',{class:'card trip-note'},field(t.notes,note),row(action(t.save,()=>persist(item,draft=>{draft.notes=note.value})))))
-  } else if (['working','final'].includes(mode) && item.notes) main.append(card(el('h2',{},t.notes),el('p',{},item.notes)))
-  if (mode==='summary'&&canManage) main.append(row(action(t.delete,async()=>{
+      (!joint?.privateNotes||source)&&el('section',{class:'card trip-note'},field(source?'只有我能看的備註':t.notes,note),
+        row(action(t.save,async()=>{
+          if(!source)return persist(item,draft=>{draft.notes=note.value})
+          if(await db.update(account,source.id,source.revision,draft=>{draft.notes=note.value})){
+            await go('book',item.id,'working');status(t.saved)
+          }else status(t.saveFailed)
+        }))))
+  } else if (['working','final'].includes(mode) && (source?.notes??item.notes)) main.append(card(el('h2',{},t.notes),el('p',{},source?.notes??item.notes)))
+  if (mode==='summary'&&canManage&&!source) main.append(row(action(t.delete,async()=>{
     if (!confirm(t.deleteFirst+'\n'+item.title) || !confirm(t.deleteSecond)) return
     if(joint)await jointApi(account).remove(item.id)
     else if(await db.remove(account,item.id,item.revision)===false)return status(t.saveFailed)
@@ -1903,7 +1943,7 @@ function rainPanel(item,day,index){
   return drawer
 }
 
-function renderDay(item,day,index,editable) {
+function renderDay(item,day,index,editable,{source,canEdit=false}={}) {
   const date = input('date',day.date,{type:'date'})
   const theme = input('theme',day.theme)
   const title=t.day+' '+(index+1)+(day.date ? ' · '+day.date : '')+(day.theme ? ' · '+day.theme : '')
@@ -1920,7 +1960,7 @@ function renderDay(item,day,index,editable) {
   if (!day.stops.length) section.append(el('p',{class:'meta'},t.noSpots))
   if(editable&&owner()&&(item.request.country==='日本'||day.stops.some(stop=>stop.country==='日本'))&&day.stops.length){
     const account=owner(),expected=JSON.stringify(day.stops)
-    section.append(makeSmartPanel({item,day,index,editable,account,version:currentVersion,helpers:{el,action,field,input,select,row},
+    const smart=makeSmartPanel({item,day,index,editable,account,version:currentVersion,helpers:{el,action,field,input,select,row},
       isCurrent:()=>view==='book'&&openId===item.id&&owner()===account,
       venue:stop=>japanStopVisual(stop),
       catalog:async (stop,category)=>{
@@ -1942,7 +1982,14 @@ function renderDay(item,day,index,editable) {
           if(!target||target.date!==day.date||JSON.stringify(target.stops)!==expected)throw Error('這一天已更新，請重新分析，不會覆蓋他人修改。')
           target.stops=make(target.stops)
         })
-      }}))
+      }})
+    section.append(smart)
+    if(transitFocus?.id===item.id&&transitFocus.index===index){
+      transitFocus=null
+      smart.open=true
+      smart.querySelector('details')?.setAttribute('open','')
+      requestAnimationFrame(()=>smart.isConnected&&smart.scrollIntoView({block:'start'}))
+    }
   }
   const note=orderWarning(day.stops)
   if(note)section.append(el('p',{class:'stop-order-warning',role:'status'},note))
@@ -2020,7 +2067,13 @@ function renderDay(item,day,index,editable) {
   if(currentVersion==='final'&&item.final?.[index]===day&&day.stops.length>1&&
       (item.request.country==='日本'||day.stops.some(stop=>stop.country==='日本'))){
     const account=owner()
-    mountFinalTransit({list:stopList,day,item,index,account,venue:japanStopVisual,el,
+    if(canEdit&&item.working.some(d=>d.date===day.date)&&item.working.filter(d=>d.date===day.date).length===1){
+      section.insertBefore(row(action('設定這一天的逐段交通',()=>{
+        transitFocus={id:item.id,index:item.working.findIndex(d=>d.date===day.date)}
+        return go('book',item.id,'working')
+      })),stopList)
+    }
+    mountFinalTransit({list:stopList,day,item,index,account,privateSource:source,venue:japanStopVisual,el,
       isCurrent:()=>view==='book'&&openId===item.id&&currentVersion==='final'&&owner()===account})
   }
   if (editable&&owner())section.append(rainPanel(item,day,index))
@@ -2650,6 +2703,7 @@ async function invitePage(){
   let id=openId
   let item=await currentBook(id)
   if(view!=='invite'||openId!==id||owner()!==account)return
+  if(item&&item.id!==id){id=item.id;openId=id}
   if(!item||!avSyncConfig||(isJoint(id)&&(await jointEntry(id))?.role!=='owner'))return go('books')
   heading('邀請旅伴',item.title)
   const anchor=main.firstElementChild
@@ -2685,14 +2739,15 @@ async function invitePage(){
   }
   main.append(row(action('返回我的旅遊書',()=>go('books'))),
     card(el('p',{},'選擇權限後建立 AV 邀請連結。每個連結限一位旅伴使用，七天內有效。邀請憑證不交給短網址服務。旅伴加入後，可在「旅伴管理」調整權限。'),
-      !isJoint(id)&&el('p',{},'第一次邀請會建立共同旅遊書副本。之後請在共同旅遊書更新行程。'),
+      !isJoint(id)&&el('p',{},'旅伴將使用同一份行程。私人備註、本機憑證及原始備份不會分享。'),
       field('邀請權限',permission),
       row(jointAction('產生邀請連結',async()=>{
         if(!accountRuntime.mode().canSync)throw Error('joint-online-required')
         const api=jointApi(account)
         const role=permission.value
         if(!isJoint(id)){
-          id=await api.create(item)
+          await accountRuntime.refreshBooks()
+          id=await api.createLinked(item)
           if(!here())return
           openId=id
           item=await currentBook(id)
@@ -2728,14 +2783,11 @@ async function sharePage() {
   const exportStatus=el('p',{class:'av-export-status',role:'status'})
   const pdfPanel=el('div',{class:'av-share-output'})
   const output=el('div',{class:'av-share-output'})
-  const shareButtons=[]
   let shareSelection=0
-  const chooseShare=button=>{
+  const isShareCurrent=selection=>selection===shareSelection&&exportStatus.isConnected&&
+    view==='share'&&openId===id&&owner()===account
+  const chooseShare=()=>{
     shareSelection++
-    for(const choice of shareButtons){
-      choice.classList.toggle('primary',choice===button)
-      choice.setAttribute('aria-pressed',String(choice===button))
-    }
     exportStatus.textContent=''
     pdfPanel.replaceChildren()
     output.replaceChildren()
@@ -2744,6 +2796,10 @@ async function sharePage() {
   const getPdf=()=>pdfPromise??=(async()=>{
     const exportingFinal=hasStops(item.final)
     const rawDays=exportingFinal?item.final:item.working
+    const privateSource=avSyncConfig&&isJoint(item.id)?await (async()=>{
+      const state=await jointApi(account).snapshot()
+      return linkedLibrary(await db.list(account),state.records,state.bindings).byJoint.get(item.id)
+    })():null
     const safePhoto=photo=>{
       if(!photo?.src||!photo.credit||!photo.creditUrl||!photo.license||!photo.licenseUrl)return null
       if(!/^\.\/(?:spot-media|photos)\/[a-z0-9_./-]+\.(?:webp|jpe?g|png)$/i.test(photo.src)||
@@ -2754,6 +2810,8 @@ async function sharePage() {
     const photoFor=stop=>{
       // Reject arbitrary addresses and unmatched Wikidata references. Use
       // verified catalogue photography with an exact place and city match.
+      const landmark=landmarkPdfPhoto(stop,item.request.country)
+      if(landmark)return landmark
       if((stop.country||item.request.country)!=='日本'||!stop.city)return null
       const city=pdfCity(stop.city),name=guideKey(stop.name)
       const match=japanStopVisual(stop)
@@ -2791,18 +2849,19 @@ async function sharePage() {
       photoFor,coverFor,
       legsFor:async (_,index)=>{
         const day=rawDays[index]
-        if(!day||!account)return []
-        const record=await storedTransit(account,item,day,index,exportingFinal?'final':'working')
-        if(!record)return []
+        if(!day||(item.request.country!=='日本'&&!day.stops.some(stop=>stop.country==='日本')))return []
+        const record=await storedTransit(account,item,day,index,exportingFinal?'final':'working',privateSource)
         const legs=[]
         for(const leg of buildTransitLegs(day,{record,venue:japanStopVisual,country:item.request.country,defaultMode:item.request.transportMode})){
-          if(!leg.skip&&leg.confirmed)legs[leg.from]={...leg,mode:leg.suggested?'':leg.mode}
+          if(!leg.skip)legs[leg.from]=leg.confirmed?{...leg,mode:leg.suggested?'':leg.mode,note:''}:{confirmed:false,pending:true}
         }
         return legs
       }})
     const safeName=item.title.replace(/[\\/:*?"<>|\u0000-\u001f]/g,' ').trim().slice(0,90)
     return new File([blob],(safeName||'AV 旅遊行程')+'.pdf',{type:'application/pdf'})
   })().catch(error=>{pdfPromise=undefined;throw error})
+  const pdfError='PDF 無法產生，請再試一次。'
+  const lineFileTip='在 LINE 聊天室點「＋」→「檔案」，選取下載的 PDF。'
   const pdfDownload=async event=>{
     const button=event.currentTarget
     const selection=shareSelection
@@ -2810,10 +2869,10 @@ async function sharePage() {
     exportStatus.textContent='正在準備 PDF…'
     try{
       const pdf=await getPdf()
-      if(selection!==shareSelection)return
+      if(!isShareCurrent(selection))return
       download(pdf)
-      exportStatus.textContent='請到「檔案」App 或下載資料夾分享這份 PDF，不要用預覽頁的分享按鈕。'
-    }catch{if(selection===shareSelection)exportStatus.textContent='PDF 產生失敗，請再試一次。你的行程仍保留。'}
+      exportStatus.textContent=lineFileTip
+    }catch{if(isShareCurrent(selection))exportStatus.textContent=pdfError}
     finally{button.disabled=false}
   }
   const sharePdf=async event=>{
@@ -2823,33 +2882,68 @@ async function sharePage() {
     exportStatus.textContent='正在準備 PDF…'
     try{
       const pdf=await getPdf()
-      if(selection!==shareSelection)return
-      const draft='mailto:?subject='+encodeURIComponent(item.title+'｜旅遊行程')+
-        '&body='+encodeURIComponent('分享這次的旅遊行程。')
-      const saveOnly=action('下載 PDF',pdfDownload)
-      const manual=el('div',{},el('p',{},'先下載 PDF，再從「檔案」App 或下載資料夾分享檔案。不要從 PDF 預覽畫面分享，以免帶入臨時網址。'),
-        row(saveOnly,link('開啟郵件草稿',draft)))
-      // Only pass the PDF File to the share sheet; no title, text or preview URL.
-      const shareData={files:[pdf]}
-      let canShare=false
-      try{canShare=Boolean(navigator.share&&navigator.canShare?.(shareData))}catch{}
-      if(!canShare){pdfPanel.replaceChildren(manual);exportStatus.textContent='';return}
-      const open=action('開啟分享選單',async()=>{
-        if(selection!==shareSelection||!open.isConnected)return
-        open.disabled=true
-        try{await navigator.share(shareData)}
-        catch(error){if(error?.name!=='AbortError'&&selection===shareSelection)pdfPanel.replaceChildren(manual)}
-        finally{open.disabled=false}
-      },{class:'primary'})
-      pdfPanel.replaceChildren(el('p',{},'PDF 已準備好。請用下方的分享選單選 LINE、Mail 或「儲存到檔案」，只會分享 PDF 檔案。'),
-        row(open,action('改用下載',()=>pdfPanel.replaceChildren(manual))))
-      exportStatus.textContent=''
-    }catch{if(selection===shareSelection)exportStatus.textContent='PDF 產生失敗，請再試一次。你的行程仍保留。'}
+      if(!isShareCurrent(selection))return
+      // Pass only the local PDF File. Do not upload it or substitute a URL, text or preview.
+      const filesOnly={files:[pdf]}
+      const downloadFallback=()=>{
+        pdfPanel.replaceChildren()
+        exportStatus.textContent='無法從這裡分享 PDF。請先點「下載 PDF」，再到 LINE 聊天室點「＋」→「檔案」。'
+      }
+      let supported=false
+      try{supported=typeof navigator.share==='function'&&navigator.canShare?.(filesOnly)===true}catch{}
+      if(!supported){downloadFallback();return}
+      const shareOnce=async freshTap=>{
+        if(!isShareCurrent(selection))return
+        try{
+          const sharing=navigator.share(filesOnly)
+          if(!sharing||typeof sharing.then!=='function')throw Error('share-unavailable')
+          await sharing
+          if(!isShareCurrent(selection))return
+          pdfPanel.replaceChildren()
+          exportStatus.textContent='PDF 已交給系統分享。'
+        }catch(error){
+          if(!isShareCurrent(selection))return
+          if(error?.name==='AbortError'){
+            pdfPanel.replaceChildren()
+            exportStatus.textContent='未完成分享。'
+          }else if(!freshTap&&error?.name==='NotAllowedError'){
+            requestFreshTap()
+          }else downloadFallback()
+        }
+      }
+      const requestFreshTap=()=>{
+        exportStatus.textContent='PDF 已準備好。'
+        const open=action('開啟分享選單',async()=>{
+          if(!isShareCurrent(selection)||!open.isConnected)return
+          open.disabled=true
+          await shareOnce(true)
+        },{class:'primary'})
+        pdfPanel.replaceChildren(open)
+        open.focus()
+      }
+      // WebKit can expire the original tap during PDF rendering. Ask for one
+      // fresh tap only when needed and share the already-prepared file on it.
+      if(navigator.userActivation?.isActive===false)requestFreshTap()
+      else await shareOnce(false)
+    }catch{if(isShareCurrent(selection))exportStatus.textContent=pdfError}
     finally{button.disabled=false}
   }
+  const shareActionLabel=(label,kind)=>{
+    const ns='http://www.w3.org/2000/svg'
+    const icon=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path')
+    for(const [key,value] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',
+      'stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',focusable:'false'}))icon.setAttribute(key,value)
+    path.setAttribute('d',{
+      share:'M12 15V3m-4 4 4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7',
+      download:'M12 3v13m-4-4 4 4 4-4M5 16v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3',
+      link:'M10 13a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2m2 6a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2'
+    }[kind])
+    icon.append(path)
+    return [icon,el('span',{},label)]
+  }
   const supportsLink=shared.working.length&&'CompressionStream' in globalThis&&'DecompressionStream' in globalThis
-  const makeLink=action('分享行程連結',event=>{
-    chooseShare(event.currentTarget)
+  const makeLink=action(shareActionLabel('分享行程連結','link'),()=>{
+    chooseShare()
     const selection=shareSelection
     const warning='任何拿到連結的人都可查看這份行程副本；送出後無法撤回。連結不含私人備註。'
     const confirmLink=action('建立可分享連結',async event=>{
@@ -2857,7 +2951,7 @@ async function sharePage() {
       button.disabled=true
       let href=''
       try{href=await encodeLink(payload,location.href)}catch{}
-      if(selection!==shareSelection)return
+      if(!isShareCurrent(selection))return
       if(!href){
         output.replaceChildren(el('p',{role:'status'},'這份行程無法放進連結。可以下載 PDF 傳給旅伴；原行程仍已儲存。'),row(action('改下載 PDF',()=>pdfOption.click())))
         return
@@ -2878,15 +2972,12 @@ async function sharePage() {
       })),copyHint,manual,qr)
     },{class:'primary'})
     output.replaceChildren(el('p',{},warning),row(confirmLink,action('取消',()=>output.replaceChildren())))
-  },{'aria-pressed':'false'})
-  const sharePdfOption=action('分享 PDF',event=>{chooseShare(event.currentTarget);return sharePdf(event)},
-    {class:'primary','aria-pressed':'true'})
-  const pdfOption=action('下載 PDF',event=>{chooseShare(event.currentTarget);return pdfDownload(event)},
-    {'aria-pressed':'false'})
-  shareButtons.push(sharePdfOption,pdfOption,makeLink)
-  main.append(card(el('p',{},'PDF 和分享連結不含旅遊書的私人備註。PDF 另包含這台裝置已儲存的逐段交通，分享前可先下載檢查。'),
-    el('p',{class:'meta'},'傳給老師或旅伴時，請選「分享 PDF」。要傳可開啟的行程網頁，再另外選「分享行程連結」。'),
-    row(sharePdfOption,pdfOption,supportsLink&&makeLink),exportStatus,pdfPanel,output))
+  })
+  const sharePdfOption=action(shareActionLabel('分享 PDF','share'),event=>{chooseShare();return sharePdf(event)},{class:'primary'})
+  const pdfOption=action(shareActionLabel('下載 PDF','download'),event=>{chooseShare();return pdfDownload(event)})
+  if(!supportsLink){makeLink.disabled=true;makeLink.title='此瀏覽器不支援行程連結'}
+  main.append(card(el('div',{class:'av-share-actions'},sharePdfOption,pdfOption,makeLink),
+    el('p',{class:'meta av-share-privacy'},'PDF 和行程連結不含私人備註及本機憑證。'),exportStatus,pdfPanel,output))
   main.append(el('article',{id:'print'},el('h1',{},item.title),el('p',{},metadata(item)),
     shared.working.map((day,index)=>el('section',{class:'print-day'},
       el('h2',{},t.day+' '+(index+1)+' · '+day.date+' '+day.theme),

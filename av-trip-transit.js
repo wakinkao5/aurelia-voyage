@@ -52,7 +52,20 @@ export function routeStore(account,item,day,index,version){
   }
 }
 
-export async function storedTransit(account,item,day,index,version){
+const comparable=day=>JSON.stringify((day?.stops??[]).map(({jointKey,note,...stop})=>stop))
+export async function storedTransit(account,item,day,index,version,privateSource){
+  const exact=await storedTransitForBook(account,item,day,index,version)
+  if(exact||!privateSource||!day?.date)return exact
+  // Same account only. Never reattach transport to a changed route or to a book
+  // identified merely by its title. The caller passes a verified owner binding.
+  const options=(privateSource[version]??[]).map((d,i)=>[d,i])
+    .filter(([d])=>d.date===day.date&&comparable(d)===comparable(day))
+  if(options.length!==1)return null
+  const [priorDay,priorIndex]=options[0]
+  const prior=await storedTransitForBook(account,privateSource,priorDay,priorIndex,version)
+  return prior?{...prior,fingerprint:itineraryFingerprint(day)}:null
+}
+async function storedTransitForBook(account,item,day,index,version){
   if(!account||!day?.stops?.length)return null
   const fingerprint=itineraryFingerprint(day)
   const same=record=>record?.stamp&&record.fingerprint===fingerprint
@@ -104,7 +117,7 @@ export async function freezeTransitForFinal(account,item,days){
   }))
 }
 
-export function mountFinalTransit({list,day,item,index,account,venue,el,isCurrent}){
+export function mountFinalTransit({list,day,item,index,account,privateSource,venue,el,isCurrent}){
   const stops=[...list.querySelectorAll(':scope > .stop')]
   const model={country:item.request?.country,defaultMode:item.request?.transportMode,venue}
   const paint=record=>{
@@ -126,5 +139,5 @@ export function mountFinalTransit({list,day,item,index,account,venue,el,isCurren
   }
   // renderDay returns the detached section; paint after bookPage appends it.
   queueMicrotask(()=>paint(null))
-  storedTransit(account,item,day,index,'final').then(value=>{if(value)paint(value)}).catch(()=>{})
+  storedTransit(account,item,day,index,'final',privateSource).then(value=>{if(value)paint(value)}).catch(()=>{})
 }

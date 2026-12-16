@@ -112,7 +112,15 @@ export function renderGuideMaintenanceAdmin(allowed){
       if(key==='nextRun')continue;
       const cell=create('div');cell.className='av-ops-metric tone-blue';
       const value=key==='status'?(r.status==='blocked'?'異常，未發布':'完成檢查'):fmt(r[key]);
-      cell.append(create('dt',zh),create('dd',value));list.append(cell);
+      const dd=create('dd');
+      if(typeof value==='number')dd.textContent=value;
+      else if(typeof r[key]==='string'&&/^\d{4}-\d{2}-\d{2}T/.test(r[key])&&Number.isFinite(Date.parse(r[key]))){
+        const when=new Date(r[key]);
+        dd.className='av-ops-stamp';
+        dd.append(create('span',new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',dateStyle:'short'}).format(when)),
+          create('span',new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',timeStyle:'short',hourCycle:'h23'}).format(when)));
+      }else{dd.className='av-ops-status';dd.textContent=String(value);}
+      cell.append(create('dt',zh),dd);list.append(cell);
     }
     if(/^\d{1,24}$/.test(r.runId||'')){
       const a=create('a','最近一次執行紀錄');a.href=repo+'/actions/runs/'+r.runId;a.target='_blank';a.rel='noopener noreferrer';

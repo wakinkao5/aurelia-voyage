@@ -1,0 +1,34 @@
+name: Update AV operations member aggregates
+on:
+  schedule:
+    - cron: '21 1,7,13,19 * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: av-firebase-auth-aggregate
+  cancel-in-progress: false
+jobs:
+  aggregate:
+    if: github.repository == 'wakinkao5/aurelia-voyage' && github.ref == 'refs/heads/main' && vars.AV_STATS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Use keyless read-only access to Firebase Auth
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: ${{ vars.AV_STATS_WIF }}
+          service_account: ${{ vars.AV_STATS_READER }}
+      - name: Update admin-only aggregate without exporting accounts
+        env:
+          AV_FIREBASE_PROJECT: ${{ vars.AV_FIREBASE_PROJECT }}
+          AV_FIREBASE_WEB_API_KEY: ${{ vars.AV_FIREBASE_WEB_API_KEY }}
+          AV_STATS_WRITER_EMAIL: ${{ vars.AV_STATS_WRITER_EMAIL }}
+          AV_STATS_WRITER_UID: ${{ vars.AV_STATS_WRITER_UID }}
+          AV_STATS_WRITER_PASSWORD: ${{ secrets.AV_STATS_WRITER_PASSWORD }}
+        run: node tools/av-auth-aggregate.mjs

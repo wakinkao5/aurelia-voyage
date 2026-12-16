@@ -14,6 +14,25 @@ const sourceUrl=s=>{try{const u=new URL(s);return u.protocol==='https:'&&!u.user
 const citationUrl=s=>sourceUrl(s)
 const pdfString=s=>'('+s.replace(/[()\\]/g,'\\$&')+')'
 const place=s=>unique([s?.country,s?.region,s?.city]).join('・')
+// Keep airport/rail routing labels and booking references out of both headings.
+const cityLabel=value=>{
+ const city=text(value).normalize('NFKC')
+ return city.length<=22&&/^[\p{L}・ .'-]+$/u.test(city)&&
+ !/機場|空港|airport|terminal|航班|抵達|出發|搭乘|車站|新幹線|\bstation\b/i.test(city)&&!city.includes(' -> ')?city:''
+}
+const dayCities=stops=>unique(stops.filter(s=>!isTransitStop(s)).map(s=>cityLabel(s?.city)))
+function isTransitStop(stop){
+ const kind=text(stop?.category??stop?.type??stop?.kind)
+ return /航班|機場|空港|flight|airport|交通|transit|transport/i.test(kind)
+}
+function canonicalCities(list){
+ const keys=new Set()
+ return list.filter(city=>{
+  const key=city.normalize('NFKC').toLowerCase().replace(/[\s・]/g,'').replace(/市$/,'')
+  if(keys.has(key))return false
+  keys.add(key);return true
+ })
+}
 const timeout=(task,ms)=>new Promise(resolve=>{
  const timer=setTimeout(()=>resolve(null),ms)
  Promise.resolve().then(task).then(v=>{clearTimeout(timer);resolve(v)},()=>{clearTimeout(timer);resolve(null)})
@@ -65,7 +84,7 @@ async function loadPhoto(meta,logo=false){
  finally{clearTimeout(timer);if(object)URL.revokeObjectURL(object)}
 }
 export function itineraryLegText(leg){
- if(!leg||leg.confirmed===false)return ''
+ if(!leg||leg.confirmed!==true)return ''
  const data=[text(leg.mode),[text(leg.fromStation),text(leg.toStation)].filter(Boolean).join(' → ')]
  if(Number.isFinite(leg.minutes)&&leg.minutes>=0)data.push('預估 '+leg.minutes+' 分鐘')
  else if(text(leg.minutes))data.push('預估 '+text(leg.minutes))
@@ -122,7 +141,9 @@ function pdf(pages){
   let gfx='q '+num(W)+' 0 0 '+num(H)+' 0 0 cm /Bg Do Q\n'
   const pics=page.photos.map((draw,j)=>{
    const ref=image(draw.pic.jpg,draw.pic.w,draw.pic.h,draw.pic.key)
-   gfx+='q '+[draw.w,0,0,draw.h,draw.x,H-draw.y-draw.h].map(num).join(' ')+' cm /P'+j+' Do Q\n'
+   gfx+='q '
+  if(draw.clip)gfx+=[draw.clip.x,H-draw.clip.y-draw.clip.h,draw.clip.w,draw.clip.h].map(num).join(' ')+' re W n '
+  gfx+=[draw.w,0,0,draw.h,draw.x,H-draw.y-draw.h].map(num).join(' ')+' cm /P'+j+' Do Q\n'
    return '/P'+j+' '+ref+' 0 R'
   })
   const fontRefs=new Set()
@@ -177,7 +198,7 @@ export async function makeItineraryPdf(book,days,options={}){
  const begin=ymd(request.start)||dates[0]||'',finish=ymd(request.end)||dates.at(-1)||''
  const range=[begin,finish].filter((x,i,a)=>x&&a.indexOf(x)===i).join(' 至 ')
  const all=days.flatMap(rawDay)
- const primary=unique([request.city,...(Array.isArray(request.cities)?request.cities:[]),...all.map(p=>p.city)]).slice(0,10)
+ const primary=canonicalCities(unique([cityLabel(request.city),...(Array.isArray(request.cities)?request.cities.map(cityLabel):[]),...dayCities(all)])).slice(0,6)
  const nations=unique([request.country,...all.map(p=>p.country)])
  const bookWhere=[nations.join('・'),primary.join('・')].filter(Boolean).join('　｜　')
  const pages=[],imageCache=new Map()
@@ -248,10 +269,14 @@ export async function makeItineraryPdf(book,days,options={}){
   photos.push({pic,w:dim.w,h:dim.h,x:x+(maxw-dim.w)/2,y:top})
   return dim.h
  }
+ function drawHero(pic,x,top,w,h){
+  const k=Math.max(w/pic.w,h/pic.h), dw=pic.w*k,dh=pic.h*k
+  photos.push({pic,w:dw,h:dh,x:x+(w-dw)/2,y:top+(h-dh)/2,clip:{x,y:top,w,h}})
+ }
  function creditRows(pic,width,caption){
   const {credit,license,creditUrl,licenseUrl}=pic.meta
   const lines=wrap((caption?caption+'　｜　':'')+credit,width,8.5)
-  return [...lines.map(value=>({value,link:creditUrl})),{value:license+'　｜　PDF 中縮放及壓縮',link:licenseUrl}]
+  return [...lines.map(value=>({value,link:creditUrl})),...wrap(license+'　｜　PDF 中縮放、壓縮；封面可能裁切',width,8.5).map(value=>({value,link:licenseUrl}))]
  }
  function credit(pic,width,x,caption){
   for(const item of creditRows(pic,width,caption)){
@@ -268,18 +293,22 @@ export async function makeItineraryPdf(book,days,options={}){
  const getMeta=(s,i,j)=>typeof options.photoFor==='function'?timeout(()=>options.photoFor(s,i,j),1800):null
  const queue=async(day,i)=>{
   if(i>=maxPhotoDays||!options.photoFor)return []
-  const stops=rawDay(day), entries=stops.map((s,j)=>({s,j})).slice(0,12)
+  const stops=rawDay(day),entries=stops.map((s,j)=>({s,j})).filter(({s})=>!isTransitStop(s)).slice(0,44)
   const metas=await Promise.all(entries.map(({s,j})=>getMeta(s,i,j)))
-  return entries.flatMap(({s,j},k)=>metas[k]?.src?[{meta:metas[k],s,j}]:[]).slice(0,5)
+  const priority=({s,meta})=>Number(meta.editorialPriority||0)+(/景觀|公園|古蹟|神社|寺|城|heritage|landmark|nature/.test(text(s.category??s.type))?2:0)-(/餐|用餐|車站|hotel|train/i.test(text(s.category??s.type))?3:0)
+  return entries.flatMap(({s,j},k)=>metas[k]?.src?[{meta:metas[k],s,j}]:[]).sort((a,b)=>priority(b)-priority(a)||a.j-b.j).slice(0,9)
  }
  const choosePhotos=async candidates=>{
   const table=new Map();const seen=new Set()
-  // Try up to five matched files in case the most representative is unavailable.
-  for(const b of candidates){
-   if(table.size>=2)break
-   const pic=await getPhoto(b.meta)
-   if(!pic||seen.has(pic.key))continue
-   seen.add(pic.key);table.set(b.j,pic)
+  // Small concurrent batches keep latency bounded and take up to three
+  // distinct landscapes/landmarks per day without dropping later stops.
+  for(let i=0;i<candidates.length&&table.size<3;i+=3){
+   const group=candidates.slice(i,i+3)
+   const results=await Promise.all(group.map(b=>getPhoto(b.meta)))
+   results.forEach((pic,j)=>{
+    if(!pic||seen.has(pic.key)||table.size>=3)return
+    seen.add(pic.key);table.set(group[j].j,pic)
+   })
   }
   return table
  }
@@ -290,26 +319,35 @@ export async function makeItineraryPdf(book,days,options={}){
  const coverPhoto=(await getPhoto(await coverMetaPromise))||[...(await firstPhotos).values()][0]||null
  const logo=await logoPromise
  start(true)
- fill(L,45,R-L,697,COLOR.pale);fill(L,45,5,697,COLOR.green)
- if(logo)drawPicture(logo,55,44,L+20,62)
- write('AURELIA VOYAGE',L+(logo?87:21),67,17,COLOR.green,true)
- write('旅遊手冊　｜　TRAVEL HANDBOOK',L+(logo?88:22),90,10,COLOR.sand,true)
- y=126
- const titleLines=wrap(title,R-L-48,31,true)
- for(const part of titleLines.slice(0,5)){
-  write(part,L+22,y,31,COLOR.green,true);y+=39
+ fill(L,44,R-L,H-105,COLOR.pale);fill(L,44,R-L,6,COLOR.green)
+ if(logo)drawPicture(logo,55,44,L+20,64)
+ write('AURELIA VOYAGE',L+(logo?87:21),71,16,COLOR.green,true)
+ write('TRAVEL HANDBOOK　｜　旅遊手冊',L+(logo?88:22),93,9.5,COLOR.sand,true)
+ line(L+22,R-22,119)
+ y=139
+ const titleLines=wrap(title,R-L-46,33,true)
+ for(const [i,part] of titleLines.slice(0,3).entries()){
+  write(i===2&&titleLines.length>3?part.slice(0,-1)+'…':part,L+22,y,33,COLOR.green,true);y+=40
  }
- y+=7
- for(const part of wrap(bookWhere,R-L-48,13,true).slice(0,3)){
-  write(part,L+22,y,13,COLOR.ink,true);y+=18
+ y+=10
+ for(const part of wrap(bookWhere,R-L-46,13,true).slice(0,2)){
+  write(part,L+22,y,13,COLOR.ink,true);y+=19
  }
- write([range,days.length+' 天'].filter(Boolean).join('　｜　'),L+22,y+5,12,COLOR.sand,true)
- y+=39
+ write([range,days.length+' 天'].filter(Boolean).join('　｜　'),L+22,y+4,12,COLOR.sand,true)
+ y+=36
  if(coverPhoto){
-  y+=drawPicture(coverPhoto,R-L-42,Math.min(340,BOTTOM-y-64),L+21,y)+9
+  const h=H-106-y
+  drawHero(coverPhoto,L+22,y,R-L-44,h)
+  y+=h+7
   credit(coverPhoto,R-L-44,L+22,coverPhoto.meta.alt)
  }else{
-  line(L+22,R-22,y+18);write('行程・景點・逐段交通',L+22,y+37,13,COLOR.sand)
+  line(L+22,R-22,y+22)
+  write('行程・景點・逐段交通',L+22,y+40,13,COLOR.sand)
+  // Graphic-only typographic treatment when no licensed picture is available.
+  fill(L+22,y+88,R-L-44,H-167-y,COLOR.jade)
+  fill(L+35,y+88,4,H-167-y,COLOR.green)
+  write('旅行日記',L+52,y+121,23,COLOR.green,true)
+  write('MY JOURNEY',L+52,y+155,10,COLOR.sand,true)
  }
  await end();start()
  async function drawLines(lines,style,x=L+10){
@@ -321,14 +359,15 @@ export async function makeItineraryPdf(book,days,options={}){
  const rowText=(s,style,width=R-L-23)=>wrap(s,width,style.s,style.b)
  let incoming=null
  for(const [i,day] of days.entries()){
-  const stops=rawDay(day),theme=text(day.theme),cities=unique(stops.map(s=>s.city)).join('・')
+  if(i>0)await next()
+  const stops=rawDay(day),theme=text(day.theme),cities=canonicalCities(dayCities(stops)).join('・')
   const isPrepared=i===0?firstPhotos:incoming
   incoming=i+1<days.length?queue(days[i+1],i+1).then(choosePhotos):null
   const art=await isPrepared??new Map()
   const legs=typeof options.legsFor==='function'?await timeout(()=>options.legsFor(day,i),1500):null
   const label=['第 '+(i+1)+' 天',text(day.date),cities,theme&&theme!==cities?theme:''].filter(Boolean).join('　｜　')
   const cards=stops.map((s,j)=>{
-   const before=itineraryLegText(legs?.[j-1])
+   const leg=legs?.[j-1],before=itineraryLegText(leg),pending=leg?.pending===true&&leg?.confirmed!==true
    const titleRows=rowText([String(j+1).padStart(2,'0'),text(s.time),text(s.name)].filter(Boolean).join('　'),STYLES.title)
    const info=[place(s)].filter(Boolean).flatMap(value=>rowText(value,STYLES.meta))
    const paragraphs=fields.flatMap(([key,label])=>{
@@ -352,21 +391,21 @@ export async function makeItineraryPdf(book,days,options={}){
     if(current)rows.push(current)
    }
    const details=rows.slice(narrow),alongside=rows.slice(0,narrow)
-   const legRows=before?rowText('逐段交通　'+before,STYLES.transit,R-L-35):[]
+   const legRows=before?rowText('逐段交通｜已確認　'+before,STYLES.transit,R-L-35):pending?['逐段交通｜尚待查詢']:[]
    const anchor=titleRows.length*19+info.length*13.5+pictureH+Math.min(details.length,2)*step+legRows.length*14+19
-   return {titleRows,info,details,alongside,picture,picW,picMaxH,legRows,anchor}
+   return {titleRows,info,details,alongside,picture,picW,picMaxH,legRows,pending,anchor}
   })
   const barHeight=wrap(label,R-L-20,12,true).length*16+21
   if(y+barHeight+Math.min(cards[0]?.anchor??40,395)>BOTTOM&&y>bodyStart)await next()
   section=label;bar(label)
   if(!cards.length){await drawLines(['尚未安排景點'],STYLES.meta);y+=10;continue}
-  for(const {titleRows,info,details,alongside,picture,picW,picMaxH,legRows,anchor} of cards){
+  for(const {titleRows,info,details,alongside,picture,picW,picMaxH,legRows,pending,anchor} of cards){
    if(y+Math.min(anchor,395)>BOTTOM&&y>bodyStart+55)await next(true)
    if(legRows.length){
     const h=legRows.length*14+10
     if(y+h+32>BOTTOM)await next(true)
-    fill(L+8,y,R-L-16,h,COLOR.pale)
-    legRows.forEach((value,k)=>write(value,L+14,y+5+k*14,10,COLOR.green,true));y+=h+8
+    fill(L+8,y,R-L-16,h,pending?COLOR.pale:COLOR.jade)
+    legRows.forEach((value,k)=>write(value,L+14,y+5+k*14,10,pending?COLOR.sand:COLOR.green,true));y+=h+8
    }
    await drawLines(titleRows,STYLES.title)
    await drawLines(info,STYLES.meta)

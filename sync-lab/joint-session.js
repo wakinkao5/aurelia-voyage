@@ -1,7 +1,7 @@
 import {localSyncStore} from './local-state.js'
 import {keyJointDays} from './joint-merge.js'
 
-const blank=()=>({records:{},invites:[],pending:{},conflicts:{}})
+const blank=()=>({records:{},invites:[],pending:{},conflicts:{},bindings:{}})
 const denied=error=>error?.code==='permission-denied'||error?.message==='joint-revoked'
 const isConflict=error=>error?.message==='joint-conflict'
 
@@ -33,6 +33,7 @@ export function jointSession({uid,current,online,transport,store=localSyncStore(
    const pulled=await transport.list()
    await mutate(state=>{
      state.records=pulled.records
+     state.bindings=pulled.bindings??{}
      state.invites=pulled.invites
      for(const id of new Set([...Object.keys(state.pending),...Object.keys(state.conflicts)])){
        const role=state.records[id]?.role
@@ -67,6 +68,7 @@ export function jointSession({uid,current,online,transport,store=localSyncStore(
    const latest=await transport.list()
    await mutate(state=>{
      state.records=latest.records
+     state.bindings=latest.bindings??{}
      state.invites=latest.invites
      for(const id of new Set([...Object.keys(state.pending),...Object.keys(state.conflicts)])){
        const role=state.records[id]?.role
@@ -97,7 +99,7 @@ export function jointSession({uid,current,online,transport,store=localSyncStore(
      return {records:Object.values(data.records).map(r=>({...r,
        book:data.pending[r.book.id]?.draft??r.book,
        waiting:Boolean(data.pending[r.book.id]),
-       conflicts:data.conflicts[r.book.id]??[]})),invites:data.invites}
+       conflicts:data.conflicts[r.book.id]??[]})),invites:data.invites,bindings:data.bindings??{}}
    },
    refresh,
    update:(id,revision,task)=>change(state=>{
@@ -115,6 +117,7 @@ export function jointSession({uid,current,online,transport,store=localSyncStore(
      return true
    }),
    clearConflict:(id,token)=>change(state=>{state.conflicts[id]=(state.conflicts[id]??[]).filter(x=>x.token!==token)}),
+   createLinked:source=>perform(()=>transport.createLinked(source)),
    create:source=>perform(()=>transport.create(source)),
    remove:id=>perform(()=>transport.remove(id)),
    manage:id=>{check();return transport.manage(id)},

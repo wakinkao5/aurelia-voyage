@@ -85,7 +85,26 @@ service cloud.firestore {
         request.resource.data.firstSeen == request.time && request.resource.data.day == opsDay();
       allow update, delete: if false;
     }
+    // Dedicated non-human Firebase account writes one numeric aggregate only.
+    function opsAggregateWriter() {
+      return opsVerified() && request.auth.token.avStatsWriter == true;
+    }
+    function opsAggregateValid() {
+      let d = request.resource.data;
+      let keys = ['kind','registered','signedIn','recentSignedIn','registrationCoverageStart','checkedAt','registrations','latestLogins'];
+      return d.keys().hasAll(keys) && d.keys().hasOnly(keys) &&
+        d.kind == 'auth-aggregate-v2' && d.registered is int &&
+        d.registered >= 0 && d.registered <= 30000 &&
+        d.signedIn is int && d.signedIn >= 0 && d.signedIn <= d.registered &&
+        d.recentSignedIn is int && d.recentSignedIn >= 0 && d.recentSignedIn <= d.signedIn &&
+        d.registrationCoverageStart is string && d.registrationCoverageStart.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        d.checkedAt is string && d.checkedAt.matches('^[0-9TZ:.-]{24}$') &&
+        d.registrations is map && d.registrations.size() <= 36 &&
+        d.latestLogins is map && d.latestLogins.size() <= 30;
+    }
     match /avOperationsActivity/{key} {
+      allow create, update: if key == '_auth_live' && opsAggregateWriter() && opsAggregateValid();
+
       allow get: if opsAdmin() || (opsVerified() && key == opsActivityKey());
       allow list: if opsAdmin() && request.query.limit != null && request.query.limit <= 6001;
       allow create: if opsVerified() && key == opsActivityKey() && opsMemberExists() &&
@@ -102,6 +121,21 @@ service cloud.firestore {
 
     function emailKey() { return request.auth.token.email.lower(); }
     function jointPath(id) { return /databases/$(database)/documents/avJointBooks/$(id); }
+    // The original private backup ID is never included in the shared document.
+    match /users/{uid}/sharedSources/{sourceId} {
+      allow get, list: if owner(uid);
+      allow create: if owner(uid) &&
+        sourceId.matches('^[A-Za-z0-9_-]{1,80}$') &&
+        request.resource.data.keys().hasOnly(['jointId','sourceRevision']) &&
+        request.resource.data.jointId is string &&
+        request.resource.data.jointId.matches('^joint-[a-f0-9-]{36}$') &&
+        get(/databases/$(database)/documents/users/$(uid)/books/$(sourceId)).data.book.revision ==
+          request.resource.data.sourceRevision &&
+        !exists(jointPath(request.resource.data.jointId)) &&
+        getAfter(jointPath(request.resource.data.jointId)).data.ownerUid == uid &&
+        getAfter(jointPath(request.resource.data.jointId)).data.book.notes == '';
+      allow update, delete: if false;
+    }
     function memberPath(id,uid) {
       return /databases/$(database)/documents/avJointMembers/$(id + '_' + uid);
     }
@@ -132,7 +166,8 @@ service cloud.firestore {
     function validJoint(id,r) {
       return id.matches('^joint-[a-f0-9-]{36}$') &&
         r.keys().hasAll(['ownerUid','ownerEmail','book','revision','deleted','updatedAt','updatedBy','operation']) &&
-        r.keys().hasOnly(['ownerUid','ownerEmail','book','revision','deleted','updatedAt','updatedBy','operation']) &&
+        r.keys().hasOnly(['ownerUid','ownerEmail','book','revision','deleted','updatedAt','updatedBy','operation','shareModel']) &&
+        (!('shareModel' in r) || (r.shareModel == 1 && r.book.notes == '')) &&
         r.book is map && r.book.id == id && r.book.revision == r.revision &&
         r.book.title is string && r.book.title.size() > 0 && r.book.title.size() <= 300 &&
         r.book.notes is string && r.book.notes.size() <= 16000 &&
@@ -154,6 +189,7 @@ service cloud.firestore {
         validJoint(id,request.resource.data) &&
         request.resource.data.ownerUid == resource.data.ownerUid &&
         request.resource.data.ownerEmail == resource.data.ownerEmail &&
+        request.resource.data.get('shareModel',0) == resource.data.get('shareModel',0) &&
         request.resource.data.revision == resource.data.revision + 1 &&
         ((resource.data.ownerUid == request.auth.uid &&
           (request.resource.data.deleted == false ||

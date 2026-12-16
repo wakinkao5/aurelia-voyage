@@ -1059,3 +1059,24 @@ html:has(body.av-interior){scrollbar-gutter:stable both-edges}
  .av-own-tool-icon{width:1.65rem;height:1.65rem}
  .av-own-tool :is(button,a){grid-column:2 / 3;justify-self:start}
 }
+
+/* AV: compact export actions, separate file and web sharing */
+.av-share-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.av-share-actions button{display:flex;align-items:center;justify-content:center;gap:.3rem;min-width:0;min-height:44px;padding:.45rem .3rem;line-height:1.25;text-align:center}
+.av-share-actions svg{width:1.05em;height:1.05em;flex:none}
+.av-share-privacy{margin:.6rem 0 0}
+@media(max-width:420px){.av-share-actions button{flex-direction:column;gap:.25rem}}
+
+.av-shared-badge{display:inline-block;margin-inline-start:.65em;color:#245b53;font-weight:600;font-size:.71em}
+
+/* Compact operations cards: dates and status are not oversized counters. */
+.av-ops-board .av-ops-metric{min-height:5.45rem;grid-template-rows:auto auto;align-content:space-between;padding:.6rem .7rem}
+.av-ops-board .av-ops-metric dd{font-size:clamp(1.38rem,2.4vw,1.88rem)}
+.av-ops-board .av-ops-metric .av-ops-status,.av-ops-board .av-ops-stamp{font-size:.88rem;letter-spacing:normal;font-weight:700;line-height:1.25}
+.av-ops-board .av-ops-stamp{display:grid;gap:.16rem;grid-template-columns:minmax(0,1fr);font-variant-numeric:tabular-nums}
+.av-ops-board .av-ops-stamp span{white-space:nowrap}
+@media(max-width:600px){
+ .av-ops-board .av-ops-metric{min-height:4.3rem;padding:.42rem .55rem;gap:.18rem}
+ .av-ops-board .av-ops-metric dd{font-size:1.25rem}
+ .av-ops-board .av-ops-metric .av-ops-status,.av-ops-board .av-ops-metric .av-ops-stamp{font-size:.82rem}
+}

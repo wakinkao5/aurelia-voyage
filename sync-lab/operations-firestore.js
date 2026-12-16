@@ -1,5 +1,34 @@
 import {ADMIN_EMAIL,FEATURES,taipeiDay,dateOffset,summarizeActivity} from './operations-metrics.js';
 const MEMBER_LIMIT=3000,DAY_LIMIT=6000;
+export const STATS_START='2026-12-14';
+const count=n=>Number.isSafeInteger(n)&&n>=0;
+export function reconcileAuthStats(snapshot,today,observed,now=Date.now()){
+ const recent=snapshot?.kind==='auth-aggregate-v2'&&count(snapshot.signedIn)&&count(snapshot.registered)&&
+  snapshot.signedIn<=snapshot.registered&&count(snapshot.recentSignedIn)&&snapshot.recentSignedIn<=snapshot.signedIn&&
+  /^\d{4}-\d{2}-\d{2}$/.test(snapshot.registrationCoverageStart)&&typeof snapshot.checkedAt==='string'&&
+  Number.isFinite(Date.parse(snapshot.checkedAt))&&Date.parse(snapshot.checkedAt)<=now+120000&&
+  now-Date.parse(snapshot.checkedAt)<36*3600000&&snapshot.registrations&&snapshot.latestLogins;
+ const published=recent?snapshot:null;
+ const through=published?taipeiDay(new Date(published.checkedAt)):null;
+ const known=(map,day)=>count(map?.[day])?map[day]:0;
+ const trend=observed.trend.filter(d=>d.day>=STATS_START).map(d=>{
+  // Last sign-in supplies only a lower bound. Never sum with client activity:
+  // the same UID may exist in both datasets.
+  const lower=Math.max(d.active,known(published?.latestLogins,d.day));
+  return {day:d.day,active:lower||null,
+    newMembers:published&&d.day>=published.registrationCoverageStart&&d.day<=through?known(published.registrations,d.day):null};
+ });
+ const first=today.slice(0,7)+'-01';
+ const month=published&&through.slice(0,7)===today.slice(0,7)&&
+  published.registrationCoverageStart<=(first<STATS_START?STATS_START:first)?
+  Object.entries(published.registrations).reduce((n,[day,v])=>n+(day>=first&&day<=through&&count(v)?v:0),0):null;
+ return {authReady:!!published,registered:published?.registered??null,
+  signedIn:published?.signedIn??null,checkedAt:published?.checkedAt??null,
+  newToday:through===today?known(published.registrations,today):null,newThisMonth:month,
+  dailyActive:trend.at(-1)?.active??null, active30Days:Math.max(observed.active30Days,
+   published?.recentSignedIn??0)||null, booksCreated:observed.booksCreated||null,trend};
+}
+
 export function operationsFirestore({sdk,db,auth}){
  let cache=null, pending=null;
  const verified=()=>{
@@ -44,14 +73,11 @@ export function operationsFirestore({sdk,db,auth}){
     const [members,days,snapshot]=await Promise.all([
       sdk.getDocsFromServer(sdk.query(sdk.collection(db,'avOperationsMembers'),sdk.limit(MEMBER_LIMIT+1))),
       sdk.getDocsFromServer(sdk.query(sdk.collection(db,'avOperationsActivity'),sdk.where('day','>=',dateOffset(today,-29)),sdk.where('day','<=',today),sdk.limit(DAY_LIMIT+1))),
-      sdk.getDocFromServer(sdk.doc(db,'avOperationsActivity','_auth_snapshot')).then(d=>d.data()).catch(()=>null)
+      sdk.getDocFromServer(sdk.doc(db,'avOperationsActivity','_auth_live')).then(d=>d.data()).catch(()=>null)
     ]);
     if(auth.currentUser?.uid!==user.uid||!auth.currentUser?.emailVerified||auth.currentUser.email?.toLowerCase()!==ADMIN_EMAIL)throw Error('session-changed');
-    const validSnapshot=snapshot?.kind==='auth-aggregate-v1'&&Number.isSafeInteger(snapshot.signedIn)&&snapshot.signedIn>=0&&
-      Number.isSafeInteger(snapshot.registered)&&snapshot.registered>=snapshot.signedIn&&
-      typeof snapshot.checkedAt==='string'&&Number.isFinite(Date.parse(snapshot.checkedAt));
-    const authSnapshot=validSnapshot?{signedIn:snapshot.signedIn,registered:snapshot.registered,checkedAt:snapshot.checkedAt}:null;
-    const result={authSnapshot,observedMembers:members.size,...summarizeActivity(days.docs.map(d=>d.data()),today,members.docs.map(d=>d.data())),
+    const observed=summarizeActivity(days.docs.map(d=>d.data()),today,members.docs.map(d=>d.data()));
+    const result={...observed,...reconcileAuthStats(snapshot,today,observed),
       today,partial:members.size>MEMBER_LIMIT||days.size>DAY_LIMIT};
     cache={uid:user.uid,today,at:Date.now(),result};return result;
   })();

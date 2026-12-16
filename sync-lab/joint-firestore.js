@@ -1,5 +1,6 @@
 import {inviteCode,validInviteCode} from '../short-invite.js'
 import {book as normalizeBook} from '../schema.js'
+import {shareableBook,linkedLibrary,scrubLinkedNotes} from './joint-binding.js'
 import {keyJointDays,mergeJointBook} from './joint-merge.js'
 
 export function jointFirestore({sdk,db,session}){
@@ -7,6 +8,8 @@ export function jointFirestore({sdk,db,session}){
  const book=id=>doc(db,'avJointBooks',id)
  const invite=(id,email)=>doc(db,'avJointInvites',id+'_'+email)
  const share=code=>doc(db,'avJointLinks',code)
+ const bindings=uid=>collection(db,'users',uid,'sharedSources')
+ const binding=(uid,id)=>doc(db,'users',uid,'sharedSources',id)
  const member=(id,uid)=>doc(db,'avJointMembers',id+'_'+uid)
  const find=async (name,field,value)=>(await getDocsFromServer(query(collection(db,name),where(field,'==',value)))).docs
  const identity=()=>{
@@ -17,7 +20,7 @@ export function jointFirestore({sdk,db,session}){
  const value=s=>s.exists()?s.data():null
  function record(row,role,count){
    return {book:row.book,role,count,ownerEmail:row.ownerEmail,updatedBy:row.updatedBy,
-     revision:row.revision,updatedAt:row.updatedAt?.toDate().toISOString()??row.book.updated}
+     revision:row.revision,privateNotes:row.shareModel===1,updatedAt:row.updatedAt?.toDate().toISOString()??row.book.updated}
  }
  async function roster(id){
    const rows=await find('avJointMembers','bookId',id)
@@ -25,8 +28,9 @@ export function jointFirestore({sdk,db,session}){
  }
  async function list(){
    const {uid,email}=identity()
-   const [owned,members,invites]=await Promise.all([
-     find('avJointBooks','ownerUid',uid),find('avJointMembers','uid',uid),find('avJointInvites','email',email)
+   const [owned,members,invites,links]=await Promise.all([
+     find('avJointBooks','ownerUid',uid),find('avJointMembers','uid',uid),find('avJointInvites','email',email),
+     getDocsFromServer(bindings(uid)).catch(e=>{if(e?.code==='permission-denied')return {docs:[]};throw e})
    ])
    const records={}
    const add=async (row,role)=>{
@@ -42,7 +46,7 @@ export function jointFirestore({sdk,db,session}){
      })
    ])
    // On permission loss no book or draft is returned to the cache.
-   return {records,invites:invites.map(d=>d.data()).filter(i=>i.state==='pending')}
+   return {records,bindings:Object.fromEntries(links.docs.map(d=>[d.id,d.data()])),invites:invites.map(d=>d.data()).filter(i=>i.state==='pending')}
  }
  function create(source){
    const {uid,email}=identity()
@@ -52,6 +56,27 @@ export function jointFirestore({sdk,db,session}){
    return runTransaction(db,async tx=>{
      tx.set(book(id),{ownerUid:uid,ownerEmail:email,book:initial,revision:1,deleted:false,
        updatedAt:serverTimestamp(),updatedBy:email,operation:crypto.randomUUID()})
+     return id
+   })
+ }
+ async function createLinked(source){
+   const {uid,email}=identity()
+   const {records,bindings:links}=await list()
+   if(links[source.id])return links[source.id].jointId
+   if(linkedLibrary([source],Object.values(records),links).legacyFor(source).length)throw Error('joint-legacy-review')
+   const id='joint-'+crypto.randomUUID()
+   const seed=shareableBook(source,id)
+   seed.working=keyJointDays(seed.working)
+   return runTransaction(db,async tx=>{
+     const pointer=binding(uid,source.id)
+     const [existing,original]=await Promise.all([tx.get(pointer),tx.get(doc(db,'users',uid,'books',source.id))])
+     if(existing.exists())return existing.data().jointId
+     const stored=value(original)
+     if(!stored||stored.deleted||JSON.stringify(normalizeBook(stored.book))!==JSON.stringify(normalizeBook(source)))
+       throw Error('joint-sync-first')
+     tx.set(book(id),{ownerUid:uid,ownerEmail:email,book:seed,revision:1,deleted:false,shareModel:1,
+       updatedAt:serverTimestamp(),updatedBy:email,operation:crypto.randomUUID()})
+     tx.set(pointer,{jointId:id,sourceRevision:source.revision})
      return id
    })
  }
@@ -67,6 +92,7 @@ export function jointFirestore({sdk,db,session}){
          observed=row.revision
          if(row.operation===operation.token)return row.revision
          const next=mergeJointBook(operation.base,operation.draft,row.book)
+         if(row.shareModel===1) scrubLinkedNotes(next)
          const revision=row.revision+1
          tx.set(ref,{...row,revision,book:{...next,revision,updated:new Date().toISOString()},
            updatedAt:serverTimestamp(),updatedBy:email,operation:operation.token})
@@ -170,5 +196,5 @@ export function jointFirestore({sdk,db,session}){
      return row.bookId
    })
  }
- return {list,create,save,remove,manage,send,accept,access,revoke,linksForBook,issueLink,revokeLink,redeemLink}
+ return {list,create,createLinked,save,remove,manage,send,accept,access,revoke,linksForBook,issueLink,revokeLink,redeemLink}
 }
