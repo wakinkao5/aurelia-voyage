@@ -1,3 +1,4 @@
+import {area,areaMatches,sitesFor,eventMonths,archiveCode,geographyLabel} from './jp-event-filter.js';
 import {applyGuideOverlay,loadPublicGuideOverlay} from './jp-guide-maintenance.js';
 import {verifiedPhoto} from './guide-photo-index.js';
 // Japan-only first release. Data files are lazy-loaded by section; no account or itinerary writes.
@@ -30,21 +31,21 @@ export function japanDay(now=new Date()){
   return ['year','month','day'].map(x=>p.find(y=>y.type===x).value).join('-');
 }
 export function eventStatus(row,today=japanDay()){
-  if(row.status==='cancelled')return '活動取消';
-  if(row.status==='postponed')return '活動延期';
-  if(row.status==='ended'||row.end&&row.end<today)return '活動已結束';
+  const archived=archiveCode(row,today);
+  if(archived)return {cancelled:'活動取消',postponed:'活動延期',ended:'活動已結束'}[archived];
   if(!row.start)return row.announcementPending===true?'通常舉辦｜本年度日期尚未公布':'通常舉辦｜本年度日期尚未核實';
   if(row.start<=today&&today<=(row.end||row.start))return '活動進行中';
   return row.start<today?'活動已結束':'官方已公布日期';
 }
 export function filterGuide(rows,f){
   const q=normalize(f.q).split(/\s+/).filter(Boolean);
-  return rows.filter(r=>(!f.category||r.category===f.category)&&(!f.region||r.region===f.region)&&
-    (!f.prefecture||r.prefecture===f.prefecture)&&(!f.city||r.city===f.city)&&
-    (!f.month||Array.isArray(r.months)&&r.months.includes(Number(f.month)))&&
-    (!f.kind||r.kind===f.kind)&&
-    (!f.hideExpired||r.kind!=='shopping'||!['活動已結束','活動取消','活動延期'].includes(eventStatus(r,f.today)))&&
-    q.every(x=>normalize([r.title,r.description,r.detail,r.original,r.cost,r.source,r.category,geography(r),
+  const today=f.today||japanDay();
+  return rows.filter(r=>(!f.category||r.category===f.category)&&
+    (r.kind?areaMatches(r,f):(!f.region||r.region===f.region))&&
+    (!f.month||eventMonths(r).includes(Number(f.month)))&&(!f.kind||r.kind===f.kind)&&
+    (!f.hideExpired||!r.kind||!archiveCode(r,today))&&
+    q.every(x=>normalize([r.title,r.description,r.detail,r.original,r.cost,r.source,r.category,r.venue,
+      r.kind?geographyLabel(r):geography(r),...(r.aliases||[]),
       knowledgeCategories.find(y=>y[0]===r.category)?.[1]].join(' ')).includes(x)));
 }
 const loaders=new Map();
@@ -62,10 +63,7 @@ async function load(file){
       const d=await r.json();if(!Array.isArray(d))throw Error('資料格式錯誤');return d;
     }).catch(e=>{loaders.delete(file);throw e}));
   }
-  const data=loaders.get(file);
-  if(file==='knowledge')return data;
-  const [records,overlay]=await Promise.all([data,guideOverlay()]);
-  return applyGuideOverlay(records,file,overlay,japanDay());
+  return loaders.get(file);
 }
 function sourceLink(name,raw){
   try{const url=new URL(raw);
@@ -125,8 +123,8 @@ function paginate(content,rows,render,limit,state,draw){
     content.append(btn('再顯示 '+Math.min(15,rows.length-limit)+' 筆',()=>{state.limit+=15;draw();content.querySelectorAll('.jpg-results details')[limit]?.querySelector('summary')?.focus({preventScroll:true})},{class:'jpg-more'}));
   }
 }
-function faqView(rows){
-  const filters={category:'',q:'',limit:15};
+function faqView(rows,state){
+  const filters=state.faq??=( {category:'',q:'',limit:15} );
   const content=el('div');
   const grid=el('div',{class:'jpg-faq-grid','aria-label':'知識分類',role:'group'});
   const draw=()=>{
@@ -138,6 +136,7 @@ function faqView(rows){
         r.future&&el('p',{},'未來制度：'+r.future),sourceBlock(r))),filters.limit,filters,draw);
   };
   const input=search('搜尋小知識，例如住宿稅',()=>{filters.q=input.value;filters.limit=15;draw()});
+  input.value=filters.q;
   grid.append(...knowledgeCategories.map(([id,label,mark])=>btn([legend(label,mark),label],()=>{
     filters.category=filters.category===id?'':id;filters.limit=15;draw();
   },{'data-category':id,'aria-pressed':'false'})));
@@ -149,42 +148,73 @@ function image(name, alt){
   if(file.includes('..'))return null;
   return el('img',{src:'./jp-guide/'+file,alt,loading:'lazy',decoding:'async'});
 }
-function monthView(rows,onFindPlaces){
-  let active=Number(japanDay().slice(5,7));
-  const buttons=el('div',{class:'jpg-month-grid',role:'group','aria-label':'選擇月份'});
+function monthView(rows,onFindPlaces,state){
+  let active=state.month||Number(japanDay().slice(5,7));
+  const buttons=el('div',{class:'jpg-month-grid',role:'group','aria-label':'選擇月份',tabindex:'0'});
   const body=el('div',{class:'jpg-month-body','aria-live':'polite'});
-  for(const m of monthIds)buttons.append(btn(m+' 月',()=>{active=m;draw()},{'data-month':m,'aria-pressed':'false'}));
+  const thumbObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+    for(const entry of entries)if(entry.isIntersecting){
+      const pic=entry.target,src=pic.dataset.monthPhoto;
+      if(src){pic.src=src;delete pic.dataset.monthPhoto;}
+      thumbObserver.unobserve(pic);
+    }
+  },{root:buttons,rootMargin:'50px'}):null;
+  for(const m of monthIds){
+    const row=rows.find(r=>r.month===m);
+    const pic=row&&image(row.image,'');
+    if(pic){
+      pic.width=76;pic.height=44;
+      if(m===active)pic.loading='eager';
+      else if(thumbObserver){
+        pic.dataset.monthPhoto=pic.getAttribute('src');pic.removeAttribute('src');pic.loading='eager';thumbObserver.observe(pic)
+      }
+    }
+    buttons.append(btn([pic,el('span',{},m+' 月')],()=>{active=m;state.month=m;draw();center()},{
+      'data-month':m,'aria-pressed':'false','aria-label':m+' 月'}));
+  }
+  function center(){
+    const b=buttons.querySelector('[aria-pressed=true]');
+    if(b)buttons.scrollLeft=b.offsetLeft-(buttons.clientWidth-b.offsetWidth)/2;
+  }
   function draw(){
     for(const b of buttons.children)b.setAttribute('aria-pressed',String(Number(b.dataset.month)===active));
     const row=rows.find(r=>r.month===active);
     if(!row){body.replaceChildren(el('p',{},'該月份資料尚在核實。'));return;}
-    const img=image(row.image,row.imageAlt||active+' 月季節示意圖');
-    body.replaceChildren(el('h2',{},active+' 月旅遊須知'),
-      img&&el('figure',{class:'jpg-month-image'},img,el('figcaption',{},row.imageCredit||'AV 原創示意圖，非實景照片')),
+    body.replaceChildren(
       el('div',{class:'jpg-month-sections'},monthTopics.map(([id,title])=>el('section',{class:'jpg-month-tile'},
         el('h3',{},title),el('p',{},row.sections[id]),
-        id==='holidays'&&row.automaticHolidays?.length>0&&el('details',{},
-          el('summary',{},japanDay().slice(0,4)+' 年官方假日日期'),
-          el('ul',{},row.automaticHolidays.map(x=>el('li',{},x.date+' '+x.name))),
-          sourceLink('日本內閣府','https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html'),
-          row.holidaySourceDate&&el('p',{},'已核對：'+row.holidaySourceDate)),
+        id==='holidays'&&el('div',{class:'jpg-live-holidays'}),
         id==='places'&&onFindPlaces&&(row.placeNames?.length?row.placeNames.map(name=>btn('查 '+name,()=>onFindPlaces(name))):btn('到 AV 景點百科查找',()=>onFindPlaces()))))),
       el('details',{class:'jpg-region-info'},el('summary',{},'展開日本各地氣候差異（歷史平均，非即時預報）'),
         el('dl',{},(row.regions||[]).map(x=>[el('dt',{},x.name),el('dd',{},x.text)]))),
+      row.imageCredit&&el('details',{class:'jpg-month-credit'},el('summary',{},'月份照片來源與授權'),
+        el('p',{},row.imageAlt,'｜',row.imageCredit.author,'｜',
+          sourceLink(row.imageCredit.license,row.imageCredit.licenseUrl),'｜',sourceLink('原始實景照片',row.imageCredit.url),
+          '。',row.imageCredit.note||'AV 縮放及 WebP 轉檔。')),
       sourceBlock(row));
+    const destination=body.querySelector('.jpg-live-holidays');
+    if(destination)void guideOverlay().then(overlay=>{
+      if(!destination.isConnected)return;
+      const [verified]=applyGuideOverlay([row],'months',overlay,japanDay());
+      if(!verified.automaticHolidays?.length)return;
+      destination.replaceChildren(el('details',{},el('summary',{},japanDay().slice(0,4)+' 年官方假日日期'),
+        el('ul',{},verified.automaticHolidays.map(x=>el('li',{},x.date+' '+x.name))),
+        sourceLink('日本內閣府','https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html'),
+        verified.holidaySourceDate&&el('p',{},'已核對：'+verified.holidaySourceDate)));
+    });
   }
-  draw();return el('div',{},buttons,body);
+  draw();requestAnimationFrame(center);return el('div',{class:'jpg-calendar'},buttons,body);
 }
 function eventCard(row,today,onFindPlaces){
   const status=eventStatus(row,today);
   const dates=row.start?(row.end&&row.end!==row.start?row.start+' ～ '+row.end:row.start):
-    '通常 '+(row.months||[]).join('、')+' 月';
+    '通常 '+eventMonths(row).join('、')+' 月';
   const img=image(row.image,row.title+' 代表圖');
-  return el('details',{class:'jpg-event','data-kind':row.kind},
+  return el('details',{class:'jpg-event','data-kind':row.kind,'data-event-id':row.id},
     el('summary',{},
       img?el('div',{class:'jpg-event-media'},img):el('div',{class:'jpg-event-media jpg-no-photo','aria-hidden':'true'},el('span',{},row.kind==='shopping'?'購':'祭'),el('small',{},'類別示意')),
       el('span',{class:'jpg-event-summary'},
-        el('span',{class:'jpg-kicker'},[geography(row),row.category].filter(Boolean).join('｜')),
+        el('span',{class:'jpg-kicker'},[geographyLabel(row),row.category].filter(Boolean).join('｜')),
         el('strong',{},row.title),el('span',{class:'jpg-event-date'},dates),el('span',{class:'jpg-badge','data-event-status':status},status),
         el('span',{class:'jpg-excerpt'},row.description))),
     el('div',{class:'jpg-detail'},
@@ -195,49 +225,74 @@ function eventCard(row,today,onFindPlaces){
       sourceBlock(row),row.imageCredit&&el('p',{class:'jpg-source'},typeof row.imageCredit==='string'?row.imageCredit:
         [row.imageCredit.author,row.imageCredit.note,sourceLink(row.imageCredit.license,row.imageCredit.licenseUrl)||row.imageCredit.license,sourceLink('圖片來源',row.imageCredit.url||row.imageCredit.sourceUrl)].filter(Boolean))));
 }
-function eventsView(rows,onFindPlaces){
+function eventsView(rows,onFindPlaces,state){
   const today=japanDay();
-  const f={month:Number(today.slice(5,7)),region:'',prefecture:'',city:'',category:'',kind:'',q:'',hideExpired:true,today,limit:15};
+  const f=state.events??={month:String(Number(today.slice(5,7))),region:'',prefecture:'',city:'',category:'',kind:'',q:'',hideExpired:true,limit:15};
+  f.today=today;
   const content=el('div'), checks={};
+  const places=rows.flatMap(sitesFor);
+  function options(k,val,match={}){
+    const relevant=places.filter(p=>Object.entries(match).every(([key,v])=>!area(v,key)||area(p[key],key)===area(v,key)));
+    return [...new Map(relevant.filter(x=>area(x[k],k)).map(x=>[area(x[k],k),x[k]])).values()]
+      .sort((a,b)=>a.localeCompare(b,'zh-TW'));
+  }
   const facets=[
-    ['month','月份',monthIds,'全部月份'],
-    ['region','日本區域',regions,'全日本'],
-    ['prefecture','都道府縣',rows.map(r=>r.prefecture),'全部都道府縣'],
-    ['city','城市',rows.map(r=>r.city),'全部城市'],
+    ['month','月份',monthIds,'全部月份'],['region','日本區域',regions,'全日本'],
+    ['prefecture','都道府縣',options('prefecture',null,{region:f.region}),'全部都道府縣'],
+    ['city','城市',options('city',null,{region:f.region,prefecture:f.prefecture}),'全部城市'],
     ['category','活動分類',rows.map(r=>r.category),'全部分類']
   ];
   const categories=el('div',{class:'jpg-event-types',role:'group','aria-label':'活動類型'});
-  for(const [id,name] of [['','全部活動'],['festival','節慶祭典'],['shopping','購物情報']])categories.append(btn(name,()=>{
-    f.kind=id;f.limit=15;
-    for(const b of categories.children)b.setAttribute('aria-pressed',String((b.getAttribute('data-kind')||'')===id));
-    draw();
-  },{'data-kind':id,'aria-pressed':String(!id)}));
+  const types=[['','全部活動'],['festival','節慶祭典'],['shopping','購物情報']];
+  for(const [id,name] of types)categories.append(btn(name,()=>{f.kind=id;f.limit=15;draw();},
+    {'data-kind':id,'aria-pressed':String(f.kind===id)}));
   for(const [key,label,vals,placeholder] of facets){
     checks[key]=picker(label,vals,placeholder,()=>{
       f[key]=checks[key].sel.value;f.limit=15;
       if(key==='region'){
         f.prefecture='';checks.prefecture.sel.value='';
-        checks.prefecture.options(rows.filter(r=>!f.region||r.region===f.region).map(r=>r.prefecture));
+        checks.prefecture.options(options('prefecture',null,{region:f.region}));
       }
       if(key==='region'||key==='prefecture'){
         f.city='';checks.city.sel.value='';
-        checks.city.options(rows.filter(r=>(!f.region||r.region===f.region)&&(!f.prefecture||r.prefecture===f.prefecture)).map(r=>r.city));
+        checks.city.options(options('city',null,{region:f.region,prefecture:f.prefecture}));
       }
       draw();
     });
+    checks[key].sel.value=f[key];
+    if(!checks[key].sel.value)f[key]='';
   }
-  checks.month.sel.value=String(f.month);
   const input=search('搜尋活動名稱、地點或關鍵字',()=>{f.q=input.value;f.limit=15;draw()});
-  const arch=el('input',{type:'checkbox','aria-label':'包含已結束或取消的購物情報'});
+  input.value=f.q;
+  const arch=el('input',{type:'checkbox','aria-label':'顯示已結束、取消或延期的活動'});
+  arch.checked=!f.hideExpired;
   arch.addEventListener('change',()=>{f.hideExpired=!arch.checked;f.limit=15;draw()});
   const freshness=el('p',{class:'jpg-freshness'},
     '資料最後核實：'+(rows.map(r=>r.verified).filter(Boolean).sort().at(-1)||'尚未核實')+'。離線時僅供參考，實際日期以主辦單位公告為準。');
-  const draw=()=>paginate(content,filterGuide(rows,f),r=>eventCard(r,today,onFindPlaces),f.limit,f,draw);
+  const advanced=el('details',{class:'jpg-event-advanced',open:state.advanced===true},
+    el('summary',{},'其他篩選：地區、分類與歷史'),
+    el('div',{class:'jpg-filters'},checks.region.wrap,checks.category.wrap),
+    el('label',{class:'jpg-check'},arch,'顯示已結束、取消或延期的活動'));
+  advanced.addEventListener('toggle',()=>{state.advanced=advanced.open;});
+  function relax(allDates){
+    for(const k of ['region','prefecture','city','category','kind','q'])f[k]='';
+    if(allDates)f.month='';
+    for(const k of ['region','prefecture','city','category','month']) checks[k].sel.value=f[k];
+    checks.prefecture.options(options('prefecture'));checks.city.options(options('city'));
+    input.value='';f.limit=15;draw();
+  }
+  const draw=()=>{
+    for(const b of categories.children)b.setAttribute('aria-pressed',String((b.getAttribute('data-kind')||'')===f.kind));
+    const filtered=filterGuide(rows,f);
+    paginate(content,filtered,r=>eventCard(r,today,onFindPlaces),f.limit,f,draw);
+    if(!filtered.length)content.append(el('p',{},'可保留月份、放寬地區和關鍵字，或改查全年。'),
+      el('div',{class:'row'},btn('保留月份，放寬其他條件',()=>relax(false)),btn('查全部月份',()=>relax(true))));
+  };
   draw();
-  return el('div',{class:'jpg-events'},categories,el('div',{class:'jpg-filters'},...facets.map(([id])=>checks[id].wrap)),input,
-    el('label',{class:'jpg-check'},arch,'顯示已結束或取消的購物情報'),freshness,content);
+  return el('div',{class:'jpg-events'},categories,el('div',{class:'jpg-filters jpg-primary-filters'},
+    checks.month.wrap,checks.prefecture.wrap,checks.city.wrap),input,advanced,freshness,content);
 }
-export function renderJapanGuide({initial='knowledge',onBack,onFindPlaces}={}){
+export function renderJapanGuide({initial='knowledge',onBack,onFindPlaces,state={}}={}){
   let selected='', generation=0;
   const panel=el('div',{class:'jpg-view','aria-busy':'true'});
   const tabs=el('div',{class:'jpg-tabs',role:'group','aria-label':'日本旅遊指南分類'});
@@ -246,20 +301,20 @@ export function renderJapanGuide({initial='knowledge',onBack,onFindPlaces}={}){
   const section=el('section',{class:'jpg-page'},heading,tabs,panel);
   async function activate(id){
     if(!routeTabs.some(x=>x[0]===id))id='knowledge';
-    selected=id;const token=++generation;
+    selected=id;state.tab=id;section.dataset.guideTab=id;const token=++generation;
     for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.jpgTab===id));
     panel.setAttribute('aria-busy','true');panel.replaceChildren(el('p',{role:'status'},'正在載入日本旅遊指南…'));
     try{
       let node;
-      if(id==='knowledge')node=faqView(await load(id));
-      else if(id==='months')node=monthView(await load(id),onFindPlaces);
-      else node=eventsView((await Promise.all([load('festivals'),load('shopping')])).flat(),onFindPlaces);
+      if(id==='knowledge')node=faqView(await load(id),state);
+      else if(id==='months')node=monthView(await load(id),onFindPlaces,state);
+      else node=eventsView((await Promise.all([load('festivals'),load('shopping')])).flat(),onFindPlaces,state);
       if(token===generation&&selected===id)panel.replaceChildren(node);
     }catch{
       if(token===generation)panel.replaceChildren(el('p',{role:'status'},'此區資料尚未快取，請連線後再試。'),
         btn('重新載入',()=>activate(id)));
     }finally{if(token===generation)panel.setAttribute('aria-busy','false')}
   }
-  for(const [id,title,_,mark] of routeTabs)tabs.append(btn([legend(title,mark),title],()=>activate(id),{'data-jpg-tab':id,'aria-pressed':'false'}));
-  void activate(initial);return section;
+  for(const [id,title,_,mark] of routeTabs)tabs.append(btn([legend(title,mark),title],()=>{section.ready=activate(id)},{'data-jpg-tab':id,'aria-pressed':'false'}));
+  section.ready=activate(state.tab||initial);return section;
 }

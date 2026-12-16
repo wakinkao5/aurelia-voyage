@@ -1,0 +1,21 @@
+{
+  "jp-shop-mitsui-winter": {
+    "source": "https://mitsui-shopping-park.com/mop/special/2612_sos/",
+    "scopeLocations": [
+      {"region":"北海道","prefecture":"北海道","city":"北廣島市"},
+      {"region":"東北","prefecture":"宮城縣","city":"仙台市"},
+      {"region":"關東","prefecture":"埼玉縣","city":"入間市"},
+      {"region":"關東","prefecture":"千葉縣","city":"千葉市"},
+      {"region":"關東","prefecture":"千葉縣","city":"木更津市"},
+      {"region":"關東","prefecture":"東京都","city":"八王子市"},
+      {"region":"關東","prefecture":"神奈川縣","city":"橫濱市"},
+      {"region":"中部","prefecture":"富山縣","city":"小矢部市"},
+      {"region":"中部","prefecture":"愛知縣","city":"岡崎市"},
+      {"region":"關西","prefecture":"三重縣","city":"桑名市"},
+      {"region":"關西","prefecture":"滋賀縣","city":"龍王町"},
+      {"region":"關西","prefecture":"大阪府","city":"門真市"},
+      {"region":"關西","prefecture":"兵庫縣","city":"神戶市"},
+      {"region":"中國","prefecture":"岡山縣","city":"倉敷市"}
+    ]
+  }
+}

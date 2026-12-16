@@ -7,13 +7,13 @@ async function read(name,signal){
   const response=await fetch(root+name+'.json',{cache:'no-cache',credentials:'omit',signal,redirect:'error'});
   if(!response.ok)throw new Error('更新資訊暫時無法讀取');
   const raw=await response.text();
-  if(raw.length>95000)throw Error('更新資訊過大');
+  if(raw.length>360000)throw Error('更新資訊過大');
   return JSON.parse(raw);
 }
 export function cleanOverlay(raw){
   if(raw?.schema!==1||raw.country!=='JP'||!raw.activities||!Array.isArray(raw.holidays))return empty;
   const en=Object.entries(raw.activities);
-  if(en.length>150||raw.holidays.length>40)return empty;
+  if(en.length>1600||raw.holidays.length>40)return empty;
   const activities=Object.fromEntries(en.filter(([id,x])=>/^[a-z0-9-]{1,121}$/.test(id)&&
     x?.status==='ended'&&iso.test(x.start)&&iso.test(x.end)&&x.start<=x.end));
   const holiday=raw.holidays.filter(x=>x&&iso.test(x.date)&&typeof x.name==='string'&&label.test(x.name));

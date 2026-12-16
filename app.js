@@ -204,12 +204,81 @@ function heading(title,desc) {
   if (['books','book','toolbox'].includes(view)) main.append(el('div',{class:'av-interior-intro'},...elements))
   else main.append(...elements)
 }
-function go(next,id,mode='working',planSeed) {
+const deepPages=new Set(['japanGuide','favorites','today','book','invite','shared','share','restore','operations','updates','contact','about','settings'])
+const defaultParent={japanGuide:'world',favorites:'encyclopedia',today:'books',book:'books',invite:'books',
+  shared:'books',share:'books',restore:'settings',operations:'settings',updates:'home',contact:'home',about:'home',settings:'home'}
+const parentViews=[]
+let nestedGuideLookup=false
+const backLabels={home:'首頁',world:'探索世界',books:'我的旅遊書',book:'旅遊書',toolbox:'旅遊工具箱',
+  settings:'設定',encyclopedia:'景點百科',japanGuide:'日本旅遊指南'}
+let worldLastSelection=null
+let restoreWorldSelection=null
+let currentNavTurn=0
+function navSnapshot(){
+  const filters=view==='encyclopedia'
+    ?[...main.querySelectorAll('.guide-controls select[name],.guide-controls input[type=search],.guide-controls input[name=guide-query]')]
+       .map(n=>({name:n.getAttribute('name'),type:n.tagName,value:n.value}))
+    :view==='toolbox'?[...main.querySelectorAll('select[name]')].map(n=>({name:n.name,type:n.tagName,value:n.value})):[]
+  return {view,id:openId,mode:currentVersion,seed:currentPlanSeed,y:window.scrollY,filters,
+    nested:nestedGuideLookup,world:view==='world'?worldLastSelection:null,
+    category:view==='encyclopedia'?main.querySelector('[data-guide-category][aria-pressed=true]')?.dataset.guideCategory:null,
+    routeOpen:view==='world'||view==='encyclopedia'?Boolean(main.querySelector('.guide-day-routes[open]')):null}
+}
+async function restoreLocation(saved,serial){
+  const guide=main.querySelector('.jpg-page')
+  if(guide?.ready)await guide.ready.catch(()=>{})
+  if(serial!==currentNavTurn||view!==saved.view)return
+  for(const item of saved.filters){
+    if(!item.name)continue
+    const control=[...main.querySelectorAll('select[name],input[name]')].find(x=>x.name===item.name&&x.tagName===item.type)
+    if(!control||control.tagName==='SELECT'&&![...control.options].some(o=>o.value===item.value))continue
+    if(control.value!==item.value){
+      control.value=item.value
+      control.dispatchEvent(new Event(control.tagName==='SELECT'?'change':'input',{bubbles:true}))
+    }
+  }
+  if(saved.category){
+    const button=[...main.querySelectorAll('[data-guide-category]')].find(b=>b.dataset.guideCategory===saved.category)
+    if(button?.getAttribute('aria-pressed')==='false')button.click()
+  }
+  if(saved.routeOpen!==null){const panel=main.querySelector('.guide-day-routes');if(panel)panel.open=saved.routeOpen}
+  if(!saved.y)return
+  requestAnimationFrame(()=>{
+    if(serial!==currentNavTurn)return
+    window.scrollTo(0,saved.y)
+    if(window.scrollY<saved.y-8)requestAnimationFrame(()=>{if(serial===currentNavTurn)window.scrollTo(0,saved.y)})
+  })
+}
+function go(next,id,mode='working',planSeed,backFromDepth=false) {
+  const serial=++currentNavTurn
+  const previous=view
+  const top=parentViews.at(-1)
+  const returning=Boolean(top&&top.view===next&&(!id||top.id===id))
+  let saved=null
+  const drill=previous==='japanGuide'&&next==='encyclopedia'&&jpGuideAttraction!==null&&!returning
+  if(returning){saved=parentViews.pop();if(backFromDepth){id=saved.id;mode=saved.mode;planSeed=saved.seed}}
+  else if(next==='home'){parentViews.length=0}
+  else if(previous!==next||openId!==id){
+    if(!backFromDepth&&(deepPages.has(next)||drill||next==='exchange'))parentViews.push(navSnapshot())
+    else if(!backFromDepth&&previous!=='exchange')parentViews.length=0
+  }
+  nestedGuideLookup=saved?.nested||drill
+  if(saved?.world)restoreWorldSelection=saved.world
   currentPlanSeed = next==='plan' && !id ? planSeed : undefined
   view = next
   openId = id
   currentVersion = mode
-  return render().then(() => window.scrollTo(0,0)).catch(() => status(t.systemError))
+  return render().then(async()=>{
+    if(serial!==currentNavTurn)return
+    if(saved)await restoreLocation(saved,serial)
+    else window.scrollTo(0,0)
+  }).catch(() => status(t.systemError))
+}
+function goDepthBack(fallback){
+  if(['book','plan','contact','restore'].includes(view)&&hasUnsavedContent()&&!confirm('目前有尚未儲存的修改。確定返回？'))return
+  const parent=parentViews.at(-1)
+  if(parent)return go(parent.view,parent.id,parent.mode,parent.seed,true)
+  return go(fallback||defaultParent[view]||'home',undefined,'working',undefined,true)
 }
 
 const brand = document.querySelector('#brand')
@@ -285,10 +354,13 @@ async function render() {
   if(view!=='plan')drawPlanFavorites=undefined
   if(avSyncConfig && (!accountRuntime?.mode().features || accountRuntime?.link.pending)){
     nav.replaceChildren()
+    document.querySelector('body > .av-depth-back')?.remove()
     document.querySelectorAll('dialog[open]').forEach(dialog=>{dialog.close();dialog.remove()})
     updatePrompter.dismiss()
     draftNotices.clear()
-    document.body.classList.remove('av-home-spring','av-world-interior','av-plan-interior','av-encyclopedia','av-interior','av-books-interior','av-tools-interior','av-exchange-mode','av-jp-guide')
+    document.body.classList.remove('av-home-spring','av-world-interior','av-plan-interior','av-encyclopedia','av-interior','av-books-interior','av-tools-interior','av-exchange-mode','av-jp-guide','av-deep-page')
+    parentViews.length=0
+    nestedGuideLookup=false
     main.dataset.page='account'
     main.replaceChildren()
     document.querySelector('footer')?.setAttribute('hidden','')
@@ -296,6 +368,7 @@ async function render() {
     return
   }
   document.querySelector('footer')?.removeAttribute('hidden')
+  document.querySelector('body > .av-depth-back')?.remove()
   nav.replaceChildren(...(view==='home' ? [] : [
     action(t.home,() => go('home')), ...publicNav.map(({key,index}) => action(t[key],() => go(key),{
       'data-winter-icon':index,'aria-current':(view===key || key==='books' && ['book','today'].includes(view)) ? 'page' : null
@@ -305,6 +378,8 @@ async function render() {
   themes.showCountry()
   main.dataset.page = view
   const illustratedHome=view==='home'
+  const compactPage=deepPages.has(view)||nestedGuideLookup
+  document.body.classList.toggle('av-deep-page',compactPage)
   document.body.classList.toggle('av-home-spring',illustratedHome)
   document.body.classList.toggle('av-interior',interiorPages.has(view))
   document.body.classList.toggle('av-books-interior',['books','book','today','invite'].includes(view))
@@ -317,6 +392,12 @@ async function render() {
   brand.querySelector('.brand-copy small').textContent=illustratedHome || interiorPages.has(view) ?'旅遊顧問 · Travel Concierge':t.tagline
   removeEventListener('beforeunload',protectUnsavedContent)
   main.replaceChildren()
+  if(compactPage&&view!=='japanGuide'){
+    const parent=parentViews.at(-1)?.view||defaultParent[view]||'home'
+    const back=action('‹ 返回'+(backLabels[parent]||'上一頁'),()=>goDepthBack(),{class:'av-depth-back'})
+    // Place compact return control outside content so existing first-child and form guards keep working.
+    nav.before(back)
+  }
   const page = {home,world,plan,encyclopedia,japanGuide:japanGuidePage,favorites:favoritesPage,books,today:todayPage,invite:invitePage,shared,toolbox,about,updates:updatesPage,contact:contactPage,exchange:exchangePage,settings,operations:operationsPage,restore:backupRestore,book:bookPage,share:sharePage}[view]
   await page()
   if(view==='home')checkReleaseNotice()
@@ -488,16 +569,17 @@ const worldScenes = {
   香港:['hk','維多利亞港與渡輪'],
   馬來西亞:['my','吉隆坡雙子星大樓與公園']
 }
-let jpGuideBack='world',jpGuideSection='knowledge',jpWorldReturn=false,jpGuideAttraction=null
+let jpGuideBack='world',jpGuideSection='knowledge',jpWorldReturn=false,jpGuideAttraction=null,jpGuideUi={}
 function openJapanGuide(back,initial='knowledge'){
   jpGuideBack=back
   jpGuideSection=initial
+  jpGuideUi={tab:initial}
   return go('japanGuide')
 }
 function japanGuidePage(){
-  main.append(renderJapanGuide({initial:jpGuideSection,onBack:()=>{
+  main.append(renderJapanGuide({initial:jpGuideSection,state:jpGuideUi,onBack:()=>{
     jpWorldReturn=jpGuideBack==='world'
-    return go(jpGuideBack)
+    return goDepthBack(jpGuideBack)
   },onFindPlaces:(query='')=>{
     jpGuideAttraction=query||''
     return go('encyclopedia')
@@ -512,7 +594,8 @@ function world() {
   const discoveries=el('section',{class:'world-discoveries'})
   const jpGuideCards=renderJapanGuideCards(section=>openJapanGuide('world',section))
   jpGuideCards.hidden=true
-  const initial=jpWorldReturn?{country:'日本'}:{}
+  const initial=restoreWorldSelection||(jpWorldReturn?{country:'日本'}:{})
+  restoreWorldSelection=null
   jpWorldReturn=false
   const routes=dayRoutePanel()
   const next = action(['開始行程規劃',el('span',{'aria-hidden':'true'},'→')],() => {
@@ -520,6 +603,7 @@ function world() {
   },
     {class:'primary world-next',disabled:true})
   const destinationsForm = destinationFields({scope:'world',countries,initial,onChange(selection,valid){
+    worldLastSelection={...selection,cities:[...selection.cities]}
     const [image,description] = worldScenes[selection.country] ?? ['earth','從太空俯瞰藍色地球']
     const src = './world-'+image+'.webp'
     if (heroImage.getAttribute('src')!==src) {

@@ -1,6 +1,10 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.3.3',date:'2026-12-16',title:'大阪冬季活動與手機月曆改善',material:true,notificationId:3,sections:{
+    '日本旅遊指南':['補充大阪、京都冬季活動，修正跨月、跨地區及歷史活動篩選。'],
+    '手機操作':['月份縮成一排可橫滑的實景縮圖；深層頁保留返回與品牌，讓內容更早出現。']
+  }},
   {version:'V2.3.2',date:'2026-12-16',title:'旅遊規劃內頁使用一致版型',sections:{
     '操作體驗':['統一內頁標題、按鈕、篩選欄與卡片的比例。保留原有首頁、雙欄工具箱、全螢幕匯率計算機及九宮格景點分類。'],
     '資料保留':['原有景點、旅遊指南及個人行程不變。']

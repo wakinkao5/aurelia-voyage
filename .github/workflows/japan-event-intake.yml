@@ -1,0 +1,41 @@
+name: Japan event candidate discovery
+on:
+  push:
+    branches: ['staging/av-v2.3.3']
+    paths: ['tools/guide_event_discovery.py','.github/workflows/japan-event-intake.yml']
+  schedule:
+    - cron: '22 19 * * *'
+  workflow_dispatch:
+    inputs:
+      region:
+        description: Optional region recorded in the Japanese guide
+        type: string
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: av-jp-event-intake
+  cancel-in-progress: false
+jobs:
+  candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        with:
+          path: event-state
+          key: av-jp-event-sources-v1-${{ github.run_id }}
+          restore-keys: av-jp-event-sources-v1-
+      - name: Check public official sources for review candidates
+        env:
+          REGION: ${{ inputs.region || '' }}
+        run: |
+          python3 -B tools/guide_event_discovery.py --limit 24 --region "$REGION" --state event-state --out event-candidates | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: japan-unverified-event-candidates
+          path: event-candidates/
+          retention-days: 5

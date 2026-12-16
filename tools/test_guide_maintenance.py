@@ -19,10 +19,11 @@ def run(data=DATA,old=None,pub=None,kind="all",mode="full",reader=None,today=TOD
 class GuardTests(unittest.TestCase):
     def test_exact_baseline(self):
         r,*_=run()
-        self.assertEqual(r["datasetCounts"],{"knowledge":100,"months":12,"festivals":100,"shopping":50})
+        self.assertEqual(r["datasetCounts"],{kind:len(DATA[kind]) for kind in CFG["minimum"]})
+        self.assertTrue(all(r["datasetCounts"][k]>=n for k,n in CFG["minimum"].items()))
         self.assertEqual(r["status"],"ok")
     def test_missing_row_blocks_publication(self):
-        data=copy.deepcopy(DATA);data["shopping"].pop()
+        data=copy.deepcopy(DATA);data["shopping"]=data["shopping"][:CFG["minimum"]["shopping"]-1]
         r,a,b,p=run(data)
         self.assertEqual(r["status"],"blocked");self.assertFalse(a);self.assertEqual(b[-1]["grade"],"C")
     def test_duplicate_blocks(self):

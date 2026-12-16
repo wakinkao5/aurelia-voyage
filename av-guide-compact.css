@@ -1,0 +1,73 @@
+@media screen {
+  body.av-deep-page #nav{display:none}
+  body.av-deep-page #brand {
+    min-height:0;height:auto;max-height:none;padding:.43rem max(.8rem,calc((100vw - 64rem)/2));
+    gap:.55rem;background:#15483c;box-shadow:0 1px 0 #0b2b23;
+  }
+  body.av-deep-page #brand .brand-home{min-height:0;width:30px;height:30px;padding:0;margin:0;}
+  body.av-deep-page #brand .brand-home img{width:30px;height:30px;display:block;object-fit:cover}
+  body.av-deep-page #brand .brand-copy strong{font-size:clamp(.9rem,3.5vw,1.15rem);white-space:nowrap}
+  body.av-deep-page #brand .brand-copy small,
+  body.av-deep-page #brand .av-ref-header-right,body.av-deep-page #brand .av-ref-header-left,
+  body.av-deep-page #brand .av-ref-mark,body.av-deep-page #brand::after,body.av-deep-page #brand::before{display:none}
+  body > .av-depth-back {
+    min-height:44px;padding:.36rem .75rem;margin:.4rem max(.8rem,calc((100vw - 64rem)/2)) 0;
+    color:#20483d;border:1px solid #b9cfc0;background:#fffdf9;border-radius:.7rem;font-weight:740;
+  }
+  body.av-deep-page #main{padding-top:.56rem;}
+  main[data-page=japanGuide] .jpg-head{
+    align-items:center;margin:0 0 .42rem;padding:.2rem 0;color:#214b3f;box-shadow:none;border:0;
+    background:transparent;
+  }
+  main[data-page=japanGuide] .jpg-head h1{font-size:clamp(1.23rem,4.7vw,1.68rem)}
+  main[data-page=japanGuide] .jpg-head p{display:none}
+  main[data-page=japanGuide] .jpg-head .jpg-back{min-height:44px;flex:none}
+  main[data-page=japanGuide] .jpg-tabs{gap:.3rem;margin:0 0 .55rem}
+  main[data-page=japanGuide] .jpg-tabs button{
+    min-height:44px;padding:.16rem .27rem;font-size:clamp(.81rem,3.2vw,.97rem);
+    line-height:1.22;gap:.2rem;justify-content:center
+  }
+  main[data-page=japanGuide] .jpg-tabs button .jpg-symbol{display:none}
+  main[data-page=japanGuide] .jpg-month-grid{
+    display:flex;overflow-x:auto;position:relative;gap:.38rem;
+    max-width:100%;margin:0 0 .52rem;padding:.14rem .13rem .26rem;
+    scrollbar-width:thin;scroll-snap-type:x proximity;scrollbar-color:#a8bfad transparent;
+  }
+  main[data-page=japanGuide] .jpg-month-grid button{
+    min-width:0;flex:0 0 66px;display:flex;flex-direction:column;gap:.2rem;
+    padding:.17rem .18rem .23rem;min-height:62px;border-radius:.62rem;
+    font-size:.87rem;line-height:1.17;font-weight:740;scroll-snap-align:start;
+  }
+  main[data-page=japanGuide] .jpg-month-grid button img {
+    width:100%;min-height:31px;height:31px;object-fit:cover;border-radius:.38rem;background:#e4ebe1;display:block;
+  }
+  main[data-page=japanGuide] .jpg-month-sections{gap:.45rem}
+  main[data-page=japanGuide] .jpg-month-tile{padding:.6rem .7rem;}
+  main[data-page=japanGuide] .jpg-month-tile h3{margin:0 0 .2rem;font-size:1.02rem}
+  main[data-page=japanGuide] .jpg-month-tile p{margin:0;font-size:.96rem;line-height:1.48}
+  main[data-page=japanGuide] .jpg-month-credit{margin-top:.6rem}
+  main[data-page=japanGuide] .jpg-event-types{margin:.05rem 0 .45rem;gap:.3rem}
+  main[data-page=japanGuide] .jpg-event-types button{min-height:44px;padding:.24rem .48rem}
+  main[data-page=japanGuide] .jpg-primary-filters{
+    grid-template-columns:minmax(3.8rem,.75fr) minmax(0,1.1fr) minmax(0,1.13fr);gap:.35rem;margin:0 0 .42rem;
+  }
+  main[data-page=japanGuide] .jpg-primary-filters label{min-width:0;font-size:.82rem}
+  main[data-page=japanGuide] .jpg-primary-filters select{min-height:44px;font-size:1rem;padding-inline:.32rem;max-width:100%}
+  main[data-page=japanGuide] .jpg-events input[type=search]{margin:0 0 .4rem;}
+  main[data-page=japanGuide] .jpg-event-advanced{margin:.12rem 0 .55rem;padding:.18rem .62rem;}
+  main[data-page=japanGuide] .jpg-event-advanced summary{min-height:44px;padding:.53rem .2rem;line-height:1.3}
+  main[data-page=japanGuide] .jpg-event-advanced .jpg-filters{grid-template-columns:1fr 1fr}
+  main[data-page=japanGuide] .jpg-event-advanced .jpg-check{margin-bottom:.35rem}
+  main[data-page=japanGuide] .jpg-freshness{margin:.28rem 0 .42rem;font-size:.83rem}
+  @media (max-width:600px){
+    main[data-page=world] .jpg-entry-grid{gap:.36rem;}
+    main[data-page=world] .jpg-entry{
+      min-height:44px;grid-template-rows:auto;display:flex;flex-direction:column;justify-content:center;
+      gap:.16rem;padding:.35rem .22rem;text-align:center;
+    }
+    main[data-page=world] .jpg-entry .jpg-entry-photo{display:none}
+    main[data-page=world] .jpg-entry .jpg-entry-title{font-size:.88rem;line-height:1.2;justify-content:center}
+    main[data-page=world] .jpg-entry .jpg-entry-title .jpg-symbol{display:none}
+    main[data-page=world] .jpg-entry small{font-size:.77rem;line-height:1.2}
+  }
+}
