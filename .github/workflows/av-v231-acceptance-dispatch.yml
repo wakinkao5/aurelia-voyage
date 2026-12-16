@@ -1,0 +1,17 @@
+name: One-time AV V2.3.1 manual-dispatch acceptance
+on:
+  push:
+    branches: ['staging/dispatch-av-v2.3.1']
+    paths: ['.github/workflows/av-v231-acceptance-dispatch.yml']
+permissions:
+  actions: write
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Request the production workflow's manual entry point
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run japan-guide-maintenance.yml --repo wakinkao5/aurelia-voyage --ref main -f country=JP -f data_type=months -f source=www8.cao.go.jp -f mode=full -f action=publish -f limit=5
