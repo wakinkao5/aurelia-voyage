@@ -28,7 +28,7 @@ jobs:
   audit-and-pilot:
     runs-on: ubuntu-latest
     timeout-minutes: 123
-    if: ${{ github.ref == 'refs/heads/staging/av-jp-database-enrichment' && !(github.event_name == 'push' && github.event.head_commit.message == 'Resume AV catalogue coverage from run 25') }}
+    if: ${{ github.ref == 'refs/heads/staging/av-jp-database-enrichment' && !(github.event_name == 'push' && (github.event.head_commit.message == 'Resume AV catalogue coverage from run 25' || github.event.head_commit.message == 'Resume AV alternate photo sources from saved queue')) }}
     outputs:
       next_floor: ${{ steps.seal.outputs.next_floor }}
       catalogue_floor: ${{ steps.seal.outputs.catalogue_floor }}
@@ -264,6 +264,8 @@ jobs:
     if: ${{ always() && github.ref == 'refs/heads/staging/av-jp-database-enrichment' && ((github.event_name == 'push' && github.event.head_commit.message == 'Resume AV catalogue coverage from run 25') || (needs.audit-and-pilot.result == 'success' && needs.audit-and-pilot.outputs.catalogue_floor != '')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    outputs:
+      coverage_artifact: ${{ steps.coverage_archive.outputs.artifact-id }}
     permissions:
       contents: read
       actions: read
@@ -298,8 +300,87 @@ jobs:
           python3 tools/jp_database/audit.py --out "$RUNNER_TEMP/av-coverage-input"
           python3 tools/jp_database/reconcile_coverage.py . "$RUNNER_TEMP/av-coverage-input" "$RUNNER_TEMP/av-coverage-resume" "$RUNNER_TEMP/av-coverage-output" "$FLOOR" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        id: coverage_archive
         with:
           name: av-catalogue-coverage-and-unresolved
           path: ${{ runner.temp }}/av-coverage-output/
+          if-no-files-found: error
+          retention-days: 30
+  alternate-photo-sources:
+    needs: reconcile-catalogue
+    if: ${{ always() && github.ref == 'refs/heads/staging/av-jp-database-enrichment' && ((github.event_name == 'push' && github.event.head_commit.message == 'Resume AV alternate photo sources from saved queue') || (needs.reconcile-catalogue.result == 'success' && needs.reconcile-catalogue.outputs.coverage_artifact != '')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    permissions:
+      contents: read
+      actions: read
+    env:
+      COVERAGE_ARCHIVE: ${{ needs.reconcile-catalogue.outputs.coverage_artifact || '17059771549' }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Restore only the unresolved catalogue queue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$COVERAGE_ARCHIVE" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$COVERAGE_ARCHIVE/zip" > "$RUNNER_TEMP/av-geo-input.zip"
+          unzip -p "$RUNNER_TEMP/av-geo-input.zip" pending-source-review.json > "$RUNNER_TEMP/av-geo-queue.json"
+          test -s "$RUNNER_TEMP/av-geo-queue.json"
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/av-geo
+          key: av-jp-commons-geo-${{ env.COVERAGE_ARCHIVE }}-restore-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: av-jp-commons-geo-${{ env.COVERAGE_ARCHIVE }}-snapshot-
+      - name: Clear only previous run's rate-limit marker after restoring
+        run: |
+          rm -f "$RUNNER_TEMP/av-geo/pause"
+          cat > "$RUNNER_TEMP/run-av-geo.sh" <<'SH'
+          set -euo pipefail
+          test ! -e "$RUNNER_TEMP/av-geo/pause" || exit 0
+          python3 tools/jp_database/commons_geo_recovery.py "$RUNNER_TEMP/av-geo-queue.json" "$RUNNER_TEMP/av-geo" --limit 250 | tee -a "$GITHUB_STEP_SUMMARY"
+          SH
+      - name: Search unresolved records by name and independent location evidence (block 1)
+        run: bash "$RUNNER_TEMP/run-av-geo.sh"
+      - uses: actions/cache/save@v4
+        if: ${{ success() }}
+        with:
+          path: ${{ runner.temp }}/av-geo
+          key: av-jp-commons-geo-${{ env.COVERAGE_ARCHIVE }}-snapshot-${{ github.run_id }}-${{ github.run_attempt }}-1
+      - name: Search unresolved records by name and independent location evidence (block 2)
+        run: bash "$RUNNER_TEMP/run-av-geo.sh"
+      - uses: actions/cache/save@v4
+        if: ${{ success() }}
+        with:
+          path: ${{ runner.temp }}/av-geo
+          key: av-jp-commons-geo-${{ env.COVERAGE_ARCHIVE }}-snapshot-${{ github.run_id }}-${{ github.run_attempt }}-2
+      - name: Search unresolved records by name and independent location evidence (block 3)
+        run: bash "$RUNNER_TEMP/run-av-geo.sh"
+      - uses: actions/cache/save@v4
+        if: ${{ success() }}
+        with:
+          path: ${{ runner.temp }}/av-geo
+          key: av-jp-commons-geo-${{ env.COVERAGE_ARCHIVE }}-snapshot-${{ github.run_id }}-${{ github.run_attempt }}-3
+      - name: Search unresolved records by name and independent location evidence (block 4)
+        run: bash "$RUNNER_TEMP/run-av-geo.sh"
+      - uses: actions/cache/save@v4
+        if: ${{ success() }}
+        with:
+          path: ${{ runner.temp }}/av-geo
+          key: av-jp-commons-geo-${{ env.COVERAGE_ARCHIVE }}-snapshot-${{ github.run_id }}-${{ github.run_attempt }}-4
+      - name: Search unresolved records by name and independent location evidence (block 5)
+        run: bash "$RUNNER_TEMP/run-av-geo.sh"
+      - uses: actions/cache/save@v4
+        if: ${{ success() }}
+        with:
+          path: ${{ runner.temp }}/av-geo
+          key: av-jp-commons-geo-${{ env.COVERAGE_ARCHIVE }}-snapshot-${{ github.run_id }}-${{ github.run_attempt }}-5
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: av-alternate-photo-source-queue
+          path: ${{ runner.temp }}/av-geo/
           if-no-files-found: error
           retention-days: 30
