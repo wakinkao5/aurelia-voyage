@@ -19,7 +19,7 @@ concurrency:
 jobs:
   candidates:
     runs-on: ubuntu-latest
-    timeout-minutes: 9
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -33,7 +33,11 @@ jobs:
         env:
           REGION: ${{ inputs.region || '' }}
         run: |
-          python3 -B tools/guide_event_discovery.py --limit 24 --region "$REGION" --state event-state --out event-candidates | tee -a "$GITHUB_STEP_SUMMARY"
+          set -euo pipefail
+          for batch in $(seq 1 4); do
+            python3 -B tools/guide_event_discovery.py --limit 24 --region "$REGION" --state event-state --out "event-candidates/batch-$batch" | tee -a "$GITHUB_STEP_SUMMARY"
+            sleep 4
+          done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: japan-unverified-event-candidates
