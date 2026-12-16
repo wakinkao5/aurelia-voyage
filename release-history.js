@@ -1,6 +1,10 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.3.1',date:'2026-12-16',title:'日本旅遊資訊定期核對',sections:{
+    '日本旅遊指南':['後台定期檢查官方資料與活動期限。未確認的日期、稅費與規定不會直接改寫。'],
+    '月份旅遊須知':['在日本月份指南可展開查看內閣府公布的當年假日日期。']
+  }},
   {version:'V2.3.0',date:'2026-12-16',title:'日本旅遊指南：小知識、月份須知與節慶購物',material:true,notificationId:2,sections:{
     '日本旅遊指南':['在「探索世界」選日本，或從旅遊工具箱直接開啟同一套指南。'],
     '旅遊小知識與月份':['按九大分類搜尋日常旅遊問答；一月至十二月可切換查氣候平年值、假日與出遊提醒。'],

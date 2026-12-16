@@ -1,3 +1,4 @@
+import {applyGuideOverlay,loadPublicGuideOverlay} from './jp-guide-maintenance.js';
 import {verifiedPhoto} from './guide-photo-index.js';
 // Japan-only first release. Data files are lazy-loaded by section; no account or itinerary writes.
 const routeTabs=[
@@ -47,6 +48,12 @@ export function filterGuide(rows,f){
       knowledgeCategories.find(y=>y[0]===r.category)?.[1]].join(' ')).includes(x)));
 }
 const loaders=new Map();
+let pendingOverlay;
+let overlayAt=0;
+function guideOverlay(){
+  if(!pendingOverlay||Date.now()-overlayAt>120000){overlayAt=Date.now();pendingOverlay=loadPublicGuideOverlay()}
+  return pendingOverlay;
+}
 async function load(file){
   if(!['knowledge','months','festivals','shopping'].includes(file))throw Error('未知資料類型');
   if(!loaders.has(file)){
@@ -55,7 +62,10 @@ async function load(file){
       const d=await r.json();if(!Array.isArray(d))throw Error('資料格式錯誤');return d;
     }).catch(e=>{loaders.delete(file);throw e}));
   }
-  return loaders.get(file);
+  const data=loaders.get(file);
+  if(file==='knowledge')return data;
+  const [records,overlay]=await Promise.all([data,guideOverlay()]);
+  return applyGuideOverlay(records,file,overlay,japanDay());
 }
 function sourceLink(name,raw){
   try{const url=new URL(raw);
@@ -153,6 +163,11 @@ function monthView(rows,onFindPlaces){
       img&&el('figure',{class:'jpg-month-image'},img,el('figcaption',{},row.imageCredit||'AV 原創示意圖，非實景照片')),
       el('div',{class:'jpg-month-sections'},monthTopics.map(([id,title])=>el('section',{class:'jpg-month-tile'},
         el('h3',{},title),el('p',{},row.sections[id]),
+        id==='holidays'&&row.automaticHolidays?.length>0&&el('details',{},
+          el('summary',{},japanDay().slice(0,4)+' 年官方假日日期'),
+          el('ul',{},row.automaticHolidays.map(x=>el('li',{},x.date+' '+x.name))),
+          sourceLink('日本內閣府','https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html'),
+          row.holidaySourceDate&&el('p',{},'已核對：'+row.holidaySourceDate)),
         id==='places'&&onFindPlaces&&(row.placeNames?.length?row.placeNames.map(name=>btn('查 '+name,()=>onFindPlaces(name))):btn('到 AV 景點百科查找',()=>onFindPlaces()))))),
       el('details',{class:'jpg-region-info'},el('summary',{},'展開日本各地氣候差異（歷史平均，非即時預報）'),
         el('dl',{},(row.regions||[]).map(x=>[el('dt',{},x.name),el('dd',{},x.text)]))),

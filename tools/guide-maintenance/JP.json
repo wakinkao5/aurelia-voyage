@@ -1,0 +1,14 @@
+{
+  "country": "JP",
+  "name": "日本",
+  "locale": "zh-TW",
+  "dateTimezone": "Asia/Tokyo",
+  "scheduleTimezone": "Asia/Taipei",
+  "baselineDate": "2026-12-16",
+  "minimum": {"knowledge":100,"months":12,"festivals":100,"shopping":50},
+  "cadenceDays": {"knowledge":28,"months":28,"festivals":6,"shopping":6},
+  "officialCalendar": {
+    "url":"https://www8.cao.go.jp/chosei/shukujitsu/syukujitsu.csv",
+    "reference":"https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html"
+  }
+}

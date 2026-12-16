@@ -1,3 +1,4 @@
+import {renderGuideMaintenanceAdmin} from './jp-guide-maintenance.js';
 import {ADMIN_EMAIL,taipeiDay} from './sync-lab/operations-metrics.js';
 
 export const feedbackCategories=Object.freeze([
@@ -197,7 +198,7 @@ export function renderFeedbackAdmin({runtime}={}){
  const stats=node('details',{},node('summary',{},'各分類件數'),summary);
  const filters=node('div',{class:'av-feedback-filters'},
    node('label',{},'狀態',select),node('label',{},'分類',category),refresh);
- section.append(hint,stats,filters,body);
+ section.append(renderGuideMaintenanceAdmin(()=>runtime.current()?.uid===uid&&runtime.email?.toLowerCase()===ADMIN_EMAIL&&runtime.mode?.().canSync===true),hint,stats,filters,body);
  let rows=[],loading=false,loaded=false;
  function preview(row){
    const title=node('summary',{},stateName(row)+'｜'+names(row)+'｜'+displayTime(row.createdAt));

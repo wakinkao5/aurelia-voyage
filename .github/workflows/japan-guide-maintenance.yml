@@ -1,0 +1,186 @@
+name: Japan guide maintenance
+on:
+  push:
+    branches: ['staging/av-v2.3.1']
+  schedule:
+    - cron: '0 3 1 * *'
+      timezone: 'Asia/Taipei'
+    - cron: '0 4 1 * *'
+      timezone: 'Asia/Taipei'
+    - cron: '0 3 * * 1'
+      timezone: 'Asia/Taipei'
+    - cron: '30 4 * * *'
+      timezone: 'Asia/Taipei'
+  workflow_dispatch:
+    inputs:
+      country:
+        description: Country
+        type: choice
+        options: ['JP']
+        required: true
+        default: JP
+      data_type:
+        description: Data type
+        type: choice
+        options: ['all','knowledge','months','activities','expiry']
+        required: true
+        default: all
+      region:
+        description: Optional Japanese region/prefecture/city in the guide (traditional Chinese)
+        type: string
+        required: false
+      source:
+        description: Optional exact hostname from an existing official source
+        type: string
+        required: false
+      mode:
+        description: Full or incremental
+        type: choice
+        options: ['incremental','full']
+        default: incremental
+      action:
+        description: Report only or publish eligible changes
+        type: choice
+        options: ['report','publish']
+        default: report
+      limit:
+        description: Maximum new source checks (1-250)
+        type: number
+        default: 225
+
+permissions: {}
+concurrency:
+  group: av-japan-guide-maintenance
+  cancel-in-progress: false
+
+jobs:
+  run:
+    name: Check guide and official sources
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 46
+    outputs:
+      should_commit: ${{ steps.prepare.outputs.commit }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: data/japan-guide
+          path: guide-state
+          persist-credentials: false
+          sparse-checkout: jp-maintenance
+          sparse-checkout-cone-mode: false
+      - name: Test release guards, date classification and rollback
+        run: python3 -B -m unittest discover -s tools -p 'test_guide_maintenance.py' -v
+      - name: Check Japan data and capture source evidence
+        id: prepare
+        env:
+          EVENT: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+          REF: ${{ github.ref }}
+          COUNTRY: ${{ inputs.country || 'JP' }}
+          TYPE: ${{ inputs.data_type || 'all' }}
+          MODE: ${{ inputs.mode || 'incremental' }}
+          REGION: ${{ inputs.region }}
+          SOURCE: ${{ inputs.source }}
+          LIMIT: ${{ inputs.limit || 225 }}
+          REQUEST: ${{ inputs.action || 'report' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ACTION=report
+          if [[ "$EVENT" == schedule && "$REF" == refs/heads/main ]]; then
+            ACTION=publish
+            case "$CRON" in
+              '0 3 1 * *') TYPE=knowledge ;;
+              '0 4 1 * *') TYPE=months ;;
+              '0 3 * * 1') TYPE=activities ;;
+              '30 4 * * *') TYPE=expiry ;;
+              *) exit 1 ;;
+            esac
+          elif [[ "$EVENT" == workflow_dispatch && "$REF" == refs/heads/main ]]; then
+            ACTION="$REQUEST"
+          else
+            TYPE=all
+            LIMIT=9
+            for spec in 'knowledge|www.japan.travel|1' 'months|www8.cao.go.jp|2' 'activities|www.snowfes.com|1'; do
+              IFS='|' read -r group host cap <<< "$spec"
+              python3 -B tools/guide_maintenance.py --type "$group" --source "$host" --limit "$cap" --mode full --state guide-state/jp-maintenance --out "stage-$group"
+            done
+          fi
+          result=0
+          python3 -B tools/guide_maintenance.py --country "$COUNTRY" --type "$TYPE" --mode "$MODE" --region "$REGION" --source "$SOURCE" --limit "$LIMIT" --action "$ACTION" --state guide-state/jp-maintenance --out report || result=$?
+          [[ -f guide-state/jp-maintenance/run-summary.json ]] || exit "$result"
+          jq '.' guide-state/jp-maintenance/run-summary.json | tee -a "$GITHUB_STEP_SUMMARY"
+          if [[ "$REF" == refs/heads/main && "$ACTION" == publish ]]; then
+            cp -r guide-state/jp-maintenance state-out
+            echo 'commit=true' >> "$GITHUB_OUTPUT"
+          fi
+          exit "$result"
+      - name: Save restricted detailed report if a review passphrase exists
+        if: always()
+        env:
+          REVIEW_KEY: ${{ secrets.AV_GUIDE_REVIEW_PASSPHRASE }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -s report/report.json && -n "$REVIEW_KEY" ]]; then
+            mkdir -p protected-report
+            printf %s
+ "$REVIEW_KEY" | gpg --batch --pinentry-mode loopback --passphrase-fd 0 --symmetric --cipher-algo AES256 --output protected-report/report.json.gpg report/report.json
+          fi
+      - name: Upload encrypted report
+        if: always() && hashFiles('protected-report/report.json.gpg') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: guide-review-encrypted
+          path: protected-report/
+          retention-days: 5
+      - name: Hand validated state to publisher
+        if: steps.prepare.outputs.commit == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: guide-automation-state
+          path: state-out/
+          retention-days: 2
+  publish:
+    name: Save safe updates to guide data branch
+    needs: run
+    if: always() && needs.run.outputs.should_commit == 'true' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: data/japan-guide
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: guide-automation-state
+          path: fresh-state
+      - name: Save snapshot with an auditable, reversible commit
+        env:
+          RUN_ID: ${{ github.run_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          mkdir -p jp-maintenance
+          jq --arg run "$RUN_ID" '. + {runId:$run}' fresh-state/run-summary.json > jp-maintenance/run-summary.json
+          if jq -e '.status == "ok"' jp-maintenance/run-summary.json >/dev/null; then
+            for f in source-checkpoint verified-overlay; do
+              if [[ -f "fresh-state/$f.json" ]]; then
+                jq -e 'type == "object"' "fresh-state/$f.json" >/dev/null
+                cp "fresh-state/$f.json" "jp-maintenance/$f.json"
+              fi
+            done
+          fi
+          git add -- jp-maintenance/run-summary.json
+          for f in jp-maintenance/source-checkpoint.json jp-maintenance/verified-overlay.json; do [[ ! -f "$f" ]] || git add -- "$f"; done
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Japan guide maintenance run $RUN_ID"
+          git push origin HEAD:refs/heads/data/japan-guide
