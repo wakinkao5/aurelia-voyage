@@ -80,7 +80,9 @@ export function createJapanInspiration({getSelection=()=>({}),onChoose=()=>{}}={
  const field=(text,input)=>{const l=node('label',text);l.append(input);return l};
  const button=(text,fn)=>{const b=node('button',text,{type:'button'});b.addEventListener('click',fn);return b};
  const panel=node('details','',{class:'card av-japan-inspiration'});
- panel.append(node('summary','還沒想好去哪裡？找日本自由行靈感'));
+ const summary=node('summary','');
+ summary.append(node('strong','還沒想好去哪裡？'),node('span','點此探索旅遊靈感',{class:'av-inspiration-caption'}));
+ panel.append(summary);
  const wrap=node('div');
  const note=node('p','以 AV 既有景點分類與日本月曆推薦方向，不代表當日營業或即時花況。',{class:'meta'});
  const existing=node('p','',{class:'meta',role:'status'});

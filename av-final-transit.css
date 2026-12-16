@@ -12,3 +12,11 @@
 .av-trip-tabs{gap:.35rem;flex-wrap:wrap;margin-bottom:.7rem}
 .av-trip-tabs [aria-current=page]{background:#1e5042;color:#fff}
 .av-legacy-export-entry{padding:.55rem 0;border-top:1px solid #d9e3db;overflow-wrap:anywhere}
+
+.av-road-result{padding-top:.28rem}
+.av-road-credit{font-size:.83rem}
+.av-road-actions{gap:.45rem;margin:.4rem 0;align-items:center;flex-wrap:wrap}
+.av-road-actions select{width:auto;margin:0;min-height:44px}
+.av-road-actions button,.av-road-result button{min-height:44px}
+.av-road-result ol{padding-inline-start:1.55rem}
+.av-road-result li+li{margin-top:.25rem}

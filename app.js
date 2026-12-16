@@ -409,8 +409,16 @@ async function render() {
   brand.querySelector('.brand-copy small').textContent=illustratedHome || interiorPages.has(view) ?'旅遊顧問 · Travel Concierge':t.tagline
   removeEventListener('beforeunload',protectUnsavedContent)
   main.replaceChildren()
-  if(mobileHubPages.has(view)&&!compactPage)
-    nav.before(action('‹ 返回首頁',()=>goDepthBack('home'),{class:'av-depth-back av-mobile-home'}))
+  if(mobileHubPages.has(view)){
+    const bar=el('div',{class:'av-hub-heading'},
+      action('‹ 返回首頁',()=>{
+        if(view==='plan'&&hasUnsavedContent()&&!confirm('目前有尚未儲存的修改。確定返回首頁？'))return
+        return go('home')
+      },{class:'av-hub-home'}),
+      el('h1',{},t[view]),
+      view==='encyclopedia'&&avSyncConfig&&action('❤️ 我的最愛',()=>go('favorites'),{class:'favorite-entry'}))
+    main.append(bar)
+  }
   if(compactPage&&view!=='japanGuide'){
     const parent=parentViews.at(-1)?.view||defaultParent[view]||'home'
     const back=action('‹ 返回'+(backLabels[parent]||'上一頁'),()=>goDepthBack(),{class:'av-depth-back'})
@@ -617,9 +625,6 @@ function japanGuidePage(){
   }}))
 }
 function world() {
-  main.append(el('div',{class:'world-intro'},
-    el('p',{class:'world-eyebrow',lang:'en'},'Explore the world'),
-    el('h1',{},t.world)))
   const heroImage = el('img',{width:720,height:358,decoding:'async'})
   const scene = el('div',{class:'country-scene'},heroImage)
   const discoveries=el('section',{class:'world-discoveries'})
@@ -636,6 +641,7 @@ function world() {
   const destinationsForm = destinationFields({scope:'world',countries,initial,onChange(selection,valid){
     worldLastSelection={...selection,cities:[...selection.cities]}
     const [image,description] = worldScenes[selection.country] ?? ['earth','從太空俯瞰藍色地球']
+    scene.classList.toggle('av-earth-compact',image==='earth')
     const src = './world-'+image+'.webp'
     if (heroImage.getAttribute('src')!==src) {
       heroImage.alt=description+'（場景示意）'
@@ -681,7 +687,6 @@ const toolboxShort=Object.freeze({
   'lotte-world':'園區地圖與設施',cwa:'台灣天氣與警特報'
 })
 function toolbox() {
-  heading(t.toolbox,'依目的地找工具，全球通用工具固定列在下方。')
   const scope=select('toolbox-country',Object.keys(toolboxCountries),'JP')
   for(const option of scope.options)option.textContent=toolboxCountries[option.value]
   const summary=el('p',{class:'tool-directory-status',role:'status','aria-live':'polite'})
@@ -999,8 +1004,6 @@ async function plan() {
   const existing = editingId ? await currentBook(editingId) : null
   if (view!=='plan' || openId!==editingId || owner()!==account) return
   if (editingId && !existing) return go('books')
-  main.append(el('div',{class:'plan-intro'},el('p',{class:'plan-eyebrow',lang:'en'},'Trip planner'),
-    el('h1',{},t.plan),el('p',{class:'lead'},t.planIntro)))
   const id = owner()
   const scene = countryScene()
   const japanPlannerImage = el('img',{
@@ -1211,7 +1214,7 @@ function jointCard(entry){
   return card(el('h3',{},book.title,el('span',{class:'meta av-shared-badge'},'旅伴共享')),
     el('p',{class:'meta'},[ownerEmail,count>0&&count+' 人',jointRole[role],dateText(updatedAt)].filter(Boolean).join(' · ')),
     entry.waiting&&el('p',{class:'meta'},'有修改待同步'),
-    entry.conflicts.length&&el('p',{role:'status'},'有待核對的離線修改'),
+    entry.conflicts.length>0&&el('p',{role:'status'},'有待核對的離線修改'),
     row(action(t.open,()=>go('book',book.id,readingVersion(book))),role==='owner'&&inviteButton(book)))
 }
 function legacyBookReview(item,entries){
@@ -1316,7 +1319,6 @@ async function currentBook(id=openId) {
   return mine
 }
 async function books() {
-  heading(t.books)
   const currentHeading=main.firstElementChild
   const account = owner()
   const records = await db.list(account)
@@ -1388,7 +1390,7 @@ async function todayPage(){
     const message=state==='upcoming'?'距離出發還有 '+countdown+' 天。':
       state==='past'?'旅遊已結束，可回顧完整行程。':
       state==='undated'?'這本旅遊書尚未設定旅遊日期。':'旅遊進行中。'
-    const back=action(state==='past'?'回顧完整行程':'查看完整行程',()=>go('book',book.id,version))
+    const back=action(state==='past'?'回顧完整行程':'查看完整行程',()=>go('book',book.id,version==='working'?'readingDraft':version))
     const info=card(el('p',{class:'meta'},(zone?(overview.country+'當地日期'):'裝置日期')+' · '+date),
       el('p',{},message),row(back))
     if(state==='undated'){panel.replaceChildren(info);return}
@@ -2427,10 +2429,6 @@ function dayRoutePanel(){
   return {node,update}
 }
 function encyclopedia() {
-  main.append(el('div',{class:'guide-intro'},
-    el('p',{class:'guide-kicker',lang:'en'},'Attraction Guide'),
-    el('h1',{},t.encyclopedia),el('p',{class:'lead'},'依關鍵字、地區或類別找景點，不用先建立行程。'),
-    avSyncConfig&&action('❤️ 我的最愛',()=>go('favorites'),{class:'favorite-entry'})))
   const places=[...new Set(curatedGuide.filter(place=>!isAdultPlace(place)).map(place=>place.destination).filter(Boolean))]
   const guideQuery=jpGuideAttraction
   jpGuideAttraction=null

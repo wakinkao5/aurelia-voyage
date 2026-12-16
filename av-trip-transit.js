@@ -1,5 +1,6 @@
 import {SMART_MODES,analyzeSmartDay} from './av-smart-route.js'
 import {mapPin,navigationUrl} from './travel-map.js'
+import {queryRoad,roadLabels,routingProvider} from './av-road-routing.js'
 
 const s=(value,max=120)=>typeof value==='string'?value.trim().slice(0,max):''
 export const itineraryFingerprint=day=>JSON.stringify(day?.stops??[])
@@ -103,6 +104,7 @@ export function buildTransitLegs(day,{record,country,defaultMode,venue}={}){
     const mode=original.mode?SMART_MODES[original.mode]:official?'可查 JR 京都線':hasDetails(original)?'交通方式待確認':null
     return {from,to,mode:mode||SMART_MODES[selected],suggested:!mode,href:safeEdge.href,
       map:navigationUrl(b,venue?.(stops[to])),
+      pins:mapPin(a)&&mapPin(b)?[mapPin(a),mapPin(b)]:null,
       official:official?jrWest:'',fromStation:original.fromStation||(official?railFrom:''),toStation:original.toStation||(official?railTo:''),
       minutes:original.minutes,fare:original.fare,transfer:original.transfer,note:original.note,confirmed:hasDetails(original),stamp:approved?.stamp}
   }).filter(Boolean)
@@ -121,26 +123,99 @@ export async function freezeTransitForFinal(account,item,days){
 export function mountFinalTransit({list,day,item,index,account,version='final',privateSource,venue,el,isCurrent}){
   const stops=[...list.querySelectorAll(':scope > .stop')]
   const model={country:item.request?.country,defaultMode:item.request?.transportMode,venue}
+  const active=()=>list.isConnected&&isCurrent()
+  const link=(label,href)=>href&&el('a',{href,target:'_blank',rel:'noopener noreferrer',referrerpolicy:'no-referrer'},label)
+  const measure=m=>m<1000?m+' 公尺':(m/1000).toFixed(1)+' 公里'
   const paint=record=>{
-    if(!list.isConnected||!isCurrent())return
+    if(!active())return
     for(const node of list.querySelectorAll(':scope > .av-final-transit'))node.remove()
-    const link=(label,href)=>href&&el('a',{href,target:'_blank',rel:'noopener noreferrer',referrerpolicy:'no-referrer'},label)
     for(const leg of buildTransitLegs(day,{...model,record})){
       if(leg.skip||!stops[leg.to])continue
       const details=[leg.fromStation&&leg.toStation?leg.fromStation+' → '+leg.toStation:leg.fromStation||leg.toStation,
         leg.minutes?leg.minutes+' 分鐘':'',leg.fare?'車資 '+leg.fare:'',leg.transfer?'轉乘：'+leg.transfer:'',leg.note].filter(Boolean)
-      const route=link('查詢交通路線 ↗',leg.href),map=link('地圖導航 ↗',leg.map)
-      const official=link('JR 西日本 ↗',leg.official)
       const quick=[leg.confirmed&&leg.minutes?leg.minutes+' 分鐘':'',leg.confirmed&&leg.fare?'車資 '+leg.fare:''].filter(Boolean)
-      stops[leg.to].before(el('details',{class:'av-final-transit','aria-label':'到 '+day.stops[leg.to].name+' 的交通'},
-        el('summary',{},'交通：'+(leg.confirmed||leg.official?leg.mode:'待查詢')+(quick.length?' · '+quick.join(' · '):'')),
-        !leg.confirmed&&!leg.official&&el('p',{class:'meta'},'可先查：'+leg.mode),
-        details.length&&el('p',{},details.join(' · ')),
-        el('p',{class:'meta'},leg.confirmed?'此裝置已儲存 · 旅客自行核對':'交通時間與車資請另查'),
-        (route||map||official)&&el('div',{class:'av-final-transit-links'},route,map,official,el('span',{class:'meta'},'即時查詢需網路'))))
+      const title='交通：'+(leg.confirmed||leg.official?leg.mode:leg.pins?'可查步行／自駕':'缺少定位')+(quick.length?' · '+quick.join(' · '):'')
+      const summary=el('summary',{},title)
+      const panel=el('details',{class:'av-final-transit','aria-label':'到 '+day.stops[leg.to].name+' 的交通'},summary,
+        details.length?el('p',{},details.join(' · ')):null,
+        leg.confirmed&&el('p',{class:'meta'},'此裝置已儲存旅客核對的資訊'))
+      stops[leg.to].before(panel)
+      if(leg.pins){
+        const result=el('div',{class:'av-road-result'})
+        const live=el('p',{class:'meta',role:'status'})
+        const defaultRoad=modeOf(model.defaultMode)==='drive'?'drive':'walk'
+        const pick=el('select',{'aria-label':'道路路線方式'},
+          el('option',{value:'walk'},'步行'),el('option',{value:'drive'},'自駕'))
+        pick.value=defaultRoad
+        const endpoint=JSON.stringify([version,day.date,day.jointKey??index,leg.from,leg.pins])
+        const storage=mode=>account?routeStore(account,item,{jointKey:endpoint+':'+mode},index,'road-245'):null
+        const near=()=>panel.isConnected&&active()
+        const snapshots=new Map()
+        const attributions=()=>el('p',{class:'meta av-road-credit'},
+          '路線：',link('FOSSGIS／OSRM',routingProvider+'/about.html'),' · ',
+          link('© OpenStreetMap 貢獻者','https://www.openstreetmap.org/copyright'),' · ',
+          link('修正地圖','https://www.openstreetmap.org/fixthemap'))
+        let serial=0
+        function show(data,saved){
+          if(!near())return
+          const headline=roadLabels[data.mode]+'約 '+data.minutes+' 分鐘 · '+measure(data.metres)
+          // Previously confirmed transport always takes precedence in the collapsed summary.
+          if(!leg.confirmed)summary.textContent='交通：'+headline
+          const save=el('button',{type:'button'},'儲存供離線查看')
+          save.onclick=async()=>{
+            if(!near())return
+            save.disabled=true
+            try{
+              const store=storage(data.mode)
+              if(!store)throw Error('not-available')
+              await store('put',{data,savedAt:new Date().toISOString()})
+              if(!near())return
+              snapshots.set(data.mode,{data,saved:true})
+              if(pick.value===data.mode){show(data,true);live.textContent='已儲存在這台裝置。'}
+            }catch{if(near()){save.disabled=false;live.textContent='無法儲存到此裝置。'}}
+          }
+          result.replaceChildren(el('strong',{},headline),
+            el('p',{class:'meta'},'依地圖路網估算，並非即時路況。'+(data.ferry?'路徑含渡輪，班次及費用需另查。':data.mode==='drive'?'不含通行費、停車與等候時間。':'')),
+            el('details',{class:'av-leg-details'},el('summary',{},'查看行進步驟'),
+              el('ol',{},...data.steps.map(step=>el('li',{},step.text,step.metres?' · '+measure(step.metres):'')))),
+            saved?el('p',{class:'meta'},'已存供離線查看・僅限此裝置'):null,!saved&&account?save:null,attributions())
+        }
+        async function load(){
+          const ticket=++serial,mode=pick.value
+          const found=snapshots.get(mode)
+          const saved=found?null:await storage(mode)?.().catch(()=>null)
+          if(!near()||ticket!==serial)return
+          const entry=found??(saved?.data?.mode===mode&&Array.isArray(saved.data.steps)?{data:saved.data,saved:true}:null)
+          if(entry)show(entry.data,entry.saved)
+          else{result.replaceChildren();summary.textContent=title}
+        }
+        const request=el('button',{type:'button'},'查詢道路路線')
+        request.onclick=async()=>{
+          if(!near())return
+          if(navigator.onLine===false){live.textContent='目前離線，只能查看已儲存的路線。';return}
+          const mode=pick.value,ticket=++serial
+          request.disabled=true;pick.disabled=true;live.textContent='正在查詢'+roadLabels[mode]+'路線…'
+          try{
+            const data=await queryRoad(leg.pins,mode)
+            if(!near()||ticket!==serial)return
+            const existing=snapshots.get(mode)
+            if(existing?.saved)live.textContent='以下是新查詢結果，原有離線路線在你儲存前不會覆蓋。'
+            else live.textContent=''
+            snapshots.set(mode,{data,saved:false});show(data,false)
+          }catch(e){if(near())live.textContent=e.message==='rate'?'路線服務忙碌，請稍後手動再查。':
+            e.message==='no-route'?'沒有可靠的道路路徑，請另查正確入口。':'暫時無法連上路線服務；不會以直線距離代替。'}
+          finally{request.disabled=false;pick.disabled=false}
+        }
+        pick.onchange=()=>{live.textContent='';void load()}
+        panel.append(el('p',{class:'meta'},'點查詢才會把兩個地點的座標交給 FOSSGIS；服務會記錄查詢。'),
+          el('div',{class:'row av-road-actions'},pick,request),live,result)
+        void load()
+      }else panel.append(el('p',{class:'meta'},'其中一站缺少可靠座標，不能估算道路路線。'))
+      const route=link(/google/.test(leg.href??'')?'在 Google 地圖查站間路線 ↗':'查站間路線 ↗',leg.href)
+      const official=link('JR 西日本班次與車資 ↗',leg.official)
+      panel.append(el('p',{class:'meta'},'大眾運輸班次、轉乘及車資沒有自動查到時，請用以下連結核對。'),
+        route||official?el('div',{class:'av-final-transit-links'},route,official):null)
     }
   }
-  // renderDay returns the detached section; paint after bookPage appends it.
-  queueMicrotask(()=>paint(null))
-  storedTransit(account,item,day,index,version,privateSource).then(value=>{if(value)paint(value)}).catch(()=>{})
+  storedTransit(account,item,day,index,version,privateSource).then(paint,()=>paint(null))
 }

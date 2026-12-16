@@ -149,3 +149,24 @@ body > .av-mobile-home{display:none}
 .av-smart-panel .av-smart-legs p{margin:.1rem 0}
 .av-smart-panel>details{padding:.55rem .7rem}
 @media(max-width:480px){.av-smart-fields{grid-template-columns:minmax(0,1fr)}}
+
+#main>.av-hub-heading{display:flex;align-items:center;gap:.4rem .68rem;flex-wrap:wrap;margin:0 0 .7rem}
+#main>.av-hub-heading h1{margin:0;padding:0;font-size:clamp(1.18rem,2.8vw,1.55rem);line-height:1.25;color:inherit;min-width:0}
+#main>.av-hub-heading button{width:auto;min-height:44px;white-space:nowrap}
+#main>.av-hub-heading .favorite-entry{margin:0 0 0 auto;padding:.3rem .55rem}
+#main[data-page=world]>.av-hub-heading{color:var(--world-rose,#733c52)}
+#main[data-page=plan]>.av-hub-heading{color:var(--plan-ink,#2e526d)}
+#main[data-page=toolbox]>.av-hub-heading{color:#684889}
+#main[data-page=toolbox] .tool-directory-section{margin-block:.55rem}
+.av-world-interior #main .country-scene.av-earth-compact{aspect-ratio:4.7;height:auto;max-height:none}
+.av-world-interior #main .av-earth-compact img{object-position:50% 45%}
+#main .av-japan-inspiration summary>strong,#main .av-inspiration-caption{display:block}
+#main .av-inspiration-caption{font-size:.875em;font-weight:500;margin:.16rem 0 0}
+#main .av-inspiration-caption::after{content:'  ﹀'}
+#main .av-japan-inspiration[open] .av-inspiration-caption::after{content:'  ﹇'}
+@media (max-width:1023px){
+ body:has(#main>.av-hub-heading) #nav{display:none}
+}
+@media (max-width:375px){
+ #main[data-page=encyclopedia]>.av-hub-heading .favorite-entry{margin-left:0}
+}

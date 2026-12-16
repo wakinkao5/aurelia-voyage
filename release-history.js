@@ -1,6 +1,10 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.4.5',date:'2026-12-16',title:'五大內頁與逐段交通',material:true,notificationId:10,sections:{
+    '五大內頁':['返回首頁和頁名同列。探索世界的地球圖變矮，旅遊靈感更容易辨認，景點百科的我的最愛移到上方。搜尋模式保留原位。'],
+    '逐段交通':['有明確座標的兩站，可查 OpenStreetMap 步行或自駕路徑，並將查詢結果儲存到這台裝置。大眾運輸班次與車資仍需另查。']
+  }},
   {version:'V2.4.4',date:'2026-12-16',title:'旅遊書專注行程，操作更精簡',material:true,notificationId:9,sections:{
     '旅遊書':['開啟旅遊書優先顯示唯讀行程，編輯才顯示增刪、排序及智慧行程操作。旅伴與進階管理收合在旅遊書資訊。'],
     '逐段交通':['兩站之間顯示交通摘要，詳細資料和路線查詢可點開。不把未核對的車次或費用當成正式資訊。'],
