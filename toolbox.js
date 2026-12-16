@@ -1,23 +1,33 @@
-export const tools = {
-  finance: [
-    ['旅遊退稅記帳・快速分攤','https://wakinkao5.github.io/japan-taxfree-ledger/']
-  ],
-  transport: [
-    ['Google Maps','https://www.google.com/maps/'],
-    ['Apple 地圖','https://maps.apple.com/'],
-    ['日本乘換案內','https://www.jorudan.co.jp/'],
-    ['Uber','https://www.uber.com/tw/zh-tw/ride/']
-  ],
-  utilities: [
-    ['Google 翻譯','https://translate.google.com/'],
-    ['Papago','https://papago.naver.com/'],
-    ['Google Lens','https://lens.google/'],
-    ['中央氣象署','https://www.cwa.gov.tw/']
-  ],
-  platforms: [
-    ['Agoda','https://www.agoda.com/zh-tw/'],
-    ['Booking.com','https://www.booking.com/index.zh-tw.html'],
-    ['Klook','https://www.klook.com/zh-TW/'],
-    ['KKday','https://www.kkday.com/zh-tw']
-  ]
-}
+/** Publisher links only; the SVG pictograms are original AV artwork. */
+export const toolboxCountries=Object.freeze({JP:'日本',KR:'韓國',TW:'台灣'})
+export const toolboxCatalog=Object.freeze([
+{"id":"google-maps","name":"Google Maps","scope":"global","kind":"map","description":"查地點、儲存景點，以及規劃步行、開車或大眾運輸路線。","href":"https://www.google.com/maps/","detail":"全球多地；導航功能依地區而異","linkLabel":"官方網站"},
+{"id":"apple-maps","name":"Apple 地圖","scope":"global","kind":"map","description":"查地點及規劃路線，也可從網頁開啟地圖。","href":"https://maps.apple.com/","detail":"全球多地；依地區及裝置而異","linkLabel":"官方網站"},
+{"id":"uber","name":"Uber","scope":"global","kind":"car","description":"在有服務的城市叫車，可先查支援地區。","href":"https://apps.apple.com/tw/app/id368677368","detail":"Uber 支援的城市","linkLabel":"官方 App","alt":"https://play.google.com/store/apps/details?id=com.ubercab"},
+{"id":"google-translate","name":"Google 翻譯","scope":"global","kind":"language","description":"翻譯文字、對話和圖片，方便閱讀菜單或問路。","href":"https://translate.google.com/","detail":"全球多地","linkLabel":"官方網站"},
+{"id":"google-lens","name":"Google Lens","scope":"global","kind":"scan","description":"用相機辨識招牌、商品與文字，也可翻譯畫面。","href":"https://lens.google/","detail":"全球多地","linkLabel":"官方網站"},
+{"id":"trifa","name":"trifa","scope":"global","kind":"sim","description":"查旅遊 eSIM 行動數據方案。安裝前先確認手機支援 eSIM。","href":"https://www.trifa.jp/tw","detail":"日本、韓國及其他支援地區","linkLabel":"官方網站"},
+{"id":"klook","name":"Klook","scope":"global","kind":"ticket","description":"查景點門票、交通票券及在地體驗。","href":"https://www.klook.com/zh-TW/","detail":"全球多地；依官方活動範圍","linkLabel":"官方網站"},
+{"id":"kkday","name":"KKday","scope":"global","kind":"ticket","description":"查在地體驗、景點活動與交通票券。","href":"https://apps.apple.com/tw/app/id1248267356","detail":"全球多地；依官方活動範圍","linkLabel":"官方 App","alt":"https://play.google.com/store/apps/details?id=com.kkday.member"},
+{"id":"jorudan","name":"Japan Transit Planner｜日本乘換案內","scope":"JP","kind":"train","description":"用繁體中文查日本鐵路及轉乘路線；部分進階功能需付費。","href":"https://apps.apple.com/us/app/japan-transit-planner-travel/id299490481","detail":"日本","linkLabel":"官方 App","alt":"https://play.google.com/store/apps/details?id=jp.co.jorudan.nrkj"},
+{"id":"tabelog","name":"Tabelog（食べログ）","scope":"JP","kind":"food","description":"查日本餐廳評價及菜單，看看哪些店可線上訂位。","href":"https://tabelog.com/tw/","detail":"日本","linkLabel":"官方網站"},
+{"id":"go","name":"GO 日本計程車","scope":"JP","kind":"car","description":"查看服務區域，並透過 App 叫計程車。","href":"https://go.goinc.jp/en","detail":"日本支援地區","linkLabel":"官方網站"},
+{"id":"innn","name":"INNN 空港送迎","scope":"JP","kind":"plane","description":"查詢機場接送、共乘或包車；接送範圍以業者資訊為準。","href":"https://apps.apple.com/tw/app/id6797401942","detail":"日本，含關西機場等服務地區","linkLabel":"官方 App","alt":"https://play.google.com/store/apps/details?id=com.innn.airporttransfer"},
+{"id":"payke","name":"Payke","scope":"JP","kind":"scan","description":"掃描日本商品條碼，查已收錄品項的繁體中文介紹。","href":"https://play.google.com/store/apps/details?id=jp.co.payke.Payke1","detail":"日本","linkLabel":"官方 App","alt":"https://apps.apple.com/us/app/payke-save-on-your-japan-trip/id1040452788"},
+{"id":"visit-japan-web","name":"Visit Japan Web","scope":"JP","kind":"passport","description":"使用日本數位廳的官方服務，預先填寫入境及海關申報資料。","href":"https://services.digital.go.jp/en/visit-japan-web/","detail":"日本","linkLabel":"官方網站"},
+{"id":"tokyo-disney","name":"Tokyo Disney Resort App","scope":"JP","kind":"castle","description":"查東京迪士尼園區地圖、等候時間及園區服務。","href":"https://www.tokyodisneyresort.jp/en/tdr/app.html","detail":"日本｜東京迪士尼度假區","linkLabel":"官方 App 指南"},
+{"id":"usj","name":"Universal Studios Japan App","scope":"JP","kind":"ticket","description":"查日本環球影城園區地圖、等候時間及區域入場資訊。","href":"https://www.usj.co.jp/web/en/us/enjoy/app","detail":"日本｜大阪日本環球影城","linkLabel":"官方 App 指南"},
+{"id":"refund-ledger","name":"旅遊退稅記帳・快速分攤","scope":"JP","kind":"wallet","description":"記錄日本旅行支出和退稅，也可分攤多人帳單。","href":"https://wakinkao5.github.io/japan-taxfree-ledger/","detail":"日本｜AV 相關工具","linkLabel":"開啟工具"},
+{"id":"naver-map","name":"NAVER Map","scope":"KR","kind":"map","description":"查韓國店家、地點及步行、地鐵、公車路線。","href":"https://apps.apple.com/us/app/naver-maps-navigation/id311867728","detail":"韓國","linkLabel":"官方 App","alt":"https://play.google.com/store/apps/details?id=com.nhn.android.nmap"},
+{"id":"kakao-map","name":"KakaoMap","scope":"KR","kind":"map","description":"查看韓國街區、周邊地點與大眾運輸路線。","href":"https://www.kakaocorp.com/page/service/service/KakaoMap/?lang=ENG","detail":"韓國","linkLabel":"官方網站"},
+{"id":"kakao-t","name":"Kakao T","scope":"KR","kind":"car","description":"在韓國查詢叫車及交通服務。","href":"https://www.kakaocorp.com/page/service/service/KakaoT/?lang=ENG","detail":"韓國","linkLabel":"官方網站"},
+{"id":"papago","name":"Papago","scope":"KR","kind":"language","description":"翻譯韓文對話、圖片和文字，方便看菜單或和店員溝通。","href":"https://papago.naver.com/","detail":"韓國旅遊常用；另支援多語","linkLabel":"官方網站"},
+{"id":"subway-korea","name":"Subway Korea","scope":"KR","kind":"train","description":"查韓國主要城市的地鐵路線、轉乘站及行車資訊。","href":"https://apps.apple.com/kr/app/subway-korea/id325924444","detail":"韓國主要城市","linkLabel":"官方 App","alt":"https://play.google.com/store/apps/details?id=com.imagedrome.jihachul"},
+{"id":"catchtable","name":"CATCHTABLE GLOBAL","scope":"KR","kind":"food","description":"查餐廳、排隊候位或線上訂位；依店家提供的服務為準。","href":"https://apps.apple.com/tw/app/id1639046576","detail":"韓國","linkLabel":"官方 App","alt":"https://play.google.com/store/apps/details?id=kr.co.catchtable.global.catchtable_global"},
+{"id":"wowpass","name":"WOWPASS","scope":"KR","kind":"wallet","description":"了解旅客預付卡、換匯與交通卡功能；費用及條件請查官網。","href":"https://www.wowpass.io/en-US","detail":"韓國","linkLabel":"官方網站"},
+{"id":"everland","name":"Everland 愛寶樂園","scope":"KR","kind":"castle","description":"查愛寶樂園的園區地圖、遊樂設施與入園服務。","href":"https://apps.apple.com/us/app/everland/id396584034","detail":"韓國｜龍仁愛寶樂園","linkLabel":"官方 App","alt":"https://play.google.com/store/apps/details?id=com.samsung.everland.android.mobileApp"},
+{"id":"lotte-world","name":"Lotte World 樂天世界","scope":"KR","kind":"ticket","description":"查首爾樂天世界 Adventure 園區與遊樂設施。","href":"https://apps.apple.com/kr/app/id6744043800","detail":"韓國｜首爾樂天世界","linkLabel":"官方 App","alt":"https://play.google.com/store/apps/details?id=com.lotteworld.android.adventure"},
+{"id":"cwa","name":"中央氣象署","scope":"TW","kind":"weather","description":"查看台灣各地天氣預報、警特報及颱風資訊。","href":"https://apps.apple.com/tw/app/id439181175","detail":"台灣","linkLabel":"官方 App","alt":"https://play.google.com/store/apps/details?id=org.cwb"}
+].map(Object.freeze))
+export const toolboxIcons=Object.freeze({"map":"M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6zm6-3v15m6-12v15","car":"M5 17H3v-6l3-5h12l3 5v6h-2m-14 0h14M4 11h16M6 14h2m8 0h2M6 17v2m12-2v2","language":"M3 5h11M8 3v2m3 0c-.5 5-4 8-8 10m2-7c1 3 3 4 6 6m1 7 4-9 5 9m-7-3h5","scan":"M8 4H4v4m12-4h4v4M4 16v4h4m12 0h4v-4M8 12h8M10 8v8m4-8v8","sim":"M7 3h7l4 4v14H6V3h1zm2 8h6v7H9v-7zm3 0v7","ticket":"M3 7h18v4a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4V7zm10 2v2m0 3v2","train":"M6 3h12a2 2 0 0 1 2 2v12H4V5a2 2 0 0 1 2-2zm-2 9h16m-9-8v8M8 20l-2 2m10-2 2 2M7 15h2m6 0h2","food":"M5 3v7c0 2 2 2 2 2v9m3-18v7c0 2-3 2-3 2M7 3v6m12-6c-3 3-4 5-4 10h4m0-10v18","plane":"M4 13l7 2 4 6h2l-2-6 6-3V9l-7 2-4-8H8l2 8-6 2z","passport":"M6 3h12v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 6a3 3 0 1 0 6 0 3 3 0 0 0-6 0zm0 8h6","castle":"M4 21V9h5v12M15 21V9h5v12M8 21h8m-7-8h6m-3-10-3 5h6l-3-5zM4 9l2.5-4L9 9m6 0 2.5-4L20 9","wallet":"M3 7l14-3v4m-14 1h17v3m0 5v3H3V9m17 3h-5v5h5v-5zm-3 2h1","weather":"M8 14a4 4 0 1 1 4-5m-7 8a3 3 0 0 1 2-5 5 5 0 0 1 9 1 3 3 0 0 1 1 6H7a2 2 0 0 1-2-2zm13-14v3m-3-1h6"})
+export const toolboxFor=scope=>({specific:toolboxCatalog.filter(x=>x.scope===scope),global:toolboxCatalog.filter(x=>x.scope==='global')})

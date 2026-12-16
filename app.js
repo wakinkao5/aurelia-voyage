@@ -14,7 +14,7 @@ import {avSyncConfig} from './av-sync-config.js'
 import {VERSION,book as validateBook,parse,snapshot,spot,spotFields,requestFields,url} from './schema.js'
 
 import {decodeLink,drawQr,encodeLink,shareHash} from './share-link.js'
-import {tools} from './toolbox.js'
+import {toolboxCountries,toolboxFor,toolboxIcons} from './toolbox.js'
 import {install,isInstalled,platform} from './install.js'
 
 import * as themes from './themes.js'
@@ -489,14 +489,42 @@ function world() {
     el('h2',{id:'world-picker-title'},'選擇旅遊目的地'),destinationsForm.node,row(next)),discoveries,routes.node)
 }
 function toolbox() {
-  heading(t.toolbox)
-  main.append(el('div',{class:'grid'},Object.entries(tools).map(([key,services]) =>
-    el('section',{class:'card tools-card'},
-      el('h2',{},t.toolGroups[key]),
-      key==='finance' ? el('p',{class:'meta'},t.financeNote) : '',
-      row(services.map(([name,href]) => el('a',{
-        href,class:'button',target:'_blank',rel:'noopener noreferrer'
-      },name,el('span',{'aria-hidden':'true'},' ↗'))))))))
+  heading(t.toolbox,'依目的地查找實用工具，全球通用工具固定列在下方。')
+  const scope=select('toolbox-country',Object.keys(toolboxCountries),'JP')
+  for(const option of scope.options)option.textContent=toolboxCountries[option.value]
+  const summary=el('p',{class:'tool-directory-status',role:'status','aria-live':'polite'})
+  const focused=el('section',{class:'tool-directory-section','aria-labelledby':'toolbox-specific-title'})
+  function icon(item){
+    const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg')
+    for(const [k,v] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',
+      'stroke-width':'1.65','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',focusable:'false'}))svg.setAttribute(k,v)
+    const path=document.createElementNS(ns,'path')
+    path.setAttribute('d',toolboxIcons[item.kind]);svg.append(path)
+    return el('span',{class:'tool-directory-icon','aria-hidden':'true'},svg)
+  }
+  const official=(item,href,label)=>el('a',{class:'tool-directory-link',href,target:'_blank',rel:'noopener noreferrer',
+    'aria-label':item.name+'：'+label+'（另開視窗）'},label,el('span',{'aria-hidden':'true'},' ↗'))
+  const appLabel=href=>href.startsWith('https://apps.apple.com/')?'iPhone App':'Android App'
+  const itemCard=item=>el('article',{class:'tool-directory-card','data-tool-id':item.id,'data-tool-kind':item.kind},
+    el('div',{class:'tool-directory-card-heading'},icon(item),el('h3',{},item.name)),
+    el('p',{class:'tool-directory-description'},item.description),
+    el('p',{class:'tool-directory-scope'},'適用：'+item.detail),
+    el('div',{class:'tool-directory-links'},
+      official(item,item.href,item.alt?appLabel(item.href):item.linkLabel),item.alt&&official(item,item.alt,appLabel(item.alt))))
+  const grid=items=>el('div',{class:'tool-directory-grid'},...items.map(itemCard))
+  function draw(){
+    const {specific}=toolboxFor(scope.value)
+    const country=toolboxCountries[scope.value]
+    focused.replaceChildren(el('h2',{id:'toolbox-specific-title'},country+'專屬工具'),grid(specific))
+    summary.textContent=country+'專屬工具 '+specific.length+' 項'
+  }
+  scope.onchange=draw
+  const common=toolboxFor('JP').global
+  main.append(el('div',{class:'tool-directory-toolbar'},field('選擇國家或地區',scope),summary),
+    focused,el('section',{class:'tool-directory-section','aria-labelledby':'toolbox-common-title'},
+      el('h2',{id:'toolbox-common-title'},'全球通用工具'),grid(common)),
+    el('p',{class:'tool-directory-note'},'AV 只提供用途介紹和官方連結。服務地區與費用以各工具官方資訊為準。'))
+  draw()
 }
 function about() {
   heading(t.about)
@@ -697,7 +725,7 @@ function settings() {
   main.append(card(el('h2',{},t.install),
     isInstalled() ? el('p',{},t.installDone) : row(action(t.installNow,showInstall,{class:'primary'})),
     el('p',{},t.ios),el('p',{},t.android),el('p',{},t.offline)),
-    backupSettings(),card(el('h2',{},t.versionInfo),el('p',{},t.brand+' · '+t.version),el('p',{},'日本全國景點改為分區載入與分頁搜尋；缺照顯示分類示意。'),
+    backupSettings(),card(el('h2',{},t.versionInfo),el('p',{},t.brand+' · '+t.version),el('p',{},'景點九宮格換上九種柔和配色；旅遊工具箱新增日本、韓國及台灣分類。'),
       'serviceWorker' in navigator ? action(t.checkUpdate,() => checkUpdate(true)) : ''))
 }
 function backupSettings() {
