@@ -1,13 +1,15 @@
 import {SMART_MODES,analyzeSmartDay} from './av-smart-route.js'
 import {mapPin,navigationUrl} from './travel-map.js'
 import {queryRoad,roadLabels,routingProvider} from './av-road-routing.js'
+import {legacyRoutePosition,parseRoutePin} from './av-legacy-route-pins.js'
 
 const s=(value,max=120)=>typeof value==='string'?value.trim().slice(0,max):''
 export const itineraryFingerprint=day=>JSON.stringify(day?.stops??[])
-function place(stops,i,venue,country){
+function place(stops,i,venue,country,selected){
   const stop=stops[i]
   const p=venue?.(stop)
-  return {...stop,pin:mapPin(stop)??mapPin(p)??undefined,country:stop?.country||country,city:stop?.city||p?.city}
+  const resolved=legacyRoutePosition(stop,{country,match:p,selection:selected})
+  return {...stop,pin:resolved.pin??undefined,routePosition:resolved,country:stop?.country||country,city:stop?.city||p?.city}
 }
 function fixedTransport(stop){
   return /(?:^|\s)[A-Z]{2}\s*\d{2,4}\b|航班|搭機|班機|機上|飛往|飛行|国内線|國際線|固定接駁|指定接駁|專車接駁|接駁車|一日遊集合|團體集合|包車行程|跟團行程/.test(s(stop?.name,180))
@@ -82,9 +84,9 @@ async function storedTransitForBook(account,item,day,index,version){
   return same(prior)?prior:null
 }
 
-export function buildTransitLegs(day,{record,country,defaultMode,venue}={}){
+export function buildTransitLegs(day,{record,country,defaultMode,venue,selected={}}={}){
   const stops=day?.stops??[]
-  const enriched=stops.map((_,i)=>place(stops,i,venue,country))
+  const enriched=stops.map((_,i)=>place(stops,i,venue,country,selected[i]))
   const approved=record?.fingerprint===itineraryFingerprint(day)&&record?.stamp?record:null
   return analyzeSmartDay(enriched,{mode:modeOf(approved?.mode??defaultMode)}).legs.map(edge=>{
     const {from,to}=edge
@@ -104,7 +106,7 @@ export function buildTransitLegs(day,{record,country,defaultMode,venue}={}){
     const mode=original.mode?SMART_MODES[original.mode]:official?'可查 JR 京都線':hasDetails(original)?'交通方式待確認':null
     return {from,to,mode:mode||SMART_MODES[selected],suggested:!mode,href:safeEdge.href,
       map:navigationUrl(b,venue?.(stops[to])),
-      pins:mapPin(a)&&mapPin(b)?[mapPin(a),mapPin(b)]:null,
+      pins:a.routePosition.pin&&b.routePosition.pin?[a.routePosition.pin,b.routePosition.pin]:null,points:[a.routePosition,b.routePosition],
       official:official?jrWest:'',fromStation:original.fromStation||(official?railFrom:''),toStation:original.toStation||(official?railTo:''),
       minutes:original.minutes,fare:original.fare,transfer:original.transfer,note:original.note,confirmed:hasDetails(original),stamp:approved?.stamp}
   }).filter(Boolean)
@@ -126,20 +128,74 @@ export function mountFinalTransit({list,day,item,index,account,version='final',p
   const active=()=>list.isConnected&&isCurrent()
   const link=(label,href)=>href&&el('a',{href,target:'_blank',rel:'noopener noreferrer',referrerpolicy:'no-referrer'},label)
   const measure=m=>m<1000?m+' 公尺':(m/1000).toFixed(1)+' 公里'
+  const selected={}
+  let manualRecord=null
+  const pointStore=account?routeStore(account,item,{...day,jointKey:JSON.stringify([day.jointKey??index,day.date,day.stops.map(({jointKey,name,country,city})=>[jointKey,name,country,city])])},index,'legacy-road-points-247'):null
+  let choiceQueue=Promise.resolve()
+  const choose=(idx,point,panel,button)=>{
+    button.disabled=true
+    const feedback=panel.querySelector('.av-point-status')
+    const call=async()=>{
+      if(!active()||!panel.isConnected)return
+      const next={...selected,[idx]:point}
+      try{
+        if(!pointStore)throw Error('private-store-unavailable')
+        await pointStore('put',next)
+        if(!active())return
+        Object.assign(selected,next)
+        paint(manualRecord)
+      }catch{if(panel.isConnected)feedback.textContent='無法將定位儲存在這台裝置。'}
+    }
+    choiceQueue=choiceQueue.then(call,call).finally(()=>{button.disabled=false})
+  }
   const paint=record=>{
     if(!active())return
-    for(const node of list.querySelectorAll(':scope > .av-final-transit'))node.remove()
-    for(const leg of buildTransitLegs(day,{...model,record})){
+    const opened=new Set()
+    for(const node of list.querySelectorAll(':scope > .av-final-transit')){
+      if(node.open)opened.add(node.dataset.leg)
+      node.remove()
+    }
+    for(const leg of buildTransitLegs(day,{...model,record,selected})){
       if(leg.skip||!stops[leg.to])continue
       const details=[leg.fromStation&&leg.toStation?leg.fromStation+' → '+leg.toStation:leg.fromStation||leg.toStation,
         leg.minutes?leg.minutes+' 分鐘':'',leg.fare?'車資 '+leg.fare:'',leg.transfer?'轉乘：'+leg.transfer:'',leg.note].filter(Boolean)
       const quick=[leg.confirmed&&leg.minutes?leg.minutes+' 分鐘':'',leg.confirmed&&leg.fare?'車資 '+leg.fare:''].filter(Boolean)
-      const title='交通：'+(leg.confirmed||leg.official?leg.mode:leg.pins?'可查步行／自駕':'缺少定位')+(quick.length?' · '+quick.join(' · '):'')
+      const needsChoice=leg.points.some(point=>!point.pin&&point.options.length>1)
+      const title='交通：'+(leg.confirmed||leg.official?leg.mode:leg.pins?'可查步行／自駕':needsChoice?'選擇路線端點':'缺少定位')+(quick.length?' · '+quick.join(' · '):'')
       const summary=el('summary',{},title)
-      const panel=el('details',{class:'av-final-transit','aria-label':'到 '+day.stops[leg.to].name+' 的交通'},summary,
+      const panel=el('details',{class:'av-final-transit','data-leg':leg.from,open:opened.has(String(leg.from)),'aria-label':'到 '+day.stops[leg.to].name+' 的交通'},summary,
         details.length?el('p',{},details.join(' · ')):null,
         leg.confirmed&&el('p',{class:'meta'},'此裝置已儲存旅客核對的資訊'))
       stops[leg.to].before(panel)
+      leg.points.forEach((point,side)=>{
+        const idx=side?leg.to:leg.from
+        const sideLabel=side?'抵達':'出發'
+        const stopName=day.stops[idx].name
+        if(point.label)panel.append(el('p',{class:'meta'},sideLabel+'：'+point.label,
+          point.source&&[' · ',link('地點來源',point.source)],point.mapSource&&[' · ',link('定位來源',point.mapSource)]))
+        if(point.options.length>1){
+          const controls=point.options.map(option=>{
+            const pick=el('button',{type:'button','aria-pressed':point.key===option.key},option.label)
+            pick.onclick=()=>{if(point.key!==option.key)choose(idx,{key:option.key},panel,pick)}
+            return pick
+          })
+          panel.append(el('div',{class:'av-point-choice'},el('p',{},sideLabel+'「'+stopName+'」：選擇端點'),
+            el('div',{class:'row'},controls)))
+        }else if(!point.pin){
+          const loc=el('input',{type:'text',inputmode:'text',placeholder:'例如 35.00502, 135.76739',
+            'aria-label':sideLabel+'座標：'+stopName,maxlength:35})
+          const save=el('button',{type:'button'},'儲存這個端點')
+          save.onclick=()=>{
+            const pin=parseRoutePin(loc.value)
+            if(!pin){panel.querySelector('.av-point-status').textContent='請輸入有效的日本緯度、經度（以逗號分隔）。';return}
+            choose(idx,{key:'custom',pin},panel,save)
+          }
+          panel.append(el('div',{class:'av-point-choice'},el('p',{},sideLabel+'「'+stopName+'」未找到可靠位置。'),
+            el('div',{class:'row'},loc,save)))
+        }
+      })
+      if(leg.points.some(point=>!point.pin||point.options.length>1))panel.append(
+        el('p',{class:'meta av-point-status',role:'status'},'端點只儲存在這台裝置，不會修改旅遊書。'))
       if(leg.pins){
         const result=el('div',{class:'av-road-result'})
         const live=el('p',{class:'meta',role:'status'})
@@ -210,12 +266,21 @@ export function mountFinalTransit({list,day,item,index,account,version='final',p
         panel.append(el('p',{class:'meta'},'點查詢才會把兩個地點的座標交給 FOSSGIS；服務會記錄查詢。'),
           el('div',{class:'row av-road-actions'},pick,request),live,result)
         void load()
-      }else panel.append(el('p',{class:'meta'},'其中一站缺少可靠座標，不能估算道路路線。'))
+      }
       const route=link(/google/.test(leg.href??'')?'在 Google 地圖查站間路線 ↗':'查站間路線 ↗',leg.href)
       const official=link('JR 西日本班次與車資 ↗',leg.official)
       panel.append(el('p',{class:'meta'},'大眾運輸班次、轉乘及車資沒有自動查到時，請用以下連結核對。'),
         route||official?el('div',{class:'av-final-transit-links'},route,official):null)
     }
   }
-  storedTransit(account,item,day,index,version,privateSource).then(paint,()=>paint(null))
+  Promise.all([
+    storedTransit(account,item,day,index,version,privateSource).catch(()=>null),
+    pointStore?.().catch(()=>null)
+  ]).then(([record,savedPoints])=>{
+    if(savedPoints&&typeof savedPoints==='object'){
+      for(const [idx,point] of Object.entries(savedPoints))if(/^\d+$/.test(idx)&&Number(idx)<day.stops.length)selected[idx]=point
+    }
+    manualRecord=record
+    paint(record)
+  })
 }

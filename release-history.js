@@ -1,6 +1,9 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.4.7',date:'2026-12-16',title:'修正舊旅遊書的站間定位',material:true,notificationId:12,sections:{
+    '交通定位':['舊匯入行程不用重匯：可用核對過的單一地點查路；合併景點可先選端點，找不到也能另存座標。原始行程不會被改寫。']
+  }},
   {version:'V2.4.6',date:'2026-12-16',title:'內頁排版與旅遊工具箱微調',material:true,notificationId:11,sections:{
     '內頁':['返回鍵、標題與收藏入口對齊；靈感區改為燈泡、兩行提示和單一箭頭；個人旅遊書直接呈現，不再重複標題。'],
     '旅遊工具箱':['國旗選單與旅遊指南並列，記住上次國家。工具卡優先顯示中文，完整名稱及連結可展開。']

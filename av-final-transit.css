@@ -20,3 +20,10 @@
 .av-road-actions button,.av-road-result button{min-height:44px}
 .av-road-result ol{padding-inline-start:1.55rem}
 .av-road-result li+li{margin-top:.25rem}
+
+.av-point-choice{margin:.5rem 0;padding:.35rem .55rem;border-inline-start:2px solid #b1cdc1;background:#f5faf6}
+.av-point-choice p{margin:.18rem 0;overflow-wrap:anywhere}
+.av-point-choice .row{flex-wrap:wrap;gap:.35rem}
+.av-point-choice input{min-width:8.5rem;width:auto;flex:1}
+.av-point-choice button{min-height:44px;max-width:100%}
+.av-point-choice button[aria-pressed=true]{background:#315e4e;color:#fff}
