@@ -1,6 +1,10 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.4.11',date:'2026-12-17',title:'韓國地理篩選與景點上架',material:false,sections:{
+    '韓國景點':['支援八個 AV 旅遊分區、道或廣域市、下屬市郡區和九大景點分類。基本資料先提供查詢，未核實的介紹或照片不補造。'],
+    '行程規劃':['探索、百科、旅遊書與工具可沿用韓國目的地；韓國自動排程與節慶資料仍未開放。','行程靈感、行程偏好和景點百科共用九大分類及相同排列；統一區域下拉樣式。']
+  }},
   {version:'V2.4.10',date:'2026-12-17',title:'站長營運管理中心介面整理',material:false,sections:{
     '站長介面':['合併重複顯示，精簡會員意見篩選及狀態統計，重新排列目的地與功能統計。既有資料和排程保持不變。']
   }},

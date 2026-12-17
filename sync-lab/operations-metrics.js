@@ -30,8 +30,29 @@ for(const [country,cities] of Object.entries(internationalPlaces)){
   reg(country,'');
   for(const city of cities)reg(country,'',city);
 }
+// Register trusted configuration only; do not aggregate arbitrary itinerary text.
+const countryGeography=new Map();
+export function registerOperationGeography(country,config){
+ if(typeof country!=='string'||!config?.lookup||countryGeography.has(country))return;
+ const geo=new Map();
+ for(const c of config.cities){
+  if(!/^[a-z0-9-]{4,36}$/.test(c.id)||!config.lookup.provinces.has(c.provinceId))continue;
+  const site=config.lookup.provinces.get(c.provinceId);
+  const raw=['canonical-geography-v1',country,site.id,c.id].join('|');
+  const id=hash(raw);
+  if(names.has(id)&&names.get(id).key!==raw)throw Error('duplicate-operation-place-code');
+  const city=c.name?.zhHant||c.name?.ko||c.name?.en||c.ko;
+  if(!city)continue;
+  geo.set(c.id,{id,province:site.id});
+  names.set(id,{key:raw,country,pref:'',city,suffix:site.name?.zhHant||country});
+ }
+ countryGeography.set(country,geo);
+}
 export function operationPlace(request){
   const c=request?.country;
+  const geoid=Array.isArray(request?.geoCityIds)?request.geoCityIds[0]:null
+  const area=countryGeography.get(c)?.get(geoid)
+  if(area&&area.province===request.geoProvinceId)return area.id
   const pref=c==='日本'?String(request?.prefecture??''):'';
   const prefCode=c==='日本'?(japanIndex[pref]?pref:Object.entries(japanIndex).find(([,v])=>v[0]===pref)?.[0]||''):'';
   const city=Array.isArray(request?.cities)?request.cities[0]:null;
@@ -62,7 +83,7 @@ export function summarizeActivity(rows,today=taipeiDay(),members=[]){
       booksCreated+=row.booksCreated;
       const p=names.get(row.place);
       if(p){add(countries,p.country,row.uid);
-        if(p.city)add(cities,p.city+' · '+(p.pref?japanIndex[p.pref][0]:p.country),row.uid);}
+        if(p.city)add(cities,p.city+' · '+(p.suffix||(p.pref?japanIndex[p.pref][0]:p.country)),row.uid);}
     }
   }
   const top=map=>[...map].map(([label,users])=>({label,count:users.size}))

@@ -1088,3 +1088,71 @@ html:has(body.av-interior){scrollbar-gutter:stable both-edges}
 @media(min-width:850px){.av-ops-insights{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .av-ops-maintenance-alert:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .8rem;padding:.65rem .8rem;border:1px solid #e6c797;border-radius:.65rem;background:#fff9ef;color:#663c0d;font-size:.87rem;line-height:1.5}
 .av-ops-maintenance-alert a{color:inherit;font-weight:700;text-decoration:underline}
+
+/* Phase 9 preview: preserve Japan styles and keep child selectors within this form. */
+.av-geography-wide{grid-column:1 / -1;min-width:0}
+.av-country-geo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.62rem .8rem;min-width:0;align-items:end}
+.av-country-geo-grid[hidden],.av-country-geo-grid [hidden]{display:none}
+.av-country-geo-grid .av-country-geo-field{min-width:0}
+.av-country-geo-grid .av-country-geo-field label{display:block;font-weight:650;margin-bottom:.25rem}
+.av-country-geo-grid .av-country-geo-field select,.av-country-geo-grid .av-country-geo-field input{width:100%;min-width:0;min-height:44px}
+.av-country-geo-grid .chosen-cities,.av-country-geo-grid .form-feedback{grid-column:1 / -1}
+@media(min-width:920px){.av-country-geo-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Travel-inspiration controls: one visual system, independent of native Safari heights. */
+#main .av-japan-inspiration > div{padding:clamp(.8rem,2vw,1.2rem)}
+#main .av-japan-inspiration > div > .grid:has(select){grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:.75rem 0}
+#main .av-japan-inspiration > div > .grid:has(select) > label:not([hidden]){display:grid;grid-template-rows:auto 46px;gap:.28rem;min-width:0;margin:0}
+#main .av-japan-inspiration > div > .grid:has(select) :is(select,input[type=number]){
+  box-sizing:border-box;inline-size:100%;min-inline-size:0;block-size:46px;min-height:46px;
+  margin:0;padding:0 .7rem;border:1px solid #acbfb2;border-radius:.62rem;background-color:#fffefa;
+  color:#244339;font:inherit;font-size:max(16px,.96rem);line-height:normal;box-shadow:none
+}
+#main .av-japan-inspiration > div > .grid:has(select) select{
+  appearance:none;-webkit-appearance:none;padding-inline-end:2rem;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23365647' stroke-width='1.8'%3E%3Cpath d='m5 7.5 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right .65rem center;background-size:17px 17px
+}
+#main .av-japan-inspiration fieldset{padding:0;border:0;margin:.85rem 0 .95rem;min-width:0}
+#main .av-japan-inspiration fieldset > legend{font-weight:700;padding:0;margin-bottom:.5rem}
+#main .av-japan-inspiration fieldset > .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.48rem;margin:0}
+#main .av-japan-inspiration fieldset label.check{
+  display:flex;align-items:center;justify-content:flex-start;min-height:44px;min-width:0;gap:.4rem;
+  margin:0;padding:.38rem .46rem;border:1px solid #d5e0d6;border-radius:.58rem;background:#fafcf9;
+  font-size:clamp(.85rem,1.3vw,.95rem);line-height:1.25;cursor:pointer;box-sizing:border-box;overflow-wrap:anywhere
+}
+#main .av-japan-inspiration fieldset label.check:has(:checked){background:#e6f1e8;border-color:#638d75;color:#184635}
+#main .av-japan-inspiration fieldset input[type=checkbox]{order:-1;flex:none;inline-size:1.08rem;block-size:1.08rem;margin:0;accent-color:#2d674e}
+#main .av-japan-inspiration > div > button{min-height:44px;padding:.5rem .82rem;border-radius:.62rem}
+#main .av-japan-inspiration > div > p:empty{display:none}
+@media(max-width:940px){#main .av-japan-inspiration fieldset > .row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:599px){#main .av-japan-inspiration fieldset > .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Match the encyclopedia tile palette and icon treatment; checkbox behavior stays accessible. */
+#main .av-japan-inspiration fieldset .av-inspiration-choice[data-guide-category]{
+  position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:.42rem;
+  min-height:58px;height:58px;overflow:hidden;padding:.35rem 1.05rem .35rem .45rem;
+  border-radius:.72rem;background:var(--tile-bg);border-color:var(--tile-border);color:var(--tile-ink);
+  font-size:clamp(.85rem,1.35vw,1.01rem);font-weight:780;box-shadow:0 2px 0 rgb(37 64 43/.06)
+}
+#main .av-japan-inspiration .av-inspiration-choice svg{width:1.23rem;height:1.23rem;flex:none}
+#main .av-japan-inspiration .av-inspiration-choice input[type=checkbox]{position:absolute;inline-size:1px;block-size:1px;clip-path:inset(50%);overflow:hidden;opacity:0}
+#main .av-japan-inspiration .av-inspiration-checkmark{position:absolute;inset-inline-end:.34rem;inset-block-start:.23rem;display:grid;place-items:center;
+  inline-size:.87rem;block-size:.87rem;border:1px solid currentColor;border-radius:.3rem;font-size:.68rem;font-style:normal;line-height:1;color:var(--tile-selected)}
+#main .av-japan-inspiration .av-inspiration-choice:not(:has(:checked)) .av-inspiration-checkmark{color:transparent;border-color:var(--tile-border);background:rgb(255 255 255/.46)}
+#main .av-japan-inspiration fieldset .av-inspiration-choice:has(:checked){background:var(--tile-selected);border-color:var(--tile-selected);color:#fff;box-shadow:inset 0 0 0 2px #ffffff65}
+#main .av-japan-inspiration .av-inspiration-choice:has(:checked) .av-inspiration-checkmark{border-color:#fff;color:#fff}
+#main .av-japan-inspiration .av-inspiration-choice:has(:focus-visible){outline:2px solid var(--tile-selected);outline-offset:3px}
+
+
+/* The same main-category grid and the same location-control sizing on participating AV pages. */
+#main .av-japan-inspiration fieldset > .av-inspiration-choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:599px){
+ #main .av-japan-inspiration fieldset .av-inspiration-choice[data-guide-category]{height:66px;min-height:66px;flex-direction:column;gap:.16rem;padding:.32rem .28rem;font-size:clamp(.75rem,3.6vw,.88rem)}
+}
+#main :is(.av-country-geo-field select,select[name="world-country"],select[name="world-region"],select[name="world-city"],select[name="country"],select[name="region"],select[name="city"],select[name="guide-destination"],select[name="guide-region"],select[name="guide-pref"],select[name="guide-city"],select[name="kr-category"],select[name="world-kr-category"]){
+ appearance:none;-webkit-appearance:none;box-sizing:border-box;min-block-size:46px;max-inline-size:100%;
+ border-radius:.62rem;padding:.42rem 2rem .42rem .7rem;background-color:#fffefa;border:1px solid #acbfb2;color:#244339;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23365647' stroke-width='1.8'%3E%3Cpath d='m5 7.5 5 5 5-5'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:right .65rem center;background-size:17px 17px
+}
+#main :is(.av-country-geo-field select,select[name="guide-pref"],select[name="guide-region"],select[name="region"]):disabled{opacity:.65;background-color:#f3f6f1}

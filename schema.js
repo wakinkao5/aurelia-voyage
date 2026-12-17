@@ -21,6 +21,15 @@ function days(value) {
     return {date:str(day.date), theme:str(day.theme), stops:day.stops.map(spot)}
   })
 }
+// Optional isolated-country fields. Legacy books do not get synthetic values.
+function locationKeys(r){
+  const key=v=>typeof v==='string'&&/^[a-z0-9-]{3,36}$/.test(v)?v:''
+  const province=key(r?.geoProvinceId), region=key(r?.geoRegionId)
+  if(!province||!region)return {}
+  const city=Array.isArray(r.geoCityIds)?[...new Set(r.geoCityIds.map(key).filter(Boolean))].slice(0,50):[]
+  return city.length?{geoRegionId:region,geoProvinceId:province,geoCityIds:city,
+    ...(key(r.geoCategory)?{geoCategory:r.geoCategory}:{})}:{}
+}
 export function book(data) {
   if (!data || typeof data.id !== 'string' || !/^[a-zA-Z0-9_-]{1,80}$/.test(data.id) ||
     !str(data.title).trim() || !Number.isSafeInteger(data.revision) || data.revision < 1 ||
@@ -28,8 +37,8 @@ export function book(data) {
   return {id:data.id,title:str(data.title),revision:data.revision,updated:str(data.updated),
     requestId:str(data.requestId),original:days(data.original),working:days(data.working),
     final:data.final == null ? null : days(data.final),notes:str(data.notes),
-    request:Object.fromEntries(requestFields.map(key => [key,
-      Array.isArray(data.request?.[key]) ? data.request[key].slice(0,50).map(str) : str(data.request?.[key])])),
+    request:{...Object.fromEntries(requestFields.map(key => [key,
+      Array.isArray(data.request?.[key]) ? data.request[key].slice(0,50).map(str) : str(data.request?.[key])])),...locationKeys(data.request)},
     received:Number.isSafeInteger(data.received) ? data.received : 0,
     ...(data.suggestion ? {suggestion:days(data.suggestion)} : {}),
     submitted:data.submitted === true}

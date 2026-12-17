@@ -1,1 +1,1 @@
-self.aureliaCacheVersion = "2.4.10-20261217-ops-ui"
+self.aureliaCacheVersion = "2.4.11-20261217-korea-geo"
