@@ -5091,5 +5091,101 @@
     "detail": "個別展演、室內外場地及時間以主辦方公告為準。",
     "verified": "2026-12-17",
     "status": "announced"
+  },
+  {
+    "id": "jp-261217-yanagawa-hinamatsuri",
+    "kind": "festival",
+    "country": "日本",
+    "title": "柳川雛祭：吊飾巡遊",
+    "original": "柳川雛祭りさげもんめぐり",
+    "region": "九州",
+    "prefecture": "福岡縣",
+    "city": "柳川市",
+    "venue": "柳川市內觀光設施及店家",
+    "source": "柳川市觀光協會",
+    "sourceUrl": "https://www.yanagawa-net.com/news_event_list/6706/",
+    "start": "2027-02-11",
+    "end": "2027-04-03",
+    "months": [
+      2,
+      3,
+      4
+    ],
+    "category": "傳統祭典",
+    "description": "柳川市內展出傳統吊掛雛飾，另有不同日期的水上遊行等活動。",
+    "detail": "各會場與場次詳細安排以官方公告為準。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-chikugo-yoshii-hina",
+    "kind": "festival",
+    "country": "日本",
+    "title": "筑後吉井雛人偶巡禮",
+    "original": "第35回筑後吉井おひなさまめぐり",
+    "region": "九州",
+    "prefecture": "福岡縣",
+    "city": "浮羽市",
+    "venue": "浮羽市吉井町各展示會場",
+    "source": "雛人偶巡禮主辦單位",
+    "sourceUrl": "https://chikugo-yoshiihina.com/",
+    "start": "2027-02-11",
+    "end": "2027-03-20",
+    "months": [
+      2,
+      3
+    ],
+    "category": "傳統祭典",
+    "description": "沿吉井町街區探訪雛人偶展示，個別展場開放日不同。",
+    "detail": "各會場與場次詳細安排以官方公告為準。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-saga-hinamatsuri",
+    "kind": "festival",
+    "country": "日本",
+    "title": "佐賀城下雛祭",
+    "original": "佐賀城下ひなまつり",
+    "region": "九州",
+    "prefecture": "佐賀縣",
+    "city": "佐賀市",
+    "venue": "佐賀市歷史民俗館、徵古館等",
+    "source": "佐賀城下雛祭官方網站",
+    "sourceUrl": "https://saga-hinamatsuri.jp/",
+    "start": "2027-02-13",
+    "end": "2027-03-14",
+    "months": [
+      2,
+      3
+    ],
+    "category": "傳統祭典",
+    "description": "城下町多個場館展出鍋島家雛飾與傳統工藝人偶。",
+    "detail": "各會場與場次詳細安排以官方公告為準。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-tome-tohoku-food",
+    "kind": "festival",
+    "country": "日本",
+    "title": "東北風土馬拉松與登米美食節",
+    "original": "東北風土マラソン2027",
+    "region": "東北",
+    "prefecture": "宮城縣",
+    "city": "登米市",
+    "venue": "長沼 Footopia Toyotetsu 公園",
+    "source": "東北風土馬拉松暨節慶主辦單位",
+    "sourceUrl": "https://tohokumarathon.com/release202609007/",
+    "start": "2027-04-18",
+    "end": "2027-04-18",
+    "months": [
+      4
+    ],
+    "category": "其他特色活動",
+    "description": "馬拉松與登米美食節同場舉辦，可依官方資訊規劃觀賞或參加。",
+    "detail": "各會場與場次詳細安排以官方公告為準。",
+    "verified": "2026-12-17",
+    "status": "announced"
   }
 ]
