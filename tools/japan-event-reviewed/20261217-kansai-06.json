@@ -1,0 +1,204 @@
+[
+  {
+    "record": {
+      "id": "jp-261217-kyoto-yasaka-karuta",
+      "kind": "festival",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "京都府",
+      "city": "京都市",
+      "start": "2027-01-03",
+      "end": "2027-01-03",
+      "months": [
+        1
+      ],
+      "category": "傳統祭典",
+      "title": "八坂神社新年歌牌",
+      "original": "かるた始め式",
+      "venue": "八坂神社",
+      "description": "在祇園看新年歌牌活動，欣賞參與者比賽取牌。",
+      "sourceUrl": "https://ja.kyoto.travel/event/single.php?event_id=4401",
+      "source": "京都市官方觀光網站",
+      "detail": "開放時間、休館及預約方式依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "かるた始め式",
+      "八坂神社"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-kyoto-raku-newyear",
+      "kind": "festival",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "京都府",
+      "city": "京都市",
+      "start": "2027-01-08",
+      "end": "2027-04-18",
+      "months": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "category": "其他特色活動",
+      "title": "樂美術館新春樂燒展",
+      "original": "意外とかわいい樂焼の世界",
+      "venue": "樂美術館",
+      "description": "從小巧器物及造型欣賞樂燒工藝的一面。",
+      "sourceUrl": "https://ja.kyoto.travel/event/single.php?event_id=15994",
+      "source": "京都市官方觀光網站",
+      "detail": "開放時間、休館及預約方式依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "意外とかわいい樂焼の世界",
+      "樂美術館"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-kyoto-tang-objects",
+      "kind": "festival",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "京都府",
+      "city": "京都市",
+      "start": "2027-01-07",
+      "end": "2027-03-07",
+      "months": [
+        1,
+        2,
+        3
+      ],
+      "category": "其他特色活動",
+      "title": "茶道資料館新春唐物展",
+      "original": "唐物誕生 ― 殷周青銅器から胡銅へ",
+      "venue": "茶道資料館",
+      "description": "從殷周青銅器到日本茶道所用的唐物，認識器物的流傳。",
+      "sourceUrl": "https://ja.kyoto.travel/event/single.php?event_id=15993",
+      "source": "京都市官方觀光網站",
+      "detail": "開放時間、休館及預約方式依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "唐物誕生 ― 殷周青銅器から胡銅へ",
+      "茶道資料館"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-shiga-omi-cruise",
+      "kind": "festival",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "滋賀縣",
+      "city": "大津市",
+      "start": "2027-01-30",
+      "end": "2027-02-28",
+      "months": [
+        1,
+        2
+      ],
+      "category": "其他特色活動",
+      "title": "琵琶湖冬景與近江菓子遊船",
+      "original": "雪化粧の比良山系と近江八景菓子めぐり",
+      "venue": "大津港",
+      "description": "從大津港出發欣賞湖景，船上搭配近江八景主題菓子；實際航次依公告。",
+      "sourceUrl": "https://www.biwako-visitors.jp/event/detail/32889/",
+      "source": "滋賀縣官方觀光網站",
+      "detail": "開放時間、休館及預約方式依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "雪化粧の比良山系と近江八景菓子めぐり",
+      "大津港"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-shiga-hatsumode-cruise",
+      "kind": "festival",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "滋賀縣",
+      "city": "大津市",
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "months": [
+        1
+      ],
+      "category": "其他特色活動",
+      "title": "琵琶湖竹生島新年參拜船",
+      "original": "琵琶湖初詣クルーズ2027",
+      "venue": "大津港",
+      "description": "從大津港搭高速船前往竹生島新年參拜。",
+      "sourceUrl": "https://www.biwako-visitors.jp/event/detail/32817/",
+      "source": "滋賀縣官方觀光網站",
+      "detail": "開放時間、休館及預約方式依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "琵琶湖初詣クルーズ2027",
+      "大津港"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-shiga-sunrise-cruise",
+      "kind": "festival",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "滋賀縣",
+      "city": "大津市",
+      "start": "2027-01-01",
+      "end": "2027-01-01",
+      "months": [
+        1
+      ],
+      "category": "其他特色活動",
+      "title": "大津港密西根號元旦日出遊船",
+      "original": "ミシガン初日の出クルーズ2027",
+      "venue": "大津港",
+      "description": "大津港清晨開船，天候允許時可由湖上觀賞元旦日出。",
+      "sourceUrl": "https://www.biwako-visitors.jp/event/detail/32816/",
+      "source": "滋賀縣官方觀光網站",
+      "detail": "開放時間、休館及預約方式依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "ミシガン初日の出クルーズ2027",
+      "大津港"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-wakayama-hayatama",
+      "kind": "festival",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "和歌山縣",
+      "city": "新宮市",
+      "start": "2027-01-01",
+      "end": "2027-01-07",
+      "months": [
+        1
+      ],
+      "category": "傳統祭典",
+      "title": "熊野速玉大社初詣",
+      "original": "熊野速玉大社初詣",
+      "venue": "熊野速玉大社",
+      "description": "熊野三山之一，元旦凌晨開門迎接新年首次參拜。",
+      "sourceUrl": "https://www.wakayama-kanko.or.jp/events/detail_3987.html",
+      "source": "和歌山縣官方觀光網站",
+      "detail": "開放時間、休館及預約方式依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "熊野速玉大社初詣",
+      "熊野速玉大社"
+    ]
+  }
+]
