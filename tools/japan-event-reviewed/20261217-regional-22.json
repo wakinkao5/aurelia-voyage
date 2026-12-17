@@ -1,0 +1,149 @@
+[
+  {
+    "record": {
+      "country": "日本",
+      "region": "關西",
+      "verified": "2026-12-17",
+      "id": "jp-261217-higashi-honganji",
+      "kind": "festival",
+      "prefecture": "京都府",
+      "city": "京都市",
+      "start": "2027-01-08",
+      "end": "2027-03-18",
+      "months": [
+        1,
+        2,
+        3
+      ],
+      "title": "京之冬旅｜東本願寺御影堂門",
+      "original": "京の冬の旅 東本願寺 御影堂門",
+      "venue": "東本願寺 御影堂門",
+      "sourceUrl": "https://ja.kyoto.travel/event/single.php?event_id=15861",
+      "source": "京都市觀光協會",
+      "description": "冬季特別開放平時不公開的東本願寺御影堂門。",
+      "category": "其他特色活動",
+      "detail": "個別休觀日與參觀方式依各活動頁。"
+    },
+    "needles": [
+      "非公開文化財特別公開",
+      "東本願寺 御影堂門"
+    ]
+  },
+  {
+    "record": {
+      "country": "日本",
+      "region": "關西",
+      "verified": "2026-12-17",
+      "id": "jp-261217-toji",
+      "kind": "festival",
+      "prefecture": "京都府",
+      "city": "京都市",
+      "start": "2027-01-08",
+      "end": "2027-03-18",
+      "months": [
+        1,
+        2,
+        3
+      ],
+      "title": "京之冬旅｜東寺五重塔",
+      "original": "京の冬の旅 東寺 五重塔",
+      "venue": "東寺 五重塔",
+      "sourceUrl": "https://ja.kyoto.travel/event/single.php?event_id=15862",
+      "source": "京都市觀光協會",
+      "description": "京都東寺五重塔的冬季特別公開，參觀範圍依主辦公告。",
+      "category": "其他特色活動",
+      "detail": "個別休觀日與參觀方式依各活動頁。"
+    },
+    "needles": [
+      "非公開文化財特別公開",
+      "東寺 五重塔"
+    ]
+  },
+  {
+    "record": {
+      "country": "日本",
+      "region": "關西",
+      "verified": "2026-12-17",
+      "id": "jp-261217-sanji",
+      "kind": "festival",
+      "prefecture": "京都府",
+      "city": "京都市",
+      "start": "2027-01-08",
+      "end": "2027-03-18",
+      "months": [
+        1,
+        2,
+        3
+      ],
+      "title": "京之冬旅｜三時知恩寺",
+      "original": "京の冬の旅 三時知恩寺",
+      "venue": "三時知恩寺",
+      "sourceUrl": "https://ja.kyoto.travel/event/single.php?event_id=15853",
+      "source": "京都市觀光協會",
+      "description": "冬季公開三時知恩寺，亦稱舊入江御所。",
+      "category": "其他特色活動",
+      "detail": "個別休觀日與參觀方式依各活動頁。"
+    },
+    "needles": [
+      "非公開文化財特別公開",
+      "三時知恩寺"
+    ]
+  },
+  {
+    "record": {
+      "country": "日本",
+      "region": "關西",
+      "verified": "2026-12-17",
+      "id": "jp-261217-kobe-fire-parade",
+      "kind": "festival",
+      "prefecture": "兵庫縣",
+      "city": "神戶市",
+      "start": "2027-01-10",
+      "end": "2027-01-10",
+      "months": [
+        1
+      ],
+      "title": "神戶消防新春出初式",
+      "original": "令和９年神戸市消防出初式",
+      "venue": "美利堅公園",
+      "sourceUrl": "https://www.city.kobe.lg.jp/a08868/655417419124.html",
+      "source": "神戶市消防局",
+      "description": "神戶市的新春消防活動，在港區美利堅公園舉行。",
+      "category": "其他特色活動",
+      "detail": "時間為 10:00–11:30，細節依神戶市公告。"
+    },
+    "needles": [
+      "神戸市消防出初式",
+      "メリケンパーク"
+    ]
+  },
+  {
+    "record": {
+      "country": "日本",
+      "region": "關西",
+      "verified": "2026-12-17",
+      "id": "jp-261217-kyoto-isetan-sdc",
+      "kind": "shopping",
+      "prefecture": "京都府",
+      "city": "京都市",
+      "start": "2027-01-20",
+      "end": "2027-02-14",
+      "months": [
+        1,
+        2
+      ],
+      "title": "JR 京都伊勢丹巧克力展 2027",
+      "original": "サロン・デュ・ショコラ 2027 京都",
+      "venue": "JR 京都伊勢丹 10 樓會場",
+      "sourceUrl": "https://www.mistore.jp/store/kyoto/event_calendar/sdc.html",
+      "source": "JR 京都伊勢丹",
+      "description": "京都站百貨的實體巧克力展，分兩階段展售。",
+      "category": "百貨特色活動",
+      "detail": "這是到店會期，不是網路訂購日期；入場限制依官網。"
+    },
+    "needles": [
+      "サロン・デュ・ショコラ 2027",
+      "ジェイアール京都伊勢丹 10階 催物場"
+    ]
+  }
+]
