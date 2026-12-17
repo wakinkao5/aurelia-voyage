@@ -3002,5 +3002,65 @@
     "region": "全北地區",
     "province": "全北特別自治道",
     "city": "全州市 · Wansan-gu"
+  },
+  {
+    "id": "kr-festival-goyang-cactus-garden-christmas-2026",
+    "title": "高陽一山湖水公園仙人掌植物園聖誕展",
+    "original": "선인장식물원 크리스마스존",
+    "kind": "festival",
+    "category": "冬季展演",
+    "start": "2026-12-01",
+    "end": "2026-12-27",
+    "status": "announced",
+    "venue": "一山湖水公園仙人掌植物園，湖水路731號",
+    "sourceUrl": "https://www.gg.go.kr/bbs/boardView.do?bIdx=280421724&bsIdx=838&menuId=1534",
+    "sources": [
+      {
+        "name": "京畿道政府冬季活動專題",
+        "url": "https://www.gg.go.kr/bbs/boardView.do?bIdx=280421724&bsIdx=838&menuId=1534"
+      }
+    ],
+    "description": "多肉和仙人掌造景間布置聖誕展示；聖誕期間有夜間參觀，但非整段期間每日都夜開。",
+    "verified": "2026-12-17",
+    "evidence": "京畿道公告列展期12/1–27及地址，單列聖誕期間夜間參觀。",
+    "time": "依高陽市當日開館時間，未將夜間時段擴及全期。",
+    "booking": "官方標示收費，未列統一票價。",
+    "transport": "進入一山湖水公園後定位仙人掌植物園。",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41285",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "高陽市 · Ilsandong-gu"
+  },
+  {
+    "id": "kr-festival-bucheon-iceworld-2026-27",
+    "title": "富川 Ice World 冬季戶外滑冰體驗",
+    "original": "부천 아이스월드 빙파니아",
+    "kind": "festival",
+    "category": "冬季體驗",
+    "start": "2026-12-19",
+    "end": "2027-02-09",
+    "status": "announced",
+    "venue": "富川綜合運動場圓形廣場，素砂路482號",
+    "sourceUrl": "https://www.gg.go.kr/bbs/boardView.do?bIdx=280421724&bsIdx=838&menuId=1534",
+    "sources": [
+      {
+        "name": "京畿道政府冬季活動專題",
+        "url": "https://www.gg.go.kr/bbs/boardView.do?bIdx=280421724&bsIdx=838&menuId=1534"
+      }
+    ],
+    "description": "期間限定戶外滑冰設施，另有體驗區及拍照空間；不是常年場館營業資訊。",
+    "verified": "2026-12-17",
+    "evidence": "京畿道公告列12/19–2/9、場地、戶外冰場及付費條件。",
+    "time": "每日場次及因天候停開看市方公告。",
+    "booking": "需付費；不預設外國旅客可用地方貨幣回饋。",
+    "transport": "前往富川綜合運動場的圓形廣場。",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41192",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "富川市 · Wonmi-gu"
   }
 ]

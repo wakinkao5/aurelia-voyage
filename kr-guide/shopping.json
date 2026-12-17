@@ -1523,5 +1523,35 @@
     "region": "首都圈",
     "province": "首爾特別市",
     "city": "廣津區"
+  },
+  {
+    "id": "kr-shopping-yongin-childrens-forest-art-market-2026",
+    "title": "龍仁兒童想像森林聖誕藝術市集",
+    "original": "용인어린이상상의숲 상상 아트마켓",
+    "kind": "shopping",
+    "category": "藝術市集",
+    "start": "2026-12-11",
+    "end": "2026-12-20",
+    "status": "announced",
+    "venue": "龍仁兒童想像森林藝術遊樂區，東栢竹田大路61號",
+    "sourceUrl": "https://www.gg.go.kr/bbs/boardView.do?bIdx=280421724&bsIdx=838&menuId=1534",
+    "sources": [
+      {
+        "name": "京畿道政府冬季活動專題",
+        "url": "https://www.gg.go.kr/bbs/boardView.do?bIdx=280421724&bsIdx=838&menuId=1534"
+      }
+    ],
+    "description": "親子可參觀在地藝術家的作品並現場購買，買作品不等同於免費入場。",
+    "verified": "2026-12-17",
+    "evidence": "京畿道公告列12/11–20、可購買、具體址及龍仁文化財團。",
+    "time": "實際展售時段及館休日依場館公告。",
+    "booking": "京畿道公告免費入場，藝術品另購。",
+    "transport": "導航選 용인어린이상상의숲 藝術遊樂區。",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41461",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "龍仁市 · Cheoin-gu"
   }
 ]
