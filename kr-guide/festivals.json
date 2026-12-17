@@ -3333,5 +3333,98 @@
         "url": "https://www.gg.go.kr/bbs/boardView.do?bIdx=280421724&bcIdx=0&bsIdx=838&menuId=1534"
       }
     ]
+  },
+  {
+    "id": "kr-festival-miryang-santa-village-2026",
+    "title": "密陽國立氣象科學館聖誕村",
+    "original": "산타마을에 눈이 오면 선물바꿔가게",
+    "kind": "festival",
+    "category": "親子體驗",
+    "venue": "國立密陽氣象科學館",
+    "description": "12月25日有聖誕拍照區、雪花科普解說與親子手作。須持館票；部分活動須預約或現場先到先得。",
+    "sourceUrl": "https://science.kma.go.kr/miryang/info/event_view?sel_search=&txt_search=&wm_id=1284",
+    "verified": "2026-12-18",
+    "evidence": "主辦館方活動公告＋全國科學館名錄",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-38",
+    "cityId": "kr-48270",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "慶尚南道",
+    "city": "密陽市",
+    "start": "2026-12-25",
+    "end": "2026-12-25",
+    "sources": [
+      {
+        "name": "館方活動公告",
+        "url": "https://science.kma.go.kr/miryang/info/event_view?sel_search=&txt_search=&wm_id=1284"
+      },
+      {
+        "name": "全國科學館名錄",
+        "url": "https://smart.science.go.kr/scienceMuseum/area/view.action?museum_id=MU0000000006"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-chungju-little-santa-2026",
+    "title": "忠州國立氣象科學館小小聖誕老人",
+    "original": "리틀 산타의 크리스마스",
+    "kind": "festival",
+    "category": "親子體驗",
+    "venue": "國立忠州氣象科學館",
+    "description": "12月25日有聖誕合照、兒童跳蚤市集、科學演出和雪球手作；部分場次現場限額。館方正文與科學館名錄均確認活動只在聖誕節當天。",
+    "sourceUrl": "https://science.kma.go.kr/chungju/info/event_view?sel_search=&txt_search=&wm_id=878",
+    "verified": "2026-12-18",
+    "evidence": "主辦館方活動公告＋全國科學館名錄",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-33",
+    "cityId": "kr-43130",
+    "region": "忠清地區",
+    "province": "忠清北道",
+    "city": "忠州市",
+    "start": "2026-12-25",
+    "end": "2026-12-25",
+    "sources": [
+      {
+        "name": "館方活動公告",
+        "url": "https://science.kma.go.kr/chungju/info/event_view?sel_search=&txt_search=&wm_id=878"
+      },
+      {
+        "name": "全國科學館名錄",
+        "url": "https://smart.science.go.kr/scienceMuseum/area/view.action?museum_id=MU0000000037"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-daegu-white-christmas-2026",
+    "title": "大邱國立氣象科學館白色聖誕救援隊",
+    "original": "기상이와 화이트 크리스마스 구조대",
+    "kind": "festival",
+    "category": "親子體驗",
+    "venue": "國立大邱氣象科學館",
+    "description": "國立大邱氣象科學館的聖誕特別活動，館方公告附活動海報；全國科學館名錄列為12月25日單日活動。參加方式以館方公告為準。",
+    "sourceUrl": "https://science.kma.go.kr/daegu/program/event?idx=328&viewMode=view",
+    "verified": "2026-12-18",
+    "evidence": "主辦館方活動公告＋全國科學館名錄",
+    "status": "announced",
+    "regionId": "kr-r06",
+    "provinceId": "kr-22",
+    "cityId": "kr-27140",
+    "region": "大邱・慶北地區",
+    "province": "大邱廣域市",
+    "city": "東區",
+    "start": "2026-12-25",
+    "end": "2026-12-25",
+    "sources": [
+      {
+        "name": "館方活動公告",
+        "url": "https://science.kma.go.kr/daegu/program/event?idx=328&viewMode=view"
+      },
+      {
+        "name": "全國科學館名錄",
+        "url": "https://smart.science.go.kr/scienceMuseum/area/view.action?museum_id=MU0000000069"
+      }
+    ]
   }
 ]
