@@ -1753,5 +1753,29 @@ export const japanNameCorrections = {
     "pref": "03",
     "source": "https://iwatetabi.jp/tw/spots/91067/",
     "zh": "遠野市博物館"
+  },
+  "Q66817691": {
+    "local": "玉簾の滝",
+    "method": "official-tourism-name",
+    "original": "玉簾の滝",
+    "pref": "06",
+    "source": "https://yamagatakanko.com/zh_TW/attractions/detail_297.html",
+    "zh": "玉簾瀑布"
+  },
+  "Q11605256": {
+    "local": "紅花資料館",
+    "method": "official-tourism-name",
+    "original": "紅花資料館",
+    "pref": "06",
+    "source": "https://yamadera-benibana.jp/experience/zh/benibana/%E6%B2%B3%E5%8C%97%E7%94%BA%E7%B4%85%E8%8A%B1%E8%B3%87%E6%96%99%E9%A4%A8/",
+    "zh": "河北町紅花資料館"
+  },
+  "Q11467765": {
+    "local": "山寺 後藤美術館",
+    "method": "official-tourism-name",
+    "original": "山寺 後藤美術館",
+    "pref": "06",
+    "source": "https://yamadera-benibana.jp/experience/zh/yamadera/%E5%B1%B1%E5%AF%BA%E5%BE%8C%E8%97%A4%E7%BE%8E%E8%A1%93%E9%A4%A8/",
+    "zh": "山寺後藤美術館"
   }
 };
