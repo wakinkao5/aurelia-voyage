@@ -3152,5 +3152,35 @@
     "region": "全北地區",
     "province": "全北特別自治道",
     "city": "益山市"
+  },
+  {
+    "id": "kr-festival-jeongeup-merry-weatherland-2026",
+    "title": "井邑國立氣象科學館聖誕科學日",
+    "original": "국립전북기상과학관 크리스마스 메리 웨더랜드",
+    "kind": "festival",
+    "category": "親子科學體驗",
+    "start": "2026-12-25",
+    "end": "2026-12-25",
+    "status": "announced",
+    "venue": "國立全北氣象科學館，井邑市西部產業道路168-43號",
+    "sourceUrl": "https://www.weather.go.kr/kma/servlet/NeoboardProcess?bid=press2&callback=https%3A%2F%2Fwww.kma.go.kr%2Fkma%2Fnews%2Fpress_02.jsp&fno=2&k=ATC202612170928432_79692454-111b-4375-8dfc-7ca6a77d1fef.pdf&mode=download&num=13493&ses=USERSESSION#page=3",
+    "sources": [
+      {
+        "name": "韓國氣象廳・全州氣象支廳",
+        "url": "https://www.weather.go.kr/kma/servlet/NeoboardProcess?bid=press2&callback=https%3A%2F%2Fwww.kma.go.kr%2Fkma%2Fnews%2Fpress_02.jsp&fno=2&k=ATC202612170928432_79692454-111b-4375-8dfc-7ca6a77d1fef.pdf&mode=download&num=13493&ses=USERSESSION#page=3"
+      }
+    ],
+    "description": "聖誕當日以童話主題介紹天文與氣象，安排影片、手作、兒童問答及視天候進行的太陽觀測。",
+    "verified": "2026-12-17",
+    "evidence": "氣象廳12/17新聞附活動日期、場次資訊及現場票務；氣象科學館官方交通頁確認井邑地址。",
+    "time": "12/25 10:00–17:30；各場體驗以現場為準。",
+    "booking": "免費取票，於科學第1館或第2館領票。",
+    "transport": "搜尋 국립전북기상과학관；場館位於井邑，不在全州市。",
+    "regionId": "kr-r04",
+    "provinceId": "kr-35",
+    "cityId": "kr-52180",
+    "region": "全北地區",
+    "province": "全北特別自治道",
+    "city": "井邑市"
   }
 ]

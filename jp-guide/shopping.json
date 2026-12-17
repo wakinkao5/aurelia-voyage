@@ -4904,5 +4904,143 @@
     "description": "含限定商品、聯名餐點及集章；各合作店家供應為準。",
     "verified": "2026-12-17",
     "status": "announced"
+  },
+  {
+    "id": "jp-261217-night9-janiland-umeda",
+    "kind": "shopping",
+    "country": "日本",
+    "title": "梅田茶屋町偶像周邊店新春福袋",
+    "original": "新春ジャニランド福袋 梅田茶屋町店",
+    "region": "關西",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "ジャニランド梅田茶屋町店",
+    "sourceUrl": "https://janiland.jp/event/fukubukuro2027/",
+    "source": "ジャニランド",
+    "start": "2027-01-03",
+    "end": "2027-01-05",
+    "months": [
+      1
+    ],
+    "category": "期間限定購物",
+    "description": "梅田茶屋町店推出偶像周邊福袋；同頁另列名古屋店，這筆只對應大阪。",
+    "detail": "大阪店於2026年7月自心齋橋移至梅田茶屋町。售完與庫存以店方公告為準。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-night9-marinp-kobe-transit",
+    "kind": "shopping",
+    "country": "日本",
+    "title": "神戶海濱三井 Outlet 搭車購物優惠",
+    "original": "電車・バス乗りトクキャンペーン",
+    "region": "關西",
+    "prefecture": "兵庫縣",
+    "city": "神戶市",
+    "venue": "三井アウトレットパーク マリンピア神戸",
+    "sourceUrl": "https://mitsui-shopping-park.com/mop/kobe/event/3694564.html",
+    "source": "三井アウトレットパーク マリンピア神戸",
+    "start": "2026-12-26",
+    "end": "2027-01-03",
+    "months": [
+      12,
+      1
+    ],
+    "category": "期間限定購物",
+    "description": "神戶海濱分店的搭車購物優惠，與全國性折扣活動不同。",
+    "detail": "僅12月26日至1月3日、以及1月9日至1月11日辦理；1月4日至8日不適用，細節看分店。",
+    "verified": "2026-12-17",
+    "status": "announced",
+    "dateWindows": [
+      {
+        "start": "2026-12-26",
+        "end": "2027-01-03"
+      },
+      {
+        "start": "2027-01-09",
+        "end": "2027-01-11"
+      }
+    ]
+  },
+  {
+    "id": "jp-261217-night9-expo-osaka-takashimaya",
+    "kind": "shopping",
+    "country": "日本",
+    "title": "大阪高島屋萬博官方商品快閃店",
+    "original": "EXPO2025オフィシャルポップアップストア",
+    "region": "關西",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "大阪高島屋",
+    "sourceUrl": "https://www.takashimaya.co.jp/osaka/topics/10_1_20260624164313/",
+    "source": "大阪高島屋",
+    "start": "2026-07-15",
+    "end": "2027-01-31",
+    "months": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      1
+    ],
+    "category": "期間限定購物",
+    "description": "大阪高島屋期間限定的萬博官方商品店，包含吉祥物及紀念小物。",
+    "detail": "是會後紀念商品販售，不是萬博重新開展。",
+    "verified": "2026-12-17",
+    "status": "active"
+  },
+  {
+    "id": "jp-261217-night9-daimaru-kyoto-canadagoose",
+    "kind": "shopping",
+    "country": "日本",
+    "title": "大丸京都 Canada Goose 期間限定門市",
+    "original": "カナダグース POP-UP SHOP 大丸京都店",
+    "region": "關西",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "大丸京都店 1樓",
+    "sourceUrl": "https://www.daimaru.co.jp/kyoto/topics/popup_canadagoose.html",
+    "source": "大丸京都店",
+    "start": "2026-09-05",
+    "end": "2027-02-28",
+    "months": [
+      9,
+      10,
+      11,
+      12,
+      1,
+      2
+    ],
+    "category": "期間限定購物",
+    "description": "在大丸京都一樓的期間限定門市展示冬季服飾。",
+    "detail": "不保證折扣，商品及營業時間依京都店。",
+    "verified": "2026-12-17",
+    "status": "active"
+  },
+  {
+    "id": "jp-261217-night9-shinsaibashi-meijiseiyaku",
+    "kind": "shopping",
+    "country": "日本",
+    "title": "大丸心齋橋明治製藥期間限定門市",
+    "original": "明治製薬 POP UP SHOP 大丸心斎橋店",
+    "region": "關西",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "大丸心齋橋店 本館1樓御堂筋側活動區",
+    "sourceUrl": "https://www.daimaru.co.jp/shinsaibashi/topics/meijiseiyaku_2612.html",
+    "source": "大丸心齋橋店",
+    "start": "2026-12-30",
+    "end": "2027-01-05",
+    "months": [
+      12,
+      1
+    ],
+    "category": "期間限定購物",
+    "description": "大丸心齋橋一樓的期間限定門市，店方另公告1月3日起有新春福袋。",
+    "detail": "整體快閃檔期不等於福袋檔期；店方未保證存量。",
+    "verified": "2026-12-17",
+    "status": "announced"
   }
 ]

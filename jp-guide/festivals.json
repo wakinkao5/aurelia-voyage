@@ -7460,5 +7460,28 @@
     "detail": "與館內繪畫雕塑展分立；年末年初休館請查官方日曆。",
     "verified": "2026-12-17",
     "status": "active"
+  },
+  {
+    "id": "jp-261217-night9-lucua-newyear-fukubito",
+    "kind": "festival",
+    "country": "日本",
+    "title": "大阪 LUCUA 新春福人活動",
+    "original": "新春♡福人（ふくびと）決定戦",
+    "region": "關西",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "大阪站時空廣場／LUCUA 1100 4樓 sPACE",
+    "sourceUrl": "https://www.lucua.jp/topics/hukubito.html",
+    "source": "LUCUA 大阪",
+    "start": "2027-01-02",
+    "end": "2027-01-03",
+    "months": [
+      1
+    ],
+    "category": "展覽與特別公開",
+    "description": "大阪站與 LUCUA 商場舉辦新年互動活動；官網公告加開1月3日場。",
+    "detail": "1月2日預約名額已滿；加開場的剩餘名額以官方頁為準。",
+    "verified": "2026-12-17",
+    "status": "announced"
   }
 ]
