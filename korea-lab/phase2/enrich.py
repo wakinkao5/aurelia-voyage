@@ -115,7 +115,7 @@ def assemble(photo, out):
   yes,sha,m=check_bytes(f);timing['imageBytes'].append(m)
   if yes:r['photo'].update(thumbnailVerified=True,thumbnailHash=sha)
   if m and 429 in m['codes']:break
- details=co.Counter()
+ details=collections.Counter()
  for r in rows:
   r['gates']=dict(address=bool(r['address']) and not r.get('addressPartial'),ko=bool(r['ko']),zh=bool(r['zh']),details=bool(r['descriptionKo'] and len(r['descriptionKo'])>=35),zhDetails=bool(r['descriptionZh']),photoMetadata=bool(r.get('photo')),photoBytes=r.get('photo',{}).get('thumbnailVerified',False),coordinates=math.isfinite(r['lat']) and math.isfinite(r['lon']))
   r['gates']['allRequired']=all(r['gates'][x] for x in ['address','ko','zh','details','photoBytes','coordinates'])
