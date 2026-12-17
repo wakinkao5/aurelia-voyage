@@ -1,0 +1,141 @@
+"""Recheck reviewed Japan guide entries against explicitly supported official pages.
+
+Only emits bounded, vetted additions; it never writes live files or credentials.
+A failed, changed, ambiguous or rate-limited page is withheld, not published.
+"""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timedelta, timezone
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+import unicodedata
+from urllib.error import HTTPError
+from urllib.parse import parse_qs, urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+class Text(HTMLParser):
+    def __init__(self, html):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+        self.skip = None
+        self.feed(html)
+    def handle_starttag(self, tag, attrs):
+        if tag in ('script', 'style', 'svg'):
+            self.skip = tag
+    def handle_endtag(self, tag):
+        if tag == self.skip:
+            self.skip = None
+    def handle_data(self, s):
+        if not self.skip:
+            self.parts.append(s)
+
+def normalize(s):
+    return re.sub(r'\s+', '', unicodedata.normalize('NFKC', s)).casefold()
+
+def identity(s):
+    return re.sub(r'[^\w]', '', normalize(s))
+
+def valid_url(s):
+    p = urlsplit(s)
+    if p.scheme != 'https' or p.username or p.password or p.port or p.fragment:
+        return False
+    if p.netloc == 'ja.kyoto.travel':
+        return p.path == '/event/single.php' and bool(re.fullmatch(r'event_id=[0-9]{4,6}', p.query))
+    if p.netloc == 'www.hankyu-dept.co.jp':
+        return not p.query and bool(re.fullmatch(r'/honten/(?:shopnews/detail|mode/topics/detail)/\d+_\d+\.html', p.path))
+    return False
+
+def date_patterns(start, end, require_year):
+    a, b = date.fromisoformat(start), date.fromisoformat(end)
+    def pattern(x):
+        y = str(x.year) + '年'
+        y = y if require_year else '(?:' + y + ')?'
+        return rf'(?<!\d){y}0?{x.month}月0?{x.day}日(?:\([^()０-９0-9]{{1,10}}\))?'
+    return pattern(a) + r'[〜～~－–—\-]' + pattern(b), rf'(?<!\d){a.month:02d}\.{a.day:02d}(?:\([^()]{{1,10}}\))?[〜～~－–—\-](?:{b.year}\.)?{b.month:02d}\.{b.day:02d}(?!\d)'
+
+def verify(entry, today):
+    r = entry['record']
+    u = r['sourceUrl']
+    if not valid_url(u):
+        return False, 'outside approved official path'
+    if (not re.fullmatch(r'jp-[a-z0-9\-]{4,90}', r['id'])
+        or r['kind'] not in {'festival', 'shopping'}
+        or r['country'] != '日本'
+        or not all(r.get(k) for k in ('title','original','prefecture','city','venue','category','source','description'))
+        or not 2 <= len(entry['needles']) <= 5):
+        return False, 'required fields'
+    begin, end = (date.fromisoformat(r[x]) for x in ('start','end'))
+    if end < max(today, begin) or (end - begin).days > 366:
+        return False, 'date outside useful bounds'
+    try:
+        with build_opener(NoRedirect()).open(Request(u, headers={'User-Agent': 'AV Japan guide official source checks/1.0'}), timeout=10) as stream:
+            if stream.headers.get_content_type() != 'text/html':
+                return False, 'non-HTML'
+            blob = stream.read(2_000_001)
+    except HTTPError as e:
+        return False, f'HTTP {e.code}'
+    except (ValueError, TimeoutError, OSError):
+        return False, 'source unavailable'
+    if len(blob) > 2_000_000:
+        return False, 'source too large'
+    page = normalize(''.join(Text(blob.decode('utf-8','replace')).parts))
+    if any(normalize(n) not in page for n in entry['needles']):
+        return False, 'title/location evidence missing'
+    if (r['kind'] == 'festival' and r['prefecture'] != '京都府') or (r['kind'] == 'shopping' and r['prefecture'] != '大阪府'):
+        return False, 'source geography mismatch'
+    p, retail = date_patterns(r['start'], r['end'], r['kind'] == 'festival')
+    if not re.search(p, page) and not (r['kind'] == 'shopping' and re.search(retail, page)):
+        return False, 'official exact date interval not matched'
+    return True, 'official title, venue and interval matched'
+
+def run(batch, data, output, today):
+    candidates = json.loads(batch.read_text())
+    if not 1 <= len(candidates) <= 24:
+        raise SystemExit('batch bound 1 to 24')
+    old = [r for k in ('festivals','shopping') for r in json.loads((data / (k + '.json')).read_text())]
+    keys = {r['id'] for r in old}
+    links = {r.get('sourceUrl','').rstrip('/') for r in old}
+    labels = {(identity(r.get('original','')), r.get('start'), r.get('prefecture')) for r in old}
+    totals = {k: sum(r['kind']==k for r in old) for k in ('festival','shopping')}
+    needs, output_rows, log = [], [], []
+    for ent in candidates:
+        r = ent['record']
+        lab = (identity(r['original']),r['start'],r['prefecture'])
+        if r['id'] in keys or r['sourceUrl'].rstrip('/') in links or lab in labels:
+            log.append({'id':r['id'],'status':'known','reason':'same ID, official URL or event identity'})
+            continue
+        keys.add(r['id'])
+        links.add(r['sourceUrl'].rstrip('/'))
+        labels.add(lab)
+        needs.append(ent)
+    # At most two requests at once; every allowlisted link checked at most once.
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        for ent, (ok, reason) in zip(needs, pool.map(lambda e:verify(e,today),needs)):
+            r = dict(ent['record'])
+            cap = {'festival':1000,'shopping':500}[r['kind']]
+            if totals[r['kind']] >= cap:
+                ok, reason = False, 'published goal already met'
+            log.append({'id':r['id'],'status':'verified' if ok else 'hold','reason':reason})
+            if ok:
+                r['verified'] = today.isoformat()
+                r['status'] = 'announced' if date.fromisoformat(r['start']) > today else 'active'
+                totals[r['kind']] += 1
+                output_rows.append(r)
+    output.parent.mkdir(exist_ok=True,parents=True)
+    result = {'additions':output_rows,'review':log}
+    output.write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n')
+    print(json.dumps({'verified':len(output_rows),'review':log},ensure_ascii=False))
+
+if __name__ == '__main__':
+    cli=argparse.ArgumentParser()
+    cli.add_argument('--batch',type=Path,required=True)
+    cli.add_argument('--data',type=Path,default=Path('jp-guide'))
+    cli.add_argument('--output',type=Path,default=Path('event-checked/result.json'))
+    args=cli.parse_args()
+    run(args.batch,args.data,args.output,datetime.now(timezone(timedelta(hours=9))).date())

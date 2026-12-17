@@ -1,0 +1,50 @@
+name: Japan guide official-source batch verification
+on:
+  push:
+    branches: [main]
+    paths: ['tools/japan-event-reviewed/*.json', 'tools/guide_event_publish_check.py', '.github/workflows/japan-verified-event-batches.yml']
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: Reviewed batch filename (under tools/japan-event-reviewed)
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: av-japan-official-batch-verification
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Recheck official evidence and report publishable additions
+        env:
+          REQUESTED_BATCH: ${{ inputs.batch || '' }}
+        run: |
+          set -euo pipefail
+          mkdir -p event-checked
+          if [ -n "$REQUESTED_BATCH" ]; then
+            [[ "$REQUESTED_BATCH" =~ ^[A-Za-z0-9_-]+\.json$ ]]
+            batches=("tools/japan-event-reviewed/$REQUESTED_BATCH")
+          else
+            mapfile -t batches < <(git diff --name-only --diff-filter=AM HEAD^ HEAD -- 'tools/japan-event-reviewed/*.json')
+          fi
+          if [ "${#batches[@]}" -eq 0 ]; then
+            printf '%s\n' 'No new batch. Previously checked files were not revisited.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          for file in "${batches[@]}"; do
+            python3 -B tools/guide_event_publish_check.py --batch "$file" --output "event-checked/$(basename "$file")" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: japan-official-batch-verification
+          path: event-checked/
+          if-no-files-found: ignore
+          retention-days: 5
