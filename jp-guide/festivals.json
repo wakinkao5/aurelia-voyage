@@ -3546,5 +3546,118 @@
     "description": "京都七條的畫廊展覽。12 月 27 日至 1 月 4 日冬季休廊。",
     "detail": "出發前請核對官方頁面公告的營業時間及休館日。",
     "verified": "2026-12-17"
+  },
+  {
+    "id": "jp-261217-reve-de-noel",
+    "kind": "festival",
+    "country": "日本",
+    "region": "關西",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "start": "2026-12-01",
+    "end": "2026-12-27",
+    "months": [
+      12
+    ],
+    "status": "active",
+    "category": "其他特色活動",
+    "title": "京都聖誕展 Rêve de Noël",
+    "original": "Rêve de Noël",
+    "venue": "Rendez-vous Gallery & Café",
+    "source": "京都市官方觀光 Navi",
+    "sourceUrl": "https://ja.kyoto.travel/event/single.php?event_id=15928",
+    "description": "京都上京區畫廊與咖啡館的冬季主題展。個別營業時間請看活動公告。",
+    "detail": "出發前請核對官方頁面公告的營業時間及休館日。",
+    "verified": "2026-12-17"
+  },
+  {
+    "kind": "festival",
+    "id": "jp-261217-shiga-stagex-newyear",
+    "title": "滋賀高島 STAGEX 新春活動",
+    "original": "STAGEXで迎えるお正月",
+    "prefecture": "滋賀縣",
+    "city": "高島市",
+    "start": "2027-01-03",
+    "end": "2027-01-03",
+    "venue": "STAGEX 高島",
+    "sourceUrl": "https://www.biwako-visitors.jp/event/detail/32834/",
+    "source": "滋賀縣官方觀光網站",
+    "description": "11:30–15:30 舉辦新春傳統活動及遊戲，場地在高島市新旭町。",
+    "detail": "活動及營業時間以官方公告為準。",
+    "category": "傳統祭典",
+    "months": [
+      1
+    ],
+    "region": "關西",
+    "country": "日本",
+    "verified": "2026-12-17"
+  },
+  {
+    "kind": "festival",
+    "id": "jp-261217-nachikatsuura-tuna",
+    "title": "和歌山那智勝浦鮪魚祭",
+    "original": "やりすぎまぐろフェス",
+    "prefecture": "和歌山縣",
+    "city": "那智勝浦町",
+    "start": "2027-01-23",
+    "end": "2027-01-30",
+    "venue": "勝浦漁港熱鬧市場及鎮內合作店家",
+    "sourceUrl": "https://www.wakayama-kanko.or.jp/events/detail_4568.html",
+    "source": "和歌山縣官方觀光網站",
+    "description": "活動期間在鎮內合作店家舉行；1 月 30 日 10:00–14:00 的壓軸活動在市場旁停車場。",
+    "detail": "活動及營業時間以官方公告為準。",
+    "category": "其他特色活動",
+    "months": [
+      1
+    ],
+    "region": "關西",
+    "country": "日本",
+    "verified": "2026-12-17"
+  },
+  {
+    "kind": "festival",
+    "id": "jp-261217-nara-kasuga-art",
+    "title": "奈良國立博物館春日若宮祭信仰與藝術展",
+    "original": "春日若宮おん祭の信仰と美術",
+    "prefecture": "奈良縣",
+    "city": "奈良市",
+    "start": "2026-12-12",
+    "end": "2027-01-17",
+    "venue": "奈良國立博物館 新館第 3 室",
+    "sourceUrl": "https://yamatoji.nara-kankou.or.jp/04public/02museum/01north_area/nara-kokuritsuhakubutsukan/event/sleo46h62c/",
+    "source": "奈良縣官方觀光網站",
+    "description": "從館藏認識春日若宮祭的信仰與藝術。這是博物館展覽，不是春日若宮祭主祭典場次。",
+    "detail": "活動及營業時間以官方公告為準。",
+    "category": "其他特色活動",
+    "months": [
+      12,
+      1
+    ],
+    "region": "關西",
+    "country": "日本",
+    "verified": "2026-12-17"
+  },
+  {
+    "kind": "festival",
+    "id": "jp-261217-nara-miune-rime",
+    "title": "奈良御杖村三峰山霧冰祭",
+    "original": "三峰山霧氷まつり",
+    "prefecture": "奈良縣",
+    "city": "御杖村",
+    "start": "2027-01-16",
+    "end": "2027-02-14",
+    "venue": "御杖青少年旅行村",
+    "sourceUrl": "https://yamatoji.nara-kankou.or.jp/02nature/01mountain/03east_area/miuneyama/event/p0tcr3vqqt/",
+    "source": "奈良縣官方觀光網站",
+    "description": "以三峰山冬季霧冰為主題。氣候影響霧冰能見度，活動日與接駁班次請核對公告。",
+    "detail": "活動及營業時間以官方公告為準。",
+    "category": "賞花及自然季節活動",
+    "months": [
+      1,
+      2
+    ],
+    "region": "關西",
+    "country": "日本",
+    "verified": "2026-12-17"
   }
 ]

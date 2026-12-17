@@ -116,5 +116,51 @@
     "description": "介紹柿右衛門窯與第十五代作品；最後一日 16:00 結束。",
     "detail": "出發前請核對官方頁面公告的營業時間及休館日。",
     "verified": "2026-12-17"
+  },
+  {
+    "id": "jp-261217-maruyama",
+    "kind": "shopping",
+    "country": "日本",
+    "region": "關西",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "start": "2026-12-26",
+    "end": "2027-01-04",
+    "months": [
+      12,
+      1
+    ],
+    "status": "announced",
+    "category": "購物節",
+    "title": "阪急梅田丸山敬太新年吉祥選物市集",
+    "original": "丸山敬太の縁起物市",
+    "venue": "阪急梅田本店 1 樓 Koto Koto Stage 11",
+    "source": "阪急梅田本店",
+    "sourceUrl": "https://www.hankyu-dept.co.jp/honten/mode/topics/detail/12718336_2148.html",
+    "description": "展售新年裝飾、吉祥圖案雜貨及聯名選物。出發前請核對百貨年始營業日。",
+    "detail": "出發前請核對官方頁面公告的營業時間及休館日。",
+    "verified": "2026-12-17"
+  },
+  {
+    "kind": "shopping",
+    "id": "jp-261217-shiga-ryuo-ace-sale",
+    "title": "滋賀龍王 Outlet ACE 行李箱期間優惠",
+    "original": "ハッピーホリデーセール",
+    "prefecture": "滋賀縣",
+    "city": "龍王町",
+    "start": "2026-12-11",
+    "end": "2026-12-27",
+    "venue": "三井 Outlet Park 滋賀龍王 ACE BAGS & LUGGAGE",
+    "sourceUrl": "https://mitsui-shopping-park.com/mop/shiga/shopnews/3717579.html",
+    "source": "三井 Outlet Park 滋賀龍王",
+    "description": "指定商品任選兩件再折 10%；含稅 5,500 日圓以下、小配件及原折扣 50% 以上商品不適用。並非整座 Outlet 折扣。",
+    "detail": "活動及營業時間以官方公告為準。",
+    "category": "購物節",
+    "months": [
+      12
+    ],
+    "region": "關西",
+    "country": "日本",
+    "verified": "2026-12-17"
   }
 ]
