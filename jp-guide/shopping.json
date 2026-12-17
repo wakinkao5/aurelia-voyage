@@ -5418,5 +5418,97 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270124-kyoto-city-hall-flea",
+    "title": "京都市役所前跳蚤市集（1月場）",
+    "original": "京都市役所前フリーマーケット2027年 1月24日",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "京都市役所前廣場",
+    "start": "2027-01-24",
+    "end": "2027-01-24",
+    "description": "京都市役所前的跳蚤市集時隔多年恢復舉辦。1月24日10:00至16:00，免費入場，雨天取消。",
+    "detail": "京都市役所前的跳蚤市集時隔多年恢復舉辦。1月24日10:00至16:00，免費入場，雨天取消。",
+    "kind": "shopping",
+    "category": "古物市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://ja.kyoto.travel/event/single.php?event_id=13288",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261216-kyoto-kawaramachi-arch",
+    "title": "首屆四條河原町手作市集",
+    "original": "第1回 四条河原町マルシェ～ものづくりArch～",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "京都河原町 Garden 1樓活動空間",
+    "start": "2026-12-16",
+    "end": "2026-12-19",
+    "description": "京都河原町 Garden 的手作市集，各日攤商可能不同，詳見主辦公告。",
+    "detail": "京都河原町 Garden 的手作市集，各日攤商可能不同，詳見主辦公告。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      12
+    ],
+    "sourceUrl": "https://ja.kyoto.travel/event/single.php?event_id=16084",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261219-osaka-daito-fukakita-market",
+    "title": "大阪大東深北綠地手作市集",
+    "original": "深北緑地公園 にぎわい祭り",
+    "prefecture": "大阪府",
+    "city": "大東市",
+    "venue": "深北綠地公園第一停車場旁、網球場前廣場",
+    "start": "2026-12-19",
+    "end": "2026-12-20",
+    "description": "10:00至15:30，公園內有手作雜貨和餐車。",
+    "detail": "10:00至15:30，公園內有手作雜貨和餐車。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      12
+    ],
+    "sourceUrl": "https://www.marche-osama.com/fukakitamaturi12/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261220-nara-yamatosaidaiji-market",
+    "title": "奈良大和西大寺站前手作市集",
+    "original": "大和西大寺駅前 手作り・ハンドメイドマルシェ",
+    "prefecture": "奈良縣",
+    "city": "奈良市",
+    "venue": "大和西大寺站北側草坪廣場",
+    "start": "2026-12-20",
+    "end": "2026-12-20",
+    "description": "10:00至15:00，在車站北側的草坪廣場展售手作雜貨。",
+    "detail": "10:00至15:00，在車站北側的草坪廣場展售手作雜貨。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      12
+    ],
+    "sourceUrl": "https://www.marche-osama.com/saidaiji12-20/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]
