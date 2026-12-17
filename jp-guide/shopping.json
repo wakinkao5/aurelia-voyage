@@ -4622,5 +4622,121 @@
     "detail": "11:00–15:00，入場方式請查主辦官網。",
     "verified": "2026-12-17",
     "status": "announced"
+  },
+  {
+    "id": "jp-261217-night5-kyoto-isetan-salon-chocolat",
+    "kind": "shopping",
+    "country": "日本",
+    "title": "京都伊勢丹 Salon du Chocolat 巧克力展售",
+    "original": "サロン・デュ・ショコラ2027",
+    "region": "關西",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "JR 京都伊勢丹10樓催物場",
+    "sourceUrl": "https://www.mistore.jp/store/kyoto/event_calendar/sdc.html",
+    "source": "JR 京都伊勢丹",
+    "start": "2027-01-20",
+    "end": "2027-02-14",
+    "months": [
+      1,
+      2
+    ],
+    "category": "季節食品展售",
+    "description": "京都車站的巧克力展售，和京都高島屋巧克力活動不同。",
+    "detail": "1/22–24部分時段入場受限。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-night5-osaka-hankyu-kutani",
+    "kind": "shopping",
+    "country": "日本",
+    "title": "梅田阪急現代加賀九谷燒展售",
+    "original": "現代加賀九谷作家展",
+    "region": "關西",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "阪急梅田本店9樓畫廊",
+    "sourceUrl": "https://www.hankyu-dept.co.jp/honten/event/index.html",
+    "source": "阪急梅田本店",
+    "start": "2027-01-12",
+    "end": "2027-01-17",
+    "months": [
+      1
+    ],
+    "category": "工藝展售",
+    "description": "加賀九谷燒創作者的彩繪瓷器展售。",
+    "detail": "免費入場，最終日17:00結束。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-night5-kobe-hankyu-galette",
+    "kind": "shopping",
+    "country": "日本",
+    "title": "神戶阪急國王派博覽會",
+    "original": "みんなのガレット博覧会 2027 神戸ガレット・デ・ロワ",
+    "region": "關西",
+    "prefecture": "兵庫縣",
+    "city": "神戶市",
+    "venue": "神戶阪急本館9樓催場",
+    "sourceUrl": "https://kfo.or.jp/kobegalettedesrois/",
+    "source": "神戶時尚協會",
+    "start": "2027-01-09",
+    "end": "2027-01-13",
+    "months": [
+      1
+    ],
+    "category": "季節食品展售",
+    "description": "神戶甜點及麵包店展售法國傳統新年國王派。",
+    "detail": "部分品牌限日期或數量。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-night5-kobe-hankyu-ekiben",
+    "kind": "shopping",
+    "country": "日本",
+    "title": "神戶阪急鐵路便當展售",
+    "original": "駅弁大会",
+    "region": "關西",
+    "prefecture": "兵庫縣",
+    "city": "神戶市",
+    "venue": "神戶阪急本館地階食品區",
+    "sourceUrl": "https://www.hankyu-dept.co.jp/kobe/event/index.html",
+    "source": "神戶阪急",
+    "start": "2027-01-04",
+    "end": "2027-01-07",
+    "months": [
+      1
+    ],
+    "category": "食品展售",
+    "description": "鐵路車站特色便當短期展售。",
+    "detail": "依當日品項及存量為準。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-night5-kobe-daimaru-hokkaido-winter",
+    "kind": "shopping",
+    "country": "日本",
+    "title": "大丸神戶北海道物產展",
+    "original": "北海道展",
+    "region": "關西",
+    "prefecture": "兵庫縣",
+    "city": "神戶市",
+    "venue": "大丸神戶店",
+    "sourceUrl": "https://www.daimaru.co.jp/kobe/topics/20261124_hokkaido.html",
+    "source": "大丸神戶店",
+    "start": "2026-12-09",
+    "end": "2026-12-22",
+    "months": [
+      12
+    ],
+    "category": "食品展售",
+    "description": "北海道各地食品的歲末物產展。",
+    "detail": "不同品牌有各自展售日，最終日18:00閉場。",
+    "verified": "2026-12-17",
+    "status": "announced"
   }
 ]
