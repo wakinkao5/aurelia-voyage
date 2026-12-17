@@ -353,6 +353,19 @@ addEventListener('aurelia-installed', () => {
 })
 
 const operationsSeen=new Set()
+let presenceKey='',presenceAfter=0
+function touchOperationsPresence(){
+  const uid=owner(), now=Date.now()
+  if(document.visibilityState!=='visible'||!uid||!accountRuntime?.mode().canSync||!accountRuntime.operations?.touchPresence)return
+  const key=uid+':'+taipeiDay()
+  if(presenceKey!==key){presenceKey=key;presenceAfter=0}
+  if(now<presenceAfter)return
+  presenceAfter=now+4*60*1000
+  void accountRuntime.operations.touchPresence().then(sent=>{
+    if(!sent&&presenceKey===key)presenceAfter=Date.now()+30000
+  }).catch(()=>{if(presenceKey===key)presenceAfter=Date.now()+30000})
+}
+for(const event of ['pointerdown','keydown','scroll'])document.addEventListener(event,touchOperationsPresence,{capture:true,passive:true})
 function recordOperations(){
   if(!accountRuntime?.mode().canSync || !owner())return
   const feature={home:'home',world:'explore',plan:'plan',encyclopedia:'guide',favorites:'favorites',books:'books',book:'books',today:'today',invite:'share',shared:'share',share:'share',toolbox:'tools'}[view]
@@ -851,7 +864,9 @@ function accountPage(){
 function operationsAllowed(){
   return accountRuntime?.email?.toLowerCase()===ADMIN_EMAIL && accountRuntime?.mode().canSync===true && Boolean(owner())
 }
+let opsPresenceTimer=0
 async function operationsPage(){
+  clearTimeout(opsPresenceTimer)
   heading('站長營運管理中心')
   if(!operationsAllowed()){
     main.append(el('p',{},'需要已驗證的站長帳號及網路連線。'));return
@@ -883,12 +898,33 @@ async function operationsPage(){
         ?'會員數依 Firebase Auth 目前仍有帳號的會員統計，不含匿名、系統及已刪除的帳號。'
         :'尚未取得近期 Firebase Auth 自動統計，不使用人工快照或首次觀測數代替。'),
       r.checkedAt?el('div',{class:'av-ops-stamp'},el('span',{},'最近統計更新：'+checkedDay),el('span',{},timestamp)):null)
+    const onlineTile=metric('目前在線／近 5 分鐘有操作',r.online,'blue')
+    const onlineValue=onlineTile.querySelector('dd')
+    const clock=ms=>new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(ms))
+    const onlineHint=el('p',{class:'av-ops-range'},'在線數更新 '+clock(r.onlineAt)+'；同一會員只算 1 人。曾使用指有登入並開啟網站的紀錄。')
+    const pollOnline=async()=>{
+      if(view!=='operations'||owner()!==uid||!panel.isConnected||!operationsAllowed())return
+      if(document.visibilityState==='visible'){
+        try{
+          const result=await accountRuntime.operations.onlineNow()
+          if(view!=='operations'||owner()!==uid||!panel.isConnected||!operationsAllowed())return
+          onlineValue.textContent=result.count==null?'尚無資料':number(result.count)
+          onlineValue.classList.toggle('av-ops-status',result.count==null)
+          onlineHint.textContent='在線數更新 '+clock(result.at)+'；同一會員只算 1 人。曾使用指有登入並開啟網站的紀錄。'
+        }catch{
+          onlineValue.textContent='暫無更新'
+          onlineValue.classList.add('av-ops-status')
+        }
+      }
+      if(view==='operations'&&panel.isConnected)opsPresenceTimer=setTimeout(pollOnline,60000)
+    }
     const metrics=el('dl',{class:'av-ops-grid'},
-      metric('累計註冊會員',r.registered,'green'),metric('累計成功登入會員（已觀測下限）',r.signedIn,'blue',true),
+      metric('累計註冊會員',r.registered,'green'),onlineTile,metric('曾使用過系統',r.everUsed,'violet'),
+      metric('累計成功登入會員（已觀測下限）',r.signedIn,'blue',true),
       metric('今日新增會員',r.newToday,'rose'),metric('本月新增會員（依可取得紀錄）',r.newThisMonth,'gold'),
       metric('今日活躍會員（DAU）',r.dailyActive,'green',true),
       metric('近30日活躍會員（MAU）',r.active30Days,'blue',true),metric('近30日新建旅遊書',r.booksCreated,'violet',true))
-    const parts=[header,metrics]
+    const parts=[header,metrics,onlineHint]
     const loginDetails=el('details',{class:'av-ops-details'},el('summary',{},'會員成功登入紀錄（僅站長）'))
     if(!r.loginLedgerReady)loginDetails.append(el('p',{},'登入事件尚無法讀取，不能用工作階段恢復記錄代替。'))
     else if(!r.history.length)loginDetails.append(el('p',{},'目前沒有已記錄的新登入事件；這不代表該期間沒有人登入。'))
@@ -969,6 +1005,7 @@ async function operationsPage(){
     }
     parts.push(row(action('重新整理',()=>go('operations')),action('返回設定',()=>go('settings'))))
     panel.replaceChildren(...parts)
+    opsPresenceTimer=setTimeout(pollOnline,60000)
   }catch{
     if(view==='operations'&&owner()===uid)panel.replaceChildren(el('p',{role:'alert'},'目前無法取得營運統計，請確認網路與站長權限。'),action('重試',()=>go('operations')))
   }
