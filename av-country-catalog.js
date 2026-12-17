@@ -1,6 +1,7 @@
 import {previewCountry} from './av-country-registry.js'
 // Lazy country catalogue adapter, local to the Phase 9 preview.
 import {guideCategories} from './guide-categories.js'
+const localizationPending=new Map()
 const configs=new Map(), shardCache=new Map(), browseCache=new Map(), searchCache=new Map(), maxCache=6
 const id=/^[a-z0-9-]{2,40}$/
 const localName=x=>x?.name?.zhHant||x?.name?.ko||x?.name?.en||x?.ko||x?.id||''
@@ -20,11 +21,18 @@ async function json(path) {
  const plain=res.body.pipeThrough(new DecompressionStream('gzip'))
  return new Response(plain).json()
 }
+function localizationData(code,descriptor) {
+ if(code!=='kr')return Promise.resolve({})
+ if(!localizationPending.has(code))localizationPending.set(code,json(descriptor.catalogue+'verified-localizations.json')
+  .then(value=>value.schema==='kr-verified-localizations/1'&&value.records&&typeof value.records==='object'?value.records:{})
+  .catch(()=>{localizationPending.delete(code);return {}}))
+ return localizationPending.get(code)
+}
 export async function readCountryCatalogue(code) {
  const descriptor=previewCountry(code)
  if(!id.test(code)||!descriptor)throw Error('country-id-invalid')
  if(!configs.has(code)){
-  configs.set(code,Promise.all([json(descriptor.geography),json(descriptor.catalogue+'index.json')]).then(([geo,m])=>{
+  configs.set(code,Promise.all([json(descriptor.geography),json(descriptor.catalogue+'index.json'),localizationData(code,descriptor)]).then(([geo,m,localizations])=>{
    if(!Array.isArray(geo.regions)||!Array.isArray(geo.provinces)||!Array.isArray(geo.cities)||!m.shards)throw Error('country-catalogue-invalid')
    const map=list=>new Map(list.map(x=>[x.id,x]))
    const cities=map([...geo.cities,...(geo.municipalities||[])]),provinces=map(geo.provinces),regions=map(geo.regions)
@@ -32,7 +40,7 @@ export async function readCountryCatalogue(code) {
    if([...cities.values()].some(x=>!provinces.has(x.provinceId))||[...provinces.values()].some(x=>!regions.has(x.regionId)))throw Error('orphan-geo-node')
    const shards=Array.isArray(m.shards)?m.shards:Object.entries(m.shards).map(([k,v])=>({...v,provinceId:v.provinceId||k}))
    if(shards.some(s=>!provinces.has(s.provinceId)||!/^[-a-zA-Z0-9]+\.json(?:\.gz)?$/.test(s.file||'')))throw Error('invalid-catalogue-shard')
-   return {geo,index:m,shards,cities,provinces,regions,code,descriptor}
+   return {geo,index:m,shards,cities,provinces,regions,code,descriptor,localizations}
   }).catch(err=>{configs.delete(code);throw err}))
  }
  return configs.get(code)
@@ -162,14 +170,16 @@ export function cataloguePlace(row,model) {
  const photo=row.photo; const approved=row.zhHant&&row.nameProof
  const flags=row.flags||row.verified||{}
  const detail=row.details||{}
+ const localized=model.localizations?.[row.id]
+ const verified=localized?.ko===ko&&localized.addressKo===row.address&&localized.sources?.every(x=>Boolean(secure(x)))?localized:null
  return {key:row.id,id:row.id,name:approved?row.zhHant:ko,local:ko,nativeLocale:'ko',destination:label,
   city:localName(city),pref:localName(p),region:localName(g),prefCode:p.id,cityId:city.id,provinceId:p.id,
   tags:[guideCategories.find(x=>x.id===category)?.label||row.category],nationalCategory:category,
-  nationalRecord:true,legacyPhotoEligible:false,basic:!detail.introductionKo,
+  nationalRecord:true,legacyPhotoEligible:false,basic:!verified?.introductionZhHant,
   verifiedLocalizedName:approved?{locale:'zh-Hant',source:row.nameProof.source||row.nameProof.upstream||row.source,value:row.zhHant}:null,
-  pin:[row.lat,row.lon],address:row.address,source:secure(row.source),intro:flags.details?detail.introductionKo||'':'',
-  officialSources:[secure(detail.source),secure(detail.website)].filter(Boolean),transport:detail.transport||'',
-  hours:typeof detail.hours==='string'?detail.hours:'',caution:'未核實的介紹、照片或營業資訊未列為已完成。',
+  pin:[row.lat,row.lon],address:verified?.addressZhHant?verified.addressZhHant+'（'+row.address+'）':row.address,source:secure(row.source),intro:verified?.introductionZhHant||'',detailZhHant:verified?.detailZhHant||'',
+  officialSources:[...new Set([...(verified?.sources||[]),detail.source,detail.website].map(secure).filter(Boolean))],transport:verified?.transportZhHant||'',
+  hours:[verified?.hoursZhHant,verified?.closureZhHant?'休館：'+verified.closureZhHant:'',verified?.feesZhHant?'費用：'+verified.feesZhHant:''].filter(Boolean).join(' '),caution:'未核實的介紹、照片或營業資訊未列為已完成。',
   photo:flags.photo&&photo?.url&&photo?.author&&photo?.license&&photo?.licenseUrl&&photo?.thumbnailVerified
     ?{src:secure(photo.thumb||photo.url),alt:ko,credit:photo.author,creditUrl:secure(photo.source),license:photo.license,licenseUrl:secure(photo.licenseUrl)}:null}
 }

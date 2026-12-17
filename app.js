@@ -2459,7 +2459,7 @@ function guideCard(s,item=placeFavorite(s),mainCategoryLabel){
   const intro=(!jpTrust||(trust&2))?s.intro:''
   const transit=(!jpTrust||(trust&8))?(s.transportZhHant||s.transport):''
   const hours=(!jpTrust||(trust&16))?(s.hoursZhHant||s.hours):''
-  const longDescription=jpTrust&&(trust&4)?s.detailZhHant:''
+  const longDescription=(jpTrust&&(trust&4))||s.destination==='韓國'?s.detailZhHant:''
   const summary=jpTrust?((intro||'').length>80?intro.slice(0,77)+'…':intro):
     s.basic?null:(s.intro||'').length>80?s.intro.slice(0,77).replace(/[，、。]?[^，、。]{0,18}$/,'')+'…':s.intro
   const nativeAddress=jpTrust&&s.address?s.address:''

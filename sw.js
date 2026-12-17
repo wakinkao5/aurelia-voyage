@@ -76,6 +76,23 @@ self.addEventListener('fetch', event => {
     })())
     return
   }
+  // Night data updates: revalidate only these files; retain existing offline caches.
+  const refreshedData=!url.search&&/^(?:jp222\/(?:recommendations|p28|p29)\.json|data\/kr-catalog\/verified-localizations\.json)$/.test(relative)
+  if(refreshedData){
+    event.respondWith((async()=>{
+      const db=await caches.open(relative.startsWith('jp222/')?catalogueCache:krCache)
+      const cached=await db.match(event.request)
+      try{
+        const res=await fetch(event.request,{cache:'no-cache',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(5500):undefined})
+        if(res.ok&&/application\/json/i.test(res.headers.get('content-type')||'')){
+          await db.put(event.request,res.clone()).catch(()=>{})
+          return res
+        }
+        return cached||res
+      }catch(error){if(cached)return cached;throw error}
+    })())
+    return
+  }
   const catalog=/^jp222\/(?:manifest|recommendations|b1|p[0-4]\d|s[1-9])\.json$/.test(relative)
   if(catalog&&!url.search){
     event.respondWith((async()=>{
