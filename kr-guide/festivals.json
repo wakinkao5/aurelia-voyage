@@ -5090,5 +5090,144 @@
         "url": "https://setec.or.kr/front/schedule/view.do?sIdx=2326"
       }
     ]
+  },
+  {
+    "id": "kr-festival-acc-gwangju-asian-winter-new-year-2627",
+    "title": "光州亞洲文化殿堂《亞洲的冬天與新年》",
+    "original": "ACC 도서관 특별전 《아시아의 겨울과 새해》",
+    "kind": "festival",
+    "category": "文化展演",
+    "venue": "亞洲文化殿堂圖書館大廳",
+    "description": "以書籍、照片及影像探索亞洲各地的冬季與新年傳統。",
+    "sourceUrl": "https://www.acc.go.kr/main/exhibition.do?PID=0202&action=Read&bnkey=EM_0000010454",
+    "verified": "2026-12-18",
+    "evidence": "亞洲文化殿堂＋亞洲文化殿堂展期公告",
+    "status": "announced",
+    "regionId": "kr-r05",
+    "provinceId": "kr-24",
+    "cityId": "kr-12210",
+    "region": "光州・全南地區",
+    "province": "光州廣域市",
+    "city": "東區",
+    "start": "2026-12-15",
+    "end": "2027-01-31",
+    "sources": [
+      {
+        "name": "亞洲文化殿堂",
+        "url": "https://www.acc.go.kr/main/exhibition.do?PID=0202&action=Read&bnkey=EM_0000010454"
+      },
+      {
+        "name": "亞洲文化殿堂展期公告",
+        "url": "https://www.acc.go.kr/main/board/board.do?PID=0703&action=Read&boardID=REFERECEROOM&category=&idx=1994"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-ulsan-industry-dreams-2627",
+    "title": "蔚山市立美術館《工業之夢，人的時間》",
+    "original": "산업의 꿈, 사람의 시간",
+    "kind": "festival",
+    "category": "文化展演",
+    "venue": "蔚山市立美術館第1展覽室",
+    "description": "透過攝影、檔案及藝術作品理解蔚山工業發展與居民生活。",
+    "sourceUrl": "https://www.ulsan.go.kr/s/uam/bbs/view.ulsan?bbsId=BBS_0000000000000174&dataId=60640&mId=001003001000000000",
+    "verified": "2026-12-18",
+    "evidence": "蔚山市立美術館",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-26",
+    "cityId": "kr-31110",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "蔚山廣域市",
+    "city": "中區",
+    "start": "2026-11-05",
+    "end": "2027-02-21",
+    "sources": [
+      {
+        "name": "蔚山市立美術館",
+        "url": "https://www.ulsan.go.kr/s/uam/bbs/view.ulsan?bbsId=BBS_0000000000000174&dataId=60640&mId=001003001000000000"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-gwangyang-bae-unsoung-portrait-2627",
+    "title": "光陽全南美術館《裴雲成：異鄉人的肖像》",
+    "original": "배운성: 이방인의 초상",
+    "kind": "festival",
+    "category": "文化展演",
+    "venue": "全南美術館（順光路660號）",
+    "description": "從畫作與檔案了解韓國近代藝術家裴雲成。",
+    "sourceUrl": "https://www.mcst.go.kr/site/s_culture/culture/cultureView.jsp?pRo=841&pSeq=78362",
+    "verified": "2026-12-18",
+    "evidence": "韓國文化體育觀光部",
+    "status": "announced",
+    "regionId": "kr-r05",
+    "provinceId": "kr-36",
+    "cityId": "kr-12190",
+    "region": "光州・全南地區",
+    "province": "全羅南道",
+    "city": "光陽市",
+    "start": "2026-11-10",
+    "end": "2027-02-28",
+    "sources": [
+      {
+        "name": "韓國文化體育觀光部",
+        "url": "https://www.mcst.go.kr/site/s_culture/culture/cultureView.jsp?pRo=841&pSeq=78362"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-jeonju-records-for-the-people-2627",
+    "title": "國立全州博物館《為百姓留下的紀錄》",
+    "original": "백성을 위한 기록",
+    "kind": "festival",
+    "category": "文化展演",
+    "venue": "國立全州博物館常設展館2樓全州與朝鮮王室室",
+    "description": "以王室親耕儀軌、農書與農村風俗畫介紹朝鮮時期農耕。",
+    "sourceUrl": "https://jeonju.museum.go.kr/special.es?act=view&mid=a10201010000&seq=1714",
+    "verified": "2026-12-18",
+    "evidence": "國立全州博物館",
+    "status": "announced",
+    "regionId": "kr-r04",
+    "provinceId": "kr-35",
+    "cityId": "kr-52111",
+    "region": "全北地區",
+    "province": "全北特別自治道",
+    "city": "全州市 · Wansan-gu",
+    "start": "2026-12-15",
+    "end": "2027-03-16",
+    "sources": [
+      {
+        "name": "國立全州博物館",
+        "url": "https://jeonju.museum.go.kr/special.es?act=view&mid=a10201010000&seq=1714"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-cheongju-song-siyeol-final-counsel-2627",
+    "title": "國立清州博物館《尤庵宋時烈的最後囑咐：直》",
+    "original": "우암 송시열의 마지막 당부 直 곧음",
+    "kind": "festival",
+    "category": "文化展演",
+    "venue": "國立清州博物館清明館特展室",
+    "description": "博物館40週年與宋時烈誕辰420週年紀念展。",
+    "sourceUrl": "https://cheongju.museum.go.kr/www/speclExbiView.do?exbiNo=159&key=453",
+    "verified": "2026-12-18",
+    "evidence": "國立清州博物館",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-33",
+    "cityId": "kr-43111",
+    "region": "忠清地區",
+    "province": "忠清北道",
+    "city": "清州市 · Sangdang-gu",
+    "start": "2026-12-23",
+    "end": "2027-03-14",
+    "sources": [
+      {
+        "name": "國立清州博物館",
+        "url": "https://cheongju.museum.go.kr/www/speclExbiView.do?exbiNo=159&key=453"
+      }
+    ]
   }
 ]
