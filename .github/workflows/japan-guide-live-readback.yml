@@ -1,0 +1,24 @@
+name: Verify deployed Japan guide data
+on:
+  push:
+    branches: [main]
+    paths:
+      - jp-guide/festivals.json
+      - jp-guide/shopping.json
+      - tools/verify_japan_guide_live.py
+      - .github/workflows/japan-guide-live-readback.yml
+permissions:
+  contents: read
+concurrency:
+  group: av-japan-guide-live-readback
+  cancel-in-progress: true
+jobs:
+  readback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compare production JSON with committed data
+        run: python3 -B tools/verify_japan_guide_live.py
