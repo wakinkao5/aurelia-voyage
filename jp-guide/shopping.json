@@ -5115,5 +5115,28 @@
     "verified": "2026-12-18",
     "status": "announced",
     "time": "最後一天18:00結束；內用最後點餐為結束前30分鐘"
+  },
+  {
+    "id": "jp-270103-osaka-hankyu-makuake-exhibition",
+    "title": "阪急梅田 Makuake 新創商品體驗展",
+    "original": "さわれるMakuake",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "阪急梅田本店9樓祝祭廣場",
+    "start": "2027-01-03",
+    "end": "2027-01-10",
+    "description": "在阪急梅田本店實地體驗日本為主的約30個新創企畫；末日17:00結束。",
+    "detail": "在阪急梅田本店實地體驗日本為主的約30個新創企畫；末日17:00結束。",
+    "kind": "shopping",
+    "category": "限定展售",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://website.hankyu-dept.co.jp/honten/h/japanandme/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]

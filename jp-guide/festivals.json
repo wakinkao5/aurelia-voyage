@@ -7828,5 +7828,28 @@
     "verified": "2026-12-18",
     "status": "announced",
     "time": "00:00起"
+  },
+  {
+    "id": "jp-270109-osaka-tenmangu-tenjin-ebisu",
+    "title": "大阪天滿宮天滿天神惠比壽祭",
+    "original": "大阪天満宮 天満天神えびす祭",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "大阪天滿宮",
+    "start": "2027-01-09",
+    "end": "2027-01-11",
+    "description": "祭典由9日宵祭揭幕，10日舉行十日惠比壽大祭，11日以還幸儀式收尾。",
+    "detail": "祭典由9日宵祭揭幕，10日舉行十日惠比壽大祭，11日以還幸儀式收尾。",
+    "kind": "festival",
+    "category": "傳統祭典",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://osakatemmangu.or.jp/saijireki/ebisu",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]
