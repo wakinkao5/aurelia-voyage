@@ -5835,5 +5835,202 @@
         "url": "https://jgpm.ggcf.kr/exhibitions/115"
       }
     ]
+  },
+  {
+    "id": "kr-festival-seoul-sema-lee-seulgi-2627",
+    "title": "首爾市立美術館：Lee Seulgi 作品展",
+    "original": "요모조모 이슬기",
+    "kind": "festival",
+    "category": "藝術展覽",
+    "venue": "首爾市立美術館西小門本館1樓",
+    "description": "展出 Lee Seulgi 的不同媒材作品，包含由工藝製作與日常物件延伸的創作。",
+    "sourceUrl": "https://sema.seoul.go.kr/kr/whatson/exhibition/detail?exNo=1596752",
+    "verified": "2026-12-18",
+    "evidence": "首爾市立美術館",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11140",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "中區",
+    "start": "2026-11-26",
+    "end": "2027-02-28",
+    "sources": [
+      {
+        "name": "首爾市立美術館",
+        "url": "https://sema.seoul.go.kr/kr/whatson/exhibition/detail?exNo=1596752"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-seoul-photosema-waves-2627",
+    "title": "擴散的浪潮：韓國攝影先驅作品展",
+    "original": "확산의 물결",
+    "kind": "festival",
+    "category": "藝術展覽",
+    "venue": "首爾市立攝影美術館2樓第1及第2展室",
+    "description": "透過六位攝影家的作品，回顧韓國攝影發展。與3樓同期的《閉上眼睛》不同。",
+    "sourceUrl": "https://sema.seoul.go.kr/kr/whatson/exhibition/detail?exNo=1607817",
+    "verified": "2026-12-18",
+    "evidence": "首爾市立攝影美術館",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11320",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "道峰區",
+    "start": "2026-11-25",
+    "end": "2027-03-21",
+    "sources": [
+      {
+        "name": "首爾市立攝影美術館",
+        "url": "https://sema.seoul.go.kr/kr/whatson/exhibition/detail?exNo=1607817"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-seoul-photosema-eyes-closed-2627",
+    "title": "閉上眼睛：首爾攝影美術館當代展",
+    "original": "눈을 감으면",
+    "kind": "festival",
+    "category": "藝術展覽",
+    "venue": "首爾市立攝影美術館3樓第3及第4展室",
+    "description": "展出當代藝術家以攝影、觸覺與氣味為線索的作品。",
+    "sourceUrl": "https://sema.seoul.go.kr/kr/whatson/exhibition/detail?exNo=1616117",
+    "verified": "2026-12-18",
+    "evidence": "首爾市立攝影美術館",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11320",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "道峰區",
+    "start": "2026-12-18",
+    "end": "2027-04-04",
+    "sources": [
+      {
+        "name": "首爾市立攝影美術館",
+        "url": "https://sema.seoul.go.kr/kr/whatson/exhibition/detail?exNo=1616117"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-busan-moca-symbiotic-weaving-2627",
+    "title": "釜山現代美術館平台：共生編織",
+    "original": "2026 부산현대미술관 플랫폼_공생 직조",
+    "kind": "festival",
+    "category": "藝術展覽",
+    "venue": "釜山現代美術館（沙下區）",
+    "description": "透過永續紡織材料與設計作品，探討編織及共同使用資源的方式。",
+    "sourceUrl": "https://www.busan.go.kr/moca/exhibition01/1762021",
+    "verified": "2026-12-18",
+    "evidence": "釜山現代美術館＋韓國文化體育觀光部",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-21",
+    "cityId": "kr-26380",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "釜山廣域市",
+    "city": "沙下區",
+    "start": "2026-12-11",
+    "end": "2027-03-07",
+    "sources": [
+      {
+        "name": "釜山現代美術館",
+        "url": "https://www.busan.go.kr/moca/exhibition01/1762021"
+      },
+      {
+        "name": "韓國文化體育觀光部",
+        "url": "https://www.mcst.go.kr/site/s_culture/culture/cultureView.jsp?pRo=720&pSeq=79660"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-daegu-dam-lee-myungmi-2627",
+    "title": "大邱美術館李明美特展：再也無法說下去",
+    "original": "이명미: 더 이상은 말할 수 없다",
+    "kind": "festival",
+    "category": "藝術展覽",
+    "venue": "大邱美術館第2、3展室及下沉庭園",
+    "description": "第26屆李仁星美術獎得主特展，展出藝術家 Lee Myungmi 的作品。",
+    "sourceUrl": "https://www.culture.go.kr/portal/cltInfo/oneCltInfo/oneCltInfoView.do?menuNo=200010&pblprfrSn=408060",
+    "verified": "2026-12-18",
+    "evidence": "韓國文化入口網",
+    "status": "announced",
+    "regionId": "kr-r06",
+    "provinceId": "kr-22",
+    "cityId": "kr-27260",
+    "region": "大邱・慶北地區",
+    "province": "大邱廣域市",
+    "city": "壽城區",
+    "start": "2026-11-03",
+    "end": "2027-02-14",
+    "sources": [
+      {
+        "name": "韓國文化入口網",
+        "url": "https://www.culture.go.kr/portal/cltInfo/oneCltInfo/oneCltInfoView.do?menuNo=200010&pblprfrSn=408060"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-daegu-dam-goya-prints-2627",
+    "title": "哥雅版畫：我看見了",
+    "original": "고야의 판화: 나는 그것을 보았다",
+    "kind": "festival",
+    "category": "藝術展覽",
+    "venue": "大邱美術館第6展室",
+    "description": "大邱美術館開館15週年相關館藏展，展出西班牙藝術家哥雅的版畫。",
+    "sourceUrl": "https://www.culture.go.kr/portal/cltInfo/oneCltInfo/oneCltInfoView.do?menuNo=200010&pblprfrSn=408510",
+    "verified": "2026-12-18",
+    "evidence": "韓國文化入口網",
+    "status": "announced",
+    "regionId": "kr-r06",
+    "provinceId": "kr-22",
+    "cityId": "kr-27260",
+    "region": "大邱・慶北地區",
+    "province": "大邱廣域市",
+    "city": "壽城區",
+    "start": "2026-09-15",
+    "end": "2027-02-14",
+    "sources": [
+      {
+        "name": "韓國文化入口網",
+        "url": "https://www.culture.go.kr/portal/cltInfo/oneCltInfo/oneCltInfoView.do?menuNo=200010&pblprfrSn=408510"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-daegu-dam-thidet-time-2627",
+    "title": "Stéphane Thidet：錯位的時間",
+    "original": "스테판 티데: 시간의 어긋남",
+    "kind": "festival",
+    "category": "藝術展覽",
+    "venue": "大邱美術館 Eomi Hall（어미홀）",
+    "description": "大邱美術館大型空間展出 Stéphane Thidet 的作品，與同館的哥雅版畫展分開。",
+    "sourceUrl": "https://www.mcst.go.kr/site/s_culture/culture/cultureView.jsp?pRo=849&pSeq=76877",
+    "verified": "2026-12-18",
+    "evidence": "韓國文化體育觀光部＋韓國文化入口網",
+    "status": "announced",
+    "regionId": "kr-r06",
+    "provinceId": "kr-22",
+    "cityId": "kr-27260",
+    "region": "大邱・慶北地區",
+    "province": "大邱廣域市",
+    "city": "壽城區",
+    "start": "2026-10-20",
+    "end": "2027-02-14",
+    "sources": [
+      {
+        "name": "韓國文化體育觀光部",
+        "url": "https://www.mcst.go.kr/site/s_culture/culture/cultureView.jsp?pRo=849&pSeq=76877"
+      },
+      {
+        "name": "韓國文化入口網",
+        "url": "https://www.culture.go.kr/portal/cltInfo/oneCltInfo/oneCltInfoView.do?menuNo=200010&pblprfrSn=402872"
+      }
+    ]
   }
 ]
