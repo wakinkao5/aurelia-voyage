@@ -1729,5 +1729,13 @@ export const japanNameCorrections = {
     "pref": "02",
     "source": "https://aomori-tourism.com/tw/spot/detail_68.html",
     "zh": "青函隧道紀念館"
+  },
+  "Q11628333": {
+    "local": "西方寺",
+    "method": "official-tourism-name",
+    "original": "西方寺",
+    "pref": "04",
+    "source": "https://tw.visitmiyagi.com/articles/exploring-jogi/",
+    "zh": "定義如來西方寺"
   }
 };
