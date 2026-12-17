@@ -17,6 +17,10 @@ def calendars(today):
     import datetime as dt
     next_month=(today.replace(day=28)+dt.timedelta(days=4)).replace(day=1)
     return [
+      Calendar('https://www.visit-hokkaido.jp/event/index.html',r'/event/detail_[0-9]+\.html','北海道','北海道'),
+      Calendar('https://www.ataminews.gr.jp/event',r'/event/[0-9]+','中部','靜岡縣','熱海市'),
+      Calendar('https://www.at-nagasaki.jp/event',r'/(?:event|news)/[0-9]+','九州','長崎縣','長崎市'),
+      Calendar('https://www.amu-n.co.jp/newsevent/',r'/newsevent/detail/(?:[0-9]{6}(?:_[0-9]+)?|index_cd-[0-9]{6})\.html','九州','長崎縣','長崎市'),
       Calendar('https://ja.kyoto.travel/event/search.php?category_id=4',r'/event/single\.php','關西','京都府','京都市',('event_id',)),
       Calendar('https://osaka-info.jp/event/?month='+today.strftime('%Y-%m'),r'/event/[a-z0-9][a-z0-9-]+/?','關西','大阪府'),
       Calendar('https://osaka-info.jp/event/?month='+next_month.strftime('%Y-%m'),r'/event/[a-z0-9][a-z0-9-]+/?','關西','大阪府'),

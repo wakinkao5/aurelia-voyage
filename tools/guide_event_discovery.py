@@ -34,7 +34,7 @@ def main():
     index_file=a.state/'jp-event-directory-queue.json'
     queue=load_json(index_file) if index_file.exists() else {}
     examined=[]
-    for seed in calendars(today):
+    for seed in sorted(calendars(today),key=lambda s: checks.get(s.url,{}).get('seen','')):
         if a.region and a.region!=seed.region:continue
         if len(examined)>=min(a.limit//4,3) or checks.get(seed.url,{}).get('seen')==now:continue
         info,body=reader.get(seed.url,checks.get(seed.url));examined.append(seed.url)

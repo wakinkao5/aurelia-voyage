@@ -1,0 +1,89 @@
+[
+  {
+    "record": {
+      "id": "jp-261217-nagasaki-amu-harry",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "九州",
+      "prefecture": "長崎縣",
+      "city": "長崎市",
+      "start": "2026-12-12",
+      "end": "2026-12-27",
+      "months": [
+        12
+      ],
+      "category": "百貨快閃",
+      "title": "長崎 AMU｜哈利波特快閃店",
+      "original": "ハリー・ポッター POP-UP STORE",
+      "venue": "AMU PLAZA 長崎新館 2 樓",
+      "sourceUrl": "https://www.amu-n.co.jp/newsevent/detail/261210_2.html",
+      "source": "AMU PLAZA 長崎官方",
+      "description": "JR 九州合作的角色商品快閃店，限定品與贈品依官方條件供應。",
+      "detail": "時間、入場及各項販售細節依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "ハリー・ポッター POP-UP STORE",
+      "新館2階イベントスペース"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-nagasaki-amu-oz",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "九州",
+      "prefecture": "長崎縣",
+      "city": "長崎市",
+      "start": "2026-09-05",
+      "end": "2026-12-27",
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "category": "百貨快閃",
+      "title": "長崎 AMU｜OZ ピース快閃展售",
+      "original": "OZ ピース",
+      "venue": "AMU PLAZA 長崎本館 3 樓",
+      "sourceUrl": "https://www.amu-n.co.jp/newsevent/detail/index_cd-001192.html",
+      "source": "AMU PLAZA 長崎官方",
+      "description": "本館期間限定店，官方已延長展售到 12 月 27 日。",
+      "detail": "時間、入場及各項販售細節依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "OZ ピース",
+      "ロペピクニック横ポップアップスペース"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-nagasaki-amu-marche",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "九州",
+      "prefecture": "長崎縣",
+      "city": "長崎市",
+      "start": "2026-12-18",
+      "end": "2026-12-25",
+      "months": [
+        12
+      ],
+      "category": "節慶市集",
+      "title": "長崎站海鷗廣場耶誕市集",
+      "original": "AMU Christmas Marche",
+      "venue": "長崎站前海鷗廣場",
+      "sourceUrl": "https://www.amu-n.co.jp/newsevent/detail/index_cd-001446.html",
+      "source": "AMU PLAZA 長崎官方",
+      "description": "長崎站前市集有熱飲、甜點、餐食與耶誕小物，平日和週末開場時間不同。",
+      "detail": "時間、入場及各項販售細節依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "AMU Christmas Marche",
+      "かもめ広場"
+    ]
+  }
+]
