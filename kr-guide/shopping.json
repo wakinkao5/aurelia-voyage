@@ -1857,5 +1857,67 @@
         "url": "https://m.jejunews.com/news/articleView.html?idxno=2229263"
       }
     ]
+  },
+  {
+    "id": "kr-shopping-coex-craft-trend-fair-2026",
+    "title": "首爾 COEX 韓國工藝趨勢展售會",
+    "original": "2026 공예트렌드페어",
+    "kind": "shopping",
+    "category": "工藝展售",
+    "venue": "首爾 COEX A 館",
+    "description": "工藝家、工房與藝廊展售陶瓷、首飾、桌上用品等。12月17日至19日10:00–19:00，20日10:00–18:00。主辦方表示預售已結束，現場購票以當日狀況為準。",
+    "sourceUrl": "https://www.kcdf.or.kr/brd/board/324/L/menu/293?bbIdx=9289&brdCodeValue=&brdType=R&thisPage=1",
+    "verified": "2026-12-18",
+    "evidence": "韓國工藝設計文化振興院＋工藝趨勢展官方網站",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11680",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "江南區",
+    "start": "2026-12-17",
+    "end": "2026-12-20",
+    "sources": [
+      {
+        "name": "韓國工藝設計文化振興院",
+        "url": "https://www.kcdf.or.kr/brd/board/324/L/menu/293?bbIdx=9289&brdCodeValue=&brdType=R&thisPage=1"
+      },
+      {
+        "name": "工藝趨勢展官方網站",
+        "url": "https://www.crafttrendfair.co.kr/"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-yeouido-hangang-dessert-market-2026",
+    "title": "首爾汝矣島冬季韓式甜點市集",
+    "original": "봄ON한강 K-디저트 플리마켓",
+    "kind": "shopping",
+    "category": "美食市集",
+    "venue": "汝矣島漢江公園活動廣場",
+    "description": "冬季漢江節的汝矣島甜點市集，12月19日至27日13:00–20:00共有8個韓式甜點攤位。部分年糕手作另有指定日，並非天天舉辦；本場與纛島聖誕市集為不同場地。",
+    "sourceUrl": "https://hangang.seoul.go.kr/www/eventMng/detail.do?evntSn=496&mid=538&srchType=list",
+    "verified": "2026-12-18",
+    "evidence": "首爾市未來漢江本部＋首爾市節慶入口官方海報",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11560",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "永登浦區",
+    "start": "2026-12-19",
+    "end": "2026-12-27",
+    "sources": [
+      {
+        "name": "首爾市未來漢江本部",
+        "url": "https://hangang.seoul.go.kr/www/eventMng/detail.do?evntSn=496&mid=538&srchType=list"
+      },
+      {
+        "name": "首爾市節慶入口官方海報",
+        "url": "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=1004"
+      }
+    ]
   }
 ]
