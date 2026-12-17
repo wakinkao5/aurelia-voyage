@@ -5161,5 +5161,120 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-261209-osaka-hanshin-nanbu-ironware",
+    "title": "阪神梅田南部鐵器展售",
+    "original": "岩手県「幸工芸」南部鉄器 POP-UP SHOP",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "阪神梅田本店7樓匠工藝活動區",
+    "start": "2026-12-09",
+    "end": "2026-12-22",
+    "description": "岩手幸工藝展售南部鐵器，包含傳統工藝師製作的鐵壺。末日18:00結束。",
+    "detail": "岩手幸工藝展售南部鐵器，包含傳統工藝師製作的鐵壺。末日18:00結束。",
+    "kind": "shopping",
+    "category": "工藝展售",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      12
+    ],
+    "sourceUrl": "https://www.hanshin-dept.jp/hshonten/shopnews/detail/12719338_3429.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261216-osaka-hanshin-kawamata-silk",
+    "title": "阪神梅田福島川俁絲綢展售",
+    "original": "福島県「湊屋・川俣シルク」POP-UP SHOP",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "阪神梅田本店7樓匠工藝活動區",
+    "start": "2026-12-16",
+    "end": "2026-12-22",
+    "description": "福島縣川俁町的湊屋展售採用當地絲綢製成的生活用品。末日18:00結束。",
+    "detail": "福島縣川俁町的湊屋展售採用當地絲綢製成的生活用品。末日18:00結束。",
+    "kind": "shopping",
+    "category": "工藝展售",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      12
+    ],
+    "sourceUrl": "https://www.hanshin-dept.jp/hshonten/shopnews/detail/12719423_3429.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261216-osaka-hanshin-yearend-used-books",
+    "title": "阪神梅田歲末古書市集",
+    "original": "歳末阪神古書ノ市",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "阪神梅田本店8樓催場",
+    "start": "2026-12-16",
+    "end": "2026-12-21",
+    "description": "集結文學、藝術、漫畫及生活類二手書，今年增設美術書專區。末日17:00結束。",
+    "detail": "集結文學、藝術、漫畫及生活類二手書，今年增設美術書專區。末日17:00結束。",
+    "kind": "shopping",
+    "category": "古物市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      12
+    ],
+    "sourceUrl": "https://www.hanshin-dept.jp/hshonten/saiji/detail_b/12717876_3395.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261216-osaka-hanshin-matcha-christmas",
+    "title": "阪神梅田抹茶聖誕甜點展售",
+    "original": "抹茶クリスマス2026",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "阪神梅田本店1樓食祭露台",
+    "start": "2026-12-16",
+    "end": "2026-12-25",
+    "description": "以抹茶甜點為主題的聖誕展售，檔期至12月25日；品牌依不同日期輪替。",
+    "detail": "以抹茶甜點為主題的聖誕展售，檔期至12月25日；品牌依不同日期輪替。",
+    "kind": "shopping",
+    "category": "季節食品展售",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      12
+    ],
+    "sourceUrl": "https://website.hanshin-dept.jp/hshonten/contents/str/20261216.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270106-kyoto-isetan-newyear-painting-market",
+    "title": "京都伊勢丹新春繪畫展售",
+    "original": "新春絵画 感謝市",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "JR京都伊勢丹10樓藝術空間",
+    "start": "2027-01-06",
+    "end": "2027-01-11",
+    "description": "展售多件日本畫和西洋畫。末日18:00結束。",
+    "detail": "展售多件日本畫和西洋畫。末日18:00結束。",
+    "kind": "shopping",
+    "category": "限定展售",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.mistore.jp/store/kyoto/shops/experience/hobby_stationery/shopnews_list/shopnews032.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]
