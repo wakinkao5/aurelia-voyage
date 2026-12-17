@@ -874,9 +874,12 @@ async function operationsPage(){
   const uid=owner()
   const panel=card(el('p',{role:'status'},'正在讀取營運統計…'))
   panel.classList.add('av-ops-board')
+  const waiting=['累計註冊會員','目前在線／近 5 分鐘有操作','曾使用過系統','累計成功登入會員（已觀測下限）','今日新增會員','本月新增會員（依可取得紀錄）','今日活躍會員（DAU）','近30日活躍會員（MAU）','近30日新建旅遊書']
+  panel.append(el('dl',{class:'av-ops-grid'},waiting.map(label=>el('div',{class:'av-ops-metric tone-green'},el('dt',{},label),el('dd',{class:'av-ops-status'},'尚無資料')))))
   main.append(panel,renderFeedbackAdmin({runtime:accountRuntime}))
   try{
-    const r=await accountRuntime.operations.report()
+    const r=await accountRuntime.operations.report().catch(e=>({today:taipeiDay(),activityReady:false,
+      sources:{session:['verified-account-required','admin-required','session-changed'].includes(e?.message)?e.message:'read-failed'}}))
     if(view!=='operations'||owner()!==uid||!operationsAllowed())return
     const number=n=>Number.isFinite(n)?n.toLocaleString('zh-TW'):'—'
     const dayLabel=day=>day.slice(5).split('-').map(Number).join('/')
@@ -887,7 +890,7 @@ async function operationsPage(){
       ['today','今日行程','◷','gold'],['share','分享與邀請',4,'blue'],['tools','旅遊工具箱',5,'violet']
     ]
     const metric=(label,n,tone,observed=false)=>el('div',{class:'av-ops-metric tone-'+tone},
-      el('dt',{},label),el('dd',{class:(observed&&r.partial)||n==null?'av-ops-status':''},(observed&&r.partial)||n==null?'尚無資料':number(n)))
+      el('dt',{},label),el('dd',{class:n==null?'av-ops-status':''},n==null?'尚無資料':number(n)))
     const timestamp=r.checkedAt?new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(r.checkedAt)):null
     const checkedDay=r.checkedAt?new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',dateStyle:'short'}).format(new Date(r.checkedAt)):null
     const header=el('div',{class:'av-ops-head'},
@@ -900,7 +903,7 @@ async function operationsPage(){
       r.checkedAt?el('div',{class:'av-ops-stamp'},el('span',{},'最近統計更新：'+checkedDay),el('span',{},timestamp)):null)
     const onlineTile=metric('目前在線／近 5 分鐘有操作',r.online,'blue')
     const onlineValue=onlineTile.querySelector('dd')
-    const clock=ms=>new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(ms))
+    const clock=ms=>Number.isFinite(ms)&&Number.isFinite(new Date(ms).getTime())?new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(ms)):'尚未取得'
     const onlineHint=el('p',{class:'av-ops-range'},'在線數更新 '+clock(r.onlineAt)+'；同一會員只算 1 人。曾使用指有登入並開啟網站的紀錄。')
     const pollOnline=async()=>{
       if(view!=='operations'||owner()!==uid||!panel.isConnected||!operationsAllowed())return
@@ -925,6 +928,12 @@ async function operationsPage(){
       metric('今日活躍會員（DAU）',r.dailyActive,'green',true),
       metric('近30日活躍會員（MAU）',r.active30Days,'blue',true),metric('近30日新建旅遊書',r.booksCreated,'violet',true))
     const parts=[header,metrics,onlineHint]
+    const sourceNames={auth:'註冊統計',members:'曾使用會員',activity:'活躍與旅遊書',logins:'登入紀錄',online:'在線人數',session:'站長登入狀態'}
+    const sourceLabels={'not-ready':'尚未取得新資料',limit:'超過讀取上限','permission-denied':'讀取權限不足','deadline-exceeded':'讀取逾時','unavailable':'暫時無法連線','failed-precondition':'讀取條件未就緒','unauthenticated':'登入尚未完成','session-changed':'登入狀態已變更','verified-account-required':'需要已驗證站長帳號','admin-required':'目前不是站長帳號','resource-exhausted':'目前已達讀取額度','read-failed':'暫時讀取失敗'}
+    const failures=Object.entries(r.sources??{}).filter(([,state])=>state!=='ready')
+    if(failures.length)parts.push(el('details',{class:'av-ops-details'},el('summary',{},'部分統計尚未更新'),
+      el('ul',{},failures.map(([key,state])=>el('li',{},(sourceNames[key]||key)+'：'+(sourceLabels[state]||'暫時無法讀取'))))))
+    panel.replaceChildren(...parts)
     const loginDetails=el('details',{class:'av-ops-details'},el('summary',{},'會員成功登入紀錄（僅站長）'))
     if(!r.loginLedgerReady)loginDetails.append(el('p',{},'登入事件尚無法讀取，不能用工作階段恢復記錄代替。'))
     else if(!r.history.length)loginDetails.append(el('p',{},'目前沒有已記錄的新登入事件；這不代表該期間沒有人登入。'))
@@ -939,9 +948,8 @@ async function operationsPage(){
           el('div',{},'最近使用：'+(h.lastActive||'尚無資料')+'・近30日新建旅遊書（已記錄）：'+(h.lastActive?h.books30:'尚無資料')))))
     }
     parts.push(loginDetails)
-    if(r.partial){
-      parts.push(el('p',{role:'alert',class:'av-ops-empty'},'資料已超過本次查詢上限，暫不顯示不完整的統計。'))
-    }else{
+    if(r.partial)parts.push(el('p',{role:'status',class:'av-ops-empty'},'超過查詢上限的統計已留白，其他來源不受影響。'))
+    if(Array.isArray(r.trend)){
       const days=r.trend
       const chart=el('section',{class:'av-ops-section','aria-labelledby':'av-ops-trend-title'},
         el('h2',{id:'av-ops-trend-title'},'30日會員成長與活躍'))
@@ -1001,13 +1009,16 @@ async function operationsPage(){
               el('div',{class:'av-ops-track','aria-hidden':'true'},el('i',{style:'width:'+(Number.isFinite(n)?n/featurePeak*100:0)+'%'}))),
             el('strong',{},number(n)+' 人'))
         })))
-      parts.push(chart,destinationsPanel,featurePanel)
+      parts.push(chart)
+      if(r.activityReady!==false)parts.push(destinationsPanel,featurePanel)
     }
     parts.push(row(action('重新整理',()=>go('operations')),action('返回設定',()=>go('settings'))))
     panel.replaceChildren(...parts)
     opsPresenceTimer=setTimeout(pollOnline,60000)
   }catch{
-    if(view==='operations'&&owner()===uid)panel.replaceChildren(el('p',{role:'alert'},'目前無法取得營運統計，請確認網路與站長權限。'),action('重試',()=>go('operations')))
+    if(view==='operations'&&owner()===uid){
+      panel.append(el('p',{role:'alert'},'部分內容暫時無法顯示。'),action('重試',()=>go('operations')))
+    }
   }
 }
 function settings() {
