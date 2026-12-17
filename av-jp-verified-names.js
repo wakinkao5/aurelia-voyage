@@ -984,5 +984,164 @@ export const japanNameCorrections = {
     "source": "https://www.aeonmall.com/ch/sustainability/data/",
     "sourceJa": "https://www.aeonmall.com/facility/",
     "zh": "永旺夢樂城石卷"
+  },
+  "Q1055628": {
+    "zh": "京都國立近代美術館",
+    "local": "京都国立近代美術館",
+    "pref": "26",
+    "original": "京都国立近代美術館",
+    "method": "official-tourism-name",
+    "source": "https://www.japan.travel/tw/spot/1178/",
+    "sourceJa": "https://www.momak.go.jp/",
+    "alias": "京都國立近代藝術博物館"
+  },
+  "Q60987195": {
+    "zh": "嵯峨嵐山文華館",
+    "local": "嵯峨嵐山文華館",
+    "pref": "26",
+    "original": "嵯峨嵐山文華館",
+    "method": "official-tourism-alias",
+    "source": "https://kyoto.travel/tw/destinations/saga-arashiyama-museum-of-arts-culture/",
+    "sourceJa": "https://www.samac.jp/",
+    "alias": "嵯峨嵐山藝術文化博物館"
+  },
+  "av21-a4ee1c37bc0a6fe164fe65bb": {
+    "zh": "南禪寺",
+    "local": "大本山 南禅寺",
+    "pref": "26",
+    "original": "大本山 南禅寺",
+    "method": "official-tourism-name",
+    "source": "https://kyoto.travel/tw/destinations/nanzenji-temple/",
+    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=436",
+    "alias": "大本山 南禅寺"
+  },
+  "26-Q11375592": {
+    "zh": "京都文化博物館",
+    "local": "京都文化博物館",
+    "pref": "26",
+    "original": "京都文化博物館",
+    "method": "official-tourism-alias",
+    "source": "https://kyoto.travel/tw/destinations/the-museum-of-kyoto/",
+    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=11&tourism_id=346",
+    "alias": "京都博物館"
+  },
+  "Q102045484": {
+    "zh": "福田美術館",
+    "local": "福田美術館",
+    "pref": "26",
+    "original": "福田美術館",
+    "method": "official-tourism-name",
+    "source": "https://kyoto.travel/tw/destinations/fukuda-art-museum/",
+    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=11&tourism_id=2693"
+  },
+  "26-Q257473": {
+    "zh": "銀閣寺",
+    "local": "慈照寺（銀閣寺）",
+    "pref": "26",
+    "original": "銀閣寺",
+    "method": "official-tourism-name",
+    "source": "https://kyoto.travel/tw/destinations/ginkakuji-templethe-silver-pavilion/",
+    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=308"
+  },
+  "26-Q1046403": {
+    "zh": "東寺",
+    "local": "教王護国寺（東寺）",
+    "pref": "26",
+    "original": "東寺（教王護國寺）",
+    "method": "official-tourism-name",
+    "source": "https://kyoto.travel/tw/destinations/toji-temple/",
+    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=262",
+    "alias": "東寺（教王護國寺）"
+  },
+  "26-Q1202871": {
+    "zh": "仁和寺",
+    "local": "仁和寺",
+    "pref": "26",
+    "original": "仁和寺",
+    "method": "official-tourism-name",
+    "source": "https://kyoto.travel/tw/areas/kinugasa-kitano/",
+    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=439"
+  },
+  "26-Q587371": {
+    "zh": "龍安寺",
+    "local": "龍安寺",
+    "pref": "26",
+    "original": "龍安寺",
+    "method": "official-tourism-name",
+    "source": "https://kyoto.travel/tw/areas/kinugasa-kitano/",
+    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=482"
+  },
+  "26-高台寺": {
+    "zh": "高台寺",
+    "local": "高台寺",
+    "pref": "26",
+    "original": "高台寺",
+    "method": "official-tourism-name",
+    "source": "https://kyoto.travel/tw/areas/gion-kiyomizu/",
+    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=281"
+  },
+  "26-Q385141": {
+    "zh": "平安神宮",
+    "local": "平安神宮",
+    "pref": "26",
+    "original": "平安神宮",
+    "method": "official-tourism-name",
+    "source": "https://kyoto.travel/tw/areas/okazaki/",
+    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=453"
+  },
+  "26-Q701620": {
+    "zh": "下鴨神社",
+    "local": "賀茂御祖神社（下鴨神社）",
+    "pref": "26",
+    "original": "下鴨神社",
+    "method": "official-tourism-name",
+    "source": "https://kyoto.travel/tw/destinations/shimogamojinja-shrine/",
+    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=498"
+  },
+  "26-Q608668": {
+    "zh": "鞍馬寺",
+    "local": "鞍馬寺",
+    "pref": "26",
+    "original": "鞍馬寺",
+    "method": "official-tourism-name",
+    "source": "https://kyoto.travel/tw/destinations/kuramadera-temple/",
+    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=270"
+  },
+  "26-Q1075034": {
+    "zh": "神護寺",
+    "local": "神護寺",
+    "pref": "26",
+    "original": "神護寺",
+    "method": "official-tourism-name",
+    "source": "https://kyoto.travel/tw/destinations/jingoji-temple/",
+    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=377"
+  },
+  "26-Q3096514": {
+    "zh": "二尊院",
+    "local": "二尊院",
+    "pref": "26",
+    "original": "二尊院",
+    "method": "official-tourism-name",
+    "source": "https://www.japan.travel/tw/spot/1135/",
+    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=437"
+  },
+  "kyoto-aquarium": {
+    "zh": "京都水族館",
+    "local": "京都水族館",
+    "pref": "26",
+    "original": "京都水族館",
+    "method": "official-tourism-name",
+    "source": "https://kyoto.travel/tw/destinations/kyoto-aquarium/",
+    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=11&tourism_id=843"
+  },
+  "av21-299fac55ce5a7712c1f1e1e2": {
+    "zh": "京都塔",
+    "local": "京都タワー",
+    "pref": "26",
+    "original": "京都タワー",
+    "method": "official-tourism-name",
+    "source": "https://www.kintetsu.co.jp/foreign/chinese-han/sightseeing/kyoto/spot15.html",
+    "sourceJa": "https://www.kyoto-tower.jp/",
+    "alias": "京都タワー"
   }
 }

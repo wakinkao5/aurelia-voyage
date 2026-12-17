@@ -2560,5 +2560,147 @@
     "region": "釜山・蔚山・慶南地區",
     "province": "釜山廣域市",
     "city": "海雲台區"
+  },
+  {
+    "id": "kr-festival-jeonju-international-film-2027",
+    "title": "第28屆全州國際電影節",
+    "original": "제28회 전주국제영화제",
+    "kind": "festival",
+    "category": "電影節",
+    "start": "2027-04-28",
+    "end": "2027-05-07",
+    "status": "announced",
+    "venue": "全州市多場館，2027逐場地址待公布",
+    "sourceUrl": "https://jeonjufest.kr/",
+    "sources": [
+      {
+        "name": "全州國際電影節主辦方",
+        "url": "https://jeonjufest.kr/"
+      }
+    ],
+    "description": "以獨立電影與影像文化為主。官方首頁已公布第28屆日期，但首頁下方部分場次屬第27屆，不可沿用。",
+    "verified": "2026-12-17",
+    "evidence": "主辦首頁第28屆標題與官方徵件規則的4/28–5/7相同。",
+    "time": "只用第28屆新片單及放映時間。",
+    "booking": "依第28屆新售票公告，勿使用前屆票務。",
+    "transport": "先查放映館，再排全州車站到市區轉乘與末班。",
+    "regionId": "kr-r04",
+    "provinceId": "kr-35",
+    "region": "全北地區",
+    "province": "全北特別自治道"
+  },
+  {
+    "id": "kr-festival-incheon-diaspora-film-2027",
+    "title": "第15屆仁川離散影展",
+    "original": "제15회 디아스포라영화제",
+    "kind": "festival",
+    "category": "電影節",
+    "start": "2027-05-12",
+    "end": "2027-05-16",
+    "status": "announced",
+    "venue": "仁川廣域市多個會場，個別影廳待公布",
+    "sourceUrl": "https://entry.diaff.org/kor/addon/00000013/submission_info.asp",
+    "sources": [
+      {
+        "name": "仁川離散影展主辦方",
+        "url": "https://entry.diaff.org/kor/addon/00000013/submission_info.asp"
+      }
+    ],
+    "description": "以移動、遷徙及離散經驗為主題的影展。日期已在主辦方2027徵件規範公布，不能從徵件截止推算放映。",
+    "verified": "2026-12-17",
+    "evidence": "2027年第15屆主辦方徵件規章明列市級場地與整體會期。",
+    "time": "逐場日期與影廳請看2027觀眾節目表。",
+    "booking": "徵件與一般觀眾報名不同，請等公開票務。",
+    "transport": "依個別影廳規劃仁川市內動線。",
+    "regionId": "kr-r01",
+    "provinceId": "kr-23",
+    "region": "首都圈",
+    "province": "仁川廣域市"
+  },
+  {
+    "id": "kr-festival-seoul-jazz-festival-2027",
+    "title": "第19屆首爾爵士音樂節",
+    "original": "제19회 서울재즈페스티벌 2027",
+    "kind": "festival",
+    "category": "音樂節",
+    "start": "2027-05-21",
+    "end": "2027-05-23",
+    "status": "announced",
+    "venue": "首爾奧林匹克公園多舞台",
+    "sourceUrl": "https://www.seouljazz.co.kr/notice/?bmode=view&idx=177045353",
+    "sources": [
+      {
+        "name": "首爾爵士音樂節票務公告",
+        "url": "https://www.seouljazz.co.kr/notice/?bmode=view&idx=177045353"
+      }
+    ],
+    "description": "可在公園的室內外場地聽演出，2027演出名單尚不可引用往屆。",
+    "verified": "2026-12-17",
+    "evidence": "主辦票務公告及首波活動新聞分開列2026售票日期與2027觀演日期。",
+    "time": "依主辦方後續公布節目時間表。",
+    "booking": "2026/12/23韓國時間中午開限量盲鳥三日票；一般票與演出陣容另公布。",
+    "transport": "依公布的舞台分布選擇奧林匹克公園入口。",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11710",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "松坡區"
+  },
+  {
+    "id": "kr-festival-seoul-world-youth-day-2027",
+    "title": "2027 首爾世界青年日主會期",
+    "original": "2027 서울 세계청년대회",
+    "kind": "festival",
+    "category": "宗教文化",
+    "start": "2027-08-03",
+    "end": "2027-08-08",
+    "status": "announced",
+    "venue": "首爾各活動區，個別會場看組委會公告",
+    "sourceUrl": "https://wydseoul.org/en",
+    "sources": [
+      {
+        "name": "世界青年日首爾組委會",
+        "url": "https://wydseoul.org/en"
+      }
+    ],
+    "description": "國際宗教聚會。7/29–8/2另有各教區活動，此筆列首爾主會期，不把各教區拆成多筆。",
+    "verified": "2026-12-17",
+    "evidence": "首爾組委會及梵蒂岡公告一致區分地方活動、8/3–8/8主場。",
+    "time": "各場祈禱及文化活動依官方節目表。",
+    "booking": "朝聖者登記、個別公開參觀及住宿條件各異。",
+    "transport": "會期可能增加市區移動需求，先核對指定會場與大眾運輸。",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "region": "首都圈",
+    "province": "首爾特別市"
+  },
+  {
+    "id": "kr-festival-jeju-brass-competition-2027",
+    "title": "2027 濟州國際銅管樂大賽",
+    "original": "2027 제22회 제주국제관악콩쿠르",
+    "kind": "festival",
+    "category": "音樂演出",
+    "start": "2027-08-09",
+    "end": "2027-08-14",
+    "status": "announced",
+    "venue": "濟州島，觀眾會場以組委會節目表為準",
+    "sourceUrl": "https://jiwef.org/ko/news/notice/346",
+    "sources": [
+      {
+        "name": "濟州國際管樂節組委會",
+        "url": "https://jiwef.org/ko/news/notice/346"
+      }
+    ],
+    "description": "銅管樂比賽涵蓋小號、法國號、次中音長號與銅管五重奏。日期範圍不計入參賽者報到、排練及不對外的評審流程。",
+    "verified": "2026-12-17",
+    "evidence": "官方11/19修正版簡章附件列出各階段日期；不以完整參賽期間替代觀眾節目。",
+    "time": "8/9、8/11初賽，8/13決賽，8/14得獎者音樂會；實際場次及是否開放觀眾請查節目表。",
+    "booking": "參賽說明不是觀眾票務頁。",
+    "transport": "場館細節發布後再安排濟州市區交通。",
+    "regionId": "kr-r08",
+    "provinceId": "kr-39",
+    "region": "濟州地區",
+    "province": "濟州特別自治道"
   }
 ]

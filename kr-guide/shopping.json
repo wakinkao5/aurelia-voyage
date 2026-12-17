@@ -1313,5 +1313,95 @@
     "region": "首都圈",
     "province": "首爾特別市",
     "city": "江南區"
+  },
+  {
+    "id": "kr-shopping-kintex-cafe-show-2027",
+    "title": "2027 Seoul Cafe Show 國際咖啡展・高陽 KINTEX",
+    "original": "2027 서울카페쇼",
+    "kind": "shopping",
+    "category": "飲食購物展",
+    "start": "2027-09-22",
+    "end": "2027-09-25",
+    "status": "announced",
+    "venue": "高陽 KINTEX 第一展館第2–5廳",
+    "sourceUrl": "https://eng.cafeshow.com/eng/cafeshow/summary.asp",
+    "sources": [
+      {
+        "name": "Cafe Show Seoul 主辦方",
+        "url": "https://eng.cafeshow.com/eng/cafeshow/summary.asp"
+      }
+    ],
+    "description": "可比較咖啡品牌、沖煮用品與咖啡店用品；展今年不在首爾COEX，部分日程可能僅限專業買家。",
+    "verified": "2026-12-17",
+    "evidence": "主辦方2027總覽與場館更換公告一致列9/22–25及展館；不以去年資料填票價。",
+    "time": "一般觀眾與商務日的時間不同，查主辦公布。",
+    "booking": "購票前先查可供一般旅客入場的日期與購買限制。",
+    "transport": "2027場地改為一山 KINTEX，不要到首爾COEX。",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41287",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "高陽市 · Ilsanseo-gu"
+  },
+  {
+    "id": "kr-shopping-daejeon-kpet-2027-jan",
+    "title": "2027 大田 K-Pet Fair 寵物用品展",
+    "original": "2027 케이펫페어 대전",
+    "kind": "shopping",
+    "category": "主題購物展",
+    "start": "2027-01-29",
+    "end": "2027-01-31",
+    "status": "announced",
+    "venue": "大田會議中心第二展場",
+    "sourceUrl": "https://k-pet.co.kr/information/exhibition-scheduled-all/27pet_daejeon1/",
+    "sources": [
+      {
+        "name": "K-Pet Fair 主辦方",
+        "url": "https://k-pet.co.kr/information/exhibition-scheduled-all/27pet_daejeon1/"
+      }
+    ],
+    "description": "冬季寵物用品、食品及室內玩具可現場比較，適合已有採買需求的旅客。",
+    "verified": "2026-12-17",
+    "evidence": "主辦活動頁明確列出日期、第二展場、入場截止及預先登錄時間。",
+    "time": "10:00–18:00，17:30最後入場。",
+    "booking": "韓國時間1/28 23:59前事先登錄免費；同行者各自登錄。",
+    "transport": "導航到第二展場，大田儒城區 Expo-ro 87。",
+    "regionId": "kr-r03",
+    "provinceId": "kr-25",
+    "cityId": "kr-30200",
+    "region": "忠清地區",
+    "province": "大田廣域市",
+    "city": "儒城區"
+  },
+  {
+    "id": "kr-shopping-daejeon-chungcheong-produce-2026-dec",
+    "title": "大田・忠清在地農特產展售會",
+    "original": "충청권 우수 농특산물 대전",
+    "kind": "shopping",
+    "category": "農特產市集",
+    "start": "2026-12-18",
+    "end": "2026-12-20",
+    "status": "announced",
+    "venue": "大田會議中心第一展場",
+    "sourceUrl": "https://www.millionshow.kr/customer/notice",
+    "sources": [
+      {
+        "name": "大田會議中心與合作執行單位",
+        "url": "https://www.millionshow.kr/customer/notice"
+      }
+    ],
+    "description": "短期展售大田與忠清地區農特產，可和大田科學園區一併排入行程。",
+    "verified": "2026-12-17",
+    "evidence": "大田會議中心活動索引 id=5499 與主辦合作方活動公告交叉核對日期及場館。",
+    "time": "會展公告列12/18–20；每日時段以入場公告為準。",
+    "booking": "門票條件以現場及主辦方公告為準。",
+    "transport": "確認是第一展場，與第二展場並非同一入口。",
+    "regionId": "kr-r03",
+    "provinceId": "kr-25",
+    "cityId": "kr-30200",
+    "region": "忠清地區",
+    "province": "大田廣域市",
+    "city": "儒城區"
   }
 ]
