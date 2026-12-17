@@ -60,6 +60,7 @@ def main():
 
     hosts=collections.defaultdict(collections.deque)
     for u in sorted(sources,key=lambda x:(checks.get(x,{}).get('seen',''),x)):
+        if checks.get(u,{}).get('seen')==now:continue
         hosts[urlsplit(u).hostname].append(u)
     pending=list(selected)
     while hosts and len(pending)<max_sources:
@@ -98,6 +99,16 @@ def main():
             'directoriesChecked':len(examined),'directoryQueue':len(queue),'directoryDetailChecks':len(selected),
             'fetched':sum(checks[u]['status']=='fetched' for u in pending+examined),
             'candidateCount':len(candidates),'productionWrites':0,'candidates':list(candidates.values())}
+    ledger_file=a.state/'jp-event-candidate-ledger.json'
+    ledger=load_json(ledger_file) if ledger_file.exists() else {}
+    for item in candidates.values():
+        key='|'.join((item['sourceUrl'],normalized(item.get('name','')),item.get('start') or ''))
+        ledger[key]=item
+    ledger={k:v for k,v in ledger.items() if v['sourceUrl'].rstrip('/') not in known_urls and normalized(v.get('name','')) not in known}
+    # Existing unresolved candidates are preserved, never promoted simply because they appeared again.
+    write_json(ledger_file,ledger)
+    write_json(a.out/'pending-ledger.json',list(ledger.values()))
+    report['pendingLedgerCount']=len(ledger)
     write_json(a.out/'candidates.json',report)
     print(json.dumps({k:v for k,v in report.items() if k!='candidates'},ensure_ascii=False))
 if __name__=='__main__': main()

@@ -1,7 +1,7 @@
 """Narrow allowlist for official event calendars. Never treat a link as a verified event."""
 from dataclasses import dataclass
 from html.parser import HTMLParser
-from urllib.parse import urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qs, urlencode, urljoin, urlsplit, urlunsplit
 import re
 
 @dataclass(frozen=True)
@@ -11,12 +11,20 @@ class Calendar:
     region:str
     pref:str
     city:str=''
+    keep_params:tuple=()
 
 def calendars(today):
+    import datetime as dt
+    next_month=(today.replace(day=28)+dt.timedelta(days=4)).replace(day=1)
     return [
+      Calendar('https://ja.kyoto.travel/event/search.php?category_id=4',r'/event/single\.php','關西','京都府','京都市',('event_id',)),
       Calendar('https://osaka-info.jp/event/?month='+today.strftime('%Y-%m'),r'/event/[a-z0-9][a-z0-9-]+/?','關西','大阪府'),
-      Calendar('https://kyoto.travel/en/events/',r'/en/(?:event|events)/[a-z0-9][a-z0-9-]+(?:\.html)?/?','關西','京都府'),
+      Calendar('https://osaka-info.jp/event/?month='+next_month.strftime('%Y-%m'),r'/event/[a-z0-9][a-z0-9-]+/?','關西','大阪府'),
+      Calendar('https://yamatoji.nara-kankou.or.jp/003events/?ym='+next_month.strftime('%Y%m'),r'/(?:[a-zA-Z0-9_-]+/){2,8}event/[a-z0-9]+/?','關西','奈良縣'),
+      Calendar('https://www.biwako-visitors.jp/event/',r'/event/detail/[0-9]+/?','關西','滋賀縣'),
+      Calendar('https://www.wakayama-kanko.or.jp/events/index_2.html',r'/events/detail_[0-9]+\.html','關西','和歌山縣'),
       Calendar('https://www.feel-kobe.jp/event/',r'/event/[0-9]+/?','關西','兵庫縣','神戶市'),
+      Calendar('https://www.hankyu-dept.co.jp/honten/event/index.html',r'/honten/(?:shopnews/detail|mode/topics/detail)/[0-9]+_[0-9]+\.html','關西','大阪府','大阪市'),
     ]
 
 class Links(HTMLParser):
@@ -39,6 +47,11 @@ def entries(body,source):
         try:u=urlsplit(urljoin(source.url,ref))
         except ValueError:continue
         if u.scheme!='https' or u.netloc!=start.netloc or not re.fullmatch(source.path,u.path):continue
-        key=urlunsplit((u.scheme,u.netloc,u.path,'',''))
+        query=''
+        if source.keep_params:
+            params=parse_qs(u.query)
+            if any(len(params.get(k,[]))!=1 or not params[k][0].isdigit() for k in source.keep_params):continue
+            query=urlencode([(k,params[k][0]) for k in source.keep_params])
+        key=urlunsplit((u.scheme,u.netloc,u.path,query,''))
         seen[key]=None
     return list(seen)[:36]

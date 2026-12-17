@@ -1,10 +1,10 @@
 name: Japan event candidate discovery
 on:
   push:
-    branches: ['staging/av-v2.3.3','staging/av-jp-event-sources']
+    branches: ['main','staging/av-v2.3.3','staging/av-jp-event-sources']
     paths: ['tools/guide_event_discovery.py','tools/guide_event_seeds.py','.github/workflows/japan-event-intake.yml']
   schedule:
-    - cron: '22 19 * * *'
+    - cron: '22 1,7,13,19 * * *'
   workflow_dispatch:
     inputs:
       region:
@@ -33,6 +33,7 @@ jobs:
         env:
           REGION: ${{ inputs.region || '' }}
         run: |
+          set -o pipefail
           python3 -B tools/guide_event_discovery.py --limit 24 --region "$REGION" --state event-state --out event-candidates | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
