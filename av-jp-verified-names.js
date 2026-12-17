@@ -1945,5 +1945,13 @@ export const japanNameCorrections = {
     "pref": "20",
     "source": "https://db.go-nagano.net/zh_tw/topics_detail6/id%3D16601",
     "zh": "川本喜八郎偶人美術館"
+  },
+  "Q11663204": {
+    "local": "静岡県立美術館",
+    "method": "official-tourism-name",
+    "original": "静岡県立美術館",
+    "pref": "22",
+    "source": "https://www.visit-shizuoka.com/zh-hant/spot/detail_335.html",
+    "zh": "靜岡縣立美術館"
   }
 };
