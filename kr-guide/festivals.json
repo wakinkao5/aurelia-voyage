@@ -3182,5 +3182,156 @@
     "region": "全北地區",
     "province": "全北特別自治道",
     "city": "井邑市"
+  },
+  {
+    "id": "kr-festival-gimpo-aegibong-big-tree-light-2026",
+    "title": "金浦愛妓峰聖誕點燈",
+    "original": "2026 애기봉평화생태공원 크리스마스 점등 특별문화행사",
+    "kind": "festival",
+    "category": "燈光藝術",
+    "venue": "愛妓峰和平生態公園（金浦市月串面和平公園路289）",
+    "description": "園方公告安排媒體聖誕樹與步道點燈；入園預約方式以園方公告為準。",
+    "start": "2026-12-19",
+    "end": "2026-12-19",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41570",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "金浦市",
+    "sourceUrl": "https://aegibong.or.kr/Home/H40000/H40100/boardView?board_key=311",
+    "verified": "2026-12-18",
+    "evidence": "比對主辦或地方政府公告的日期及地點",
+    "sources": [
+      {
+        "name": "主辦／地方政府公告",
+        "url": "https://aegibong.or.kr/Home/H40000/H40100/boardView?board_key=311"
+      },
+      {
+        "name": "主辦／地方政府公告",
+        "url": "https://www.gimpo.go.kr/news/selectBbsNttView.do?bbsNo=2168&deleteAt=N&key=9382&nttNo=1040447&pageIndex=1&pageUnit=10&searchCnd=all"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-seongnam-tancheon-winter-skating-2026",
+    "title": "城南炭川戶外滑冰季",
+    "original": "성남시 탄천 야외 스케이트장",
+    "kind": "festival",
+    "category": "冬季體驗",
+    "venue": "炭川綜合運動場前河岸（城南市盆唐區炭川路215）",
+    "description": "炭川河岸設季節性戶外滑冰場。本筆僅收錄盆唐區滑冰場，非位於中院區的另一處雪橇場。",
+    "start": "2026-12-19",
+    "end": "2027-02-14",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41135",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "城南市 · Bundang-gu",
+    "sourceUrl": "https://www.seongnam.go.kr/bbs010501/406296",
+    "verified": "2026-12-18",
+    "evidence": "比對主辦或地方政府公告的日期及地點",
+    "sources": [
+      {
+        "name": "主辦／地方政府公告",
+        "url": "https://www.seongnam.go.kr/bbs010501/406296"
+      },
+      {
+        "name": "主辦／地方政府公告",
+        "url": "https://www.gg.go.kr/bbs/boardView.do?bIdx=280421724&bcIdx=0&bsIdx=838&menuId=1534"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-yangju-snow-flower-festival-2026",
+    "title": "第14屆梁州雪花節",
+    "original": "제14회 양주 눈꽃축제",
+    "kind": "festival",
+    "category": "冬季體驗",
+    "venue": "長興 Art Valley、長興自然休養林一帶（梁州市長興面權慄路594）",
+    "description": "京畿道冬季公告列有賞雪與雪橇體驗；天候及入場安排請依主辦單位資訊。",
+    "start": "2026-12-24",
+    "end": "2027-02-14",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41630",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "梁州市",
+    "sourceUrl": "https://www.gg.go.kr/bbs/boardView.do?bIdx=280421724&bcIdx=0&bsIdx=838&menuId=1534",
+    "verified": "2026-12-18",
+    "evidence": "比對主辦或地方政府公告的日期及地點",
+    "sources": [
+      {
+        "name": "主辦／地方政府公告",
+        "url": "https://www.gg.go.kr/bbs/boardView.do?bIdx=280421724&bcIdx=0&bsIdx=838&menuId=1534"
+      },
+      {
+        "name": "主辦／地方政府公告",
+        "url": "https://www.fes-artvalley.com/"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-yangpyeong-new-year-bridge-light-2026",
+    "title": "楊平南漢江冬夜點燈",
+    "original": "겨울엔 양평 불빛애(愛)",
+    "kind": "festival",
+    "category": "燈光藝術",
+    "venue": "楊平清水市場與南漢江吊橋一帶",
+    "description": "歲末活動聚集在市場及吊橋一帶，有冬日點心體驗、表演及橋上點燈。本活動不是既有的冬日集章。",
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41830",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "楊平郡",
+    "sourceUrl": "https://tour.yp21.go.kr/www/selectSchdulWebList.do?key=191&searchMonth=12&searchYear=2026",
+    "verified": "2026-12-18",
+    "evidence": "比對主辦或地方政府公告的日期及地點",
+    "sources": [
+      {
+        "name": "主辦／地方政府公告",
+        "url": "https://tour.yp21.go.kr/www/selectSchdulWebList.do?key=191&searchMonth=12&searchYear=2026"
+      },
+      {
+        "name": "主辦／地方政府公告",
+        "url": "https://www.gg.go.kr/bbs/boardView.do?bIdx=280421724&bcIdx=0&bsIdx=838&menuId=1534"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-paju-unjeong-lake-light-garden-2026",
+    "title": "坡州雲井湖水公園燈光庭園",
+    "original": "운정호수공원 불꽃축제 불빛정원",
+    "kind": "festival",
+    "category": "燈光藝術",
+    "venue": "雲井湖水公園花園廣場附近及恭陵瀑布（坡州市소리천로 67）",
+    "description": "年末湖邊散步道設有景觀燈光和裝置。本筆是持續展出的燈光庭園，不代表全期有煙火。",
+    "start": "2026-10-31",
+    "end": "2026-12-31",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41480",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "坡州市",
+    "sourceUrl": "https://www.gg.go.kr/bbs/boardView.do?bIdx=280421724&bcIdx=0&bsIdx=838&menuId=1534",
+    "verified": "2026-12-18",
+    "evidence": "比對主辦或地方政府公告的日期及地點",
+    "sources": [
+      {
+        "name": "主辦／地方政府公告",
+        "url": "https://www.gg.go.kr/bbs/boardView.do?bIdx=280421724&bcIdx=0&bsIdx=838&menuId=1534"
+      }
+    ]
   }
 ]

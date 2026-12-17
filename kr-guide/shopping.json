@@ -1613,5 +1613,32 @@
     "region": "首都圈",
     "province": "京畿道",
     "city": "烏山市"
+  },
+  {
+    "id": "kr-shopping-suwon-gyeonggi-on-it-winter-market-2026",
+    "title": "京畿 ON 在地冬季市集",
+    "original": "2026 경기 온 잇 마켓",
+    "kind": "shopping",
+    "category": "聖誕市集",
+    "venue": "京畿融合城・京畿道談庭及廣場（水原市靈通區道廳路30）",
+    "description": "京畿道主辦的地方共好市集，設聖誕展售、體驗活動及街頭演出。",
+    "start": "2026-12-18",
+    "end": "2026-12-19",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41117",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "水原市靈通區",
+    "sourceUrl": "https://www.gg.go.kr/bbs/boardView.do?bIdx=281156751&bcIdx=0&bsIdx=838&menuId=1534",
+    "verified": "2026-12-18",
+    "evidence": "比對主辦或地方政府公告的日期及地點",
+    "sources": [
+      {
+        "name": "主辦／地方政府公告",
+        "url": "https://www.gg.go.kr/bbs/boardView.do?bIdx=281156751&bcIdx=0&bsIdx=838&menuId=1534"
+      }
+    ]
   }
 ]
