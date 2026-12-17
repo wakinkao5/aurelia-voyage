@@ -2569,5 +2569,175 @@
         "url": "https://www.dreambabyfair.co.kr/"
       }
     ]
+  },
+  {
+    "id": "kr-shopping-seoul-ktg-design-challenge-2627",
+    "title": "弘大 KT&G 想像庭院設計挑戰快閃店",
+    "original": "KT&G 상상마당 디자인 챌린지 팝업 스토어",
+    "kind": "shopping",
+    "category": "主題商品展售",
+    "venue": "KT&G 想像庭院 Design Square 2樓",
+    "description": "限量原創設計商品展售，11:00至21:00，免費入場。",
+    "sourceUrl": "https://www.sangsangmadang.com/display/detail/3227",
+    "verified": "2026-12-18",
+    "evidence": "KT&G 想像庭院",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11440",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "麻浦區",
+    "start": "2026-12-15",
+    "end": "2027-01-24",
+    "sources": [
+      {
+        "name": "KT&G 想像庭院",
+        "url": "https://www.sangsangmadang.com/display/detail/3227"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-seoul-international-sculpture-festa-2027",
+    "title": "首爾國際雕塑藝術博覽會",
+    "original": "제16회 서울국제조각페스타2027",
+    "kind": "shopping",
+    "category": "特色展售",
+    "venue": "首爾 COEX Hall C",
+    "description": "雕塑藝術博覽會，與其他展館同日舉辦的插畫活動為不同展覽。個別作品是否展售以主辦公告為準。",
+    "sourceUrl": "https://www.coex.co.kr/exhibitions/%EC%A0%9C16%ED%9A%8C-%EC%84%9C%EC%9A%B8%EA%B5%AD%EC%A0%9C%EC%A1%B0%EA%B0%81%ED%8E%98%EC%8A%A4%ED%83%802027/",
+    "verified": "2026-12-18",
+    "evidence": "COEX 官方行事曆＋主辦單位",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11680",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "江南區",
+    "start": "2027-01-28",
+    "end": "2027-01-31",
+    "sources": [
+      {
+        "name": "COEX 官方行事曆",
+        "url": "https://www.coex.co.kr/exhibitions/%EC%A0%9C16%ED%9A%8C-%EC%84%9C%EC%9A%B8%EA%B5%AD%EC%A0%9C%EC%A1%B0%EA%B0%81%ED%8E%98%EC%8A%A4%ED%83%802027/"
+      },
+      {
+        "name": "主辦單位",
+        "url": "https://www.kosa08.com/notice/s01/v/632"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-goyang-gyeonggi-rv-show-2027",
+    "title": "高陽京畿露營車展",
+    "original": "2027 경기캠핑카쇼",
+    "kind": "shopping",
+    "category": "特色展售",
+    "venue": "高陽 KINTEX 第二展覽館10館",
+    "description": "露營車、拖車與戶外用品展，公開參觀方式請查主辦方。",
+    "sourceUrl": "https://korearvshow.com/kintex/intro/introdution/",
+    "verified": "2026-12-18",
+    "evidence": "露營車展主辦方",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41287",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "高陽市 · Ilsanseo-gu",
+    "start": "2027-02-19",
+    "end": "2027-02-21",
+    "sources": [
+      {
+        "name": "露營車展主辦方",
+        "url": "https://korearvshow.com/kintex/intro/introdution/"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-gwangju-furnex-home-2027-feb",
+    "title": "光州 FURNEX 家具生活展",
+    "original": "광주가구박람회 × 입주페스타",
+    "kind": "shopping",
+    "category": "特色展售",
+    "venue": "光州女子大學世大運體育館",
+    "description": "家具與居家用品展售，商品及入場以主辦方公告為準。",
+    "sourceUrl": "https://furnex.kr/",
+    "verified": "2026-12-18",
+    "evidence": "FURNEX 主辦方＋光州女子大學體育館",
+    "status": "announced",
+    "regionId": "kr-r05",
+    "provinceId": "kr-24",
+    "cityId": "kr-12330",
+    "region": "光州・全南地區",
+    "province": "光州廣域市",
+    "city": "光山區",
+    "start": "2027-02-11",
+    "end": "2027-02-14",
+    "sources": [
+      {
+        "name": "FURNEX 主辦方",
+        "url": "https://furnex.kr/"
+      },
+      {
+        "name": "光州女子大學體育館",
+        "url": "https://kwuug.kwu.ac.kr/mod/page/view.do?MID=KWUUG_C01040101"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-seoul-furnex-home-2027-feb",
+    "title": "首爾 FURNEX 家具生活展",
+    "original": "서울가구박람회 × 입주페스타",
+    "kind": "shopping",
+    "category": "特色展售",
+    "venue": "首爾 SETEC",
+    "description": "首爾場的家具及居家用品展，與 COEX 的生活設計展不同。",
+    "sourceUrl": "https://furnex.kr/",
+    "verified": "2026-12-18",
+    "evidence": "FURNEX 主辦方",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11680",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "江南區",
+    "start": "2027-02-18",
+    "end": "2027-02-21",
+    "sources": [
+      {
+        "name": "FURNEX 主辦方",
+        "url": "https://furnex.kr/"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-busan-furnex-home-2027-jan",
+    "title": "釜山 FURNEX 家具生活展",
+    "original": "부산가구박람회 × 입주페스타",
+    "kind": "shopping",
+    "category": "特色展售",
+    "venue": "釜山 BEXCO 第一展覽館",
+    "description": "釜山場家具與居家用品展售，參展名單請以主辦方公告為準。",
+    "sourceUrl": "https://furnex.kr/",
+    "verified": "2026-12-18",
+    "evidence": "FURNEX 主辦方",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-21",
+    "cityId": "kr-26350",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "釜山廣域市",
+    "city": "海雲台區",
+    "start": "2027-01-07",
+    "end": "2027-01-10",
+    "sources": [
+      {
+        "name": "FURNEX 主辦方",
+        "url": "https://furnex.kr/"
+      }
+    ]
   }
 ]

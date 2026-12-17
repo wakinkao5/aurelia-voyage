@@ -6108,5 +6108,120 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270106-tokyo-keio-ekiben-grand-fair",
+    "title": "東京新宿京王全國車站便當與美食展",
+    "original": "第62回 元祖有名駅弁と全国うまいもの大会",
+    "prefecture": "東京都",
+    "city": "新宿區",
+    "venue": "京王百貨店新宿店",
+    "start": "2027-01-06",
+    "end": "2027-01-24",
+    "description": "期間展售各地的車站便當與特色食品，各期品項與購買方式以百貨公告為準。",
+    "detail": "期間展售各地的車站便當與特色食品，各期品項與購買方式以百貨公告為準。",
+    "kind": "shopping",
+    "category": "物產展",
+    "country": "日本",
+    "region": "關東",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.keionet.com/info/shinjuku/ekiben2027/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270106-fukuoka-iwataya-italia-fair",
+    "title": "福岡岩田屋義大利展",
+    "original": "イタリア展 2027",
+    "prefecture": "福岡縣",
+    "city": "福岡市",
+    "venue": "岩田屋本店本館7樓大催事場",
+    "start": "2027-01-06",
+    "end": "2027-01-11",
+    "description": "義大利飲食與特色商品展售，最後一天17:00結束。",
+    "detail": "義大利飲食與特色商品展售，最後一天17:00結束。",
+    "kind": "shopping",
+    "category": "物產展",
+    "country": "日本",
+    "region": "九州",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.iwataya-mitsukoshi.mistore.jp/iwataya.html/info.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270115-tokyo-dome-tableware-festival",
+    "title": "東京巨蛋城餐桌器皿展售會",
+    "original": "テーブルウェア・フェスティバル2027～暮らしを彩る器展～",
+    "prefecture": "東京都",
+    "city": "文京區",
+    "venue": "東京巨蛋城 Prism Hall",
+    "start": "2027-01-15",
+    "end": "2027-01-23",
+    "description": "10:00至18:00，日本各地窯場、工藝家及品牌展售陶瓷、玻璃和漆器等餐桌用品，入場須購票。",
+    "detail": "10:00至18:00，日本各地窯場、工藝家及品牌展售陶瓷、玻璃和漆器等餐桌用品，入場須購票。",
+    "kind": "shopping",
+    "category": "限定展售",
+    "country": "日本",
+    "region": "關東",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://event-td.com/tableware/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270115-aichi-nagoya-ise-katagami-exhibit",
+    "title": "名古屋伊勢型紙工藝展售",
+    "original": "伊勢型紙 大名古屋展2027",
+    "prefecture": "愛知縣",
+    "city": "名古屋市",
+    "venue": "國際設計中心 Design Gallery",
+    "start": "2027-01-15",
+    "end": "2027-01-17",
+    "description": "傳統伊勢型紙雕刻展及實演，並展售裝框作品與燈飾，免費入場。15日10:00至19:00，16日10:00至18:00，17日10:00至17:00。",
+    "detail": "傳統伊勢型紙雕刻展及實演，並展售裝框作品與燈飾，免費入場。15日10:00至19:00，16日10:00至18:00，17日10:00至17:00。",
+    "kind": "shopping",
+    "category": "限定展售",
+    "country": "日本",
+    "region": "中部",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://isekatagami.or.jp/news/1798/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270102-tokyo-nihombashi-mitsukoshi-crafts-part2",
+    "title": "日本橋三越日本職人技藝展（新年場）",
+    "original": "日本の職人 匠の技展 PART 2",
+    "prefecture": "東京都",
+    "city": "中央區",
+    "venue": "日本橋三越本店本館7樓催物會場",
+    "start": "2027-01-02",
+    "end": "2027-01-05",
+    "description": "職人手工製品期間展售，最後一天18:00結束，個別商品購買方式以百貨公告為準。",
+    "detail": "職人手工製品期間展售，最後一天18:00結束，個別商品購買方式以百貨公告為準。",
+    "kind": "shopping",
+    "category": "限定展售",
+    "country": "日本",
+    "region": "關東",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.mistore.jp/shopping/event/nihonbashi_e/takuminowaza_50",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]
