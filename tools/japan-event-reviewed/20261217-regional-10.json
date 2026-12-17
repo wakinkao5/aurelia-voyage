@@ -1,0 +1,145 @@
+[
+  {
+    "record": {
+      "id": "jp-261217-okayama-ujejo",
+      "kind": "festival",
+      "country": "日本",
+      "region": "中國",
+      "prefecture": "岡山縣",
+      "city": "岡山市",
+      "start": "2027-01-01",
+      "end": "2027-01-03",
+      "months": [
+        1
+      ],
+      "category": "其他特色活動",
+      "title": "岡山城元旦烏城初夢祭",
+      "original": "烏城初夢まつり",
+      "venue": "岡山城天守前廣場",
+      "sourceUrl": "https://okayama-kanko.net/sightseeing/event/13096/",
+      "source": "岡山市官方觀光網站",
+      "description": "在岡山城天守前廣場迎接新年，有節慶節目。",
+      "detail": "場次與開放時間依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "烏城初夢まつり",
+      "岡山城天守前広場"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-ehime-fukahori-art",
+      "kind": "festival",
+      "country": "日本",
+      "region": "四國",
+      "prefecture": "愛媛縣",
+      "city": "松山市",
+      "start": "2027-01-30",
+      "end": "2027-03-14",
+      "months": [
+        1,
+        2,
+        3
+      ],
+      "category": "其他特色活動",
+      "title": "愛媛縣美術館｜深堀隆介金魚藝術展",
+      "original": "深堀隆介展 水面のゆらぎの中へ",
+      "venue": "愛媛縣美術館本館 1 樓",
+      "sourceUrl": "https://www.iyokannet.jp/event/7010",
+      "source": "愛媛縣官方觀光網站",
+      "description": "欣賞以樹脂與繪畫層疊的金魚作品，了解藝術家的水面表現。",
+      "detail": "場次與開放時間依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "深堀隆介展 水面のゆらぎの中へ",
+      "愛媛県美術館 本館1階展示室"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-ehime-mochi-show",
+      "kind": "festival",
+      "country": "日本",
+      "region": "四國",
+      "prefecture": "愛媛縣",
+      "city": "新居濱市",
+      "start": "2027-01-02",
+      "end": "2027-01-02",
+      "months": [
+        1
+      ],
+      "category": "其他特色活動",
+      "title": "愛媛科學博物館新年搗麻糬表演",
+      "original": "めでたやもちつきパフォーマンス",
+      "venue": "愛媛縣綜合科學博物館入口",
+      "sourceUrl": "https://www.iyokannet.jp/event/7022",
+      "source": "愛媛縣官方觀光網站",
+      "description": "在博物館入口欣賞新年搗麻糬表演，場次依公告。",
+      "detail": "場次與開放時間依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "めでたやもちつきパフォーマンス",
+      "愛媛県総合科学博物館 エントランス周辺"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-ehime-geode",
+      "kind": "festival",
+      "country": "日本",
+      "region": "四國",
+      "prefecture": "愛媛縣",
+      "city": "新居濱市",
+      "start": "2027-01-02",
+      "end": "2027-01-03",
+      "months": [
+        1
+      ],
+      "category": "其他特色活動",
+      "title": "愛媛科學博物館新年晶洞體驗",
+      "original": "開運！ジオード割体験",
+      "venue": "愛媛縣綜合科學博物館入口大廳",
+      "sourceUrl": "https://www.iyokannet.jp/event/5312",
+      "source": "愛媛縣官方觀光網站",
+      "description": "在博物館體驗敲開岩石，觀察晶洞內部，名額和參加方式依活動公告。",
+      "detail": "場次與開放時間依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "開運！ジオード割体験",
+      "愛媛県総合科学博物館 エントランスホール"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-nagasaki-juchheim",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "九州",
+      "prefecture": "長崎縣",
+      "city": "長崎市",
+      "start": "2026-12-02",
+      "end": "2027-01-11",
+      "months": [
+        12,
+        1
+      ],
+      "category": "百貨快閃",
+      "title": "長崎 AMU｜Juchheim 年輪蛋糕快閃",
+      "original": "ユーハイム",
+      "venue": "AMU PLAZA 長崎本館 1 樓甜點區",
+      "sourceUrl": "https://www.amu-n.co.jp/newsevent/detail/index_cd-001448.html",
+      "source": "AMU PLAZA 長崎官方",
+      "description": "甜點區期間限定店，展售年輪蛋糕及伴手禮。",
+      "detail": "場次與開放時間依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "ユーハイム",
+      "本館1Fスイーツゾーン催事場"
+    ]
+  }
+]

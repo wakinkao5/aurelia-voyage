@@ -42,8 +42,10 @@ def identity(s):
     return re.sub(r'[^\w]', '', normalize(s))
 
 SOURCE_RULES = {
+    'okayama-kanko.net': ('festival','岡山縣',r'/sightseeing/event/13096/',''),
+    'www.iyokannet.jp': ('festival','愛媛縣',r'/event/(?:5312|7010|7022)',''),
     'nagano-info.jp': ('shopping','靜岡縣',r'/popupshop/shizuoka_p/',''),
-    'www.amu-n.co.jp': ('shopping','長崎縣',r'/newsevent/detail/(?:261216|261210_2|index_cd-001192|index_cd-001446)\.html',''),
+    'www.amu-n.co.jp': ('shopping','長崎縣',r'/newsevent/detail/(?:261216|261210_2|index_cd-001192|index_cd-001446|index_cd-001448)\.html',''),
     'www.ataminews.gr.jp': ('festival','靜岡縣',r'/event/(?:208|355)',''),
     'www.at-nagasaki.jp': ('festival','長崎縣',r'/(?:event/51739|news/1482)',''),
     'www.visit-hokkaido.jp': ('festival','北海道',r'/event/detail_(?:11013|11029|12229)\.html',''),
