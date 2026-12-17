@@ -3103,5 +3103,100 @@
     "detail": "個別場次、休館及入場規定以官方公告為準。",
     "verified": "2026-12-17",
     "status": "active"
+  },
+  {
+    "id": "jp-261217-kyoto-takashimaya-moomin",
+    "kind": "shopping",
+    "country": "日本",
+    "region": "關西",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "京都高島屋 7 樓催會場",
+    "source": "京都高島屋",
+    "sourceUrl": "https://www.takashimaya.co.jp/kyoto/departmentstore/topics/13_1_20261105151315/?category=event-campaign",
+    "title": "京都高島屋姆明市集",
+    "original": "ムーミンマーケット2026",
+    "start": "2026-12-23",
+    "end": "2027-01-06",
+    "months": [
+      12,
+      1
+    ],
+    "category": "百貨特色活動",
+    "description": "姆明主題商品展售及拍照區。",
+    "detail": "1 月 1 日和 2 日全館休業。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-kyoto-takashimaya-johinkai",
+    "kind": "shopping",
+    "country": "日本",
+    "region": "關西",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "京都高島屋 7 樓 Grand Hall",
+    "source": "京都高島屋",
+    "sourceUrl": "https://www.takashimaya.co.jp/kyoto/departmentstore/topics/13_1_20261105152510/?category=event-campaign",
+    "title": "京都高島屋上品會：染織和服特展",
+    "original": "第75回 上品會",
+    "start": "2027-01-03",
+    "end": "2027-01-05",
+    "months": [
+      1
+    ],
+    "category": "特色工藝",
+    "description": "展售傳統染織、刺繡等工藝的和服布料。",
+    "detail": "開放時間依官網。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-kyoto-takashimaya-winter-fashion",
+    "kind": "shopping",
+    "country": "日本",
+    "region": "關西",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "京都高島屋 7 樓催會場",
+    "source": "京都高島屋",
+    "sourceUrl": "https://www.takashimaya.co.jp/kyoto/departmentstore/topics/13_1_20261105150716/?category=event-campaign",
+    "title": "京都高島屋冬季女裝特賣",
+    "original": "婦人服バーゲン",
+    "start": "2026-12-23",
+    "end": "2027-01-06",
+    "months": [
+      12,
+      1
+    ],
+    "category": "百貨公司折扣季",
+    "description": "冬季外套、毛衣等女裝特賣。",
+    "detail": "1 月 1 日和 2 日全館休業。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-kyoto-takashimaya-jetsetter",
+    "kind": "shopping",
+    "country": "日本",
+    "region": "關西",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "京都高島屋 1 樓女裝配件賣場",
+    "source": "京都高島屋",
+    "sourceUrl": "https://www.takashimaya.co.jp/kyoto/departmentstore/topics/13_1_20261106102422/?category=ladies",
+    "title": "京都高島屋 JETSETTER 皮件快閃",
+    "original": "JETSETTER",
+    "start": "2026-12-23",
+    "end": "2027-01-12",
+    "months": [
+      12,
+      1
+    ],
+    "category": "百貨快閃",
+    "description": "日本製皮件快閃，包含年節款皮夾。",
+    "detail": "1 月 1 日和 2 日全館休業。",
+    "verified": "2026-12-17",
+    "status": "announced"
   }
 ]
