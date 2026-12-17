@@ -42,6 +42,7 @@ def identity(s):
     return re.sub(r'[^\w]', '', normalize(s))
 
 SOURCE_RULES = {
+    'nagano-tomyo.com': ('festival','長野縣',r'/',''),
     'www.yanagawa-net.com': ('festival','福岡縣',r'/news_event_list/6706/',''),
     'chikugo-yoshiihina.com': ('festival','福岡縣',r'/',''),
     'saga-hinamatsuri.jp': ('festival','佐賀縣',r'/',''),
@@ -105,7 +106,7 @@ SOURCE_RULES = {
     'www.amu-n.co.jp': ('shopping','長崎縣',r'/newsevent/detail/(?:261216|261210_2|index_cd-001192|index_cd-001446|index_cd-001448)\.html',''),
     'www.ataminews.gr.jp': ('festival','靜岡縣',r'/event/(?:208|355)',''),
     'www.at-nagasaki.jp': ('festival','長崎縣',r'/(?:event/51739|news/1482)',''),
-    'www.visit-hokkaido.jp': ('festival','北海道',r'/event/detail_(?:11013|11029|12229)\.html',''),
+    'www.visit-hokkaido.jp': ('festival','北海道',r'/event/detail_(?:11013|11029|12229|11179|11032|11126)\.html',''),
     'murin-an.jp': ('festival','京都府',r'/events/202701010-0103/',''),
     'event.city.kobe.lg.jp': ('festival','兵庫縣',r'/event/IQF9HamsbvotFogaDhCp',''),
     'web.pref.hyogo.lg.jp': ('festival','兵庫縣',r'/kk18/20260729\.html',''),
