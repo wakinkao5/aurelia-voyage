@@ -1,0 +1,142 @@
+[
+  {
+    "record": {
+      "id": "jp-261217-chiba-aeon-imp-xmas",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "關東",
+      "prefecture": "千葉縣",
+      "city": "千葉市",
+      "start": "2026-12-14",
+      "end": "2026-12-20",
+      "months": [
+        12
+      ],
+      "title": "幕張新都心 AEON｜IMP. 耶誕快閃",
+      "original": "イオンモール×IMP. Xmas POPUP",
+      "venue": "AEON MALL 幕張新都心站前館 1 樓",
+      "sourceUrl": "https://makuharishintoshin.aeonmall.jp/event/90498c60-8eac-4e15-ae91-86c307604aee",
+      "source": "AEON MALL 幕張新都心官方",
+      "description": "團體官方月曆及專輯展售，另有照片展；部分時段可事先預約。",
+      "category": "百貨快閃",
+      "detail": "營業、入場及商品情況依官方最新公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "イオンモール×IMP. Xmas POPUP",
+      "エキマエ1F エキマエコート"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-chiba-aeon-food-bag",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "關東",
+      "prefecture": "千葉縣",
+      "city": "千葉市",
+      "start": "2027-01-01",
+      "end": "2027-01-01",
+      "months": [
+        1
+      ],
+      "title": "幕張新都心 AEON 元旦食品福袋",
+      "original": "福腹袋",
+      "venue": "AEON MALL 幕張新都心 Grand Mall 1 樓",
+      "sourceUrl": "https://makuharishintoshin.aeonmall.jp/event/996a86a5-f013-481f-b562-17b9d520ba1f",
+      "source": "AEON MALL 幕張新都心官方",
+      "description": "元旦多家餐飲品牌在同一會場販售食品福袋，數量有限。",
+      "category": "百貨促銷",
+      "detail": "營業、入場及商品情況依官方最新公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "福腹袋",
+      "グランドモール1F グランドコート"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-miyazaki-aeon-nogoro",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "九州",
+      "prefecture": "宮崎縣",
+      "city": "宮崎市",
+      "start": "2026-12-18",
+      "end": "2026-12-27",
+      "months": [
+        12
+      ],
+      "title": "宮崎 AEON｜Nogoro 黑貓雜貨快閃",
+      "original": "ねこ雑貨ノゴロー POP-UP STORE",
+      "venue": "AEON MALL 宮崎北館 2 樓",
+      "sourceUrl": "https://miyazaki.aeonmall.jp/event/2ef51242-93de-42f1-ab7a-0bc03048ec2a",
+      "source": "AEON MALL 宮崎官方",
+      "description": "角色黑貓圖案的 T 恤、托特包及鑰匙圈等期間限定展售。",
+      "category": "百貨快閃",
+      "detail": "營業、入場及商品情況依官方最新公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "ねこ雑貨ノゴロー POP-UP STORE",
+      "ノースモール2F チャイハネ前特設会場"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-aomori-sakurano-hatsuuri",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "東北",
+      "prefecture": "青森縣",
+      "city": "青森市",
+      "start": "2027-01-01",
+      "end": "2027-01-04",
+      "months": [
+        1
+      ],
+      "title": "青森櫻野百貨新年首賣",
+      "original": "2027さくら野の初売り",
+      "venue": "櫻野百貨青森店",
+      "sourceUrl": "https://sakurano-dept.jp/aomori/news_detail.html?post=5051",
+      "source": "櫻野百貨青森店官方",
+      "description": "青森店新年開賣及購物活動，贈品有指定日期與限量。",
+      "category": "百貨促銷",
+      "detail": "營業、入場及商品情況依官方最新公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "2027さくら野の初売り",
+      "さくら野百貨店 青森店"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-aomori-sakurano-year-end",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "東北",
+      "prefecture": "青森縣",
+      "city": "青森市",
+      "start": "2026-12-17",
+      "end": "2026-12-25",
+      "months": [
+        12
+      ],
+      "title": "青森櫻野百貨歲末點數活動",
+      "original": "全館さくら野ポイント5倍",
+      "venue": "櫻野百貨青森店全館",
+      "sourceUrl": "https://sakurano-dept.jp/aomori/news_detail.html?post=5064",
+      "source": "櫻野百貨青森店官方",
+      "description": "會員消費依公告享點數加倍。適用範圍與付款排除請看官方。",
+      "category": "百貨促銷",
+      "detail": "營業、入場及商品情況依官方最新公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "全館さくら野ポイント5倍",
+      "場所:全館"
+    ]
+  }
+]

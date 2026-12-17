@@ -42,6 +42,9 @@ def identity(s):
     return re.sub(r'[^\w]', '', normalize(s))
 
 SOURCE_RULES = {
+    'makuharishintoshin.aeonmall.jp': ('shopping','千葉縣',r'/event/(?:90498c60-8eac-4e15-ae91-86c307604aee|996a86a5-f013-481f-b562-17b9d520ba1f)',''),
+    'miyazaki.aeonmall.jp': ('shopping','宮崎縣',r'/event/2ef51242-93de-42f1-ab7a-0bc03048ec2a',''),
+    'sakurano-dept.jp': ('shopping','青森縣',r'/aomori/news_detail\.html',r'post=(?:5051|5064)'),
     'stu.handmade-marche.jp': ('shopping','岡山縣',r'/about/',''),
     'www.comiket.co.jp': ('shopping','東京都',r'/info-c/C110/C110Appset\.html',''),
     'kkr.handmade-marche.jp': ('shopping','福岡縣',r'/about/',''),
@@ -101,7 +104,7 @@ def date_patterns(start, end, require_year):
         if not year_required: y = '(?:' + y + ')?'
         return rf'(?<!\d){y}0?{x.month}月0?{x.day}日' + DAY
     if a == b:
-        return [pattern(a, True)]
+        return [pattern(a, True), rf'(?<!\d){a.year}[./]0?{a.month}[./]0?{a.day}(?!\d)' + DAY]
     finish = pattern(b,False)
     if a.month == b.month and a.year == b.year:
         finish = '(?:' + finish + rf'|(?<!\d)0?{b.day}日' + DAY + ')'
