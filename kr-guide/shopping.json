@@ -1553,5 +1553,65 @@
     "region": "首都圈",
     "province": "京畿道",
     "city": "龍仁市 · Cheoin-gu"
+  },
+  {
+    "id": "kr-shopping-seoul-uijeongbu-ongi-market-2026-27",
+    "title": "首爾議政府址冬季農夫直售市集",
+    "original": "서로잇다 온기마켓",
+    "kind": "shopping",
+    "category": "農特產市集",
+    "start": "2026-12-11",
+    "end": "2027-01-10",
+    "status": "announced",
+    "venue": "首爾鐘路區世宗路76-14號一帶，議政府址",
+    "sourceUrl": "https://news.seoul.go.kr/gov/archives/582323",
+    "sources": [
+      {
+        "name": "首爾市官方行政公告",
+        "url": "https://news.seoul.go.kr/gov/archives/582323"
+      }
+    ],
+    "description": "選購其他韓國地區農家的冬季水果及農產，與光化門廣場的聖誕攤區是不同場地。",
+    "verified": "2026-12-17",
+    "evidence": "首爾行政公告、首爾市活動索引及政府開放資料皆列日期、固定營運日與場址。",
+    "time": "只在週五、週六、週日16:00–21:00。",
+    "booking": "不需預約；商品現場購買。",
+    "transport": "定位鐘路區議政府址，不要導航到京畿道議政府市。",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11110",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "鐘路區"
+  },
+  {
+    "id": "kr-shopping-osan-winter-love-market-2026",
+    "title": "烏山大站冬日手作市集",
+    "original": "겨울愛 오산 마켓",
+    "kind": "shopping",
+    "category": "季節市集",
+    "start": "2026-12-24",
+    "end": "2026-12-25",
+    "status": "announced",
+    "venue": "烏山大站附近中心商店街，水清洞618-6一帶",
+    "sourceUrl": "https://www.gg.go.kr/bbs/boardView.do?bIdx=280421724&bcIdx=0&bsIdx=838&menuId=1534",
+    "sources": [
+      {
+        "name": "京畿道政府冬季活動專頁",
+        "url": "https://www.gg.go.kr/bbs/boardView.do?bIdx=280421724&bcIdx=0&bsIdx=838&menuId=1534"
+      }
+    ],
+    "description": "在冬季燈飾下逛手作攤位，另有表演和節慶體驗。",
+    "verified": "2026-12-17",
+    "evidence": "京畿道逐項公開資料明列12/24–25、商店街地址、手工藝攤及免費入口。",
+    "time": "個別營運時間未列，依主辦方公告。",
+    "booking": "免費入場，商品另購。",
+    "transport": "搭地鐵至烏山大站（오산대역），不是烏山站。",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41370",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "烏山市"
   }
 ]

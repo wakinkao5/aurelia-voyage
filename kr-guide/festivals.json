@@ -3062,5 +3062,95 @@
     "region": "首都圈",
     "province": "京畿道",
     "city": "富川市 · Wonmi-gu"
+  },
+  {
+    "id": "kr-festival-anseong-christmas-gift-workshop-2026",
+    "title": "安城聖誕禮物手作工坊",
+    "original": "안성맞춤 선물공장",
+    "kind": "festival",
+    "category": "親子節慶",
+    "start": "2026-12-02",
+    "end": "2026-12-27",
+    "status": "announced",
+    "venue": "安城文化路74街，長基路74街36號",
+    "sourceUrl": "https://www.anseong.go.kr/portal/bbs/view.do?bIdx=203041&mId=0501010000&ptIdx=16",
+    "sources": [
+      {
+        "name": "安城市政府",
+        "url": "https://www.anseong.go.kr/portal/bbs/view.do?bIdx=203041&mId=0501010000&ptIdx=16"
+      }
+    ],
+    "description": "可做節慶卡片或紙樹。12/19–20有迷你鮮花樹、12/24–25有蛋糕、12/26–27有餅乾屋特別場次。",
+    "verified": "2026-12-17",
+    "evidence": "安城11/27網站公告列總活動期間、確切地址、各工作坊日期及預約規則。",
+    "time": "特別活動各日13:00、14:30、16:00三時段，常設活動依現場。",
+    "booking": "常設體驗可現場參加；特別體驗需主辦所列Naver預約。",
+    "transport": "定位安城文化路街區而非安城郊區的其他節慶場地。",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41550",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "安城市"
+  },
+  {
+    "id": "kr-festival-inje-hapgangjeong-new-year-bell-2027",
+    "title": "麟蹄合江亭跨年敲鐘",
+    "original": "인제군 제야의종 타종행사",
+    "kind": "festival",
+    "category": "跨年迎新",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "status": "announced",
+    "venue": "麟蹄邑合江亭",
+    "sourceUrl": "https://www.inje.go.kr/egf/bp/board/meta/download?articleSeq=256294&metaDataID=FIELD_FILE_PDF#page=4",
+    "sources": [
+      {
+        "name": "麟蹄郡公報12月號",
+        "url": "https://www.inje.go.kr/egf/bp/board/meta/download?articleSeq=256294&metaDataID=FIELD_FILE_PDF#page=4"
+      }
+    ],
+    "description": "跨年前有表演與新年祈願，在傳統亭閣敲鐘迎接元旦。",
+    "verified": "2026-12-17",
+    "evidence": "郡公報第4頁有跨午夜精確時段與場地；附近聖誕樹節12/12已結束，不計入。",
+    "time": "12/31 23:00至1/1 00:40。",
+    "booking": "公報未列票務；自願敲鐘依現場秩序。",
+    "transport": "定位合江亭；跨夜後的回程請事先安排。",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51810",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "麟蹄郡"
+  },
+  {
+    "id": "kr-festival-iksan-mangyeong-river-year-end-2026",
+    "title": "益山萬頃江文化館歲末親子體驗",
+    "original": "익산만경강문화관 연말 이벤트",
+    "kind": "festival",
+    "category": "親子節慶",
+    "start": "2026-12-19",
+    "end": "2026-12-31",
+    "status": "announced",
+    "venue": "益山萬頃江文化館",
+    "sourceUrl": "https://www.iksan.go.kr/town/board/post/view.do?boardUid=ff8080819a57232e019a582b3f2e0482&codeUids=ff80808197c01f9101980bc1c74276bc&menuUid=ff808081975e28f701978ad9f31a4f5f&postUid=4028a611a254de2f01a27820afa75ac2",
+    "sources": [
+      {
+        "name": "益山市政府官方公告",
+        "url": "https://www.iksan.go.kr/town/board/post/view.do?boardUid=ff8080819a57232e019a582b3f2e0482&codeUids=ff80808197c01f9101980bc1c74276bc&menuUid=ff808081975e28f701978ad9f31a4f5f&postUid=4028a611a254de2f01a27820afa75ac2"
+      }
+    ],
+    "description": "館內提供節慶拍照及松果手作等親子項目。這是文化館白天的活動，與益山老城跨年敲鐘不同。",
+    "verified": "2026-12-17",
+    "evidence": "市府12/15公告列期間、每日時段、館址名稱及訪客體驗項目。",
+    "time": "09:30–17:00；行前確認當日館休或個別體驗是否有名額。",
+    "booking": "活動以館內參訪者為對象，名額依現場。",
+    "transport": "地圖搜尋 익산만경강문화관。",
+    "regionId": "kr-r04",
+    "provinceId": "kr-35",
+    "cityId": "kr-52140",
+    "region": "全北地區",
+    "province": "全北特別自治道",
+    "city": "益山市"
   }
 ]
