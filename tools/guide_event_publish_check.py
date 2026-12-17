@@ -114,6 +114,10 @@ def valid_url(s, kind, region):
     if kind == 'shopping' and region == '兵庫縣' and not p.query:
         if (p.netloc == 'www.daimaru.co.jp' and p.path == '/kobe/topics/20261124_holidaysaccessory.html') or (p.netloc == 'www.hankyu-dept.co.jp' and p.path == '/kobe/shopnews/detail/12722811_2191.html'):
             return True
+    if p.netloc == 'www.takashimaya.co.jp' and kind == 'shopping' and region == '京都府':
+        ids = {'13_1_20261105151315':'event-campaign','13_1_20261105152510':'event-campaign','13_1_20261105150716':'event-campaign','13_1_20261106102422':'ladies'}
+        m = re.fullmatch(r'/kyoto/departmentstore/topics/(13_1_[0-9]{14})/',p.path)
+        return bool(m and m[1] in ids and p.query == 'category=' + ids[m[1]])
     rule = SOURCE_RULES.get(p.netloc)
     return bool(rule and rule[:2] == (kind,region) and re.fullmatch(rule[2],p.path) and re.fullmatch(rule[3],p.query))
 
