@@ -1,0 +1,90 @@
+[
+  {
+    "record": {
+      "id": "jp-261217-kyohaku-kano-part2",
+      "kind": "festival",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "京都府",
+      "city": "京都市",
+      "start": "2027-06-08",
+      "end": "2027-07-19",
+      "months": [
+        6,
+        7
+      ],
+      "title": "大狩野派特展：江戶至明治篇",
+      "original": "大狩野派",
+      "venue": "京都國立博物館 平成知新館",
+      "sourceUrl": "https://www.kyohaku.go.jp/jp/exhibitions/special/2027_kano/",
+      "source": "京都國立博物館",
+      "description": "狩野派回顧展第二部，聚焦江戶至明治時期。",
+      "category": "其他特色活動",
+      "detail": "休館日及票價以官方展覽頁為準。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "第2部江戸～明治編",
+      "京都国立博物館平成知新館"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-kyohaku-conservation",
+      "kind": "festival",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "京都府",
+      "city": "京都市",
+      "start": "2027-08-10",
+      "end": "2027-09-12",
+      "months": [
+        8,
+        9
+      ],
+      "title": "文化財修復現況特展",
+      "original": "文化財修理の現在地",
+      "venue": "京都國立博物館 平成知新館",
+      "sourceUrl": "https://www.kyohaku.go.jp/jp/exhibitions/special/2027_conservation/",
+      "source": "京都國立博物館",
+      "description": "京都國立博物館開館130週年特展，主題為文化資產修復。",
+      "category": "其他特色活動",
+      "detail": "休館日及票價以官方展覽頁為準。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "文化財修理の現在地",
+      "京都国立博物館平成知新館"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-kyohaku-shimadzu",
+      "kind": "festival",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "京都府",
+      "city": "京都市",
+      "start": "2027-10-08",
+      "end": "2027-12-05",
+      "months": [
+        10,
+        11,
+        12
+      ],
+      "title": "薩摩島津家八百年特展",
+      "original": "薩摩島津家八〇〇年",
+      "venue": "京都國立博物館 平成知新館",
+      "sourceUrl": "https://www.kyohaku.go.jp/jp/exhibitions/special/2027_shimadzu/",
+      "source": "京都國立博物館",
+      "description": "展出島津家傳世文物與相關館藏，回顧其歷史文化。",
+      "category": "其他特色活動",
+      "detail": "休館日及票價以官方展覽頁為準。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "薩摩島津家八〇〇年",
+      "京都国立博物館平成知新館"
+    ]
+  }
+]

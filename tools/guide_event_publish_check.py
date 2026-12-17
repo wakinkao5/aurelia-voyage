@@ -42,6 +42,7 @@ def identity(s):
     return re.sub(r'[^\w]', '', normalize(s))
 
 SOURCE_RULES = {
+    'www.kyohaku.go.jp': ('festival','京都府',r'/jp/exhibitions/special/2027_(?:kano|conservation|shimadzu)/',''),
     'oyou.co.jp': ('shopping','鳥取縣',r'/event/9076/',''),
     'expo2027yokohama.or.jp': ('festival','神奈川縣',r'/about/overview/',''),
     'suigosai.com': ('festival','島根縣',r'/news/post-4268/',''),
@@ -172,6 +173,9 @@ def verify(entry, today):
     patterns = date_patterns(r['start'],r['end'],r['kind']=='festival')
     if u == 'https://www.yosakoi-soran.jp/news/sankayoukou_36th.html' and (r['start'],r['end']) == ('2027-06-09','2027-06-13'):
         patterns.append(r'2027年第36回yosakoiソーラン祭り6月9日\(水\)' + RANGE + r'13日\(日\)開催')
+    if urlsplit(u).netloc == 'www.kyohaku.go.jp':
+        a, b = begin, end
+        patterns.append(rf'(?<!\d){a.year}\(令和{a.year-2018}\)年{a.month}月{a.day}日' + DAY + RANGE + rf'{b.month}月{b.day}日' + DAY)
     if not any(re.search(p,page) for p in patterns):
         return False, 'official exact date interval not matched'
     return True, 'official title, venue and interval matched'
