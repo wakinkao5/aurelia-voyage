@@ -1809,5 +1809,53 @@ export const japanNameCorrections = {
     "pref": "07",
     "source": "https://visitfukushima.tw/places/aizu-area/34-%E5%B0%8F%E9%87%8E%E5%B7%9D%E4%B8%8D%E5%8B%95%E7%80%91%E5%B8%83",
     "zh": "小野川不動瀑布"
+  },
+  "Q11277755": {
+    "local": "ほたるいかミュージアム",
+    "method": "official-tourism-name",
+    "original": "ほたるいかミュージアム",
+    "pref": "16",
+    "source": "https://visit-toyama-japan.com/zh-TW/places-to-go/51008",
+    "zh": "螢烏賊博物館"
+  },
+  "Q11674014": {
+    "local": "魚津埋没林博物館",
+    "method": "official-tourism-name",
+    "original": "魚津埋没林博物館",
+    "pref": "16",
+    "source": "https://visit-toyama-japan.com/zh-TW/places-to-go/51090",
+    "zh": "魚津埋沒林博物館"
+  },
+  "Q11456481": {
+    "local": "富山県水墨美術館",
+    "method": "official-tourism-name",
+    "original": "富山県水墨美術館",
+    "pref": "16",
+    "source": "https://www.pref.toyama.lg.jp/1738/miryokukankou/bunka/bunkazai/3044/tw.html",
+    "zh": "富山縣水墨美術館"
+  },
+  "Q122335373": {
+    "local": "黒部川電気記念館",
+    "method": "official-tourism-name",
+    "original": "黒部川電気記念館",
+    "pref": "16",
+    "source": "https://www.kepco.co.jp/corporate/profile/community/pr/kurobe/guide/zh_tw/index.html",
+    "zh": "黑部川電氣紀念館"
+  },
+  "Q28687459": {
+    "local": "富山市民俗民芸村",
+    "method": "official-tourism-name",
+    "original": "富山市民俗民芸村",
+    "pref": "16",
+    "source": "https://visit-toyama-japan.com/zh-TW/places-to-go/11017",
+    "zh": "富山市民俗民藝村"
+  },
+  "Q28689689": {
+    "local": "富山県美術館",
+    "method": "official-tourism-name",
+    "original": "富山県美術館",
+    "pref": "16",
+    "source": "https://visit-toyama-japan.com/zh-TW/places-to-go/80397",
+    "zh": "富山縣美術館"
   }
 };
