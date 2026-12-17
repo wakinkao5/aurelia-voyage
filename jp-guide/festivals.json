@@ -9314,5 +9314,97 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270123-akita-yokote-kurokawa-winter",
+    "title": "橫手黑川冬祭",
+    "original": "くろかわ冬まつり2027",
+    "prefecture": "秋田縣",
+    "city": "橫手市",
+    "venue": "黑川地區交流中心 Oasis 館",
+    "start": "2027-01-23",
+    "end": "2027-01-23",
+    "description": "10:00至中午可體驗小雪屋、雪滑梯等，另有傳統焚燒祈福活動，安排視積雪調整。",
+    "detail": "10:00至中午可體驗小雪屋、雪滑梯等，另有傳統焚燒祈福活動，安排視積雪調整。",
+    "kind": "festival",
+    "category": "冬季雪景及冰雪祭典",
+    "country": "日本",
+    "region": "東北",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.city.yokote.lg.jp/1001501/1013921.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270116-saga-chinzei-ebisu",
+    "title": "佐賀鎮西西宮社廿日惠比壽祭",
+    "original": "廿日えびすまつり",
+    "prefecture": "佐賀縣",
+    "city": "佐賀市",
+    "venue": "鎮西西宮社（北川副町光法1425）",
+    "start": "2027-01-16",
+    "end": "2027-01-16",
+    "description": "10:00至11:00進行祭典，13:15至16:00有公開的惠比壽舞與親子活動。",
+    "detail": "10:00至11:00進行祭典，13:15至16:00有公開的惠比壽舞與親子活動。",
+    "kind": "festival",
+    "category": "傳統文化祭典",
+    "country": "日本",
+    "region": "九州",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.asobo-saga.jp/events/detail/13a138a3-31dc-4448-816c-786a5733438d",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270101-okinawa-shurijo-new-year-feast",
+    "title": "首里城公園新春之宴",
+    "original": "2027新春の宴",
+    "prefecture": "沖繩縣",
+    "city": "那霸市",
+    "venue": "首里城公園",
+    "start": "2027-01-01",
+    "end": "2027-01-03",
+    "description": "有新春琉球舞蹈、古典音樂及書初等體驗，各節目非每日都有，付費區及場次請查官網。",
+    "detail": "有新春琉球舞蹈、古典音樂及書初等體驗，各節目非每日都有，付費區及場次請查官網。",
+    "kind": "festival",
+    "category": "傳統文化祭典",
+    "country": "日本",
+    "region": "沖繩",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://oki-park.jp/shurijo/events/detail/11583",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270103-tokushima-castle-newyear-lion-dance",
+    "title": "德島城博物館新春獅子舞",
+    "original": "徳島城博物館に初詣2027 新春獅子舞",
+    "prefecture": "德島縣",
+    "city": "德島市",
+    "venue": "德島城博物館休憩大廳",
+    "start": "2027-01-03",
+    "end": "2027-01-03",
+    "description": "11:00至11:30，由和太鼓團體呈獻獅子舞及阿波舞。",
+    "detail": "11:00至11:30，由和太鼓團體呈獻獅子舞及阿波舞。",
+    "kind": "festival",
+    "category": "藝文展演",
+    "country": "日本",
+    "region": "四國",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.city.tokushima.tokushima.jp/johaku/moyoushimono/R08_syougatsu.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]

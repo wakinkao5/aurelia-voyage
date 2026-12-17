@@ -6246,5 +6246,51 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270123-okinawa-itoman-industry-market",
+    "title": "糸滿市產業祭暨地方物產市集",
+    "original": "第2回糸満市産業まつり",
+    "prefecture": "沖繩縣",
+    "city": "糸滿市",
+    "venue": "糸滿海之故鄉公園（西崎町1-4-11）",
+    "start": "2027-01-23",
+    "end": "2027-01-24",
+    "description": "兩天10:00至17:00，地方商家與展攤聚集，另有舞臺活動，細節依市政府公告。",
+    "detail": "兩天10:00至17:00，地方商家與展攤聚集，另有舞臺活動，細節依市政府公告。",
+    "kind": "shopping",
+    "category": "地方物產展",
+    "country": "日本",
+    "region": "沖繩",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.city.itoman.lg.jp/site/site1/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270130-okinawa-naha-flower-food-festival",
+    "title": "沖繩花卉與美食物產節",
+    "original": "おきなわ花と食のフェスティバル2027",
+    "prefecture": "沖繩縣",
+    "city": "那霸市",
+    "venue": "沖繩 Cellular 球場外圍、縣立武道館鍊成道場及奧武山公園社區中心",
+    "start": "2027-01-30",
+    "end": "2027-01-31",
+    "description": "沖繩在地花卉及農林水產物展售。",
+    "detail": "沖繩在地花卉及農林水產物展售。",
+    "kind": "shopping",
+    "category": "地方物產展",
+    "country": "日本",
+    "region": "沖繩",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.okinawastory.jp/event/600023726",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]
