@@ -5065,5 +5065,30 @@
     "detail": "1月29、30日10:00至19:00，31日10:00至17:00；各日提前30分鐘停止入場。票價與購票方式見市府公告。",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-261223-kyoto-takashimaya-nagano-popup",
+    "title": "京都高島屋 Nagano Market 快閃店",
+    "original": "ナガノマーケット POP UP SHOP",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "京都高島屋 S.C.（百貨店）7樓催會場",
+    "start": "2026-12-23",
+    "end": "2027-01-06",
+    "description": "販售插畫家 Nagano 的角色商品；與同檔期的姆明市集是不同主辦活動。",
+    "detail": "販售插畫家 Nagano 的角色商品；與同檔期的姆明市集是不同主辦活動。",
+    "kind": "shopping",
+    "category": "角色商品快閃",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      12,
+      1
+    ],
+    "sourceUrl": "https://nagano-info.jp/popupshop/kyoto_tk/index.html",
+    "source": "活動主辦方或地方觀光官方公告",
+    "verified": "2026-12-18",
+    "status": "announced",
+    "time": "1/1、1/2休館；12/31 18:00、1/6 17:00閉場"
   }
 ]

@@ -7601,5 +7601,160 @@
     "detail": "活動免費，部分講座須事先報名；不同展區的安排以神戶市公告為準。",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270101-nara-jikoin-dragon",
+    "title": "奈良慈光院「鳴龍」新年特別公開",
+    "original": "本堂天井雲龍図の「鳴き龍」公開",
+    "prefecture": "奈良縣",
+    "city": "大和郡山市",
+    "venue": "慈光院本堂",
+    "start": "2027-01-01",
+    "end": "2027-01-03",
+    "description": "新年開放平時不開放的本堂區域，可近看本尊並體驗雲龍畫下的回聲。",
+    "detail": "新年開放平時不開放的本堂區域，可近看本尊並體驗雲龍畫下的回聲。",
+    "kind": "festival",
+    "category": "展覽與特別公開",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://inori.nara-kankou.or.jp/inori/hihou/jikoin/event/i5yrmp3rr4/",
+    "source": "活動主辦方或地方觀光官方公告",
+    "verified": "2026-12-18",
+    "status": "announced",
+    "time": "09:00–17:00"
+  },
+  {
+    "id": "jp-270101-nara-sekkoji-miroku",
+    "title": "奈良石光寺彌勒佛特別公開",
+    "original": "弥勒如来秘仏（木造）、日本最古の石仏開帳",
+    "prefecture": "奈良縣",
+    "city": "葛城市",
+    "venue": "石光寺彌勒堂",
+    "start": "2027-01-01",
+    "end": "2027-01-31",
+    "description": "彌勒堂於正月公開木造彌勒如來秘佛及彌勒石佛。",
+    "detail": "彌勒堂於正月公開木造彌勒如來秘佛及彌勒石佛。",
+    "kind": "festival",
+    "category": "展覽與特別公開",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://inori.nara-kankou.or.jp/inori/hihou/sekkoji/event/n1ta4vonzu/",
+    "source": "活動主辦方或地方觀光官方公告",
+    "verified": "2026-12-18",
+    "status": "announced",
+    "time": "09:00–16:30；元旦12:00起"
+  },
+  {
+    "id": "jp-261201-nara-abemonjuin-winter",
+    "title": "奈良安倍文殊院冬季寺寶展",
+    "original": "金閣浮御堂霊宝館 冬の寺宝展",
+    "prefecture": "奈良縣",
+    "city": "櫻井市",
+    "venue": "安倍文殊院金閣浮御堂靈寶館",
+    "start": "2026-12-01",
+    "end": "2027-02-28",
+    "description": "冬季公開十二天中的毘沙門天、月天與地天三幅寺藏。",
+    "detail": "冬季公開十二天中的毘沙門天、月天與地天三幅寺藏。",
+    "kind": "festival",
+    "category": "展覽與特別公開",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      12,
+      1,
+      2
+    ],
+    "sourceUrl": "https://inori.nara-kankou.or.jp/inori/hihou/abemonjuin/event/v56u2ix3di/",
+    "source": "活動主辦方或地方觀光官方公告",
+    "verified": "2026-12-18",
+    "status": "active",
+    "time": "09:00–17:00；入場受理至16:40",
+    "sources": [
+      {
+        "name": "活動公告",
+        "url": "https://inori.nara-kankou.or.jp/inori/hihou/abemonjuin/event/v56u2ix3di/"
+      },
+      {
+        "name": "活動公告",
+        "url": "https://www.abemonjuin.or.jp/precincts/"
+      }
+    ]
+  },
+  {
+    "id": "jp-261209-sakurai-archaeology-baskets",
+    "title": "奈良櫻井市彌生至古墳時代編籃特展",
+    "original": "弥生・古墳時代の編み籠－植物を編む技術と人々の暮らし－",
+    "prefecture": "奈良縣",
+    "city": "櫻井市",
+    "venue": "櫻井市立埋藏文化財中心",
+    "start": "2026-12-09",
+    "end": "2027-04-18",
+    "description": "展出櫻井市遺跡出土的編籃，介紹彌生時代到古墳前期的植物編織技術。",
+    "detail": "展出櫻井市遺跡出土的編籃，介紹彌生時代到古墳前期的植物編織技術。",
+    "kind": "festival",
+    "category": "展覽與特別公開",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
+    "sourceUrl": "https://www.city.sakurai.lg.jp/cyumoku/8235.html",
+    "source": "活動主辦方或地方觀光官方公告",
+    "verified": "2026-12-18",
+    "status": "active",
+    "time": "開館及年末年初休館以市府公告為準",
+    "sources": [
+      {
+        "name": "活動公告",
+        "url": "https://www.city.sakurai.lg.jp/cyumoku/8235.html"
+      },
+      {
+        "name": "活動公告",
+        "url": "https://yamatoji.nara-kankou.or.jp/04public/02museum/03east_area/sakurai-c-maizobunkazaisenta/event/t7jnh3osdf/"
+      }
+    ]
+  },
+  {
+    "id": "jp-270115-tenri-isonokami-tondo",
+    "title": "奈良石上神宮古神符燒納祭",
+    "original": "古神符焼納祭（大とんど）",
+    "prefecture": "奈良縣",
+    "city": "天理市",
+    "venue": "石上神宮參道祭場（社務所前）",
+    "start": "2027-01-15",
+    "end": "2027-01-15",
+    "description": "小正月的傳統祭儀，焚化舊神符及正月裝飾。",
+    "detail": "小正月的傳統祭儀，焚化舊神符及正月裝飾。",
+    "kind": "festival",
+    "category": "傳統祭典",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://yamatoji.nara-kankou.or.jp/003events/?keyword=h4wk1zl79w",
+    "source": "活動主辦方或地方觀光官方公告",
+    "verified": "2026-12-18",
+    "status": "announced",
+    "sources": [
+      {
+        "name": "活動公告",
+        "url": "https://yamatoji.nara-kankou.or.jp/003events/?keyword=h4wk1zl79w"
+      },
+      {
+        "name": "活動公告",
+        "url": "https://tomz.web5.jp/isonokami/saiten/index.html"
+      }
+    ]
   }
 ]
