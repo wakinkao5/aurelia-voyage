@@ -2959,5 +2959,32 @@
         "url": "https://www.coex.co.kr/exhibitions/2027-%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD-%EC%A1%B0%EA%B2%BD%EC%A0%95%EC%9B%90-%EB%B0%95%EB%9E%8C%ED%9A%8C/"
       }
     ]
+  },
+  {
+    "id": "kr-shopping-daegu-beki-exco-2027-feb",
+    "title": "大邱 BEKI 嬰幼兒暨兒童用品展",
+    "original": "2027 대구 베이비&키즈페어(엑스코2월)",
+    "kind": "shopping",
+    "category": "特色展售",
+    "venue": "大邱 EXCO 西館",
+    "description": "二月嬰幼兒與兒童用品展，入場方式以主辦方為準。",
+    "sourceUrl": "https://cobe.co.kr/__page/exco/summary.php",
+    "verified": "2026-12-18",
+    "evidence": "展覽主辦方",
+    "status": "announced",
+    "regionId": "kr-r06",
+    "provinceId": "kr-22",
+    "cityId": "kr-27230",
+    "region": "大邱・慶北地區",
+    "province": "大邱廣域市",
+    "city": "北區",
+    "start": "2027-02-25",
+    "end": "2027-02-28",
+    "sources": [
+      {
+        "name": "展覽主辦方",
+        "url": "https://cobe.co.kr/__page/exco/summary.php"
+      }
+    ]
   }
 ]

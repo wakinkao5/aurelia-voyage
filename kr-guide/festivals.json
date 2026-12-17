@@ -5229,5 +5229,113 @@
         "url": "https://cheongju.museum.go.kr/www/speclExbiView.do?exbiNo=159&key=453"
       }
     ]
+  },
+  {
+    "id": "kr-festival-seoul-palace-world-fairs-2627",
+    "title": "首爾國立古宮博物館《萬國博覽會：走向世界的朝鮮與大韓帝國》",
+    "original": "만국박람회, 세계 앞에 선 조선과 대한제국",
+    "kind": "festival",
+    "category": "文化展演",
+    "venue": "國立古宮博物館2樓企劃展覽室1",
+    "description": "介紹朝鮮與大韓帝國參與1893年芝加哥及1900年巴黎博覽會的歷史。",
+    "sourceUrl": "https://www.gogung.go.kr/gogung/bbs/BMSR00002/view.do?boardId=7041&menuNo=800040",
+    "verified": "2026-12-18",
+    "evidence": "國立古宮博物館",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11110",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "鐘路區",
+    "start": "2026-12-05",
+    "end": "2027-02-21",
+    "sources": [
+      {
+        "name": "國立古宮博物館",
+        "url": "https://www.gogung.go.kr/gogung/bbs/BMSR00002/view.do?boardId=7041&menuNo=800040"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-daegu-dalgubeol-museum-2627",
+    "title": "國立大邱博物館《達句伐：延續的土地，開展的世界》",
+    "original": "달구벌達句伐, 이어진 터전, 펼쳐진 세계",
+    "kind": "festival",
+    "category": "文化展演",
+    "venue": "國立大邱博物館企劃展覽室",
+    "description": "從大型古墳出土史料了解三國時代的大邱。",
+    "sourceUrl": "https://daegu.museum.go.kr/prog/speclDspy/02/kor/sub03_02_01/view.do?mngNo=148",
+    "verified": "2026-12-18",
+    "evidence": "國立大邱博物館",
+    "status": "announced",
+    "regionId": "kr-r06",
+    "provinceId": "kr-22",
+    "cityId": "kr-27260",
+    "region": "大邱・慶北地區",
+    "province": "大邱廣域市",
+    "city": "壽城區",
+    "start": "2026-11-24",
+    "end": "2027-03-07",
+    "sources": [
+      {
+        "name": "國立大邱博物館",
+        "url": "https://daegu.museum.go.kr/prog/speclDspy/02/kor/sub03_02_01/view.do?mngNo=148"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-acc-gwangju-mithila-paintings-2627",
+    "title": "光州亞洲文化殿堂《米蒂拉繪畫：連結心靈與生活》",
+    "original": "미틸라 회화, 마음과 삶을 잇는 그림",
+    "kind": "festival",
+    "category": "文化展演",
+    "venue": "文化資訊院亞洲文化博物館企劃展覽室2",
+    "description": "介紹印度與尼泊爾交界米蒂拉地區祈福所用的圖像傳統。",
+    "sourceUrl": "https://www.acc.go.kr/main/exhibition.do?PID=050601&action=Read&bnkey=EM_0000009948",
+    "verified": "2026-12-18",
+    "evidence": "亞洲文化殿堂",
+    "status": "announced",
+    "regionId": "kr-r05",
+    "provinceId": "kr-24",
+    "cityId": "kr-12210",
+    "region": "光州・全南地區",
+    "province": "光州廣域市",
+    "city": "東區",
+    "start": "2026-08-20",
+    "end": "2027-02-28",
+    "sources": [
+      {
+        "name": "亞洲文化殿堂",
+        "url": "https://www.acc.go.kr/main/exhibition.do?PID=050601&action=Read&bnkey=EM_0000009948"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-acc-gwangju-impressionist-moments-2627",
+    "title": "光州亞洲文化殿堂《印象派，燦爛瞬間》",
+    "original": "인상파, 찬란한 순간들",
+    "kind": "festival",
+    "category": "文化展演",
+    "venue": "文化創造院綜合展覽6、7館",
+    "description": "印象派專題展，與亞洲文化博物館的米蒂拉繪畫展分開。",
+    "sourceUrl": "https://www.acc.go.kr/main/exhibition.do?PID=0202&action=Read&bnkey=EM_0000009913",
+    "verified": "2026-12-18",
+    "evidence": "亞洲文化殿堂",
+    "status": "announced",
+    "regionId": "kr-r05",
+    "provinceId": "kr-24",
+    "cityId": "kr-12210",
+    "region": "光州・全南地區",
+    "province": "光州廣域市",
+    "city": "東區",
+    "start": "2026-09-23",
+    "end": "2027-02-21",
+    "sources": [
+      {
+        "name": "亞洲文化殿堂",
+        "url": "https://www.acc.go.kr/main/exhibition.do?PID=0202&action=Read&bnkey=EM_0000009913"
+      }
+    ]
   }
 ]
