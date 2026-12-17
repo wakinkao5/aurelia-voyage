@@ -1737,5 +1737,21 @@ export const japanNameCorrections = {
     "pref": "04",
     "source": "https://tw.visitmiyagi.com/articles/exploring-jogi/",
     "zh": "定義如來西方寺"
+  },
+  "Q11400854": {
+    "local": "北上市立公園展勝地",
+    "method": "official-tourism-name",
+    "original": "北上市立公園展勝地",
+    "pref": "03",
+    "source": "https://www.japan.travel/tw/spot/1805/",
+    "zh": "北上展勝地"
+  },
+  "Q11642429": {
+    "local": "遠野市立博物館",
+    "method": "official-tourism-name",
+    "original": "遠野市市立博物館",
+    "pref": "03",
+    "source": "https://iwatetabi.jp/tw/spots/91067/",
+    "zh": "遠野市博物館"
   }
 };
