@@ -1697,5 +1697,37 @@ export const japanNameCorrections = {
     "pref": "01",
     "source": "https://www.sapporo.travel/zh-tw/spot/facility/toyohira_park/",
     "zh": "豐平公園"
+  },
+  "Q11370708": {
+    "local": "亀ヶ岡石器時代遺跡",
+    "method": "official-tourism-name",
+    "original": "龟冈石器时代遺跡",
+    "pref": "02",
+    "source": "https://jomon-japan.jp/zh-tw/learn/jomon-sites/kamegaoka",
+    "zh": "龜岡石器時代遺跡"
+  },
+  "Q48733884": {
+    "local": "大森勝山遺跡",
+    "method": "official-tourism-name",
+    "original": "大森胜山遺跡",
+    "pref": "02",
+    "source": "https://jomon-japan.jp/zh-tw/learn/jomon-sites/omori-katsuyama",
+    "zh": "大森勝山遺跡"
+  },
+  "Q11514918": {
+    "local": "暗門滝",
+    "method": "official-tourism-name",
+    "original": "暗門滝",
+    "pref": "02",
+    "source": "https://aomori-tourism.com/tw/spot/detail_77.html",
+    "zh": "暗門瀑布"
+  },
+  "Q11661106": {
+    "local": "青函トンネル記念館",
+    "method": "official-tourism-name",
+    "original": "青函トンネル記念館",
+    "pref": "02",
+    "source": "https://aomori-tourism.com/tw/spot/detail_68.html",
+    "zh": "青函隧道紀念館"
   }
 };
