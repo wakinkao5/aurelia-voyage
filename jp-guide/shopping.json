@@ -2070,5 +2070,29 @@
     "detail": "時間、入場及各項販售細節依官方公告。",
     "verified": "2026-12-17",
     "status": "announced"
+  },
+  {
+    "id": "jp-261217-nagasaki-juchheim",
+    "kind": "shopping",
+    "country": "日本",
+    "region": "九州",
+    "prefecture": "長崎縣",
+    "city": "長崎市",
+    "start": "2026-12-02",
+    "end": "2027-01-11",
+    "months": [
+      12,
+      1
+    ],
+    "category": "百貨快閃",
+    "title": "長崎 AMU｜Juchheim 年輪蛋糕快閃",
+    "original": "ユーハイム",
+    "venue": "AMU PLAZA 長崎本館 1 樓甜點區",
+    "sourceUrl": "https://www.amu-n.co.jp/newsevent/detail/index_cd-001448.html",
+    "source": "AMU PLAZA 長崎官方",
+    "description": "甜點區期間限定店，展售年輪蛋糕及伴手禮。",
+    "detail": "場次與開放時間依官方公告。",
+    "verified": "2026-12-17",
+    "status": "active"
   }
 ]
