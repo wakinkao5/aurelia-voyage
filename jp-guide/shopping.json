@@ -5924,5 +5924,74 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270110-wakayama-tetocoto-market",
+    "title": "和歌山本町公園手作古物市集",
+    "original": "てとこと市",
+    "prefecture": "和歌山縣",
+    "city": "和歌山市",
+    "venue": "本町公園（北桶屋町7）",
+    "start": "2027-01-10",
+    "end": "2027-01-10",
+    "description": "11:00至16:00，聚集手作生活用品、古董雜貨及老工具；惡劣天候取消。",
+    "detail": "11:00至16:00，聚集手作生活用品、古董雜貨及老工具；惡劣天候取消。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.tetocotoichi.com/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270110-tokyo-forum-best-flea-market",
+    "title": "東京國際論壇跳蚤市集",
+    "original": "ベストフリーマーケット in 東京国際フォーラム",
+    "prefecture": "東京都",
+    "city": "千代田區",
+    "venue": "東京國際論壇地面廣場並木通",
+    "start": "2027-01-10",
+    "end": "2027-01-10",
+    "description": "10:00至16:00，地面戶外市集展售二手及手作物件，和大江戶骨董市是不同活動。",
+    "detail": "10:00至16:00，地面戶外市集展售二手及手作物件，和大江戶骨董市是不同活動。",
+    "kind": "shopping",
+    "category": "古物市集",
+    "country": "日本",
+    "region": "關東",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www2.recycler.jp/hall_detail.php?eventautonum=904270110",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270124-tokyo-akasaka-ark-flea-market",
+    "title": "赤坂 ARK HILLS 第154屆跳蚤市集",
+    "original": "第154回赤坂蚤の市 in ARK HILLS",
+    "prefecture": "東京都",
+    "city": "港區",
+    "venue": "ARK HILLS Karajan 廣場（赤坂1-12-32）",
+    "start": "2027-01-24",
+    "end": "2027-01-24",
+    "description": "11:00至16:00，古董家具、古著、飾品及手作物件，免費入場。",
+    "detail": "11:00至16:00，古董家具、古著、飾品及手作物件，免費入場。",
+    "kind": "shopping",
+    "category": "古物市集",
+    "country": "日本",
+    "region": "關東",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.arkhills.com/akasaka-nominoichi/154_in_ark_hills.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]

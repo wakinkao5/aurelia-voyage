@@ -4600,5 +4600,140 @@
         "url": "https://www.bpcf.or.kr/bpcf/pgm/perform/perform/view.do?menuNo=200031&prfrmIdx=5537"
       }
     ]
+  },
+  {
+    "id": "kr-festival-seoul-dobong-winter-park-2627",
+    "title": "首爾道峰親子冬季樂園",
+    "original": "2026~2027 도봉 아동·청소년 윈터파크",
+    "kind": "festival",
+    "category": "冬季體驗",
+    "venue": "道峰區達樂院體育公園和平廣場及草地",
+    "description": "設滑冰、雪橇等親子活動，週一休息；入場及租借依區公所公告。",
+    "sourceUrl": "https://welfare.dobong.go.kr/dobongBokji/bbs/BMSR00002/view.do?boardId=2346&menuNo=200099",
+    "verified": "2026-12-18",
+    "evidence": "首爾道峰區",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11320",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "道峰區",
+    "start": "2026-12-24",
+    "end": "2027-01-31",
+    "sources": [
+      {
+        "name": "首爾道峰區",
+        "url": "https://welfare.dobong.go.kr/dobongBokji/bbs/BMSR00002/view.do?boardId=2346&menuNo=200099"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-seoul-botanic-winter-plants-2627",
+    "title": "首爾植物園溫室冬季展《冬天與植物之間》",
+    "original": "겨울과 식물사이",
+    "kind": "festival",
+    "category": "文化展演",
+    "venue": "首爾植物園展示溫室（麻谷洞路161號）",
+    "description": "溫室展出韓國培育的聖誕紅與蘭花，入場條件以園方公告為準。",
+    "sourceUrl": "https://mediahub.seoul.go.kr/archives/2020083",
+    "verified": "2026-12-18",
+    "evidence": "首爾市政府",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11500",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "江西區",
+    "start": "2026-11-13",
+    "end": "2027-01-31",
+    "sources": [
+      {
+        "name": "首爾市政府",
+        "url": "https://mediahub.seoul.go.kr/archives/2020083"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-ulsan-museum-cultural-heritage-2627",
+    "title": "蔚山博物館《蔚山文化遺產》特展",
+    "original": "2026년 울산박물관 제2차 특별전 〈울산 문화유산〉",
+    "kind": "festival",
+    "category": "文化展演",
+    "venue": "蔚山博物館1樓企劃展覽室Ⅰ・Ⅱ",
+    "description": "在博物館一樓認識蔚山的地方文化遺產。",
+    "sourceUrl": "https://www.ulsan.go.kr/s/museum/event/siView.do?001003002001000000=&unqId=MUSM_000000000001245",
+    "verified": "2026-12-18",
+    "evidence": "蔚山博物館",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-26",
+    "cityId": "kr-31140",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "蔚山廣域市",
+    "city": "南區",
+    "start": "2026-10-13",
+    "end": "2027-01-03",
+    "sources": [
+      {
+        "name": "蔚山博物館",
+        "url": "https://www.ulsan.go.kr/s/museum/event/siView.do?001003002001000000=&unqId=MUSM_000000000001245"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-jinju-kim-yongdu-donation-2627",
+    "title": "國立晉州博物館《我的人生博物館》捐贈特展",
+    "original": "두암 김용두 기증 30년 기념 특별전 나의 인생 박물관",
+    "kind": "festival",
+    "category": "文化展演",
+    "venue": "國立晉州博物館企劃展覽室與斗庵室",
+    "description": "展出民間收藏家捐贈的書畫、陶瓷與木工藝。",
+    "sourceUrl": "https://jinju.museum.go.kr/kor/html/sub02/0202.html?mng_no=152&mode=V",
+    "verified": "2026-12-18",
+    "evidence": "國立晉州博物館",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-38",
+    "cityId": "kr-48170",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "慶尚南道",
+    "city": "晉州市",
+    "start": "2026-09-22",
+    "end": "2027-02-28",
+    "sources": [
+      {
+        "name": "國立晉州博物館",
+        "url": "https://jinju.museum.go.kr/kor/html/sub02/0202.html?mng_no=152&mode=V"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-seoul-sema-song-suryeon-2627",
+    "title": "首爾市立美術館《觀照：抽象》收藏特展",
+    "original": "송수련컬렉션 기증기획전 《관조―추상》",
+    "kind": "festival",
+    "category": "文化展演",
+    "venue": "首爾市立美術館西小門本館2樓",
+    "description": "透過藝術家송수련的作品，了解傳統韓國繪畫材料如何用於抽象創作。",
+    "sourceUrl": "https://sema.seoul.go.kr/kr/whatson/exhibition/detail?exNo=1607616",
+    "verified": "2026-12-18",
+    "evidence": "首爾市立美術館",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11140",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "中區",
+    "start": "2026-12-17",
+    "end": "2027-03-21",
+    "sources": [
+      {
+        "name": "首爾市立美術館",
+        "url": "https://sema.seoul.go.kr/kr/whatson/exhibition/detail?exNo=1607616"
+      }
+    ]
   }
 ]
