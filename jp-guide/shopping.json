@@ -6823,5 +6823,143 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270109-wakayama-minabe-escale-market",
+    "title": "和歌山南部 Escale 冬季手作市集",
+    "original": "Escale Marché（エスカルマルシェ）～冬のミニマルシェ～",
+    "prefecture": "和歌山縣",
+    "city": "南部町",
+    "venue": "Grand Mercure 和歌山南部度假酒店1樓大廳",
+    "start": "2027-01-09",
+    "end": "2027-01-10",
+    "description": "手作飾品、雜貨及體驗活動。1月9日15:00至20:00，1月10日09:00至15:00。",
+    "detail": "手作飾品、雜貨及體驗活動。1月9日15:00至20:00，1月10日09:00至15:00。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://grand-mercure-wakayamaminabe-resortandspa.jp/plan/escale-marche0109/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270110-shiga-otsu-zine-indie-market",
+    "title": "大津 ZINE 與獨立創作市集",
+    "original": "まちのZINEフェス in 滋賀大津",
+    "prefecture": "滋賀縣",
+    "city": "大津市",
+    "venue": "舊大津公會堂及濱大津 A-QUS",
+    "start": "2027-01-10",
+    "end": "2027-01-10",
+    "description": "10:00至16:00，於兩個場地同步展售獨立書刊、手作及藝術品。",
+    "detail": "10:00至16:00，於兩個場地同步展售獨立書刊、手作及藝術品。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://zine-fest.tou10.jp/event/otsu/about",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270108-osaka-twin21-handmade-bazaar",
+    "title": "大阪 TWIN21 手作市集",
+    "original": "ハンドメイドバザール ツイン21",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "大阪商務園區 TWIN21 一樓中庭",
+    "start": "2027-01-08",
+    "end": "2027-01-09",
+    "description": "兩日皆為11:00至17:00。此為手作市集主辦方公告的 TWIN21 場，與同場地其他市集不同。",
+    "detail": "兩日皆為11:00至17:00。此為手作市集主辦方公告的 TWIN21 場，與同場地其他市集不同。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://kurotanuki-dhm.com/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270106-aichi-sakae-tea-picknic",
+    "title": "名古屋榮三越 Tea Picknic 茶展",
+    "original": "Tea Picknic 2027",
+    "prefecture": "愛知縣",
+    "city": "名古屋市",
+    "venue": "名古屋榮三越3至4樓特設會場",
+    "start": "2027-01-06",
+    "end": "2027-01-11",
+    "description": "多家茶品牌與茶點展售，部分攤商提供試飲。",
+    "detail": "多家茶品牌與茶點展售，部分攤商提供試飲。",
+    "kind": "shopping",
+    "category": "食品展售",
+    "country": "日本",
+    "region": "中部",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.mitsukoshi.mistore.jp/nagoya/event_calendar/teapicnic.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270109-aichi-nagoya-ethical-park",
+    "title": "愛知永續選物市集（名古屋場）",
+    "original": "あいちエシカルパーク",
+    "prefecture": "愛知縣",
+    "city": "名古屋市",
+    "venue": "名古屋大學 Common Nexus 地下1樓 LOUNGE3",
+    "start": "2027-01-09",
+    "end": "2027-01-09",
+    "description": "10:30至17:30，展售公平貿易、環保及在地商品；不是同公告中的豐川場。",
+    "detail": "10:30至17:30，展售公平貿易、環保及在地商品；不是同公告中的豐川場。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "中部",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.pref.aichi.jp/press-release/ethical2026.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270113-aichi-noritake-three-region-food-fair",
+    "title": "名古屋則武 AEON 北海道、京都、沖繩物產展",
+    "original": "行きたい人気の観光地物産展～北海道・京都・沖縄～",
+    "prefecture": "愛知縣",
+    "city": "名古屋市",
+    "venue": "AEON MALL Nagoya Noritake Garden 1樓 South Court",
+    "start": "2027-01-13",
+    "end": "2027-01-22",
+    "description": "展售三地的特色點心、伴手禮及調味品。通常10:00至19:00；首日15:00開始，末日17:00結束。",
+    "detail": "展售三地的特色點心、伴手禮及調味品。通常10:00至19:00；首日15:00開始，末日17:00結束。",
+    "kind": "shopping",
+    "category": "地方物產展",
+    "country": "日本",
+    "region": "中部",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://nagoya-noritake-garden.aeonmall.jp/event/c0ee3382-d748-4310-bf04-fd8f294fff72",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]

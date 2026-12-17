@@ -3048,5 +3048,202 @@
         "url": "https://www.coex.co.kr/event/full-schedules/?list_type=LIST&search_end_date=2027.12.12&search_start_date=2026.12.12&var_page=4"
       }
     ]
+  },
+  {
+    "id": "kr-shopping-daegu-gocaf-2027-mar",
+    "title": "大邱 GOCAF 戶外露營休閒展",
+    "original": "대구 고카프",
+    "kind": "shopping",
+    "category": "戶外用品展",
+    "venue": "大邱 EXCO",
+    "description": "在大邱舉行的戶外露營及休閒用品展；不是在仁川舉辦的另一檔 GOCAF。",
+    "sourceUrl": "https://gocaf.kr/community/notice/?mod=document&pageid=25&uid=923",
+    "verified": "2026-12-18",
+    "evidence": "GOCAF 主辦公告",
+    "status": "announced",
+    "regionId": "kr-r06",
+    "provinceId": "kr-22",
+    "cityId": "kr-27230",
+    "region": "大邱・慶北地區",
+    "province": "大邱廣域市",
+    "city": "北區",
+    "start": "2027-03-05",
+    "end": "2027-03-07",
+    "sources": [
+      {
+        "name": "GOCAF 主辦公告",
+        "url": "https://gocaf.kr/community/notice/?mod=document&pageid=25&uid=923"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-seoul-art-fair-setec-2027-mar",
+    "title": "第六屆首爾藝術博覽會",
+    "original": "제6회 서울아트페어",
+    "kind": "shopping",
+    "category": "藝術展售",
+    "venue": "首爾 SETEC（江南區南部循環路3104）",
+    "description": "面向一般觀眾的藝術展售，可參觀攤位及洽詢作品。此筆為 SETEC 場次。",
+    "sourceUrl": "https://www.saf1.co.kr/overview",
+    "verified": "2026-12-18",
+    "evidence": "首爾藝術博覽會主辦方",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11680",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "江南區",
+    "start": "2027-03-18",
+    "end": "2027-03-21",
+    "sources": [
+      {
+        "name": "首爾藝術博覽會主辦方",
+        "url": "https://www.saf1.co.kr/overview"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-goyang-kofish-2027-mar",
+    "title": "韓國國際釣具休閒展",
+    "original": "2027 한국국제낚시박람회",
+    "kind": "shopping",
+    "category": "戶外用品展",
+    "venue": "高陽 KINTEX 第一展覽館",
+    "description": "展售釣具與休閒設備，與第二展覽館同日舉行的露營展分開。",
+    "sourceUrl": "https://www.kofish.kr/introduce/summary.php",
+    "verified": "2026-12-18",
+    "evidence": "韓國國際釣具休閒展主辦方",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41287",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "高陽市 · Ilsanseo-gu",
+    "start": "2027-03-12",
+    "end": "2027-03-14",
+    "sources": [
+      {
+        "name": "韓國國際釣具休閒展主辦方",
+        "url": "https://www.kofish.kr/introduce/summary.php"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-kintex-camping-picnic-2027-mar",
+    "title": "高陽露營與野餐用品展",
+    "original": "2027 캠핑&피크닉페어",
+    "kind": "shopping",
+    "category": "戶外用品展",
+    "venue": "高陽 KINTEX 第二展覽館7、8廳",
+    "description": "展示及展售露營與野餐用品，入場方式以主辦公告為準。",
+    "sourceUrl": "https://campingfair.co.kr/about/exhibition-overview/",
+    "verified": "2026-12-18",
+    "evidence": "露營與野餐用品展主辦方",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41287",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "高陽市 · Ilsanseo-gu",
+    "start": "2027-03-12",
+    "end": "2027-03-14",
+    "sources": [
+      {
+        "name": "露營與野餐用品展主辦方",
+        "url": "https://campingfair.co.kr/about/exhibition-overview/"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-kintex-handmade-illustration-2027-mar",
+    "title": "手作節暨高陽插畫展",
+    "original": "핸드메이드 페스타 × 고양일러스트레이션페어",
+    "kind": "shopping",
+    "category": "手作與插畫展售",
+    "venue": "高陽 KINTEX 第二展覽館10廳",
+    "description": "手作節和高陽插畫展為聯合檔期，展售原創工藝及插畫作品。",
+    "sourceUrl": "https://handmadefesta.com/page/concept-story",
+    "verified": "2026-12-18",
+    "evidence": "手作節主辦方＋主辦方公告",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41287",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "高陽市 · Ilsanseo-gu",
+    "start": "2027-03-12",
+    "end": "2027-03-14",
+    "sources": [
+      {
+        "name": "手作節主辦方",
+        "url": "https://handmadefesta.com/page/concept-story"
+      },
+      {
+        "name": "主辦方公告",
+        "url": "https://handmadefesta.com/notice/1006"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-suwon-kpet-2027-feb",
+    "title": "水原 K-PET 寵物用品展",
+    "original": "케이펫페어 수원",
+    "kind": "shopping",
+    "category": "寵物用品展",
+    "venue": "水原 Messe（勸善區）",
+    "description": "水原場展售寵物用品。報名開放、票務和動物入場規則以主辦公告為準。",
+    "sourceUrl": "https://k-pet.co.kr/information/exhibition-scheduled-ready/",
+    "verified": "2026-12-18",
+    "evidence": "K-PET 主辦方展期表＋水原 Messe 地址",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41113",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "水原市勸善區",
+    "start": "2027-02-26",
+    "end": "2027-02-28",
+    "sources": [
+      {
+        "name": "K-PET 主辦方展期表",
+        "url": "https://k-pet.co.kr/information/exhibition-scheduled-ready/"
+      },
+      {
+        "name": "水原 Messe 地址",
+        "url": "https://suwonmesse.com/suwonmesse/contact/"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-seoul-setec-kpet-2027-mar",
+    "title": "首爾 SETEC K-PET 寵物用品展",
+    "original": "케이펫페어 세텍",
+    "kind": "shopping",
+    "category": "寵物用品展",
+    "venue": "首爾 SETEC",
+    "description": "首爾 SETEC 場展售寵物用品，與水原場分開。報名及入場規則以主辦公告為準。",
+    "sourceUrl": "https://k-pet.co.kr/information/exhibition-scheduled-ready/",
+    "verified": "2026-12-18",
+    "evidence": "K-PET 主辦方展期表",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11680",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "江南區",
+    "start": "2027-03-12",
+    "end": "2027-03-14",
+    "sources": [
+      {
+        "name": "K-PET 主辦方展期表",
+        "url": "https://k-pet.co.kr/information/exhibition-scheduled-ready/"
+      }
+    ]
   }
 ]
