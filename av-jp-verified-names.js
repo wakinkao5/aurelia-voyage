@@ -1521,5 +1521,77 @@ export const japanNameCorrections = {
     "source": "https://kyoto.travel/tw/destinations/kyoto-aquarium/",
     "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=11&tourism_id=843",
     "zh": "京都水族館"
+  },
+  "Q11353862": {
+    "local": "万松院",
+    "method": "official-tourism-name",
+    "original": "万松院",
+    "pref": "42",
+    "source": "https://www.discover-nagasaki.com/zh-TW/sightseeing/801",
+    "zh": "萬松院"
+  },
+  "Q11370877": {
+    "local": "亀山社中記念館",
+    "method": "official-tourism-name",
+    "original": "亀山社中記念館",
+    "pref": "42",
+    "source": "https://www.japan.travel/tw/spot/337/",
+    "zh": "龜山社中紀念館"
+  },
+  "Q11409340": {
+    "local": "原の辻遺跡",
+    "method": "official-tourism-name",
+    "original": "原の辻遺跡",
+    "pref": "42",
+    "source": "https://www.discover-nagasaki.com/zh-TW/sightseeing/100051",
+    "zh": "原之辻遺跡"
+  },
+  "Q11429588": {
+    "local": "壱岐市立一支国博物館",
+    "method": "official-tourism-name",
+    "original": "壱岐市立一支国博物館",
+    "pref": "42",
+    "source": "https://www.discover-nagasaki.com/zh-TW/sightseeing/100050",
+    "zh": "一支國博物館"
+  },
+  "Q11450449": {
+    "local": "安国寺",
+    "method": "official-tourism-name",
+    "original": "安国寺",
+    "pref": "42",
+    "source": "https://www.discover-nagasaki.com/zh-TW/sightseeing/100307",
+    "zh": "安國寺"
+  },
+  "Q11458345": {
+    "local": "寿福寺",
+    "method": "official-tourism-name",
+    "original": "寿福寺",
+    "pref": "42",
+    "source": "https://www.discover-nagasaki.com/zh-TW/sightseeing/61278",
+    "zh": "壽福寺"
+  },
+  "Q11511154": {
+    "local": "旧香港上海銀行長崎支店",
+    "method": "official-tourism-name",
+    "original": "旧香港上海銀行長崎支店",
+    "pref": "42",
+    "source": "https://www.discover-nagasaki.com/zh-TW/sightseeing/103",
+    "zh": "舊香港上海銀行長崎支店紀念館"
+  },
+  "Q7425054": {
+    "local": "西海国立公園九十九島動植物園",
+    "method": "official-tourism-name",
+    "original": "西海国立公園九十九島動植物園",
+    "pref": "42",
+    "source": "https://www.discover-nagasaki.com/zh-TW/sightseeing/276",
+    "zh": "九十九島動植物園森閃閃"
+  },
+  "Q97312460": {
+    "local": "対馬博物館",
+    "method": "official-tourism-name",
+    "original": "対馬博物館",
+    "pref": "42",
+    "source": "https://www.mlit.go.jp/tagengo-db/zhTW/R4-00654.html",
+    "zh": "對馬博物館"
   }
 };
