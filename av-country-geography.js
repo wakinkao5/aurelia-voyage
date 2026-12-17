@@ -77,7 +77,7 @@ export function mountGeographyControls({root,config,state={},onChange=()=>{},sco
     field.append(title,control)
     return field
   }
-  const cityWrap=wrap(city,'城市／市郡區')
+  const cityWrap=wrap(city,(scope==='catalogue'?'城市或地區':'城市／市郡區'))
   const searchWrap=wrap(search,'搜尋城市')
   const setOptions=(select,choices,placeholder,key)=>{
     const blank=elem('option',{value:''});blank.textContent=placeholder

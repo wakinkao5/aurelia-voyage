@@ -1,6 +1,9 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.4.27',date:'2026-12-17',title:'修復景點百科全量瀏覽及韓國桌面篩選',material:false,sections:{
+    '景點百科':['日本與韓國全國景點照常瀏覽，資料較完整的景點優先排列，不再將分級用作顯示門檻。','韓國電腦版四個地區篩選欄位改為同排等寬，手機配置與連動保持不變。']
+  }},
   {version:'V2.4.26',date:'2026-12-17',title:'京都詳情與關西活動補強',material:false,sections:{
     '日本資料':['補上京都景點的繁中介紹及官方活動，並標示搬遷休館的風俗博物館，不再以舊址導航。']
   }},

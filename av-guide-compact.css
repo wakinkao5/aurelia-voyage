@@ -130,6 +130,10 @@ body > .av-mobile-home{display:none}
   #main[data-page=encyclopedia] .guide-controls label{font-size:1.2rem}
   #main[data-page=encyclopedia] .guide-filters{width:100%}
   #main[data-page=encyclopedia] .guide-filters.guide-filters-japan{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #main[data-page=encyclopedia] .guide-filters:has(>.av-country-geo-grid:not([hidden]) #kr-region){grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}
+  #main[data-page=encyclopedia] .guide-filters>.av-country-geo-grid:not([hidden]):has(#kr-region){display:contents}
+  #main[data-page=encyclopedia] .guide-filters>.av-country-geo-grid:not([hidden])>label:has(#kr-city-search){grid-column:1/-1}
+
   #main[data-page=encyclopedia] .guide-filters select{min-height:50px}
   #main[data-page=encyclopedia] .guide-cat-grid .guide-cat-tile[data-guide-category]{font-size:1.35rem;min-height:72px;padding-block:.25rem}
   #main[data-page=encyclopedia] .guide-cat-tile[data-guide-category] svg{width:29px;height:29px}

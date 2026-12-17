@@ -2483,7 +2483,6 @@ function guideCard(s,item=placeFavorite(s),mainCategoryLabel){
   const label=placeTitle(s,item)
   if(jpTrust&&(trust&1)&&!label.primaryLang)label.primaryLang='zh-Hant'
   if(jpTrust&&!(trust&1))label.primaryLang='ja'
-  const gradeLabel=jpTrust?({A:'A 級 · 完整推薦',B:'B 級 · 基本可用',C:'C 級 · 資料待補強'})[jpTrust.grade]:null
   const body=el('div',{class:'av-spot-body'},
     el('p',{class:'guide-location'},location),el('div',{class:'av-spot-heading'},
       el('div',{class:'av-spot-title'},
@@ -2491,10 +2490,9 @@ function guideCard(s,item=placeFavorite(s),mainCategoryLabel){
         label.secondary&&el('p',{class:'av-spot-local',lang:label.secondaryLang},label.secondary)),
       s.avoidOldDirections?el('span',{class:'meta'},'舊址不提供導航'):navigationButton(s,undefined,label.primary)),
     el('div',{class:'guide-labels'},(mainCategoryLabel?[mainCategoryLabel]:s.tags).map(tag=>el('span',{},tag))),
-    gradeLabel&&el('p',{class:'meta jp-trust-badge','aria-label':gradeLabel},gradeLabel),
     summary&&el('p',{class:'guide-desc'},summary),
     transit?el('p',{class:'guide-transit'},el('strong',{},'交通　'),transit.length>46?transit.slice(0,43)+'…':transit):null)
-  const card=el('article',{class:'guide-spot av-place','data-jp-grade':jpTrust?.grade||null},el('div',{class:'guide-spot-copy'},body,
+  const card=el('article',{class:'guide-spot av-place'},el('div',{class:'guide-spot-copy'},body,
     action('＋ 加入行程',()=>addGuidePlace(s,{fromFavorites:view==='favorites'}),{class:'guide-add-place-button','aria-label':'加入行程：'+label.primary}),details),favoriteButton(item))
   if(jpTrust?.photo)attachPhoto(card,jpTrust.photo)
   else if(!jpTrust&&s.photo)attachPhoto(card,s.photo)
@@ -2867,7 +2865,7 @@ function encyclopedia() {
     retry.hidden=!loadError
     summary.textContent=(lastCount?'找到 '+lastCount.toLocaleString('zh-TW')+' 個景點，顯示第 '+(offset+1)+'–'+(offset+visible.length)+' 個':
       loadError?'':'找不到符合的景點，試試其他關鍵字或清除篩選。')+
-      (loadError?' 日本資料未完整載入，可重試；離線時僅顯示已快取地區。':'') + (j.recommendation?' 日本預設推薦只顯示 A／B 級；搜尋景點仍可找到待補強的資料。':'')
+      (loadError?' 日本資料未完整載入，可重試；離線時僅顯示已快取地區。':'')
     loadError=false
     results.classList.toggle('guide-results-single',visible.length===1)
     results.replaceChildren(...visible.map(place=>guideCard(place,undefined,categoryLabels.get(meta(place).primary)||'分類待確認')))

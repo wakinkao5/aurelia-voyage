@@ -91,7 +91,11 @@ export async function queryCountryCatalogue(code,{region='',province='',city='',
   if(!browseCache.has(code))browseCache.set(code,json(model.descriptor.catalogue+'preview.json').then(d=>{
     if(!Array.isArray(d)||d.length!==model.index.preview.count)throw Error('browse-preview-invalid');return d
   }).catch(e=>{browseCache.delete(code);throw e}))
-  const previewRows=await browseCache.get(code)
+  // Reorder only the same preview membership; the full shard plan and
+  // browse-positions exclusion counts remain unchanged across every page.
+  const previewPriority=r=>Number(Boolean(r.flags?.photo&&r.photo?.thumbnailVerified&&r.photo?.author&&r.photo?.licenseUrl))*2
+    +Number(Boolean(r.details?.introductionZhHant&&r.details?.source&&r.details?.sourceId))
+  const previewRows=[...await browseCache.get(code)].sort((a,b)=>previewPriority(b)-previewPriority(a))
   if(offset+limit<=previewRows.length)return {total:model.index.count,records:previewRows.slice(offset,offset+limit),model}
   const picked=previewRows.slice(offset,offset+limit), exclude=new Set(previewRows.map(r=>r.id))
   const byFile=await json(model.descriptor.catalogue+'browse-positions.json')

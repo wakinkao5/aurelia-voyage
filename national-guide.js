@@ -82,14 +82,20 @@ export async function legacyRouteRows({cities=[],region='',codes=[]}={}){
  return (await Promise.allSettled(ids.map(shard))).flatMap(r=>r.status==='fulfilled'?r.value:[])
    .filter(row=>!requested.size||requested.has(norm(row[2]))||explicit.has(String(row[0]).slice(0,2)))
 }
+// Category lookup for V2.4.26 records with both a verified photo and Traditional Chinese intro.
+const verifiedIntroPhotoCategories={"01":[["01-noboribetsu-hell","nature"],["01-otaru-canal","sightseeing"],["01-shirogane-blue-pond","nature"],["Q11402964","leisure"],["Q11462169","leisure"],["Q22120303","leisure"]],"13":[["Q20045003","nature"],["Q21019405","nature"],["Q42311915","nature"],["Q65277546","nature"]],"19":[["19-oshino","nature"]],"26":[["26-三年坂","sightseeing"],["26-渡月橋","sightseeing"],["Q100551246","religion"],["Q100551668","religion"],["Q100872909","religion"],["Q104061132","religion"],["Q104721135","leisure"],["Q1055628","leisure"],["Q106836645","religion"],["Q106836678","religion"],["Q106836682","religion"],["Q106836704","religion"],["Q1072965","religion"],["Q107306769","religion"],["Q107390991","religion"],["Q107664337","religion"],["Q1089231","religion"],["Q10927539","religion"],["Q10934650","religion"],["Q109361856","religion"],["Q10938466","religion"],["Q10943054","religion"],["Q10943057","religion"],["Q109581890","religion"],["Q109595538","religion"],["Q11064894","religion"],["Q110712440","religion"],["Q11093340","religion"],["Q11123495","religion"],["Q11126319","religion"],["Q11143738","religion"],["Q11151768","religion"],["Q111551908","religion"],["Q11402029","leisure"],["Q11497319","leisure"],["Q11506183","leisure"],["Q11594325","leisure"],["Q11606115","leisure"],["Q11622794","leisure"],["Q11630696","leisure"],["Q11645680","leisure"],["Q118145425","leisure"],["Q123688246","nature"],["Q131352233","leisure"],["Q140275643","leisure"],["Q18339063","leisure"],["Q21019672","leisure"],["Q3478488","leisure"],["Q48760877","sightseeing"],["Q60987195","leisure"],["Q61818339","leisure"]],"27":[["27-梅田藍天大廈空中庭園","nature"],["27-通天閣","nature"],["27-阿倍野 HARUKAS 300","nature"],["Q140329145","nature"]],"28":[["Q11355634","leisure"],["Q11368569","leisure"],["Q11380269","leisure"],["Q11394927","nature"],["Q11447532","leisure"],["Q11512415","leisure"],["Q11523199","leisure"],["Q11679409","nature"],["Q140429099","nature"],["Q20155205","nature"],["Q2584900","leisure"]]}
 function pickRecommendations(book, model, ids, category, offset, limit) {
  // Prefer A over B, then balance available categories, regions and prefectures.
  // Only choose up to the requested page, even if the catalogue eventually grows.
- const buckets={A:new Map(),B:new Map()}
+ const buckets={A:new Map(),photoIntro:new Map(),B:new Map()}
  let total=0
  for(const code of ids){
-  for(const [key,cat,grade,rank] of (book.byArea[code]||[])){
-   if((grade!=='A'&&grade!=='B')||(category&&cat!==category))continue
+  const both=(verifiedIntroPhotoCategories[code]||[]).filter(([key])=>{
+    const id=code+'|'+key, proof=book.gradeFlags[id]
+    return proof?.[0]==='C'&&(proof[1]&66)===66&&book.verifiedPhotos?.[id]
+  }).map(([key,cat])=>[key,cat,'photoIntro',0])
+  for(const [key,cat,grade,rank] of [...(book.byArea[code]||[]),...both]){
+   if(!Object.hasOwn(buckets,grade)||(category&&cat!==category))continue
    const group=code+'|'+cat
    let b=buckets[grade].get(group)
    if(!b){b={code,cat,region:model.areas[code].region,items:[],cursor:0};buckets[grade].set(group,b)}
@@ -107,7 +113,7 @@ function pickRecommendations(book, model, ids, category, offset, limit) {
   for(let n=0;n<aa.length;n++)if(aa[n]!==bb[n])return aa[n]<bb[n]
   return a.code<b.code||(a.code===b.code&&a.items[a.cursor][1]<b.items[b.cursor][1])
  }
- for(const grade of ['A','B']){
+ for(const grade of ['A','photoIntro','B']){
   const groups=buckets[grade]
   while(groups.size&&i<offset+limit){
    let chosenId,chosen
@@ -129,6 +135,7 @@ const trustedRow=(entry,code,book)=> {
  const k=code+'|'+entry[0], rec=Object.hasOwn(book.gradeFlags,k)?book.gradeFlags[k]:['C',0]
  return [...entry.slice(0,6),{...entry[6],avTrust:{grade:rec[0],flags:rec[1],photo:book.verifiedPhotos?.[k]||null}}]
 }
+const withEvidence=(code,row,book,guideQuality)=>book?trustedRow(row,code,book):guideQuality?[...row.slice(0,6),{...row[6],avTrust:{grade:'C',flags:0}}]:row
 export async function queryCatalog({pref='',region='',city='',category='',terms=[],offset=0,limit=24,guideQuality=false}={}){
  const model=await catalogManifest()
  const ids=Object.keys(model.areas).filter(k=>(!pref||k===pref)&&(!region||model.areas[k].region===region))
@@ -136,30 +143,9 @@ export async function queryCatalog({pref='',region='',city='',category='',terms=
  offset=Math.max(0,Math.floor(Number(offset)||0))
  const legalCity=(k,place)=>ids.includes(k)&&cityMatches(place,city)
  terms=terms.map(n).filter(Boolean).slice(0,10)
- const recommendationMode=guideQuality&&!city&&!terms.length
  let book=null
- if(guideQuality){
-   try{book=await recommendationBook(model)}catch(e){if(recommendationMode)throw e}
- }
- if(recommendationMode){
-   const picked=pickRecommendations(book,model,ids,category,offset,limit)
-   const data=new Map()
-   const requested=[...new Set(picked.rows.map(r=>r[0]))]
-   for(let i=0;i<requested.length;i+=4)
-    await Promise.all(requested.slice(i,i+4).map(async code=>{
-      const keys=new Set(picked.rows.filter(r=>r[0]===code).map(r=>r[1]))
-      for(const entry of await shard(code))if(keys.has(entry[0])){
-        const scope=code+'|'+entry[0];if(data.has(scope))throw Error('recommendation-duplicate-id')
-        data.set(scope,trustedRow(entry,code,book))
-      }
-    }))
-   const records=picked.rows.map(([code,key])=>{
-     const row=data.get(code+'|'+key)
-     if(!row)throw Error('recommendation-out-of-date')
-     return [code,row]
-   })
-   return {total:picked.total,records,recommendation:true}
- }
+ // Evidence is optional for ranking, never a condition for catalogue access.
+ if(guideQuality){try{book=await recommendationBook(model)}catch{/* use original catalogue order */}}
  let order=[],total=0
  if(terms.length){
    const regionIds=[...new Set(ids.map(k=>model.regions.indexOf(model.areas[k].region)+1))]
@@ -201,27 +187,54 @@ export async function queryCatalog({pref='',region='',city='',category='',terms=
    }))
    total=[...sizes.values()].reduce((sum,v)=>sum+v,0)
    if(offset>=total)return {total,records:[]}
-   // A very small materialized slice uses the exact same scheduler and
-   // stable ordering, so phone users don't need ~20 shards for page one.
-   if(!pref&&!city&&!region&&offset+limit<=48){
+   const promoted=book&&!city?pickRecommendations(book,model,ids,category,0,total).rows:[]
+   const excluded=new Map(ids.map(id=>[id,new Set()]))
+   for(const [id,key] of promoted){
+     const keys=excluded.get(id)
+     if(keys.has(key))throw Error('duplicate-catalogue-priority')
+     keys.add(key)
+   }
+   if(!book&&!pref&&!city&&!region&&offset+limit<=48){
      try{
        const quick=await file('b1.json')
        const rows=quick.total===model.total&&quick.order===1&&quick.results[category||'all']
-       if(Array.isArray(rows)&&rows.length>=Math.min(total,offset+limit))return {total,records:rows.slice(offset,offset+limit)}
-     }catch{/* regenerate the same results from authoritative shards */}
+       if(Array.isArray(rows)&&rows.length>=Math.min(total,offset+limit))
+         return {total,records:rows.slice(offset,offset+limit).map(([code,row])=>[code,withEvidence(code,row,book,guideQuality)])}
+     }catch{/* regenerate from the authoritative shards */}
    }
-   const picks=browseSelection(model,ids,sizes,offset,limit)
-   const selected=[...new Set(picks.map(x=>x[0]))]
-   const resolved=new Map()
+   const heads=promoted.slice(offset,offset+limit)
+   const remaining=limit-heads.length
+   const tailSizes=new Map([...sizes].map(([id,size])=>[id,size-excluded.get(id).size]))
+   const picks=remaining?browseSelection(model,ids,tailSizes,Math.max(0,offset-promoted.length),remaining):[]
+   const selected=[...new Set([...heads,...picks].map(x=>x[0]))]
+   const selectedHeads=new Map(),tail=new Map()
+   const quality=(id,a,b)=>{
+     if(book){
+       const key=row=>id+'|'+row[0]
+       const priority=row=>{const k=key(row),bits=book.gradeFlags[k]?.[1]||0
+         return Number(Boolean(book.verifiedPhotos?.[k]))*4+Number(Boolean(bits&2))*2}
+       const difference=priority(b)-priority(a)
+       if(difference)return difference
+     }
+     return byQuality(a,b)
+   }
    for(let i=0;i<selected.length;i+=6){
      await Promise.all(selected.slice(i,i+6).map(async id=>{
-       const records=(await shard(id)).filter(([, ,place,cat])=>legalCity(id,place)&&(!category||cat===category))
-       resolved.set(id,records.sort(byQuality))
+       const keys=new Set(heads.filter(([code])=>code===id).map(([,key])=>key))
+       const rest=[]
+       for(const entry of await shard(id)){
+         if(!legalCity(id,entry[2])||category&&entry[3]!==category)continue
+         if(keys.has(entry[0]))selectedHeads.set(id+'|'+entry[0],entry)
+         if(!excluded.get(id).has(entry[0]))rest.push(entry)
+       }
+       tail.set(id,rest.sort((a,b)=>quality(id,a,b)))
      }))
    }
-   order=picks.map(([id,index])=>[id,resolved.get(id)?.[index]]).filter(x=>x[1])
+   order=[...heads.map(([id,key])=>[id,selectedHeads.get(id+'|'+key)]),...picks.map(([id,index])=>[id,tail.get(id)?.[index]])]
+   if(order.some(([,row])=>!row))throw Error('catalogue-entry-missing')
+
  }
- return {total,records:book?order.map(([code,row])=>[code,trustedRow(row,code,book)]):guideQuality?order.map(([code,row])=>[code,[...row.slice(0,6),{...row[6],avTrust:{grade:'C',flags:0}}]]):order}
+ return {total,records:order.map(([code,row])=>[code,withEvidence(code,row,book,guideQuality)])}
 }
 let worker=null,seq=0,pending=new Map()
 export function runCatalogQuery(options) {
