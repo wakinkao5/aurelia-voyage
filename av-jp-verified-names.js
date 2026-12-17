@@ -1143,5 +1143,115 @@ export const japanNameCorrections = {
     "source": "https://www.kintetsu.co.jp/foreign/chinese-han/sightseeing/kyoto/spot15.html",
     "sourceJa": "https://www.kyoto-tower.jp/",
     "alias": "京都タワー"
+  },
+  "29-Q1070863": {
+    "zh": "興福寺",
+    "local": "興福寺",
+    "alias": "",
+    "original": "興福寺",
+    "method": "JNTO-official-bilingual",
+    "pref": "29",
+    "source": "https://www.japan.travel/tw/spot/1012/",
+    "sourceJa": "https://narashikanko.or.jp/spot/detail_10029.html"
+  },
+  "29-Q714559": {
+    "zh": "春日大社",
+    "local": "春日大社",
+    "alias": "",
+    "original": "春日大社",
+    "method": "JNTO-official-bilingual",
+    "pref": "29",
+    "source": "https://www.japan.travel/tw/spot/1013/",
+    "sourceJa": "https://yamatoji.nara-kankou.or.jp/008world/kasugataisha/0000000248/"
+  },
+  "29-Q945913": {
+    "zh": "藥師寺",
+    "local": "薬師寺",
+    "alias": "",
+    "original": "藥師寺",
+    "method": "JNTO-official-bilingual",
+    "pref": "29",
+    "source": "https://www.japan.travel/tw/spot/996/",
+    "sourceJa": "https://narashikanko.or.jp/spot/detail_10007.html"
+  },
+  "29-Q973175": {
+    "zh": "唐招提寺",
+    "local": "唐招提寺",
+    "alias": "",
+    "original": "唐招提寺",
+    "method": "JNTO-official-bilingual",
+    "pref": "29",
+    "source": "https://www.japan.travel/tw/spot/997/",
+    "sourceJa": "https://yamatoji.nara-kankou.or.jp/01shaji/02tera/01north_area/toshodaiji/"
+  },
+  "29-gangoji": {
+    "zh": "元興寺",
+    "local": "元興寺",
+    "alias": "",
+    "original": "元興寺",
+    "method": "JNTO-official-bilingual",
+    "pref": "29",
+    "source": "https://www.japan.travel/tw/spot/1014/",
+    "sourceJa": "https://yamatoji.nara-kankou.or.jp/01shaji/02tera/01north_area/gangoji/"
+  },
+  "29-Q1088506": {
+    "zh": "室生寺",
+    "local": "室生寺",
+    "alias": "",
+    "original": "室生寺",
+    "method": "JNTO-official-bilingual",
+    "pref": "29",
+    "source": "https://www.japan.travel/tw/spot/990/",
+    "sourceJa": "https://yamatoji.nara-kankou.or.jp/01shaji/02tera/03east_area/muroji/access/"
+  },
+  "29-hasedera-sakurai": {
+    "zh": "長谷寺",
+    "local": "長谷寺",
+    "alias": "長谷寺（櫻井）",
+    "original": "長谷寺（櫻井）",
+    "method": "JNTO-official-bilingual",
+    "pref": "29",
+    "source": "https://www.japan.travel/tw/spot/2297/",
+    "sourceJa": "https://www.hasedera.or.jp/"
+  },
+  "29-mount-yoshino": {
+    "zh": "吉野山",
+    "local": "吉野山",
+    "alias": "",
+    "original": "吉野山",
+    "method": "JNTO-official-bilingual",
+    "pref": "29",
+    "source": "https://www.japan.travel/tw/spot/985/",
+    "sourceJa": "https://yamatoji.nara-kankou.or.jp/page/page_28.html"
+  },
+  "29-Q3816159": {
+    "zh": "石舞台古墳",
+    "local": "石舞台古墳",
+    "alias": "",
+    "original": "石舞台古墳",
+    "method": "JNTO-official-bilingual",
+    "pref": "29",
+    "source": "https://www.japan.travel/tw/spot/1021/",
+    "sourceJa": "https://www.pref.nara.lg.jp/n145/42400.html"
+  },
+  "29-Q710333": {
+    "zh": "橿原神宮",
+    "local": "橿原神宮",
+    "alias": "",
+    "original": "橿原神宮",
+    "method": "JNTO-official-bilingual",
+    "pref": "29",
+    "source": "https://www.japan.travel/tw/spot/1020/",
+    "sourceJa": "https://kashiharajingu.or.jp/"
+  },
+  "29-Q261932": {
+    "zh": "法隆寺",
+    "local": "法隆寺",
+    "alias": "",
+    "original": "法隆寺",
+    "method": "JNTO-official-bilingual",
+    "pref": "29",
+    "source": "https://www.japan.travel/tw/spot/2000/",
+    "sourceJa": "https://www.horyuji.or.jp/"
   }
 }

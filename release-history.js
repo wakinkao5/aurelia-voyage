@@ -1,6 +1,10 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.4.18',date:'2026-12-17',title:'日本景點名稱與餐飲分店查核',material:false,sections:{
+    '日本資料':['補入奈良官方繁中與日文名稱、已查核的京阪與關西餐飲分店來源，以及合格實景照。沒有改動韓國景點資料或行程。']
+  }},
+
   {version:'V2.4.17',date:'2026-12-17',title:'繁中景點名與節慶購物續批',material:false,sections:{
     '日本資料':['京都景點增加有官方依據的繁中名稱，保留日文原名及查找別名；追加合法實景、節慶和購物資訊。'],
     '韓國指南':['追加可查證的節慶購物活動；本批不包含韓國景點資料補強。']
