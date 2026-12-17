@@ -10557,5 +10557,121 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270213-nara-tsukigase-plum",
+    "title": "奈良月瀨梅溪梅花祭",
+    "original": "月ヶ瀬梅渓梅まつり",
+    "prefecture": "奈良縣",
+    "city": "奈良市",
+    "venue": "奈良市月瀨各處、五月川溪谷",
+    "start": "2027-02-13",
+    "end": "2027-03-28",
+    "description": "奈良市月瀨一帶的梅花祭。公告日期為活動檔期，實際花況依當年天候而異。",
+    "detail": "奈良市月瀨一帶的梅花祭。公告日期為活動檔期，實際花況依當年天候而異。",
+    "kind": "festival",
+    "category": "賞花活動",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      2,
+      3
+    ],
+    "sourceUrl": "https://narashikanko.or.jp/event/detail_10289.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270214-kyoto-cuisine120",
+    "title": "京都第 120 屆京料理展示大會",
+    "original": "第120回 京料理展示大会",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "京都市勸業館 Miyako Messe 第 2 展示場",
+    "start": "2027-02-14",
+    "end": "2027-02-15",
+    "description": "京都料理組合主辦的京料理展示與技法示範，場地為京都市左京區的勸業館。",
+    "detail": "京都料理組合主辦的京料理展示與技法示範，場地為京都市左京區的勸業館。",
+    "kind": "festival",
+    "category": "美食文化",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      2
+    ],
+    "sourceUrl": "https://kyo-ryori.com/event/exhibition2027/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270220-wakayama-tanabe-rice",
+    "title": "田邊伊作田稻荷神社紅豆粥占儀式",
+    "original": "粥占い神事",
+    "prefecture": "和歌山縣",
+    "city": "田邊市",
+    "venue": "伊作田稻荷神社",
+    "start": "2027-02-20",
+    "end": "2027-02-20",
+    "description": "和歌山縣田邊市稻成町的傳統儀式，以紅豆粥和竹筒占測農作收成；與和歌山市伊太祁曾神社的卯杖祭不同。",
+    "detail": "和歌山縣田邊市稻成町的傳統儀式，以紅豆粥和竹筒占測農作收成；與和歌山市伊太祁曾神社的卯杖祭不同。",
+    "kind": "festival",
+    "category": "傳統祭典",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      2
+    ],
+    "sourceUrl": "https://www.wakayama-kanko.or.jp/events/detail_3057.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270222-kyoto-shimogamo-mitsuiwinter",
+    "title": "京都舊三井家下鴨別邸冬季特別公開",
+    "original": "冬の特別公開 ～主屋2階・3階望楼～",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "舊三井家下鴨別邸",
+    "start": "2027-02-22",
+    "end": "2027-02-28",
+    "description": "主屋二樓及三樓望樓特別公開；2 月 24 日週三休館。",
+    "detail": "主屋二樓及三樓望樓特別公開；2 月 24 日週三休館。",
+    "kind": "festival",
+    "category": "文化展覽",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      2
+    ],
+    "sourceUrl": "https://ja.kyoto.travel/event/single.php?event_id=13015",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270223-kyoto-yamashina-percussion",
+    "title": "京都山科全民打擊樂節",
+    "original": "みんなのパーカッション・フェスティバル！",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "京都市東部文化會館",
+    "start": "2027-02-23",
+    "end": "2027-02-23",
+    "description": "京都市山科區 50 週年的音樂活動；親子工作坊等個別節目請依場館公告確認是否須報名。",
+    "detail": "京都市山科區 50 週年的音樂活動；親子工作坊等個別節目請依場館公告確認是否須報名。",
+    "kind": "festival",
+    "category": "藝文展演",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      2
+    ],
+    "sourceUrl": "https://www.kyoto-ongeibun.jp/toubu/topics/?key=6140",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]

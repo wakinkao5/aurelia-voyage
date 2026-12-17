@@ -7168,5 +7168,120 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270203-kyoto-kamigamo-setsubun-market",
+    "title": "京都上賀茂神社節分手作市集",
+    "original": "上賀茂手づくり市・節分手作り市",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "上賀茂神社",
+    "start": "2027-02-03",
+    "end": "2027-02-03",
+    "description": "此筆為節分當天的手作市集，不含主辦另列的例行市集場次。",
+    "detail": "此筆為節分當天的手作市集，不含主辦另列的例行市集場次。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      2
+    ],
+    "sourceUrl": "https://ja.kyoto.travel/event/single.php?event_id=9217",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270207-osaka-suita-village-mart",
+    "title": "大阪吹田站前 Village Mart 手作市集",
+    "original": "ビレッジマート吹田 ～JR吹田駅前のハンドメイドマルシェ～",
+    "prefecture": "大阪府",
+    "city": "吹田市",
+    "venue": "JR 吹田站前 Sankus 夢廣場",
+    "start": "2027-02-07",
+    "end": "2027-02-07",
+    "description": "吹田市公告的二月場次，市集以北攝地區的手作雜貨、咖啡及點心為主。",
+    "detail": "吹田市公告的二月場次，市集以北攝地區的手作雜貨、咖啡及點心為主。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      2
+    ],
+    "sourceUrl": "https://www.city.suita.osaka.jp/sangyo/1018028/1023038/1018355/1038745/1041827.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270206-hyogo-ako-decily4",
+    "title": "兵庫赤穗第 4 屆 Decily 手作市集",
+    "original": "第4回デシリィてしごとマルシェ・ポケット in 赤穂",
+    "prefecture": "兵庫縣",
+    "city": "赤穗市",
+    "venue": "赤穗市文化會館・赤穗化成 Harmony Hall 一樓展示室",
+    "start": "2027-02-06",
+    "end": "2027-02-07",
+    "description": "市集展售手作作品及部分地方食品。主辦公告 2 月 6 日 10:00–16:00；2 月 7 日 10:00–15:30。",
+    "detail": "市集展售手作作品及部分地方食品。主辦公告 2 月 6 日 10:00–16:00；2 月 7 日 10:00–15:30。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      2
+    ],
+    "sourceUrl": "https://marche.decily.jp/event.php?id=13",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270219-himeji-teshigoto2",
+    "title": "兵庫第 2 屆姬路手作市集",
+    "original": "第2回 姫路 手しごとマーケット",
+    "prefecture": "兵庫縣",
+    "city": "姬路市",
+    "venue": "姬路市文化會展中心 Arcrea Himeji",
+    "start": "2027-02-19",
+    "end": "2027-02-21",
+    "description": "姬路的手作飾品及雜貨市集，與礦物市集同場。本筆為主辦公告的本屆手作活動。",
+    "detail": "姬路的手作飾品及雜貨市集，與礦物市集同場。本筆為主辦公告的本屆手作活動。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      2
+    ],
+    "sourceUrl": "https://teshigoto-market.jp/area/himeji/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270227-osaka-nagai-lohas5",
+    "title": "大阪長居公園第 5 屆東住吉樂活市集",
+    "original": "第5回 ロハスパーク東住吉＠長居公園",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "長居公園南西入口廣場及自由廣場",
+    "start": "2027-02-27",
+    "end": "2027-02-28",
+    "description": "大阪市東住吉區的戶外市集，展售手作與生活雜貨；出展商名單以主辦方為準。",
+    "detail": "大阪市東住吉區的戶外市集，展售手作與生活雜貨；出展商名單以主辦方為準。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      2
+    ],
+    "sourceUrl": "https://lohas-park.jp/event/kiji6310/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]

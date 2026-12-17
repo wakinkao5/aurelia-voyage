@@ -6518,5 +6518,248 @@
         "url": "https://www.incheon.go.kr/art/ART010101/view?progrmSn=11065&resveGroupSn=5&resveProgrmSeCode=C&srchMonth=&srchYear="
       }
     ]
+  },
+  {
+    "id": "kr-festival-busan-sea-masterpiece-2627",
+    "title": "從名畫認識生態",
+    "original": "명화에 담긴 생태 이야기",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "釜山海洋自然史博物館二館三樓",
+    "description": "以動植物標本與名畫複製品介紹自然生態，展覽免費。",
+    "sourceUrl": "https://www.busan.go.kr/sea/exhibition20/view?bbsNo=2&dataNo=456",
+    "verified": "2026-12-18",
+    "evidence": "官方公告",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-21",
+    "cityId": "kr-26260",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "釜山廣域市",
+    "city": "東萊區",
+    "start": "2026-06-16",
+    "end": "2027-03-14",
+    "sources": [
+      {
+        "name": "官方公告",
+        "url": "https://www.busan.go.kr/sea/exhibition20/view?bbsNo=2&dataNo=456"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-busan-city-sea-2627",
+    "title": "海市繼：連結大海與城市",
+    "original": "해시계: 바다와 도시가 이어지는 시간",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "釜山近現代歷史館本館地下 1 樓金庫美術館",
+    "description": "在近現代歷史館的金庫美術館舉行，以大海和城市的關係為題。",
+    "sourceUrl": "https://www.busan.go.kr/nbnews/1762690?curPage=2&srchBeginDt=&srchEndDt=&srchKey=&srchText=",
+    "verified": "2026-12-18",
+    "evidence": "官方公告",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-21",
+    "cityId": "kr-26110",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "釜山廣域市",
+    "city": "中區",
+    "start": "2026-12-01",
+    "end": "2027-03-28",
+    "sources": [
+      {
+        "name": "官方公告",
+        "url": "https://www.busan.go.kr/nbnews/1762690?curPage=2&srchBeginDt=&srchEndDt=&srchKey=&srchText="
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-busan-soulart-blue-2627",
+    "title": "Blue to White：給自己的禮物",
+    "original": "Blue to White: 나에게 주는 선물",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "釜山海雲臺 Soul Art Space",
+    "description": "位在海雲臺海邊路 30 號的免費藝文展覽。",
+    "sourceUrl": "https://www.mcst.go.kr/site/s_culture/culture/cultureView.jsp?pRo=798&pSeq=78922",
+    "verified": "2026-12-18",
+    "evidence": "官方公告",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-21",
+    "cityId": "kr-26350",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "釜山廣域市",
+    "city": "海雲台區",
+    "start": "2026-12-02",
+    "end": "2027-02-23",
+    "sources": [
+      {
+        "name": "官方公告",
+        "url": "https://www.mcst.go.kr/site/s_culture/culture/cultureView.jsp?pRo=798&pSeq=78922"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-gongju-gyeryongsan-2627",
+    "title": "韓國靈山・雞龍山",
+    "original": "한국의 영산 계룡산",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "國立公州博物館企劃展覽室",
+    "description": "國立公州博物館舉辦的雞龍山主題企劃展。",
+    "sourceUrl": "https://gongju.museum.go.kr/prog/speclDspy/kor/sub02_02_01/view.do?dspyNo=97",
+    "verified": "2026-12-18",
+    "evidence": "官方公告",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-34",
+    "cityId": "kr-44150",
+    "region": "忠清地區",
+    "province": "忠清南道",
+    "city": "公州市",
+    "start": "2026-09-22",
+    "end": "2027-03-01",
+    "sources": [
+      {
+        "name": "官方公告",
+        "url": "https://gongju.museum.go.kr/prog/speclDspy/kor/sub02_02_01/view.do?dspyNo=97"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-gongju-queen-coffin-2627",
+    "title": "相伴 1,500 年：武寧王妃木棺內的陪葬文物",
+    "original": "1500년의 동행, 무령왕비의 관 속 부장품",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "國立公州博物館熊津百濟室",
+    "description": "國立公州博物館的獨立文物展；地點為常設展區的熊津百濟室，與雞龍山專題展不同。",
+    "sourceUrl": "https://gongju.museum.go.kr/prog/speclDspy/kor/sub02_02_01/view.do?dspyNo=98",
+    "verified": "2026-12-18",
+    "evidence": "官方公告",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-34",
+    "cityId": "kr-44150",
+    "region": "忠清地區",
+    "province": "忠清南道",
+    "city": "公州市",
+    "start": "2026-10-27",
+    "end": "2027-02-21",
+    "sources": [
+      {
+        "name": "官方公告",
+        "url": "https://gongju.museum.go.kr/prog/speclDspy/kor/sub02_02_01/view.do?dspyNo=98"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-jeju-kim-photo-2627",
+    "title": "瞬間的永恆：金英甲鏡頭下的濟州",
+    "original": "순간의 영원, 김영갑이 담은 제주",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "國立濟州博物館企劃展覽室及品牌室",
+    "description": "國立濟州博物館展出攝影家金英甲鏡頭下的濟州風景。",
+    "sourceUrl": "https://jeju.museum.go.kr/_prog/special_exhibit/index.php?GotoPage=&gubun=&menu_dvs_cd=020203&mng_no=283&mode=V&site_dvs_cd=kr",
+    "verified": "2026-12-18",
+    "evidence": "官方公告",
+    "status": "announced",
+    "regionId": "kr-r08",
+    "provinceId": "kr-39",
+    "cityId": "kr-50110",
+    "region": "濟州地區",
+    "province": "濟州特別自治道",
+    "city": "濟州市",
+    "start": "2026-06-16",
+    "end": "2027-03-01",
+    "sources": [
+      {
+        "name": "官方公告",
+        "url": "https://jeju.museum.go.kr/_prog/special_exhibit/index.php?GotoPage=&gubun=&menu_dvs_cd=020203&mng_no=283&mode=V&site_dvs_cd=kr"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-seoul-craft-equinox-2627",
+    "title": "Equinox：秋分與春分",
+    "original": "이퀴녹스: 추분과 춘분",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "首爾工藝博物館展覽一棟三樓企劃展覽室",
+    "description": "首爾工藝博物館的季節主題企劃展，展場位於展覽一棟。",
+    "sourceUrl": "https://craftmuseum.seoul.go.kr/exhibit/plan/view/194",
+    "verified": "2026-12-18",
+    "evidence": "官方公告",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11110",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "鐘路區",
+    "start": "2026-09-22",
+    "end": "2027-03-07",
+    "sources": [
+      {
+        "name": "官方公告",
+        "url": "https://craftmuseum.seoul.go.kr/exhibit/plan/view/194"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-seoul-craft-souvenirs-2627",
+    "title": "Souvenirs：場所的記憶",
+    "original": "수브니르: 장소의 기억",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "首爾工藝博物館展覽三棟一樓櫥窗藝廊",
+    "description": "首爾工藝博物館櫥窗藝廊的陶作展，與展覽一棟的企劃展分開。",
+    "sourceUrl": "https://craftmuseum.seoul.go.kr/exhibit/plan/view/207",
+    "verified": "2026-12-18",
+    "evidence": "官方公告",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11110",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "鐘路區",
+    "start": "2026-12-16",
+    "end": "2027-01-31",
+    "sources": [
+      {
+        "name": "官方公告",
+        "url": "https://craftmuseum.seoul.go.kr/exhibit/plan/view/207"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-seoul-craft-wood-secrets-2627",
+    "title": "木頭的祕密：和細木匠一起認識木工藝",
+    "original": "나무의 비밀: 소목장과 함께 만나는 목공예",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "首爾工藝博物館教育棟三樓兒童博物館",
+    "description": "兒童博物館的木工藝主題展；參觀及預約方式依館方公告。",
+    "sourceUrl": "https://craftmuseum.seoul.go.kr/exhibit/plan/view/199",
+    "verified": "2026-12-18",
+    "evidence": "官方公告",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11110",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "鐘路區",
+    "start": "2026-11-03",
+    "end": "2027-09-19",
+    "sources": [
+      {
+        "name": "官方公告",
+        "url": "https://craftmuseum.seoul.go.kr/exhibit/plan/view/199"
+      }
+    ]
   }
 ]
