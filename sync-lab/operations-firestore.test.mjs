@@ -86,7 +86,7 @@ try {
  const dashboard=await stats(admin,'owner-synthetic',ADMIN_EMAIL).report();
  assert.equal(dashboard.authReady,true);
  assert.equal(dashboard.registered,4);
- assert.equal(dashboard.signedIn,1);
+ assert.equal(dashboard.signedIn,4);
  assert.equal(dashboard.checkedAt,sample.checkedAt);
  assert.equal(dashboard.partial,false);
  assert.equal(dashboard.history.length,1);
