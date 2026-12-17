@@ -1463,5 +1463,65 @@
     "region": "濟州地區",
     "province": "濟州特別自治道",
     "city": "西歸浦市"
+  },
+  {
+    "id": "kr-shopping-yangyang-naksan-xmas-market-2026",
+    "title": "襄陽洛山海濱聖誕市集",
+    "original": "2026 낙산 크리스마스 마켓&축제 모두의 크리스마스",
+    "kind": "shopping",
+    "category": "季節市集",
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "status": "announced",
+    "venue": "襄陽洛山海濱 Albatross 廣場",
+    "sourceUrl": "https://www.yycf.or.kr/contents/performances_and_events_detail.html?idx=473",
+    "sources": [
+      {
+        "name": "襄陽文化財團",
+        "url": "https://www.yycf.or.kr/contents/performances_and_events_detail.html?idx=473"
+      }
+    ],
+    "description": "海邊節慶市集。旅客可把這天安排為洛山海岸行程，不把12/24和12/25當作已確認逛市集時段。",
+    "verified": "2026-12-17",
+    "evidence": "主辦日曆及詳情只確認12/26；國家文化入口列較寬12/24–26，採主辦可核實當日。",
+    "time": "12/26 14:00–22:00。",
+    "booking": "個別手作或參與項目須留意主辦報名公告，未列統一票價。",
+    "transport": "導航選洛山海濱 알바트로스 광장。",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51830",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "襄陽郡"
+  },
+  {
+    "id": "kr-shopping-seoul-ttukseom-romantic-christmas-market-2026",
+    "title": "首爾纛島漢江聖誕市集",
+    "original": "2026 로맨틱한강 크리스마스 마켓",
+    "kind": "shopping",
+    "category": "季節市集",
+    "start": "2026-12-24",
+    "end": "2026-12-27",
+    "status": "announced",
+    "venue": "纛島漢江公園 Hangang Playplace 與清潭大橋下方",
+    "sourceUrl": "https://hangang.seoul.go.kr/www/eventMng/detail.do?evntSn=495&mid=538",
+    "sources": [
+      {
+        "name": "首爾市未來漢江本部",
+        "url": "https://hangang.seoul.go.kr/www/eventMng/detail.do?evntSn=495&mid=538"
+      }
+    ],
+    "description": "聖誕前夕到週末的漢江市集與表演，有別於市中心光化門市集。",
+    "verified": "2026-12-17",
+    "evidence": "場地管理機關活動詳情與首爾市冬季專案均列12/24–27及清潭橋下場地。",
+    "time": "各節目時段查漢江公園活動公告。",
+    "booking": "個別體驗是否收費或要預約依官方公告。",
+    "transport": "地點為纛島漢江公園，鄰近地鐵7號線紫陽站，並非纛島站。",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11215",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "廣津區"
   }
 ]

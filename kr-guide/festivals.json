@@ -2942,5 +2942,65 @@
     "region": "光州・全南地區",
     "province": "全羅南道",
     "city": "木浦市"
+  },
+  {
+    "id": "kr-festival-jindo-yearend-sunrise-2026-27",
+    "title": "珍島歲末夕陽與元旦迎曙光",
+    "original": "2026 해넘이 및 2027 해맞이 행사",
+    "kind": "festival",
+    "category": "跨年迎新",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "status": "announced",
+    "venue": "珍島郡，細方落照附近海比奇咖啡及郡內各元旦會場",
+    "sourceUrl": "https://www.jindo.go.kr/home/board/B0052.cs?act=read&articleId=200541",
+    "sources": [
+      {
+        "name": "珍島郡觀光課",
+        "url": "https://www.jindo.go.kr/home/board/B0052.cs?act=read&articleId=200541"
+      }
+    ],
+    "description": "歲末在細方落照附近辦民俗表演，元旦則可選珍島塔、鐵馬山、加界海灘、尖察山或下鳥島燈塔；不是同一地點連續舉辦。",
+    "verified": "2026-12-17",
+    "evidence": "12/17郡府觀光公告列歲末替代場館與五個元旦地點，取代舊規劃的展望台工程暫停說法。",
+    "time": "12/31 16:00起；1/1多場06:30起。",
+    "booking": "依最新郡府公告及天候，注意各場地不同。",
+    "transport": "珍島塔元旦場有珍島休息站接駁，公告06:00–08:00。",
+    "regionId": "kr-r05",
+    "provinceId": "kr-36",
+    "cityId": "kr-12860",
+    "region": "光州・全南地區",
+    "province": "全羅南道",
+    "city": "珍島郡"
+  },
+  {
+    "id": "kr-festival-jeonju-wansan-bunker-christmas-2026",
+    "title": "全州完山地堡聖誕光影展",
+    "original": "벙커 인 크리스마스",
+    "kind": "festival",
+    "category": "冬季展演",
+    "start": "2026-12-08",
+    "end": "2026-12-27",
+    "status": "announced",
+    "venue": "全州完山地堡 The Space，完山5街70號",
+    "sourceUrl": "https://daum.jeonju.go.kr/main/menu?bwrite_id=VcifoaHqtTPU&do=view&gc=1020SEHK",
+    "sources": [
+      {
+        "name": "全州市官方文化行事曆",
+        "url": "https://daum.jeonju.go.kr/main/menu?bwrite_id=VcifoaHqtTPU&do=view&gc=1020SEHK"
+      }
+    ],
+    "description": "將地堡化為聖誕光影場景；12/18–20及12/25–27改為特別主題活動，普通參觀停開。",
+    "verified": "2026-12-17",
+    "evidence": "全州市12/3公告列總期間、地址、兩段主題時段及一般休館條件。",
+    "time": "每日開館和主題場次請查場館；不把主題日列成一般開放。",
+    "booking": "主題活動需另預約，票價與通常參觀不同。",
+    "transport": "市區定位搜尋 완산벙커 더 스페이스。",
+    "regionId": "kr-r04",
+    "provinceId": "kr-35",
+    "cityId": "kr-52111",
+    "region": "全北地區",
+    "province": "全北特別自治道",
+    "city": "全州市 · Wansan-gu"
   }
 ]
