@@ -3998,5 +3998,59 @@
         "url": "https://www.cbfc.or.kr/home/sub.php?menukey=6445&mod=view&no=2538350"
       }
     ]
+  },
+  {
+    "id": "kr-festival-chuncheon-cocobau-igloo-2026",
+    "title": "春川 Cocobau 冬日偶劇節",
+    "original": "제38회 춘천인형극제 : 코코바우 이글루",
+    "kind": "festival",
+    "category": "冬季藝文活動",
+    "venue": "春川偶劇場室內外",
+    "description": "有偶劇、迷你遊戲與手作。12月25日演出免費，26日部分特別場付費；預約以主辦公告為準。",
+    "sourceUrl": "https://www.chuncheon.go.kr/happiness/festival-news/?bbsId=BBSMSTR_000000000295&flag=view&nttId=465243",
+    "verified": "2026-12-18",
+    "evidence": "春川市",
+    "status": "announced",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51110",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "春川市",
+    "start": "2026-12-25",
+    "end": "2026-12-26",
+    "sources": [
+      {
+        "name": "春川市",
+        "url": "https://www.chuncheon.go.kr/happiness/festival-news/?bbsId=BBSMSTR_000000000295&flag=view&nttId=465243"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-busan-donggu-santa-away-2026",
+    "title": "釜山東區故事村聖誕活動",
+    "original": "산타는 외출 중",
+    "kind": "festival",
+    "category": "聖誕活動",
+    "venue": "Lucky Fish 與 Ibagu Venture Camp 2樓",
+    "description": "聖誕主題體驗及餐飲攤位，平日16:00至22:00，週末及12月25日12:00至22:00。個別活動參加方式依公告。",
+    "sourceUrl": "https://young.busan.go.kr/policySupport/view.nm?bizSid=SUP0000004115&menuCd=13",
+    "verified": "2026-12-18",
+    "evidence": "釜山市",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-21",
+    "cityId": "kr-26170",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "釜山廣域市",
+    "city": "東區",
+    "start": "2026-12-17",
+    "end": "2026-12-25",
+    "sources": [
+      {
+        "name": "釜山市",
+        "url": "https://young.busan.go.kr/policySupport/view.nm?bizSid=SUP0000004115&menuCd=13"
+      }
+    ]
   }
 ]

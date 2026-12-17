@@ -5510,5 +5510,97 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270110-osaka-healing-market-38",
+    "title": "第38屆大阪療癒選物市集",
+    "original": "第38回大阪ヒーリングマーケット",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "天滿橋 L Osaka 南展廳",
+    "start": "2027-01-10",
+    "end": "2027-01-10",
+    "description": "11:00至17:30，展售天然石、水晶及生活小物。",
+    "detail": "11:00至17:30，展售天然石、水晶及生活小物。",
+    "kind": "shopping",
+    "category": "地方選物市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://healingmarket.jp/2026/08/31/newyear2027/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270111-kobe-kiito-healing-market",
+    "title": "首屆神戶 KIITO 選物市集",
+    "original": "第１回神戸KIITOヒーリングマーケット",
+    "prefecture": "兵庫縣",
+    "city": "神戶市",
+    "venue": "神戶設計創意中心 KIITO Gallery A",
+    "start": "2027-01-11",
+    "end": "2027-01-11",
+    "description": "11:00至17:00，在神戶三宮一帶展售天然石與手作生活小物。",
+    "detail": "11:00至17:00，在神戶三宮一帶展售天然石與手作生活小物。",
+    "kind": "shopping",
+    "category": "地方選物市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://healingmarket.jp/2026/08/31/newyear2027/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270108-kyoto-laque-deaeru-marche",
+    "title": "京都四條烏丸冬季手作生活市集",
+    "original": "出会えるマルシェ",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "LAQUE 四條烏丸2樓活動空間",
+    "start": "2027-01-08",
+    "end": "2027-01-11",
+    "description": "10:30至19:00，展售服飾、手作工藝及生活禮品。",
+    "detail": "10:30至19:00，展售服飾、手作工藝及生活禮品。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://tapiestyle.jp/news_post/marche20270102_recruiting/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270112-osaka-hankyu-kanazawa-kaga-noto-42",
+    "title": "第42屆金澤、加賀、能登物產工藝展",
+    "original": "第42回 旨し、美し。金沢・加賀・能登展",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "阪急梅田本店9樓催場",
+    "start": "2027-01-12",
+    "end": "2027-01-17",
+    "description": "展售金澤、加賀、能登的地方食品及工藝。同層祝祭廣場同步辦金澤工藝散步。最後一日17:00結束。",
+    "detail": "展售金澤、加賀、能登的地方食品及工藝。同層祝祭廣場同步辦金澤工藝散步。最後一日17:00結束。",
+    "kind": "shopping",
+    "category": "地方物產展",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://website.hankyu-dept.co.jp/honten/h/kanazawa/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]
