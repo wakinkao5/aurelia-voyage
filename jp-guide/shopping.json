@@ -162,5 +162,75 @@
     "region": "關西",
     "country": "日本",
     "verified": "2026-12-17"
+  },
+  {
+    "id": "jp-261217-osaka-daimaru-infaction",
+    "kind": "shopping",
+    "country": "日本",
+    "region": "關西",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "start": "2026-12-16",
+    "end": "2026-12-22",
+    "months": [
+      12
+    ],
+    "category": "購物節",
+    "title": "大丸梅田 Infaction 飾品快閃",
+    "original": "Infaction Milestone",
+    "venue": "大丸梅田店 8 樓男士雜貨西側活動區",
+    "sourceUrl": "https://www.daimaru.co.jp/umedamise/topics/261215infraction.html",
+    "source": "大丸梅田店",
+    "description": "展售 2026 秋冬飾品及品牌首款珠寶收納盒；品項與快閃特典以門市公告為準。",
+    "detail": "活動及營業時間以官方公告為準。",
+    "verified": "2026-12-17",
+    "status": "active"
+  },
+  {
+    "id": "jp-261217-osaka-taka-snows",
+    "kind": "shopping",
+    "country": "日本",
+    "region": "關西",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "start": "2026-12-09",
+    "end": "2027-01-05",
+    "months": [
+      12,
+      1
+    ],
+    "category": "購物節",
+    "title": "大阪高島屋 SNOWS 冬季甜點快閃",
+    "original": "〈SNOWS〉POP UP SHOP",
+    "venue": "大阪高島屋 1 樓 Good Shock Place",
+    "sourceUrl": "https://www.takashimaya.co.jp/osaka/topics/10_1_20261111163009/?category=event",
+    "source": "大阪高島屋",
+    "description": "北海道冬季甜點品牌期間限定展售；1 月 1、2 日全館休館，熱門品項的購買整理券請看官方公告。",
+    "detail": "活動及營業時間以官方公告為準。",
+    "verified": "2026-12-17",
+    "status": "active"
+  },
+  {
+    "id": "jp-261217-osaka-taka-kimono-dress",
+    "kind": "shopping",
+    "country": "日本",
+    "region": "關西",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "start": "2027-01-03",
+    "end": "2027-01-11",
+    "months": [
+      1
+    ],
+    "category": "購物節",
+    "title": "大阪高島屋新春和服與婚紗展售",
+    "original": "掘り出しきもの大処分市",
+    "venue": "大阪高島屋 7 樓活動會場",
+    "sourceUrl": "https://www.takashimaya.co.jp/osaka/topics/10_1_20261125134121/?category=event",
+    "source": "大阪高島屋",
+    "description": "展售二手和服、腰帶及婚紗；活動一般到 19:00，最後一日 18:00 結束。",
+    "detail": "活動及營業時間以官方公告為準。",
+    "verified": "2026-12-17",
+    "status": "announced"
   }
 ]

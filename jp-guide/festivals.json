@@ -3659,5 +3659,30 @@
     "region": "關西",
     "country": "日本",
     "verified": "2026-12-17"
+  },
+  {
+    "id": "jp-261217-kyoto-good-nature-holiday",
+    "kind": "festival",
+    "country": "日本",
+    "region": "關西",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "start": "2026-11-21",
+    "end": "2027-01-11",
+    "months": [
+      11,
+      12,
+      1
+    ],
+    "category": "聖誕及跨年活動",
+    "title": "京都河原町 GOOD NATURE STATION 冬季活動",
+    "original": "Holiday with you 2026",
+    "venue": "GOOD NATURE STATION",
+    "sourceUrl": "https://ja.kyoto.travel/event/single.php?event_id=13305",
+    "source": "京都市官方觀光 Navi",
+    "description": "四條河原町附近的冬季主題活動；館內不同企劃各有日期，以官方行程為準。",
+    "detail": "活動及營業時間以官方公告為準。",
+    "verified": "2026-12-17",
+    "status": "active"
   }
 ]
