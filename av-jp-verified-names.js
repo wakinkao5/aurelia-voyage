@@ -1593,5 +1593,13 @@ export const japanNameCorrections = {
     "pref": "42",
     "source": "https://www.mlit.go.jp/tagengo-db/zhTW/R4-00654.html",
     "zh": "對馬博物館"
+  },
+  "Q140289351": {
+    "local": "武蔵塚公園",
+    "method": "official-tourism-name",
+    "original": "武蔵塚公園",
+    "pref": "43",
+    "source": "https://kumamoto-guide.jp/tw/spots/detail/56",
+    "zh": "武藏塚公園"
   }
 };

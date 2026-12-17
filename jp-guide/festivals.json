@@ -8161,5 +8161,29 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-261231-osaka-moxy-honmachi-countdown",
+    "title": "大阪本町 Moxy 拉丁音樂跨年派對",
+    "original": "NEW YEAR COUNTDOWN PARTY 2027",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "MOXY 大阪本町",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "description": "除夕20:00至元旦01:00，安排拉丁舞及現場演出。入場條件以主辦方公告為準。",
+    "detail": "除夕20:00至元旦01:00，安排拉丁舞及現場演出。入場條件以主辦方公告為準。",
+    "kind": "festival",
+    "category": "聖誕及跨年活動",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      12,
+      1
+    ],
+    "sourceUrl": "https://prtimes.jp/main/html/rd/p/000002919.000011305.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]

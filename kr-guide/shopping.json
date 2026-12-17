@@ -2074,5 +2074,36 @@
         "url": "https://sokroro.com/winter/en/"
       }
     ]
+  },
+  {
+    "id": "kr-shopping-bucheon-wonjong-central-christmas-2026",
+    "title": "富川元宗中央市場聖誕市集",
+    "original": "크리스마스마켓 in 원종그라운드",
+    "kind": "shopping",
+    "category": "文創市集",
+    "venue": "富川五亭區元宗中央市場中庭（城梧路124番街47號）",
+    "description": "12月19日15:00–21:00，有手工藝、聖誕小物、甜點和街頭表演。",
+    "sourceUrl": "https://news.bucheon.go.kr/home/kor/M337742440/board.do?act=detail&deleteAt=N&idx=cb00d1a0008a85e71a41b8741facbffe6b6243c75ffe667fbbb75f029767fc94&pageIndex=1&searchValue1=0",
+    "verified": "2026-12-18",
+    "evidence": "富川市公告＋富川市市場地址",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41196",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "富川市 · Ojeong-gu",
+    "start": "2026-12-19",
+    "end": "2026-12-19",
+    "sources": [
+      {
+        "name": "富川市公告",
+        "url": "https://news.bucheon.go.kr/home/kor/M337742440/board.do?act=detail&deleteAt=N&idx=cb00d1a0008a85e71a41b8741facbffe6b6243c75ffe667fbbb75f029767fc94&pageIndex=1&searchValue1=0"
+      },
+      {
+        "name": "富川市市場地址",
+        "url": "https://news.bucheon.go.kr/home/kor/M337742440/board.do?act=detail&idx=cb00d1a0008a85e71a41b8741facbffe1335fb282a2b4197a212f07869f71e89"
+      }
+    ]
   }
 ]

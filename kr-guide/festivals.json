@@ -3735,5 +3735,152 @@
         "url": "https://sokcho.go.kr/sc/event/program?eventSeq=890"
       }
     ]
+  },
+  {
+    "id": "kr-festival-cheonan-international-christmas-2026",
+    "title": "第11屆天安世界聖誕節",
+    "original": "제11회 천안세계크리스마스축제",
+    "kind": "festival",
+    "category": "聖誕活動",
+    "venue": "天安三岔路公園下沉廣場",
+    "description": "12月18日點燈、25日閉幕，節慶村有表演、展售與體驗攤位；各場時段請查主辦方節目。",
+    "sourceUrl": "https://cicf.kr/",
+    "verified": "2026-12-18",
+    "evidence": "天安世界聖誕節主辦方＋天安市議會會場確認",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-34",
+    "cityId": "kr-44131",
+    "region": "忠清地區",
+    "province": "忠清南道",
+    "city": "天安市 · Dongnam-gu",
+    "start": "2026-12-18",
+    "end": "2026-12-25",
+    "sources": [
+      {
+        "name": "天安世界聖誕節主辦方",
+        "url": "https://cicf.kr/"
+      },
+      {
+        "name": "天安市議會會場確認",
+        "url": "https://www.cheonancouncil.go.kr/cms/mntsViewer.do?schMntsId=5109"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-miryang-observatory-jazz-2026",
+    "title": "密陽阿里郎天文臺聖誕爵士夜",
+    "original": "크리스마스 특집 돔 콘서트 Jazz Night",
+    "kind": "festival",
+    "category": "音樂表演",
+    "venue": "密陽阿里郎宇宙天文臺天象投影廳",
+    "description": "12月19日17:00，圓頂投影搭配爵士現場演出。活動免費，限滿7歲，請透過密陽市系統預約。",
+    "sourceUrl": "https://www.scicenter.or.kr/bbs/board.php?bo_table=member_news&page=1&wr_id=16576",
+    "verified": "2026-12-18",
+    "evidence": "場館公告＋韓國科學館資訊網",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-38",
+    "cityId": "kr-48270",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "慶尚南道",
+    "city": "密陽市",
+    "start": "2026-12-19",
+    "end": "2026-12-19",
+    "sources": [
+      {
+        "name": "場館公告",
+        "url": "https://www.scicenter.or.kr/bbs/board.php?bo_table=member_news&page=1&wr_id=16576"
+      },
+      {
+        "name": "韓國科學館資訊網",
+        "url": "https://smart.science.go.kr/scienceMuseum/area/view.action?museum_id=MU0000000070"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-changwon-santa-science-2026",
+    "title": "昌原科學體驗館聖誕科學工廠",
+    "original": "메리 사이언스! 산타의 과학공장",
+    "kind": "festival",
+    "category": "節慶體驗",
+    "venue": "昌原科學體驗館（城山區忠魂路72番街16號）",
+    "description": "親子科學活動依場次採預約或現場先到先辦。各場適齡與辦理時間請查公告。",
+    "sourceUrl": "https://www.scicenter.or.kr/bbs/board.php?bo_table=member_news&page=1&wr_id=16577",
+    "verified": "2026-12-18",
+    "evidence": "場館公告",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-38",
+    "cityId": "kr-48123",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "慶尚南道",
+    "city": "昌原市 · Seongsan-gu",
+    "start": "2026-12-19",
+    "end": "2026-12-19",
+    "sources": [
+      {
+        "name": "場館公告",
+        "url": "https://www.scicenter.or.kr/bbs/board.php?bo_table=member_news&page=1&wr_id=16577"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-gyeongju-film-carol-2026",
+    "title": "慶州聖誕電影配樂與頌歌音樂會",
+    "original": "크리스마스 영화음악 & 캐롤 콘서트 2026 - 경주",
+    "kind": "festival",
+    "category": "音樂表演",
+    "venue": "慶州藝術殿堂圓花廳（小表演廳）",
+    "description": "12月24日19:30由 Stage M 帶來室內樂演出，需購票，限5歲以上。",
+    "sourceUrl": "https://w.garts.kr/index.do?menuId=00000121&menuLink=%2Fuser%2Fsched%2Fdetl.do&pageIndex=1&schedId=SCHED_0000021740&searchTxt=&ym=202612",
+    "verified": "2026-12-18",
+    "evidence": "慶州藝術殿堂＋韓國文化入口",
+    "status": "announced",
+    "regionId": "kr-r06",
+    "provinceId": "kr-37",
+    "cityId": "kr-47130",
+    "region": "大邱・慶北地區",
+    "province": "慶尚北道",
+    "city": "慶州市",
+    "start": "2026-12-24",
+    "end": "2026-12-24",
+    "sources": [
+      {
+        "name": "慶州藝術殿堂",
+        "url": "https://w.garts.kr/index.do?menuId=00000121&menuLink=%2Fuser%2Fsched%2Fdetl.do&pageIndex=1&schedId=SCHED_0000021740&searchTxt=&ym=202612"
+      },
+      {
+        "name": "韓國文化入口",
+        "url": "https://www.culture.go.kr/localperform/amateur/perform/view.do?menuNo=400015&pblprfrSn=3717"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-hongseong-kma-christmas-lamp-2026",
+    "title": "洪城國立忠南氣象科學館聖誕燈手作",
+    "original": "크리스마스 조명 만들기",
+    "kind": "festival",
+    "category": "節慶體驗",
+    "venue": "國立忠南氣象科學館（洪北邑尖端產團路15號）",
+    "description": "此筆僅列12月25、26日連續兩天的聖誕燈手作，每天10:30–11:20，依公告採先到先辦。",
+    "sourceUrl": "https://science.kma.go.kr/chungnam/html/fastival_01.php?idx=76&viewMode=view",
+    "verified": "2026-12-18",
+    "evidence": "國立忠南氣象科學館",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-34",
+    "cityId": "kr-44800",
+    "region": "忠清地區",
+    "province": "忠清南道",
+    "city": "洪城郡",
+    "start": "2026-12-25",
+    "end": "2026-12-26",
+    "sources": [
+      {
+        "name": "國立忠南氣象科學館",
+        "url": "https://science.kma.go.kr/chungnam/html/fastival_01.php?idx=76&viewMode=view"
+      }
+    ]
   }
 ]
