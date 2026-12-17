@@ -5646,5 +5646,167 @@
         "url": "https://www.ntok.go.kr/ntok/cm/cntnts/cntntsView.do?cntntsId=2500&mi=21041"
       }
     ]
+  },
+  {
+    "id": "kr-festival-daejeon-winter-voices-lobby-2026",
+    "title": "歲末大廳音樂會：聆聽冬天",
+    "original": "연말맞이 로비 콘서트 [겨울을 듣는 시간] - 아카펠라 그룹 엑시트",
+    "kind": "festival",
+    "category": "音樂展演",
+    "venue": "大田藝術殿堂大廳",
+    "description": "18:30，由無伴奏人聲團體 EXIT 演出。主辦說明未預訂座位也可聆聽。",
+    "sourceUrl": "https://www.daejeon.go.kr/djac/performanceView.do?code=5652&menuSeq=6709",
+    "verified": "2026-12-18",
+    "evidence": "大田藝術殿堂",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-25",
+    "cityId": "kr-30170",
+    "region": "忠清地區",
+    "province": "大田廣域市",
+    "city": "西區",
+    "start": "2026-12-22",
+    "end": "2026-12-22",
+    "sources": [
+      {
+        "name": "大田藝術殿堂",
+        "url": "https://www.daejeon.go.kr/djac/performanceView.do?code=5652&menuSeq=6709"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-daejeon-hwang-sunwon-stars-2027",
+    "title": "文學音樂會：黃順元《星》",
+    "original": "황순원의 별, 그리움이 빛이 되다",
+    "kind": "festival",
+    "category": "音樂展演",
+    "venue": "大田藝術殿堂合奏廳",
+    "description": "17:00開始，以沙畫動畫與歌曲詮釋韓國作家黃順元的短篇故事。",
+    "sourceUrl": "https://www.daejeon.go.kr/djac/performanceView.do?code=5618&menuSeq=6709",
+    "verified": "2026-12-18",
+    "evidence": "大田藝術殿堂",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-25",
+    "cityId": "kr-30170",
+    "region": "忠清地區",
+    "province": "大田廣域市",
+    "city": "西區",
+    "start": "2027-01-09",
+    "end": "2027-01-09",
+    "sources": [
+      {
+        "name": "大田藝術殿堂",
+        "url": "https://www.daejeon.go.kr/djac/performanceView.do?code=5618&menuSeq=6709"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-daejeon-kongjwi-patjwi-dance-2026",
+    "title": "大田市立舞團韓國童話舞劇《콩쥐 팥쥐》",
+    "original": "춤으로 그리는 동화 [꿈꾸는 이름, 콩쥐 팥쥐]",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "大田藝術殿堂合奏廳",
+    "description": "大田市立舞團用舞蹈演出韓國民間故事；各日演出時段及場次依劇場公告。",
+    "sourceUrl": "https://www.daejeon.go.kr/djac/performanceView.do?code=5449&menuSeq=6709",
+    "verified": "2026-12-18",
+    "evidence": "大田藝術殿堂",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-25",
+    "cityId": "kr-30170",
+    "region": "忠清地區",
+    "province": "大田廣域市",
+    "city": "西區",
+    "start": "2026-12-16",
+    "end": "2026-12-19",
+    "sources": [
+      {
+        "name": "大田藝術殿堂",
+        "url": "https://www.daejeon.go.kr/djac/performanceView.do?code=5449&menuSeq=6709"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-daejeon-brahms-new-year-2027",
+    "title": "大田市立交響樂團新年音樂會：布拉姆斯第二交響曲",
+    "original": "대전시립교향악단 마스터즈 시리즈 1 신년음악회 [브람스 교향곡 제2번]",
+    "kind": "festival",
+    "category": "音樂展演",
+    "venue": "大田藝術殿堂藝術廳",
+    "description": "19:30開始，大田市立交響樂團演奏布拉姆斯第二交響曲，票務以劇場公告為準。",
+    "sourceUrl": "https://daejeon.go.kr/djac/performanceView.do?code=5655&menuSeq=6709",
+    "verified": "2026-12-18",
+    "evidence": "大田藝術殿堂",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-25",
+    "cityId": "kr-30170",
+    "region": "忠清地區",
+    "province": "大田廣域市",
+    "city": "西區",
+    "start": "2027-01-07",
+    "end": "2027-01-07",
+    "sources": [
+      {
+        "name": "大田藝術殿堂",
+        "url": "https://daejeon.go.kr/djac/performanceView.do?code=5655&menuSeq=6709"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-chuncheon-layer-hanna-lee-2627",
+    "title": "《Layer：兩個層次》個展",
+    "original": "이한나 개인전 <Layer : 두 개의 층위>",
+    "kind": "festival",
+    "category": "藝術展覽",
+    "venue": "KT&G 想像庭院春川藝術中心展廳1",
+    "description": "藝術家 이한나 個展，與同期在另一展廳的《擺放點的方法》為兩個獨立展覽。",
+    "sourceUrl": "https://www.sangsangmadang.com/display/detail/3224",
+    "verified": "2026-12-18",
+    "evidence": "想像庭院",
+    "status": "announced",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51110",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "春川市",
+    "start": "2026-12-17",
+    "end": "2027-01-02",
+    "sources": [
+      {
+        "name": "想像庭院",
+        "url": "https://www.sangsangmadang.com/display/detail/3224"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-chuncheon-rakitki-placing-dots-2627",
+    "title": "《擺放點的方法》個展",
+    "original": "라킷키 개인전 《점을 놓는 방법》",
+    "kind": "festival",
+    "category": "藝術展覽",
+    "venue": "KT&G 想像庭院春川藝術中心展廳2",
+    "description": "藝術家 라킷키 以觀察萊茵河的經驗為出發點，展出運用壓克力層疊創作的作品。",
+    "sourceUrl": "https://www.sangsangmadang.com/display/detail/3225",
+    "verified": "2026-12-18",
+    "evidence": "想像庭院",
+    "status": "announced",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51110",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "春川市",
+    "start": "2026-12-17",
+    "end": "2027-01-02",
+    "sources": [
+      {
+        "name": "想像庭院",
+        "url": "https://www.sangsangmadang.com/display/detail/3225"
+      }
+    ]
   }
 ]
