@@ -2470,15 +2470,15 @@ function guideCard(s,item=placeFavorite(s),mainCategoryLabel){
     el('p',{},s.nationalRecord?(longDescription||intro||(jpTrust?'繁體中文介紹尚未核實。可開啟官方來源查看最新資料。':'資料由公開地點索引彙整。營業、開放或地址未核得時，請以現場或官方資訊為準。')):(s.basic?location+' ・ '+s.tags.join('、')+'（Wikidata '+s.id+'）':s.intro)),
     transit&&transit.length>46?el('p',{},transit):null,
     s.local&&el('p',{},(s.destination==='日本'?'日文名稱：':'當地名稱：')+s.local),mainCategoryLabel&&s.tags.length&&el('p',{class:'meta'},'原始標籤：'+s.tags.join('、')),localizedAddress&&el('p',{class:'jp-zh-address'},'繁中地址：'+localizedAddress),
-    nativeAddress&&el('p',{class:'jp-native-address',lang:'ja'},'日本語住所：'+nativeAddress),
-    notableAddressSource,
+    nativeAddress&&!s.avoidOldDirections&&el('p',{class:'jp-native-address',lang:'ja'},'日本語住所：'+nativeAddress),
+    !s.avoidOldDirections&&notableAddressSource,
     jpTrust&&s.closureZhHant&&el('p',{},'公休日：'+s.closureZhHant),jpTrust&&s.feeZhHant&&el('p',{},'門票：'+s.feeZhHant),
     !jpTrust&&s.address&&el('p',{},'地址：'+s.address),s.duration&&el('p',{},'建議停留：'+s.duration),hours&&el('p',{},'營業與休館：'+hours),s.caution&&el('p',{},s.caution),
     el('div',{},s.source&&link(s.source,s.basic?'資料來源':'官方資訊'),
       s.name==='尖沙咀海濱長廊'&&link('https://www.avenueofstars.com.hk/en/','沿線星光大道'),
       s.name==='國油雙峰塔'&&link('https://www.malaysia.travel/explore/petronas-twin-tower-orig','馬來西亞觀光局'),
       extra&&link(extra,'看官方照片'),
-      s.officialSources?.map((href,index)=>link(href,'官方參考 '+(index+2))),s.map&&link(s.map,'地圖')))
+      s.officialSources?.map((href,index)=>link(href,'官方參考 '+(index+2))),!s.avoidOldDirections&&s.map&&link(s.map,'地圖')))
   details.ontoggle=()=>{details.firstChild.textContent=details.open?'收合詳細介紹':'查看詳細介紹'}
   const label=placeTitle(s,item)
   if(jpTrust&&(trust&1)&&!label.primaryLang)label.primaryLang='zh-Hant'
@@ -2489,7 +2489,7 @@ function guideCard(s,item=placeFavorite(s),mainCategoryLabel){
       el('div',{class:'av-spot-title'},
         el('h2',{tabindex:'-1',lang:label.primaryLang},label.primary),
         label.secondary&&el('p',{class:'av-spot-local',lang:label.secondaryLang},label.secondary)),
-      navigationButton(s,undefined,label.primary)),
+      s.avoidOldDirections?el('span',{class:'meta'},'舊址不提供導航'):navigationButton(s,undefined,label.primary)),
     el('div',{class:'guide-labels'},(mainCategoryLabel?[mainCategoryLabel]:s.tags).map(tag=>el('span',{},tag))),
     gradeLabel&&el('p',{class:'meta jp-trust-badge','aria-label':gradeLabel},gradeLabel),
     summary&&el('p',{class:'guide-desc'},summary),
@@ -2527,9 +2527,9 @@ function nationalPlace(code,entry,manifest){
   const a=manifest.areas[code], curated=d.curated?publishedCurated.get(key):null
   const status=d.verification?'接駁狀態仍需依官方公告。':d.storefront?'獨立店面依開放地圖資料核對；營業資訊可能變動。':''
   const tags=(d.tags?.length?d.tags:[guideCategories.find(x=>x.id===category)?.label]).filter(Boolean)
-  const sources=[...(curated?.officialSources||[]),...(d.verification?.sources||[]),d.official].filter(Boolean)
+  const sources=[...(curated?.officialSources||[]),...(d.verification?.sources||[]),...Object.values(d.localizedFieldEvidence||{}),d.official].filter(v=>typeof v==='string'&&v.startsWith('https://'))
   const place=indexGuide({...curated,key,id:curated?.id??(/^Q[1-9]\d*$/.test(key)?key:undefined),name,local:d.l||curated?.local,
-    aliases:d.aliases||[],destination:'日本',pref:a.name,prefCode:code,region:a.region,city,avTrust:d.avTrust,addressZhHant:d.addressZhHant,verifiedAddressSource:d.verifiedAddressSource,detailZhHant:d.detailZhHant,transportZhHant:d.transportZhHant,hoursZhHant:d.hoursZhHant,closureZhHant:d.localizedFieldEvidence?.closureZhHant?d.closureZhHant:'',feeZhHant:d.localizedFieldEvidence?.feeZhHant?d.feeZhHant:'',
+    aliases:d.aliases||[],destination:'日本',pref:a.name,prefCode:code,region:a.region,city,avTrust:d.avTrust,addressZhHant:d.addressZhHant,verifiedAddressSource:d.verifiedAddressSource,avoidOldDirections:d.avoidOldDirections?.source||null,detailZhHant:d.detailZhHant,transportZhHant:d.transportZhHant,hoursZhHant:d.hoursZhHant,closureZhHant:d.localizedFieldEvidence?.closureZhHant?d.closureZhHant:'',feeZhHant:d.localizedFieldEvidence?.feeZhHant?d.feeZhHant:'',
     tags:(curated?.tags?.length?curated.tags:tags),nationalRecord:true,legacyPhotoEligible:!!curated||/^Q[1-9]\d*$/.test(key),nationalCategory:category,basic:!curated,
     pin:[lat,lon],address:d.address||curated?.address,photo:curated?.photo||d.photo,
     intro:curated?.intro||d.intro||'',source:curated?.source||d.source,officialSources:[...new Set(sources)],

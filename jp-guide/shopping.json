@@ -4881,5 +4881,28 @@
     "detail": "本筆為1/15實際公告場，並非年底敲鐘行事。",
     "verified": "2026-12-17",
     "status": "announced"
+  },
+  {
+    "id": "jp-261217-night8-hyogo-arima-ranma",
+    "kind": "shopping",
+    "country": "日本",
+    "title": "有馬溫泉《亂馬½》期間限定集章與周邊",
+    "original": "無差別格闘流 修行の旅 有馬に『らんま1/2』が来た",
+    "region": "關西",
+    "prefecture": "兵庫縣",
+    "city": "神戶市",
+    "venue": "有馬溫泉街合作店家",
+    "sourceUrl": "https://www.feel-kobe.jp/event/38892/",
+    "source": "神戶觀光局",
+    "start": "2026-11-14",
+    "end": "2026-12-27",
+    "months": [
+      11,
+      12
+    ],
+    "category": "期間限定聯名",
+    "description": "含限定商品、聯名餐點及集章；各合作店家供應為準。",
+    "verified": "2026-12-17",
+    "status": "announced"
   }
 ]

@@ -7175,5 +7175,160 @@
     "detail": "1/1休館；跨年和最後一天提早閉場。",
     "verified": "2026-12-17",
     "status": "announced"
+  },
+  {
+    "id": "jp-261217-night8-nara-todaiji-shusho",
+    "kind": "festival",
+    "country": "日本",
+    "title": "奈良東大寺大佛殿修正會",
+    "original": "修正会／東大寺大仏殿",
+    "region": "關西",
+    "prefecture": "奈良縣",
+    "city": "奈良市",
+    "venue": "東大寺大佛殿",
+    "sourceUrl": "https://narashikanko.or.jp/event/detail_10276.html",
+    "source": "奈良市觀光協會",
+    "start": "2027-01-07",
+    "end": "2027-01-07",
+    "months": [
+      1
+    ],
+    "category": "社寺祭典",
+    "description": "13:00 起舉行新年法會，官方列約一小時四十分。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-night8-nara-shoryakuji-shusho",
+    "kind": "festival",
+    "country": "日本",
+    "title": "奈良正曆寺新年修正會",
+    "original": "修正会／正暦寺",
+    "region": "關西",
+    "prefecture": "奈良縣",
+    "city": "奈良市",
+    "venue": "正曆寺本堂",
+    "sourceUrl": "https://narashikanko.or.jp/event/detail_10157.html",
+    "source": "奈良市觀光協會",
+    "start": "2027-01-03",
+    "end": "2027-01-05",
+    "months": [
+      1
+    ],
+    "category": "社寺祭典",
+    "description": "期間每日 13:00–16:00；勿沿用秋季臨時巴士班次。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-night8-nara-gokoku-newyear",
+    "kind": "festival",
+    "country": "日本",
+    "title": "奈良護國神社跨年大祓與御火焚祭",
+    "original": "大祓式・御火焚祭／奈良県護国神社",
+    "region": "關西",
+    "prefecture": "奈良縣",
+    "city": "奈良市",
+    "venue": "奈良縣護國神社",
+    "sourceUrl": "https://narashikanko.or.jp/event/detail_10212.html",
+    "source": "奈良市觀光協會",
+    "start": "2026-12-31",
+    "end": "2027-01-03",
+    "months": [
+      12,
+      1
+    ],
+    "category": "社寺祭典",
+    "description": "12/31 大祓 15:00、除夜祭 23:30、點火 23:45；御火焚祭至 1/3。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-night8-wakayama-sennin-karuta",
+    "kind": "festival",
+    "country": "日本",
+    "title": "熊野川湯溫泉仙人風呂歌牌大會",
+    "original": "第24回 新春！仙人風呂かるた大会",
+    "region": "關西",
+    "prefecture": "和歌山縣",
+    "city": "田邊市",
+    "venue": "川湯溫泉仙人風呂",
+    "sourceUrl": "https://www.hongu.jp/2026/12/01/11305/",
+    "source": "熊野本宮觀光協會",
+    "start": "2027-01-17",
+    "end": "2027-01-17",
+    "months": [
+      1
+    ],
+    "category": "地方文化與體驗",
+    "description": "12:00 開始，木製歌牌浮於戶外溫泉；比賽需組隊報名，沒有延期日。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-night8-wakayama-gomadan-snow",
+    "kind": "festival",
+    "country": "日本",
+    "title": "和歌山龍神村南國紀州玩雪活動",
+    "original": "南国紀州の雪あそび",
+    "region": "關西",
+    "prefecture": "和歌山縣",
+    "city": "田邊市",
+    "venue": "道之驛 Gomasan Sky Tower",
+    "sourceUrl": "https://www.ryujin-kanko.jp/2026/12/08/4861/",
+    "source": "龍神觀光協會",
+    "start": "2027-01-16",
+    "end": "2027-01-16",
+    "months": [
+      1
+    ],
+    "category": "季節體驗",
+    "description": "1/23 僅備用日，不列為第二場；事前報名，接駁由主辦安排。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-night8-hyogo-rokko-marathon",
+    "kind": "festival",
+    "country": "日本",
+    "title": "神戶六甲島城市馬拉松",
+    "original": "第34回六甲シティマラソン大会",
+    "region": "關西",
+    "prefecture": "兵庫縣",
+    "city": "神戶市",
+    "venue": "六甲人工島",
+    "sourceUrl": "https://www.feel-kobe.jp/event/37496/",
+    "source": "神戶觀光局",
+    "start": "2027-01-24",
+    "end": "2027-01-24",
+    "months": [
+      1
+    ],
+    "category": "戶外活動",
+    "description": "09:00–14:00；不參賽亦有現場餐車等活動，參賽報名另循主辦。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-night8-shiga-takashima-shirahige",
+    "kind": "festival",
+    "country": "日本",
+    "title": "高島白鬚神社與琵琶湖信仰講座",
+    "original": "講演「舟で詣でる白鬚さん」",
+    "region": "關西",
+    "prefecture": "滋賀縣",
+    "city": "高島市",
+    "venue": "新旭公民館",
+    "sourceUrl": "https://www.biwako-visitors.jp/event/detail/32832/",
+    "source": "琵琶湖觀光局",
+    "start": "2027-01-10",
+    "end": "2027-01-10",
+    "months": [
+      1
+    ],
+    "category": "地方文化與體驗",
+    "description": "14:00–16:00，免費先到先得 90 名；是講座，不是實際航程。",
+    "verified": "2026-12-17",
+    "status": "announced"
   }
 ]

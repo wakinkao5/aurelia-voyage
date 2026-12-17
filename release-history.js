@@ -1,6 +1,9 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.4.26',date:'2026-12-17',title:'京都詳情與關西活動補強',material:false,sections:{
+    '日本資料':['補上京都景點的繁中介紹及官方活動，並標示搬遷休館的風俗博物館，不再以舊址導航。']
+  }},
   {version:'V2.4.25',date:'2026-12-17',title:'兵庫北部與赤穗景點照片補強',material:false,sections:{
     '日本資料':['新增已核對地點及逐張授權的豐岡、赤穗與其他兵庫景點實景照，並補上京都景點詳情及官方公告的關西活動。']
   }},
