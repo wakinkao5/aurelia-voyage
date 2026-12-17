@@ -1,0 +1,150 @@
+{
+  "national": [
+    "https://www.data.go.kr/data/15021141/standard.do",
+    "https://www.data.go.kr/data/15083033/fileData.do",
+    "https://www.data.go.kr/data/15012894/standard.do",
+    "https://www.data.go.kr/data/15029180/standard.do",
+    "https://www.data.go.kr/data/15017323/standard.do",
+    "https://www.data.go.kr/data/15017321/standard.do",
+    "https://www.data.go.kr/data/15013113/fileData.do",
+    "https://www.data.go.kr/data/3070426/openapi.do"
+  ],
+  "tourAPI": {
+    "ko": "https://www.data.go.kr/data/15101578/openapi.do",
+    "zh-Hans": "https://www.data.go.kr/data/15101764/openapi.do",
+    "zh-Hant": "https://www.data.go.kr/data/15101769/openapi.do"
+  },
+  "photo": [
+    "https://www.data.go.kr/data/15101914/openapi.do",
+    "https://www.kogl.or.kr/info/licenseTypeEn.do",
+    "https://phoko.visitkorea.or.kr/en/subject.kto",
+    "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia/en"
+  ],
+  "open": [
+    "https://download.geofabrik.de/asia/south-korea.html",
+    "https://www.openstreetmap.org/copyright",
+    "https://www.wikidata.org/wiki/Wikidata:Licensing"
+  ],
+  "regions": [
+    {
+      "zh": "首爾",
+      "ko": "서울",
+      "url": "https://korean.visitseoul.net/",
+      "adminCurrent": "서울",
+      "bulkCount": null
+    },
+    {
+      "zh": "釜山",
+      "ko": "부산",
+      "url": "https://www.visitbusan.net/index.do",
+      "adminCurrent": "부산",
+      "bulkCount": null
+    },
+    {
+      "zh": "大邱",
+      "ko": "대구",
+      "url": "https://tour.daegu.go.kr/",
+      "adminCurrent": "대구",
+      "bulkCount": null
+    },
+    {
+      "zh": "仁川",
+      "ko": "인천",
+      "url": "https://itour.incheon.go.kr/",
+      "adminCurrent": "인천",
+      "bulkCount": null
+    },
+    {
+      "zh": "光州",
+      "ko": "광주",
+      "url": "https://www.gjto.or.kr/main/",
+      "adminCurrent": "전남광주통합특별시",
+      "bulkCount": null
+    },
+    {
+      "zh": "大田",
+      "ko": "대전",
+      "url": "https://daejeontour.co.kr/",
+      "adminCurrent": "대전",
+      "bulkCount": null
+    },
+    {
+      "zh": "蔚山",
+      "ko": "울산",
+      "url": "https://tour.ulsan.go.kr/tour/korean/main.ulsan",
+      "adminCurrent": "울산",
+      "bulkCount": null
+    },
+    {
+      "zh": "世宗",
+      "ko": "세종",
+      "url": "https://www.sjcf.or.kr/",
+      "adminCurrent": "세종",
+      "bulkCount": null
+    },
+    {
+      "zh": "京畿",
+      "ko": "경기",
+      "url": "https://ggtour.or.kr/main",
+      "adminCurrent": "경기",
+      "bulkCount": null
+    },
+    {
+      "zh": "江原",
+      "ko": "강원",
+      "url": "https://www.gwto.or.kr/www/index.do",
+      "adminCurrent": "강원",
+      "bulkCount": null
+    },
+    {
+      "zh": "忠北",
+      "ko": "충북",
+      "url": "https://tour.chungbuk.go.kr/www/index.do",
+      "adminCurrent": "충북",
+      "bulkCount": null
+    },
+    {
+      "zh": "忠南",
+      "ko": "충남",
+      "url": "https://tour.chungnam.go.kr/kor.do",
+      "adminCurrent": "충남",
+      "bulkCount": null
+    },
+    {
+      "zh": "全北",
+      "ko": "전북",
+      "url": "https://tour.jb.go.kr/index.do",
+      "adminCurrent": "전북",
+      "bulkCount": null
+    },
+    {
+      "zh": "全南",
+      "ko": "전남",
+      "url": "https://www.namdokorea.com/tour/index.do",
+      "adminCurrent": "전남광주통합특별시",
+      "bulkCount": null
+    },
+    {
+      "zh": "慶北",
+      "ko": "경북",
+      "url": "https://www.gtc.co.kr/",
+      "adminCurrent": "경북",
+      "bulkCount": null
+    },
+    {
+      "zh": "慶南",
+      "ko": "경남",
+      "url": "https://www.gnto.or.kr/",
+      "adminCurrent": "경남",
+      "bulkCount": null
+    },
+    {
+      "zh": "濟州",
+      "ko": "제주",
+      "url": "https://www.visitjeju.net/kr",
+      "adminCurrent": "제주",
+      "bulkCount": null
+    }
+  ],
+  "law": "https://www.law.go.kr/lsInfoP.do?efYd=20261013&lsiSeq=291147"
+}
