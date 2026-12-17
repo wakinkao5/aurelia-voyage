@@ -2009,5 +2009,13 @@ export const japanNameCorrections = {
     "pref": "44",
     "source": "https://oita-tourism.com/zh-TW/attractions/detail_1061.html",
     "zh": "原尻瀑布"
+  },
+  "Q62534116": {
+    "local": "真名井の滝",
+    "method": "official-tourism-name",
+    "original": "真名井の滝",
+    "pref": "45",
+    "source": "https://www.japan.travel/tw/spot/501/",
+    "zh": "真名井瀑布"
   }
 };
