@@ -2,6 +2,8 @@ import {previewCountry} from './av-country-registry.js'
 // Lazy country catalogue adapter, local to the Phase 9 preview.
 import {guideCategories} from './guide-categories.js'
 const localizationPending=new Map()
+// Cache locators only, never all the place details, for already completed keyword queries.
+const searchPages=new Map()
 const configs=new Map(), shardCache=new Map(), browseCache=new Map(), searchCache=new Map(), maxCache=6
 const id=/^[a-z0-9-]{2,40}$/
 const localName=x=>x?.name?.zhHant||x?.name?.ko||x?.name?.en||x?.ko||x?.id||''
@@ -101,8 +103,11 @@ export async function queryCountryCatalogue(code,{region='',province='',city='',
   }).catch(e=>{browseCache.delete(code);throw e}))
   // Reorder only the same preview membership; the full shard plan and
   // browse-positions exclusion counts remain unchanged across every page.
-  const previewPriority=r=>Number(Boolean(r.flags?.photo&&r.photo?.thumbnailVerified&&r.photo?.author&&r.photo?.licenseUrl))*2
-    +Number(Boolean(r.details?.introductionZhHant&&r.details?.source&&r.details?.sourceId))
+  const previewPriority=r=>{
+    const photo=Boolean(r.flags?.photo&&r.photo?.thumbnailVerified&&r.photo?.author&&secure(r.photo?.url)&&secure(r.photo?.licenseUrl))
+    const intro=Boolean(exactKoreanLocalization(model,r)?.introductionZhHant)
+    return Number(photo&&intro)*4+Number(intro)*2+Number(photo)
+  }
   const previewRows=[...await browseCache.get(code)].sort((a,b)=>previewPriority(b)-previewPriority(a))
   if(offset+limit<=previewRows.length)return {total:model.index.count,records:previewRows.slice(offset,offset+limit),model}
   const picked=previewRows.slice(offset,offset+limit), exclude=new Set(previewRows.map(r=>r.id))
@@ -133,6 +138,19 @@ export async function queryCountryCatalogue(code,{region='',province='',city='',
    }
    return {total,records,model}
  }
+ const resultKey=JSON.stringify([code,region,province,city,category,words])
+ if(words.length&&searchPages.has(resultKey)){
+  const snapshot=searchPages.get(resultKey)
+  searchPages.delete(resultKey);searchPages.set(resultKey,snapshot)
+  const picked=snapshot.hits.slice(offset,offset+limit)
+  const requested=[...new Set(picked.map(([n])=>n))]
+  const data=new Map()
+  for(let i=0;i<requested.length;i+=2){
+   if(cancel())return {total:0,records:[],model}
+   await Promise.all(requested.slice(i,i+2).map(async n=>data.set(n,await shard(model,snapshot.parts[n]))))
+  }
+  return {total:snapshot.hits.length,records:picked.map(([n,i])=>data.get(n)[i]),model}
+ }
  let scope=selected
  if(words.length){
   const localShards=new Set(Object.values(model.localizations||{}).filter(v=>v?.nameSource&&v.catalogueShard
@@ -150,18 +168,23 @@ export async function queryCountryCatalogue(code,{region='',province='',city='',
     })
   }
  }
- const records=[];let total=0
+ const records=[],hits=[];let total=0
  // Fetch selected shards only, in a bounded batch. No cross-country fetch or Japanese cache mutation.
  for(let i=0;i<scope.length;i+=2){
    if(cancel())return {total:0,records:[],model}
    const groups=await Promise.all(scope.slice(i,i+2).map(p=>shard(model,p)))
-   for(const group of groups) for(const r of group){
+   for(const [groupIndex,group] of groups.entries()) for(const [rowIndex,r] of group.entries()){
     if(match(r,model,options)){
+     if(words.length)hits.push([i+groupIndex,rowIndex])
      if(total>=offset&&records.length<limit)records.push(r)
      total++
     }
    }
    if(i+2<scope.length)await new Promise(r=>setTimeout(r,0))
+ }
+ if(words.length&&!cancel()){
+  searchPages.set(resultKey,{parts:scope,hits})
+  if(searchPages.size>3)searchPages.delete(searchPages.keys().next().value)
  }
  return {total,records,model}
 }

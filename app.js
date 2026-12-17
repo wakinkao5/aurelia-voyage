@@ -1,3 +1,5 @@
+import {crossCatalogue} from './av-cross-catalog.js'
+import {previewCountries} from './av-country-registry.js'
 import {categoryIcon,categoryCheckmark} from './av-category-icons.js'
 import {placeTitle} from './av-place-names.js'
 import {loadCountryGeography,mountGeographyControls} from './av-country-geography.js'
@@ -2656,7 +2658,8 @@ function dayRoutePanel(){
   return {node,update}
 }
 function encyclopedia() {
-  const places=[...new Set(curatedGuide.filter(place=>!isAdultPlace(place)).map(place=>place.destination).filter(Boolean))]
+  const countries=previewCountries.filter(c=>c.published===true)
+  const places=[...new Set([...curatedGuide.filter(place=>!isAdultPlace(place)).map(place=>place.destination).filter(Boolean),'日本',...countries.map(x=>x.label)])]
   const guideQuery=jpGuideAttraction
   jpGuideAttraction=null
   const gSeed=countryGuideSeed;countryGuideSeed=null
@@ -2747,7 +2750,7 @@ function encyclopedia() {
     const current=reset?'':city.value
     const japan=destination.value==='日本'
     const cg=catalogueCountry(destination.value)
-    cityField.hidden=Boolean(cg)
+    cityField.hidden=Boolean(cg)||!destination.value
     countryFields.hidden=!cg
     const geoId=++geoEpoch
     if(cg){
@@ -2783,7 +2786,7 @@ function encyclopedia() {
   }
   destination.firstElementChild.textContent='全部目的地'
   const changeScope=()=>{subCategory='';subfilters.open=false;update()}
-  destination.onchange=()=>{pref.value='';region.value='';cities(true);krCredit.hidden=!catalogueCountry(destination.value);changeScope()}
+  destination.onchange=()=>{pref.value='';region.value='';cities(true);changeScope()}
   region.onchange=()=>{pref.value='';cities(true);changeScope()}
   pref.onchange=()=>{cities(true);changeScope()}
   city.onchange=changeScope
@@ -2791,12 +2794,97 @@ function encyclopedia() {
   const getTerms=()=>search.value.trim().split(/[\s、，,]+/).map(catalogueCountry(destination.value)?s=>s:guideKey).filter(Boolean)
   const isFiltering=()=>Boolean(getTerms().length||destination.value||city.value||category)
   const needJapan=()=>!destination.value||destination.value==='日本'
+  // These published legacy landmarks are not present in the Korean shard list.
+  // Keep them inside Korea's stream (not as a second Korea bucket).
+  const legacyKoreanDistricts=new Map([['景福宮','kr-11110'],['北村韓屋村','kr-11110'],['南山首爾塔','kr-11170']])
+  async function queryGuideCountry(code,options){
+    const found=await queryCountryCatalogue(code,options)
+    const rows=found.records.map(row=>cataloguePlace(row,found.model))
+    if(code!=='kr'||options.cancel?.())return {total:found.total,records:rows}
+    const words=(options.terms||[]).map(guideKey).filter(Boolean)
+    const supplemental=curatedGuide.filter(place=>{
+      const cityId=legacyKoreanDistricts.get(place.name)
+      if(place.destination!==found.model.descriptor.label||!cityId||meta(place).blocked)return false
+      const node=found.model.cities.get(cityId)
+      if(!node||(options.category&&meta(place).primary!==options.category))return false
+      if(!matchesCountryGeo({regionId:node.regionId,provinceId:node.provinceId,cityId,municipalityId:node.municipalityId},{
+        regionId:options.region,provinceId:options.province,cityIds:options.city?[options.city]:[]}))return false
+      return words.every(t=>place.searchable.some(v=>v.includes(t))||guideKey(categoryLabels.get(meta(place).primary)||'').includes(t))
+    })
+    const start=Math.max(0,options.offset-found.total)
+    return {total:found.total+supplemental.length,records:[...rows,...supplemental.slice(start,start+options.limit-rows.length)]}
+  }
+  let crossKey='',getCrossPage=null
+  const credit=()=>{krCredit.hidden=Boolean(destination.value&&!catalogueCountry(destination.value))}
   function update(){offset=0;void refresh()}
   async function refresh(focus=false){
     const serial=++querySerial
     const [code,cityName]=city.value.includes('|')?city.value.split('|'):['',city.value]
     routes.update({country:destination.value,prefCode:pref.value||code,cities:cityName?[cityName]:[]})
     const terms=getTerms()
+    credit()
+    if(!destination.value){
+      const raw=search.value.trim().split(/[\s、，,]+/).map(s=>s.trim()).filter(Boolean)
+      const active=category
+      const key=JSON.stringify([raw,active])
+      const pageOffset=offset
+      for(const [tag,button] of byTag)button.setAttribute('aria-pressed',String(tag===active))
+      subfilters.hidden=true;clear.hidden=!isFiltering();retry.hidden=true
+      back.disabled=true;more.disabled=true
+      summary.textContent='正在查詢全部目的地…'
+      const current=()=>serial===querySerial&&form.isConnected
+      const priority=place=>{
+        const intro=place.avTrust?Boolean((place.avTrust.flags&2)&&place.intro):Boolean(!place.basic&&place.intro)
+        const photo=place.avTrust?place.avTrust.photo:place.photo&&place.photo.credit&&place.photo.license&&place.photo.licenseUrl
+        return Number(intro&&Boolean(photo))*4+Number(intro)*2+Number(Boolean(photo))
+      }
+      try{
+        if(!getCrossPage||crossKey!==key){
+          const catalogues=[
+            async (start,limit)=>{
+              api||=await import('./national-guide.js')
+              manifest||=await api.catalogManifest()
+              const found=await api.runCatalogQuery({category:active,terms:raw,offset:start,limit,guideQuality:true})
+              return {total:found.total,records:found.records.map(([code,row])=>nationalPlace(code,row,manifest))}
+            },
+            ...countries.map(info=>(start,limit)=>queryGuideCountry(info.slug,{category:active,terms:raw,offset:start,limit})),
+          ]
+          const other=new Map()
+          const indexedTerms=raw.map(guideKey).filter(Boolean)
+          for(const place of curatedGuide){
+            if(!place.destination||place.destination==='日本'||countries.some(c=>c.label===place.destination))continue
+            const type=meta(place)
+            if(type.blocked||(active&&type.primary!==active))continue
+            if(!indexedTerms.every(t=>place.searchable.some(v=>v.includes(t))||guideKey(categoryLabels.get(type.primary)||'').includes(t)))continue
+            if(!other.has(place.destination))other.set(place.destination,[])
+            other.get(place.destination).push(place)
+          }
+          for(const rows of other.values()){
+            if(!raw.length)rows.sort((a,b)=>priority(b)-priority(a))
+            catalogues.push((start,limit)=>({total:rows.length,records:rows.slice(start,start+limit)}))
+          }
+          crossKey=key
+          getCrossPage=crossCatalogue(catalogues,raw.length||active?pageSize:Math.ceil(pageSize/Math.min(2,catalogues.length)))
+        }
+        const found=await getCrossPage(pageOffset,pageSize,raw.length?null:priority)
+        if(!current())return
+        const visible=found.records
+        lastCount=found.total
+        summary.textContent=lastCount?'找到 '+lastCount.toLocaleString('zh-TW')+' 個景點，顯示第 '+(pageOffset+1)+'–'+(pageOffset+visible.length)+' 個':'找不到符合的景點。'
+        back.hidden=pageOffset===0;more.hidden=pageOffset+pageSize>=lastCount
+        more.textContent='下一頁（還有 '+Math.max(0,lastCount-pageOffset-pageSize).toLocaleString('zh-TW')+' 個）'
+        back.disabled=false;more.disabled=false
+        results.classList.toggle('guide-results-single',visible.length===1)
+        results.replaceChildren(...visible.map(place=>guideCard(place,undefined,categoryLabels.get(meta(place).primary)||'分類待確認')))
+        if(focus)results.querySelector('h2')?.focus()
+      }catch{
+        if(!current())return
+        getCrossPage=null;lastCount=0;results.replaceChildren()
+        summary.textContent='部分目的地資料無法載入，暫不顯示不完整的搜尋結果。'
+        retry.hidden=false;back.hidden=true;more.hidden=true
+      }
+      return
+    }
     const cc=catalogueCountry(destination.value)
     if(cc){
       const chosen={...krSelection}
@@ -2805,11 +2893,11 @@ function encyclopedia() {
       back.disabled=true;more.disabled=true
       summary.textContent='正在查詢韓國景點…'
       try{
-        const found=await queryCountryCatalogue(cc,{region:chosen.regionId,province:chosen.provinceId,city:chosen.cityIds?.[0],category,terms,offset,limit:pageSize,
+        const found=await queryGuideCountry(cc,{region:chosen.regionId,province:chosen.provinceId,city:chosen.cityIds?.[0],category,terms,offset,limit:pageSize,
           cancel:()=>serial!==querySerial||!form.isConnected})
         if(!form.isConnected||serial!==querySerial)return
         lastCount=found.total
-        const shown=found.records.map(v=>cataloguePlace(v,found.model))
+        const shown=found.records
         routes.update({country:destination.value,geo:chosen,cities:shown.length&&chosen.cityIds?.length?[shown[0].city]:[]})
         summary.textContent=lastCount?'找到 '+lastCount.toLocaleString('zh-TW')+' 個景點，顯示第 '+(offset+1)+'–'+(offset+shown.length)+' 個':'找不到符合的景點。'
         back.hidden=offset===0;more.hidden=offset+pageSize>=lastCount
@@ -2881,7 +2969,7 @@ function encyclopedia() {
       '（',el('a',{href:'https://opendatacommons.org/licenses/odbl/1-0/'},'ODbL 1.0'),'），',
       el('a',{href:'./jp222/LICENSE.txt'},'資料使用條件'),
       ' · ',el('a',{href:'./jp222/download.html'},'下載分區資料'), ' · Wikidata CC0。'+officialReference))
-  krCredit.hidden=!catalogueCountry(destination.value)
+  credit()
   cities()
   update()
 }
