@@ -2403,5 +2403,171 @@
         "url": "https://miri-bom.com/popups/1049"
       }
     ]
+  },
+  {
+    "id": "kr-shopping-cheongju-osco-baby-fair-2027-jan",
+    "title": "忠北婦幼用品與幼兒教育展",
+    "original": "충북 베이비페어 & 유아교육전",
+    "kind": "shopping",
+    "category": "特色展售",
+    "venue": "清州 OSCO 第1至2展覽廳",
+    "description": "婦幼用品及幼兒教育展。入場規則及參展名單以會場公告為準。",
+    "sourceUrl": "https://osco.or.kr/event_document/?kboard_id=3&mod=document&uid=1428",
+    "verified": "2026-12-18",
+    "evidence": "OSCO 官方行事曆",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-33",
+    "cityId": "kr-43113",
+    "region": "忠清地區",
+    "province": "忠清北道",
+    "city": "清州市 · Heungdeok-gu",
+    "start": "2027-01-21",
+    "end": "2027-01-24",
+    "sources": [
+      {
+        "name": "OSCO 官方行事曆",
+        "url": "https://osco.or.kr/event_document/?kboard_id=3&mod=document&uid=1428"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-suwon-cobe-baby-fair-2027-jan",
+    "title": "水原 COBE 婦幼用品展",
+    "original": "2027 코베 베이비페어(수원메쎄 1월)",
+    "kind": "shopping",
+    "category": "特色展售",
+    "venue": "水原 Messe（水原站，細花路134番街37號）",
+    "description": "以婦幼用品為主的一月展售。這是水原場，不是七月檔期。",
+    "sourceUrl": "https://www.cobe.co.kr/__page/suwon/summary.php",
+    "verified": "2026-12-18",
+    "evidence": "COBE 主辦方＋COBE 一月活動",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41113",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "水原市勸善區",
+    "start": "2027-01-28",
+    "end": "2027-01-31",
+    "sources": [
+      {
+        "name": "COBE 主辦方",
+        "url": "https://www.cobe.co.kr/__page/suwon/summary.php"
+      },
+      {
+        "name": "COBE 一月活動",
+        "url": "https://www.cobe.co.kr/__page/suwon/event_detail.php?no=2550"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-busan-baby-edu-fair-2027-jan",
+    "title": "釜山婦幼用品與幼兒教育展",
+    "original": "부산 베이비페어&유아교육전",
+    "kind": "shopping",
+    "category": "特色展售",
+    "venue": "釜山 BEXCO",
+    "description": "婦幼及幼兒教育用品展。展廳及入場方式依主辦方公告。",
+    "sourceUrl": "https://www.kidsedufair.co.kr/",
+    "verified": "2026-12-18",
+    "evidence": "展覽主辦方",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-21",
+    "cityId": "kr-26350",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "釜山廣域市",
+    "city": "海雲台區",
+    "start": "2027-01-28",
+    "end": "2027-01-31",
+    "sources": [
+      {
+        "name": "展覽主辦方",
+        "url": "https://www.kidsedufair.co.kr/"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-suwon-comicworld-342-2027-feb",
+    "title": "水原 Comic World 342 原創同人展售",
+    "original": "코믹월드 342 수원",
+    "kind": "shopping",
+    "category": "角色商品快閃",
+    "venue": "水原 Messe 全館",
+    "description": "漫畫與同人創作者展售，水原會場不在高陽 KINTEX。",
+    "sourceUrl": "https://comicw.net/e/342",
+    "verified": "2026-12-18",
+    "evidence": "Comic World 主辦方",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41113",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "水原市勸善區",
+    "start": "2027-02-13",
+    "end": "2027-02-14",
+    "sources": [
+      {
+        "name": "Comic World 主辦方",
+        "url": "https://comicw.net/e/342"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-busan-comicworld-343-2027-feb",
+    "title": "釜山 Comic World 343 原創同人展售",
+    "original": "코믹월드 343 부산",
+    "kind": "shopping",
+    "category": "角色商品快閃",
+    "venue": "釜山 BEXCO 第一展覽館",
+    "description": "漫畫與創作者商品展售，購票及入場規定以主辦網站為準。",
+    "sourceUrl": "https://comicw.net/free/9651?ft=notice&page=3",
+    "verified": "2026-12-18",
+    "evidence": "Comic World 主辦方",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-21",
+    "cityId": "kr-26350",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "釜山廣域市",
+    "city": "海雲台區",
+    "start": "2027-02-27",
+    "end": "2027-02-28",
+    "sources": [
+      {
+        "name": "Comic World 主辦方",
+        "url": "https://comicw.net/free/9651?ft=notice&page=3"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-busan-dream-baby-fair-39-2026",
+    "title": "第39屆釜山 Dream 婦幼用品展",
+    "original": "제39회 부산 드림 베이비페어",
+    "kind": "shopping",
+    "category": "特色展售",
+    "venue": "釜山 BEXCO",
+    "description": "主辦方公布的第39屆婦幼用品展。場館入口及報名方式依最新公告。",
+    "sourceUrl": "https://www.dreambabyfair.co.kr/",
+    "verified": "2026-12-18",
+    "evidence": "Dream 婦幼展主辦方",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-21",
+    "cityId": "kr-26350",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "釜山廣域市",
+    "city": "海雲台區",
+    "start": "2026-12-24",
+    "end": "2026-12-27",
+    "sources": [
+      {
+        "name": "Dream 婦幼展主辦方",
+        "url": "https://www.dreambabyfair.co.kr/"
+      }
+    ]
   }
 ]
