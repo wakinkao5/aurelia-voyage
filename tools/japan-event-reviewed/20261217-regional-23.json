@@ -1,0 +1,149 @@
+[
+  {
+    "record": {
+      "id": "jp-261217-osaka-vietnam",
+      "kind": "festival",
+      "prefecture": "大阪府",
+      "city": "大阪市",
+      "country": "日本",
+      "region": "關西",
+      "title": "越南與海上陶瓷展",
+      "original": "ベトナムと海のやきもの",
+      "venue": "大阪市立美術館",
+      "sourceUrl": "https://www.osaka-art-museum.jp/index.php/planned_exhibition/vietnam",
+      "source": "大阪市立美術館",
+      "start": "2027-01-09",
+      "end": "2027-04-11",
+      "months": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "description": "以青花陶瓷呈現越南與亞洲海上貿易。",
+      "category": "其他特色活動",
+      "detail": "個別場次、休館及入場規定以官方公告為準。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "ベトナムと海のやきもの",
+      "大阪市立美術館"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-osaka-okyo",
+      "kind": "festival",
+      "prefecture": "大阪府",
+      "city": "大阪市",
+      "country": "日本",
+      "region": "關西",
+      "title": "圓山應舉特展",
+      "original": "円山応挙　リアルの先へ 空間革命",
+      "venue": "大阪市立美術館",
+      "sourceUrl": "https://www.osaka-art-museum.jp/special_exhibition/10344",
+      "source": "大阪市立美術館",
+      "start": "2027-02-06",
+      "end": "2027-04-04",
+      "months": [
+        2,
+        3,
+        4
+      ],
+      "description": "展出江戶畫家圓山應舉的作品，部分作品分期展示。",
+      "category": "其他特色活動",
+      "detail": "個別場次、休館及入場規定以官方公告為準。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "円山応挙リアルの先へ空間革命",
+      "大阪市立美術館"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-gion-ebessan",
+      "kind": "festival",
+      "prefecture": "京都府",
+      "city": "京都市",
+      "country": "日本",
+      "region": "關西",
+      "title": "祇園惠比壽祭",
+      "original": "祇園のえべっさん",
+      "venue": "八坂神社 北向蛭子社",
+      "sourceUrl": "https://ja.kyoto.travel/event/single.php?event_id=4393",
+      "source": "京都市觀光協會",
+      "start": "2027-01-09",
+      "end": "2027-01-10",
+      "months": [
+        1
+      ],
+      "description": "八坂神社的新年祭事，首日有惠比壽船巡行。",
+      "category": "其他特色活動",
+      "detail": "個別場次、休館及入場規定以官方公告為準。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "祇園のえべっさん",
+      "北向蛭子社"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-umeda-reuse-kimono",
+      "kind": "shopping",
+      "prefecture": "大阪府",
+      "city": "大阪市",
+      "country": "日本",
+      "region": "關西",
+      "title": "梅田阪急新春二手和服市集",
+      "original": "新春初市 リユースきものバザール",
+      "venue": "阪急梅田本店 9 樓催場",
+      "sourceUrl": "https://website.hankyu-dept.co.jp/honten/h/reuse_kimono/",
+      "source": "阪急梅田本店",
+      "start": "2027-01-06",
+      "end": "2027-01-10",
+      "months": [
+        1
+      ],
+      "description": "展售二手和服與配件；這是九樓主會場的檔期。",
+      "category": "百貨特色活動",
+      "detail": "個別場次、休館及入場規定以官方公告為準。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "新春初市リユースきものバザール",
+      "9階催場"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-umeda-arakawa-exhibition-store",
+      "kind": "shopping",
+      "prefecture": "大阪府",
+      "city": "大阪市",
+      "country": "日本",
+      "region": "關西",
+      "title": "梅田阪急《鋼之鍊金術師》聯展商品區",
+      "original": "鋼の錬金術師×黄泉のツガイ展",
+      "venue": "阪急梅田本店 9 樓 Art Stage",
+      "sourceUrl": "https://website.hankyu-dept.co.jp/honten/h/gallery_fullmetalalchemist/",
+      "source": "阪急梅田本店",
+      "start": "2026-12-16",
+      "end": "2027-01-10",
+      "months": [
+        12,
+        1
+      ],
+      "description": "展覽商品另設在九樓 Art Stage；購買資格以主辦方公告為準。",
+      "category": "百貨特色活動",
+      "detail": "個別場次、休館及入場規定以官方公告為準。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "鋼の錬金術師",
+      "9階アートステージ",
+      "物販会場"
+    ]
+  }
+]

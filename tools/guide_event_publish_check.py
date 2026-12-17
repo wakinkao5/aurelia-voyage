@@ -42,6 +42,8 @@ def identity(s):
     return re.sub(r'[^\w]', '', normalize(s))
 
 SOURCE_RULES = {
+    'www.osaka-art-museum.jp': ('festival','大阪府',r'/(?:index\.php/planned_exhibition/vietnam|special_exhibition/10344)',''),
+    'website.hankyu-dept.co.jp': ('shopping','大阪府',r'/honten/h/(?:reuse_kimono|gallery_fullmetalalchemist)/',''),
     'www.mistore.jp': ('shopping','京都府',r'/store/kyoto/event_calendar/sdc\.html',''),
     'www.city.kobe.lg.jp': ('festival','兵庫縣',r'/a08868/655417419124\.html',''),
     'www.kyohaku.go.jp': ('festival','京都府',r'/jp/exhibitions/special/2027_(?:kano|conservation|shimadzu)/',''),
