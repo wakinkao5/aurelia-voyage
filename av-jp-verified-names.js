@@ -1913,5 +1913,21 @@ export const japanNameCorrections = {
     "pref": "18",
     "source": "https://www.fuku-e.com/zh-TW/attractions/detail_1203.html",
     "zh": "福井市美術館（Art Lab 福井）"
+  },
+  "Q112090672": {
+    "local": "平山郁夫シルクロード美術館",
+    "method": "official-tourism-name",
+    "original": "平山郁夫シルクロード美術館",
+    "pref": "19",
+    "source": "https://www.japan.travel/tw/spot/1324/",
+    "zh": "平山郁夫絲路美術館"
+  },
+  "Q140290526": {
+    "local": "河口湖天上山公園",
+    "method": "official-tourism-name",
+    "original": "河口湖天上山公園",
+    "pref": "19",
+    "source": "https://www.mlit.go.jp/tagengo-db/zhTW/R1-00138.html",
+    "zh": "天上山公園"
   }
 };
