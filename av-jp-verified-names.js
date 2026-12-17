@@ -2017,5 +2017,77 @@ export const japanNameCorrections = {
     "pref": "45",
     "source": "https://www.japan.travel/tw/spot/501/",
     "zh": "真名井瀑布"
+  },
+  "Q10927539": {
+    "local": "圓通寺",
+    "method": "official-tourism-name",
+    "original": "圓通寺",
+    "pref": "26",
+    "source": "https://kyoto.travel/tw/travel-inspiration/kyoto-garden-guide/",
+    "zh": "圓通寺"
+  },
+  "Q11430889": {
+    "local": "多治速比売神社",
+    "method": "official-tourism-name",
+    "original": "多治速比売神社",
+    "pref": "27",
+    "source": "https://osaka-info.jp/zh-Hant-TW/spot/tajihayahimejinja/",
+    "zh": "多治速比賣神社"
+  },
+  "Q1044009": {
+    "local": "大安寺",
+    "method": "official-tourism-name",
+    "original": "大安寺",
+    "pref": "29",
+    "source": "https://www.mlit.go.jp/tagengo-db/zhTW/R1-00961.html",
+    "zh": "大安寺"
+  },
+  "Q1091232": {
+    "local": "中宮寺",
+    "method": "official-tourism-name",
+    "original": "中宮寺",
+    "pref": "29",
+    "source": "https://www.chuguji.jp/cht/",
+    "zh": "中宮寺"
+  },
+  "Q1088493": {
+    "local": "圓成寺",
+    "method": "official-tourism-name",
+    "original": "圓成寺",
+    "pref": "29",
+    "source": "https://www.naracity-guide.com/zh-tw/spots/32",
+    "zh": "圓成寺"
+  },
+  "Q11265357": {
+    "local": "くじらの博物館",
+    "method": "official-tourism-name",
+    "original": "くじらの博物館",
+    "pref": "30",
+    "source": "https://www.kujirakan.jp/cn-han/",
+    "zh": "太地町立鯨魚博物館"
+  },
+  "Q11417477": {
+    "local": "和歌山県立近代美術館",
+    "method": "official-tourism-name",
+    "original": "和歌山県立近代美術館",
+    "pref": "30",
+    "source": "https://visitwakayama.jp/zh-TW/attractions/detail_668.html",
+    "zh": "和歌山縣立近代美術館"
+  },
+  "Q11417475": {
+    "local": "和歌山県立自然博物館",
+    "method": "official-tourism-name",
+    "original": "和歌山県立自然博物館",
+    "pref": "30",
+    "source": "https://visitwakayama.jp/zh-TW/attractions/detail_672.html",
+    "zh": "和歌山縣立自然博物館"
+  },
+  "Q11322055": {
+    "local": "トルコ記念館",
+    "method": "official-tourism-name",
+    "original": "トルコ記念館",
+    "pref": "30",
+    "source": "https://visitwakayama.jp/zh-TW/attractions/detail_680.html",
+    "zh": "土耳其紀念館"
   }
 };
