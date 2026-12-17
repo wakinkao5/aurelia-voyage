@@ -4897,5 +4897,144 @@
         "url": "https://m.visitjeju.net/kr/festival/view?contentsid=CNTS_300000000015131&menuId=DOM_000001718007000000"
       }
     ]
+  },
+  {
+    "id": "kr-festival-yongin-korean-folk-village-spirits-2627",
+    "title": "龍仁韓國民俗村冬季祭：精靈的邀請",
+    "original": "설레는 신비마을, 정령들의 초대",
+    "kind": "festival",
+    "category": "冬季體驗",
+    "venue": "韓國民俗村（民俗村路90號）",
+    "description": "朝鮮傳統村落搭配冬季燈光與精靈故事，各項表演以民俗村公告為準。",
+    "sourceUrl": "https://www.koreanfolk.co.kr/home/promotion/event/69",
+    "verified": "2026-12-18",
+    "evidence": "韓國民俗村",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41463",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "龍仁市 · Giheung-gu",
+    "start": "2026-11-28",
+    "end": "2027-01-24",
+    "sources": [
+      {
+        "name": "韓國民俗村",
+        "url": "https://www.koreanfolk.co.kr/home/promotion/event/69"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-jinju-two-chungmugong-2627",
+    "title": "國立晉州博物館《兩位忠武公的故事》特展",
+    "original": "[테마전시] 두 충무공 이야기",
+    "kind": "festival",
+    "category": "文化展演",
+    "venue": "國立晉州博物館常設館2樓主題展覽室",
+    "description": "以文獻及功臣教書等史料介紹壬辰戰爭時期的朝鮮軍與義兵。",
+    "sourceUrl": "https://jinju.museum.go.kr/kor/html/sub02/0202.html?mng_no=157&mode=V",
+    "verified": "2026-12-18",
+    "evidence": "國立晉州博物館",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-38",
+    "cityId": "kr-48170",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "慶尚南道",
+    "city": "晉州市",
+    "start": "2026-12-08",
+    "end": "2027-02-21",
+    "sources": [
+      {
+        "name": "國立晉州博物館",
+        "url": "https://jinju.museum.go.kr/kor/html/sub02/0202.html?mng_no=157&mode=V"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-busan-port-brokers-2627",
+    "title": "釜山近現代歷史館《客主：商業的時代》特展",
+    "original": "객주, 장사의 시대",
+    "kind": "festival",
+    "category": "文化展演",
+    "venue": "釜山近現代歷史館2樓企劃展覽室",
+    "description": "透過帳冊與契據認識早期釜山港的商業中介。",
+    "sourceUrl": "https://www.busan.go.kr/mmch/mdboard/1764979",
+    "verified": "2026-12-18",
+    "evidence": "釜山近現代歷史館＋釜山市政府日期公告",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-21",
+    "cityId": "kr-26110",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "釜山廣域市",
+    "city": "中區",
+    "start": "2026-11-27",
+    "end": "2027-03-01",
+    "sources": [
+      {
+        "name": "釜山近現代歷史館",
+        "url": "https://www.busan.go.kr/mmch/mdboard/1764979"
+      },
+      {
+        "name": "釜山市政府日期公告",
+        "url": "https://www.busan.go.kr/news/totalnews01/view?dataNo=73675"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-seoul-folk-museum-sheep-2627",
+    "title": "首爾國立民俗博物館《一起來，羊！》特展",
+    "original": "함께해, 양! -멀고도 가까운 양 이야기-",
+    "kind": "festival",
+    "category": "文化展演",
+    "venue": "國立民俗博物館企劃展覽室2",
+    "description": "以民俗展品呈現羊在日常生活、藝術與文化中的故事。",
+    "sourceUrl": "https://nfm.go.kr/user/planexhibition/home/20/selectPlanExhibitionNView.do?planExhibitionIdx=1643",
+    "verified": "2026-12-18",
+    "evidence": "國立民俗博物館",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11110",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "鐘路區",
+    "start": "2026-12-08",
+    "end": "2027-03-01",
+    "sources": [
+      {
+        "name": "國立民俗博物館",
+        "url": "https://nfm.go.kr/user/planexhibition/home/20/selectPlanExhibitionNView.do?planExhibitionIdx=1643"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-seoul-folk-museum-zero-north-korea-2627",
+    "title": "首爾國立民俗博物館《零：在民俗之路遇見北韓》特展",
+    "original": "제로: 민속의 길에서 만난 북한",
+    "kind": "festival",
+    "category": "文化展演",
+    "venue": "國立民俗博物館企劃展覽室1",
+    "description": "透過民俗資料認識北韓的日常文化。",
+    "sourceUrl": "https://www.nfm.go.kr/user/planexhibition/home/20/selectPlanExhibitionNView.do?planExhibitionIdx=1640",
+    "verified": "2026-12-18",
+    "evidence": "國立民俗博物館",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11110",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "鐘路區",
+    "start": "2026-08-12",
+    "end": "2027-02-14",
+    "sources": [
+      {
+        "name": "國立民俗博物館",
+        "url": "https://www.nfm.go.kr/user/planexhibition/home/20/selectPlanExhibitionNView.do?planExhibitionIdx=1640"
+      }
+    ]
   }
 ]
