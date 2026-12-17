@@ -1,0 +1,216 @@
+[
+  {
+    "record": {
+      "id": "jp-261217-kobe-illuminage-main",
+      "kind": "festival",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "兵庫縣",
+      "city": "神戶市",
+      "start": "2026-10-23",
+      "end": "2027-02-14",
+      "months": [
+        10,
+        11,
+        12,
+        1,
+        2
+      ],
+      "category": "冬季燈飾",
+      "title": "神戶水果花卉公園冬季燈展",
+      "original": "神戸イルミナージュ2026",
+      "venue": "道之驛 神戶水果花卉公園大澤",
+      "sourceUrl": "https://www.feel-kobe.jp/event/37589/",
+      "source": "神戶官方觀光網站",
+      "description": "以 STARLIGHT DREAM 為題的季節燈飾。這筆是日常燈展，12 月 31 日跨年倒數是另外一場活動。",
+      "detail": "活動及營業時間以官方公告為準。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "神戸イルミナージュ2026",
+      "神戸フルーツフラワーパーク大沢"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-kobe-yokoo-curators",
+      "kind": "festival",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "兵庫縣",
+      "city": "神戶市",
+      "start": "2026-09-19",
+      "end": "2026-12-27",
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "category": "其他特色活動",
+      "title": "神戶橫尾忠則現代美術館特展",
+      "original": "Curators in Panic 2",
+      "venue": "橫尾忠則現代美術館",
+      "sourceUrl": "https://www.feel-kobe.jp/event/37975/",
+      "source": "神戶官方觀光網站",
+      "description": "延續 2021 年同系列展覽，以策展人的視角介紹橫尾忠則作品。",
+      "detail": "活動及營業時間以官方公告為準。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "Curators in Panic 2",
+      "横尾忠則現代美術館"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-kobe-missing-senpai-mystery",
+      "kind": "festival",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "兵庫縣",
+      "city": "神戶市",
+      "start": "2026-09-18",
+      "end": "2027-05-31",
+      "months": [
+        9,
+        10,
+        11,
+        12,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "category": "其他特色活動",
+      "title": "神戶街區沉浸式解謎體驗",
+      "original": "姿を消した先輩を追え",
+      "venue": "神戶市區",
+      "sourceUrl": "https://www.feel-kobe.jp/event/38256/",
+      "source": "神戶官方觀光網站",
+      "description": "以虛構委託為起點，參與者在神戶街區循線解謎；適合想用不同方式逛市區的旅客。",
+      "detail": "活動及營業時間以官方公告為準。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "姿を消した先輩を追え",
+      "神戸市周辺"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-kyoto-good-nature-holiday",
+      "kind": "festival",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "京都府",
+      "city": "京都市",
+      "start": "2026-11-21",
+      "end": "2027-01-11",
+      "months": [
+        11,
+        12,
+        1
+      ],
+      "category": "聖誕及跨年活動",
+      "title": "京都河原町 GOOD NATURE STATION 冬季活動",
+      "original": "Holiday with you 2026",
+      "venue": "GOOD NATURE STATION",
+      "sourceUrl": "https://ja.kyoto.travel/event/single.php?event_id=13305",
+      "source": "京都市官方觀光 Navi",
+      "description": "四條河原町附近的冬季主題活動；館內不同企劃各有日期，以官方行程為準。",
+      "detail": "活動及營業時間以官方公告為準。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "Holiday with you 2026",
+      "GOOD NATURE STATION"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-osaka-daimaru-infaction",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "大阪府",
+      "city": "大阪市",
+      "start": "2026-12-16",
+      "end": "2026-12-22",
+      "months": [
+        12
+      ],
+      "category": "購物節",
+      "title": "大丸梅田 Infaction 飾品快閃",
+      "original": "Infaction Milestone",
+      "venue": "大丸梅田店 8 樓男士雜貨西側活動區",
+      "sourceUrl": "https://www.daimaru.co.jp/umedamise/topics/261215infraction.html",
+      "source": "大丸梅田店",
+      "description": "展售 2026 秋冬飾品及品牌首款珠寶收納盒；品項與快閃特典以門市公告為準。",
+      "detail": "活動及營業時間以官方公告為準。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "Infaction Milestone",
+      "西イベントスペース"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-osaka-taka-snows",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "大阪府",
+      "city": "大阪市",
+      "start": "2026-12-09",
+      "end": "2027-01-05",
+      "months": [
+        12,
+        1
+      ],
+      "category": "購物節",
+      "title": "大阪高島屋 SNOWS 冬季甜點快閃",
+      "original": "〈SNOWS〉POP UP SHOP",
+      "venue": "大阪高島屋 1 樓 Good Shock Place",
+      "sourceUrl": "https://www.takashimaya.co.jp/osaka/topics/10_1_20261111163009/?category=event",
+      "source": "大阪高島屋",
+      "description": "北海道冬季甜點品牌期間限定展售；1 月 1、2 日全館休館，熱門品項的購買整理券請看官方公告。",
+      "detail": "活動及營業時間以官方公告為準。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "〈SNOWS〉POP UP SHOP",
+      "グッドショックプレイス"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-osaka-taka-kimono-dress",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "大阪府",
+      "city": "大阪市",
+      "start": "2027-01-03",
+      "end": "2027-01-11",
+      "months": [
+        1
+      ],
+      "category": "購物節",
+      "title": "大阪高島屋新春和服與婚紗展售",
+      "original": "掘り出しきもの大処分市",
+      "venue": "大阪高島屋 7 樓活動會場",
+      "sourceUrl": "https://www.takashimaya.co.jp/osaka/topics/10_1_20261125134121/?category=event",
+      "source": "大阪高島屋",
+      "description": "展售二手和服、腰帶及婚紗；活動一般到 19:00，最後一日 18:00 結束。",
+      "detail": "活動及營業時間以官方公告為準。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "掘り出しきもの大処分市",
+      "7階催会場"
+    ]
+  }
+]

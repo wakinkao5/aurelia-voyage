@@ -42,6 +42,9 @@ def identity(s):
     return re.sub(r'[^\w]', '', normalize(s))
 
 SOURCE_RULES = {
+    'www.feel-kobe.jp': ('festival','兵庫縣',r'/event/[0-9]+/',''),
+    'www.daimaru.co.jp': ('shopping','大阪府',r'/umedamise/topics/[a-zA-Z0-9_-]+\.html',''),
+    'www.takashimaya.co.jp': ('shopping','大阪府',r'/osaka/topics/10_1_[0-9]{14}/','category=event'),
     'ja.kyoto.travel': ('festival','京都府',r'/event/single\.php',r'event_id=[0-9]{4,6}'),
     'www.hankyu-dept.co.jp': ('shopping','大阪府',r'/honten/(?:shopnews/detail|mode/topics/detail)/\d+_\d+\.html',''),
     'www.biwako-visitors.jp': ('festival','滋賀縣',r'/event/detail/[0-9]+/',''),
@@ -57,7 +60,7 @@ def valid_url(s, kind, region):
     rule = SOURCE_RULES.get(p.netloc)
     return bool(rule and rule[:2] == (kind,region) and re.fullmatch(rule[2],p.path) and re.fullmatch(rule[3],p.query))
 
-RANGE = r'[〜～~ー－–—\-]'
+RANGE = r'[〜～~ー－–—→\-]'
 DAY = r'(?:\([^()0-9]{1,10}\))?'
 WEEKDAY = r'(?:mon|tue|wed|thu|fri|sat|sun)?'
 
