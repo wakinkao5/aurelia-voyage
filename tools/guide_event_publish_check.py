@@ -42,6 +42,8 @@ def identity(s):
     return re.sub(r'[^\w]', '', normalize(s))
 
 SOURCE_RULES = {
+    'www.town.kikonai.hokkaido.jp': ('festival','北海道',r'/kanko/event/kantyu\.html',''),
+    'www.city.aomori.aomori.jp': ('festival','青森縣',r'/bunka_sports_kankou/kankou/1005278/1005296/1005301\.html',''),
     'nagano-tomyo.com': ('festival','長野縣',r'/',''),
     'www.yanagawa-net.com': ('festival','福岡縣',r'/news_event_list/6706/',''),
     'chikugo-yoshiihina.com': ('festival','福岡縣',r'/',''),
@@ -141,6 +143,11 @@ def valid_url(s, kind, region):
         sogo = {'神奈川縣':{'/yokohama/topics/valentine-2027'},'廣島縣':{'/hiroshima/topics/monthlysweets'},'埼玉縣':{'/omiya/topics/chiikawa-2612','/omiya/topics/flyingtiger-copenhagen-popup-2610'}}
         if p.netloc == 'www.sogo-seibu.jp' and p.path in sogo.get(region,set()):
             return True
+    if not p.query and p.netloc == 'ao-re.jp' and region == '新潟縣':
+        return (kind == 'festival' and p.path == '/event/48109') or (kind == 'shopping' and p.path in ('/event/48284','/event/48401'))
+    if not p.query and p.netloc == 'aomori-tourism.com' and region == '青森縣' and kind == 'shopping':
+        if p.path == '/event/detail_10178.html':
+            return True
     rule = SOURCE_RULES.get(p.netloc)
     return bool(rule and rule[:2] == (kind,region) and re.fullmatch(rule[2],p.path) and re.fullmatch(rule[3],p.query))
 
@@ -221,6 +228,16 @@ def verify(entry, today):
     extra = exact_extra.get(u)
     if extra and (r['start'],r['end']) == extra[:2]:
         patterns.append(extra[2])
+    if u == 'https://www.town.kikonai.hokkaido.jp/kanko/event/kantyu.html' and (r['start'],r['end']) == ('2027-01-13','2027-01-15'):
+        patterns.append(r'令和9年1月13日\(水\)[\s\S]{0,580}1月14日\(木\)[\s\S]{0,580}1月15日\(金\)')
+    if urlsplit(u).netloc == 'ao-re.jp':
+        a, b = begin, end
+        day_name = r'(?:\[[月火水木金土日]\]|\([月火水木金土日]\))?'
+        start_num = rf'(?<!\d){a.year}\.0?{a.month}\.0?{a.day}(?!\d)' + day_name
+        end_num = rf'(?:{b.year}\.)?0?{b.month}\.0?{b.day}(?!\d)' + day_name
+        if (a.year,a.month)==(b.year,b.month):
+            end_num = '(?:' + end_num + rf'|0?{b.day}(?!\d)' + day_name + ')'
+        patterns.append(start_num + RANGE + end_num)
     if not any(re.search(p,page) for p in patterns):
         return False, 'official exact date interval not matched'
     return True, 'official title, venue and interval matched'
