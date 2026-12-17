@@ -3198,5 +3198,29 @@
     "detail": "1 月 1 日和 2 日全館休業。",
     "verified": "2026-12-17",
     "status": "announced"
+  },
+  {
+    "id": "jp-261217-shinsaibashi-lucky-art",
+    "kind": "shopping",
+    "country": "日本",
+    "region": "關西",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "title": "大丸心齋橋新春吉祥藝術展售",
+    "original": "吉祥縁起ものART展",
+    "venue": "大丸心齋橋店 Artglorieux",
+    "source": "大丸百貨",
+    "sourceUrl": "https://www.daimaru.co.jp/shinsaibashi/artglorieux/tenran/2026/art/dec_nobuhiro-yoshijima_yuya-matsumoto_1/index.html",
+    "start": "2026-12-30",
+    "end": "2027-01-05",
+    "months": [
+      12,
+      1
+    ],
+    "category": "百貨特色活動",
+    "description": "日本畫家以新春吉祥物為題，部分作品現場展售。",
+    "detail": "年末年初營業時間與參觀規定依大丸公告。",
+    "verified": "2026-12-17",
+    "status": "announced"
   }
 ]
