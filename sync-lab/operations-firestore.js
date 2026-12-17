@@ -3,6 +3,14 @@ import {ADMIN_EMAIL,FEATURES,taipeiDay,dateOffset,summarizeActivity} from './ope
 const MEMBER_LIMIT=3000,DAY_LIMIT=6000,LOGIN_LIMIT=6000;
 export const STATS_START='2026-12-14';
 const count=n=>Number.isSafeInteger(n)&&n>=0;
+const PRESENCE_WINDOW=5*60*1000,PRESENCE_THROTTLE=4*60*1000,ONLINE_LIMIT=1000;
+const tsMs=value=>typeof value?.toMillis==='function'?value.toMillis():value instanceof Date?value.getTime():NaN;
+export function countOnline(rows,now=Date.now()){
+  return new Set(rows.filter(row=>{
+    const age=now-tsMs(row?.updatedAt);
+    return typeof row?.uid==='string'&&row.uid&&age>=0&&age<=PRESENCE_WINDOW;
+  }).map(row=>row.uid)).size;
+}
 export function reconcileAuthStats(snapshot,today,observed,now=Date.now()){
  const recent=snapshot?.kind==='auth-aggregate-v2'&&count(snapshot.signedIn)&&count(snapshot.registered)&&
   snapshot.signedIn<=snapshot.registered&&count(snapshot.recentSignedIn)&&snapshot.recentSignedIn<=snapshot.signedIn&&
@@ -73,6 +81,28 @@ export function operationsFirestore({sdk,db,auth}){
     return true;
   });
  }
+ async function touchPresence(){
+  const user=verified(),uid=user.uid,day=taipeiDay();
+  const activity=sdk.doc(db,'avOperationsActivity',day+'_'+uid);
+  return sdk.runTransaction(db,async tx=>{
+    const existing=await tx.get(activity);
+    if(auth.currentUser?.uid!==uid||!auth.currentUser?.emailVerified||!existing.exists())return false;
+    const row=existing.data(),age=Date.now()-tsMs(row.updatedAt);
+    if(Number.isFinite(age)&&age<PRESENCE_THROTTLE)return true;
+    tx.set(activity,{...row,updatedAt:sdk.serverTimestamp()});
+    return true;
+  });
+ }
+ async function onlineNow(){
+  const user=verified();
+  if(user.email?.toLowerCase()!==ADMIN_EMAIL)throw Error('admin-required');
+  const start=new Date(Date.now()-PRESENCE_WINDOW);
+  const recent=await sdk.getDocsFromServer(sdk.query(sdk.collection(db,'avOperationsActivity'),
+    sdk.where('updatedAt','>=',start),sdk.limit(ONLINE_LIMIT+1)));
+  if(auth.currentUser?.uid!==user.uid||!auth.currentUser?.emailVerified)throw Error('session-changed');
+  const at=Date.now();
+  return {count:recent.size>ONLINE_LIMIT?null:countOnline(recent.docs.map(d=>d.data()),at),at};
+ }
  async function recordVerifiedLogin(method,device){
   const user=verified();
   const {claims}=await sdk.getIdTokenResult(user);
@@ -118,12 +148,14 @@ export function operationsFirestore({sdk,db,auth}){
       summaryByUid.set(a.uid,row);
     }
     const history=(logins?.size>LOGIN_LIMIT?[]:loginRows.slice(0,100)).map(d=>({...d,...summaryByUid.get(d.uid)}));
+    const measuredAt=Date.now();
     const result={...observed,...reconcileAuthStats(snapshot,today,observed),
+      everUsed:members.size<=MEMBER_LIMIT?members.size:null,online:days.size<=DAY_LIMIT?countOnline(activeRows,measuredAt):null,onlineAt:measuredAt,
       today,loginLedgerReady:!!logins&&logins.size<=LOGIN_LIMIT,history,historyLimited:(logins?.size??0)>100,partial:members.size>MEMBER_LIMIT||days.size>DAY_LIMIT||(logins?.size??0)>LOGIN_LIMIT};
     cache={uid:user.uid,today,at:Date.now(),result};return result;
   })();
   pending={uid:user.uid,promise};
   try{return await promise;}finally{if(pending?.promise===promise)pending=null;}
  }
- return {observeMember,record,recordVerifiedLogin,report};
+ return {observeMember,record,touchPresence,onlineNow,recordVerifiedLogin,report};
 }
