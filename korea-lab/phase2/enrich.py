@@ -36,7 +36,7 @@ def photo_ok(p):
  pattern=r"^(CC BY(-SA)? [1-4](?:\.[05])|CC0|KOGL Type 1)$"
  return bool(p['source'] and p['url'] and p['author'] and p['licenseUrl'] and p['sha1'] and p['mime'] in ('image/jpeg','image/png','image/webp') and re.match(pattern,p['license'],re.I))
 def check_bytes(p):
- if not p.get('thumb') or not p['thumb'].startswith('https://upload.wikimedia.org/'):return False,None,None
+ if not p.get('thumb') or not p['thumb'].startswith(('https://upload.wikimedia.org/','https://thumb.wikimedia.org/')):return False,None,None
  b,m=fetch(p['thumb'],limit=480000,attempts=1)
  magic=b.startswith(b'\xff\xd8\xff') or b.startswith(b'\x89PNG\r\n\x1a\n') or (b.startswith(b'RIFF') and b[8:12]==b'WEBP')
  if not magic:return False,None,m
