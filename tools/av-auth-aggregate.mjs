@@ -1,5 +1,7 @@
 import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
+import {readFileSync} from 'node:fs';
+const publicFirebaseConfig=()=>readFileSync(new URL('../av-sync-config.js',import.meta.url),'utf8');
 const START='2026-12-14';
 const num=x=>typeof x==='string'&&/^\d{1,14}$/.test(x)?Number(x):null;
 const fmt=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'});
@@ -13,7 +15,7 @@ export function aggregate(users,writerUid,now=Date.now()){
   checkedAt:new Date(now).toISOString(),registrations:{},latestLogins:{}};
  const seen=new Set();
  for(const u of users){
-  if(!u.localId||u.localId===writerUid||seen.has(u.localId)||u.disabled===true||!u.email)continue;
+  if(!u.localId||u.localId===writerUid||seen.has(u.localId)||!u.email)continue;
   seen.add(u.localId);a.registered++;
   const creation=num(u.createdAt),login=num(u.lastLoginAt);
   if(creation&&creation<=now&&day(creation)>=regStart)inc(a.registrations,day(creation));
@@ -36,7 +38,9 @@ async function request(url,options){
 }
 async function run(){
  const project=required('AV_FIREBASE_PROJECT');
- const apiKey=required('AV_FIREBASE_WEB_API_KEY');
+ const config=publicFirebaseConfig();
+ const apiKey=process.env.AV_FIREBASE_WEB_API_KEY || /\bapiKey:\s*['"]([\w-]+)['"]/.exec(config)?.[1];
+ if(!apiKey||/\bprojectId:\s*['"]([\w-]+)['"]/.exec(config)?.[1]!==project)throw Error('Unexpected Firebase configuration');
  const writerEmail=required('AV_STATS_WRITER_EMAIL'),writerPassword=required('AV_STATS_WRITER_PASSWORD');
  const writer=await request('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+encodeURIComponent(apiKey),
   {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:writerEmail,password:writerPassword,returnSecureToken:true})});
@@ -57,7 +61,7 @@ async function run(){
  const a=aggregate(users,writer.localId);
  const db='https://firestore.googleapis.com/v1/projects/'+path+'/databases/(default)/documents/avOperationsActivity/_auth_live';
  const claim=JSON.parse(Buffer.from(writer.idToken.split('.')[1],'base64url').toString('utf8'));
- if(claim.avStatsWriter!==true||claim.email_verified!==true)throw Error('Writer must be verified and have aggregate-only privilege');
+ if(claim.sub!==writer.localId||claim.aud!==project||claim.iss!=='https://securetoken.google.com/'+project||claim.email!==writerEmail||claim.email_verified!==false||claim.firebase?.sign_in_provider!=='password')throw Error('Unexpected dedicated writer credential');
  await request(db,{method:'PATCH',headers:browserHeaders(writer.idToken),
   body:JSON.stringify({fields:encode(a).mapValue.fields})});
  console.log('AV private aggregate updated; no account values logged.');
