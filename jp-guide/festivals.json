@@ -7756,5 +7756,77 @@
         "url": "https://tomz.web5.jp/isonokami/saiten/index.html"
       }
     ]
+  },
+  {
+    "id": "jp-270105-kyoto-kamigamo-kyoensai",
+    "title": "京都上賀茂神社新年竟宴祭",
+    "original": "新年竟宴祭",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "上賀茂神社（賀茂別雷神社）",
+    "start": "2027-01-05",
+    "end": "2027-01-05",
+    "description": "上賀茂神社以饗宴儀式為新年祭事作結，傍晚另有舞樂奉納。",
+    "detail": "上賀茂神社以饗宴儀式為新年祭事作結，傍晚另有舞樂奉納。",
+    "kind": "festival",
+    "category": "傳統祭典",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://ja.kyoto.travel/event/single.php?event_id=3975",
+    "source": "活動主辦方或地方觀光官方公告",
+    "verified": "2026-12-18",
+    "status": "announced",
+    "time": "09:00起；舞樂於傍晚奉納"
+  },
+  {
+    "id": "jp-270101-nara-tanzan-newyear",
+    "title": "奈良談山神社新年初太鼓與元旦祭",
+    "original": "初太鼓、元旦祭",
+    "prefecture": "奈良縣",
+    "city": "櫻井市",
+    "venue": "談山神社",
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "description": "談山神社在元旦零時開門並敲響新年第一輪太鼓，早上另舉行元旦祭。",
+    "detail": "談山神社在元旦零時開門並敲響新年第一輪太鼓，早上另舉行元旦祭。",
+    "kind": "festival",
+    "category": "傳統祭典",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://yamatoji.nara-kankou.or.jp/01shaji/01jinja/03east_area/tanzanjinja/event/k47lbrxwka/",
+    "source": "活動主辦方或地方觀光官方公告",
+    "verified": "2026-12-18",
+    "status": "announced",
+    "time": "00:00開門及初太鼓；09:00元旦祭"
+  },
+  {
+    "id": "jp-270101-nara-hasedera-kaicho-goma",
+    "title": "奈良長谷寺元旦本尊開帳與護摩祈禱",
+    "original": "本尊開帳法要及び元旦大護摩祈祷",
+    "prefecture": "奈良縣",
+    "city": "櫻井市",
+    "venue": "長谷寺",
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "description": "長谷寺於元旦零時舉行本尊開帳法會，並為新年舉辦護摩祈禱。",
+    "detail": "長谷寺於元旦零時舉行本尊開帳法會，並為新年舉辦護摩祈禱。",
+    "kind": "festival",
+    "category": "傳統祭典",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://yamatoji.nara-kankou.or.jp/01shaji/02tera/03east_area/hasedera/event/gsr3tsksp1/",
+    "source": "活動主辦方或地方觀光官方公告",
+    "verified": "2026-12-18",
+    "status": "announced",
+    "time": "00:00起"
   }
 ]

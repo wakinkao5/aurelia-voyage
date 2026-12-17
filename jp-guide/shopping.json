@@ -5090,5 +5090,30 @@
     "verified": "2026-12-18",
     "status": "announced",
     "time": "1/1、1/2休館；12/31 18:00、1/6 17:00閉場"
+  },
+  {
+    "id": "jp-270120-osaka-hanshin-strawberry-chocolate",
+    "title": "大阪阪神梅田草莓巧克力節",
+    "original": "阪神のいちごとチョコフェス",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "阪神梅田本店8樓催場",
+    "start": "2027-01-20",
+    "end": "2027-02-14",
+    "description": "阪神梅田本店以草莓與巧克力為主題舉辦冬季甜點展售，會場設有內用攤位。",
+    "detail": "阪神梅田本店以草莓與巧克力為主題舉辦冬季甜點展售，會場設有內用攤位。",
+    "kind": "shopping",
+    "category": "限定展售",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1,
+      2
+    ],
+    "sourceUrl": "https://www.hanshin-dept.jp/hshonten/event/index.html",
+    "source": "活動主辦方或地方觀光官方公告",
+    "verified": "2026-12-18",
+    "status": "announced",
+    "time": "最後一天18:00結束；內用最後點餐為結束前30分鐘"
   }
 ]
