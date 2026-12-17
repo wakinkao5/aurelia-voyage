@@ -1,0 +1,39 @@
+[
+  {
+    "ko": "국립세종수목원",
+    "zh": "國立世宗樹木園",
+    "zhFrom": "館名直譯，非官方繁中 API",
+    "source": "verified_anchor",
+    "sourceUrl": "https://www.koagi.or.kr/sjna/insttIntrd/intrd.jsp",
+    "address": "세종특별자치시 수목원로 136 (세종동)",
+    "area": "세종",
+    "lat": 36.494757,
+    "lon": 127.282967,
+    "category": "自然景觀",
+    "descriptionKo": "도심형 국립수목원으로 한국 전통정원과 계절별 식물 전시 시설을 운영하며 어린이 숲과 정원 교육 프로그램도 제공한다.",
+    "descriptionZh": "設有韓國傳統庭園、四季植物展覽和兒童森林，並提供園藝教育活動。",
+    "details": {
+      "addressSource": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=14785",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q12585765"
+    }
+  },
+  {
+    "ko": "대통령기록전시관",
+    "zh": "總統記錄展示館",
+    "zhFrom": "VISITKOREA 官方繁中網頁",
+    "source": "verified_anchor",
+    "sourceUrl": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=219510",
+    "address": "세종특별자치시 다솜로 250 (어진동)",
+    "area": "세종",
+    "lat": 36.501624,
+    "lon": 127.273094,
+    "category": "觀光景點",
+    "descriptionKo": "대한민국 역대 대통령과 관련된 문서, 사진과 영상 등을 통해 한국 현대사의 흐름을 살펴볼 수 있는 전시 공간이다.",
+    "descriptionZh": "以歷代總統的文件、照片和影像，介紹韓國現代史。",
+    "details": {
+      "addressSource": "https://pa.go.kr/portal/introduce/contact/contact.do",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q16096169",
+      "coordinateScope": "國家總統記錄館園區"
+    }
+  }
+]

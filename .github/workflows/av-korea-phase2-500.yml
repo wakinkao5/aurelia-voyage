@@ -1,0 +1,68 @@
+name: AV Korea phase-two 500-row lab
+on:
+  push:
+    branches: [staging/av-korea-phase1]
+    paths: ['korea-lab/phase2/**', '.github/workflows/av-korea-phase2-500.yml']
+permissions:
+  contents: read
+concurrency:
+  group: av-korea-phase2
+  cancel-in-progress: false
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Bounded government public data and small OSM area
+        env:
+          PYTHONPATH: korea-lab/phase1
+        run: |
+          set -euo pipefail
+          python3 -u korea-lab/phase2/ingest.py /tmp/av-kr2
+          python3 -u korea-lab/phase2/select_pois.py /tmp/av-kr2 --with-map
+      - name: Exact multilingual and individually licensed photo enrichment
+        env:
+          PYTHONPATH: korea-lab/phase1
+        run: python3 -u korea-lab/phase2/enrich.py /tmp/av-kr2
+      - name: Record interruption checkpoint at 200 and inject transient 503
+        env:
+          PYTHONPATH: korea-lab/phase1
+        run: python3 -u korea-lab/phase2/quality_checkpoint.py /tmp/av-kr2 first
+      - name: Resume from persisted checkpoint and audit all 500
+        env:
+          PYTHONPATH: korea-lab/phase1
+        run: python3 -u korea-lab/phase2/quality_checkpoint.py /tmp/av-kr2 resume
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: av-korea-phase2-aggregate-proof-only
+          path: |
+            /tmp/av-kr2/downloads.json
+            /tmp/av-kr2/pick-proof.json
+            /tmp/av-kr2/enrichment-proof.json
+            /tmp/av-kr2/quality-proof.json
+          retention-days: 3
+  acceptance:
+    needs: [pilot]
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: av-korea-phase2-aggregate-proof-only
+          path: /tmp/accept
+      - name: Verify resumed count and independent coverage gates
+        run: |
+          python3 - <<'PY'
+          import pathlib,json
+          p=pathlib.Path('/tmp/accept')
+          a=json.loads((p/'quality-proof.json').read_text())
+          b=json.loads((p/'pick-proof.json').read_text())
+          assert a['cursor']==a['uniqCount']==b['selected']==500
+          print('500 structural rows; region count:',len(b['regions']),'; class count:',len(b['categories']),'; fully passed:',a['counts']['allRequired'])
+          assert set(a['faultInjection']['codes'])=={503,200}
+          print('No production or nightly release')
+          PY
