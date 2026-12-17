@@ -2702,5 +2702,95 @@
     "provinceId": "kr-39",
     "region": "濟州地區",
     "province": "濟州特別自治道"
+  },
+  {
+    "id": "kr-festival-jindo-sea-parting-2027",
+    "title": "2027 珍島神秘海路節",
+    "original": "제47회 진도신비의바닷길축제",
+    "kind": "festival",
+    "category": "自然民俗節慶",
+    "start": "2027-04-08",
+    "end": "2027-04-10",
+    "status": "announced",
+    "venue": "珍島郡古郡面神秘海路74號一帶",
+    "sourceUrl": "https://www.jindo.go.kr/tour/sub.cs?m=99",
+    "sources": [
+      {
+        "name": "珍島郡官方旅遊",
+        "url": "https://www.jindo.go.kr/tour/sub.cs?m=99"
+      }
+    ],
+    "description": "潮退時兩地之間的海床會短暫露出，是珍島年度代表節慶。活動期與每日可下海時間不同。",
+    "verified": "2026-12-17",
+    "evidence": "珍島郡年度公告和第47屆活動頁俱列4/8–10，郡政新聞另有明確同一日期；不以2026屆時段代替。",
+    "time": "節慶日期已公告；每日海路開放與封閉時間另查官方潮汐及現場指示。",
+    "booking": "尚無足以確認的最新入場或體驗預約條件，不沿用舊年。",
+    "transport": "先定位到珍島郡古郡面官方活動區；開車留意節期接駁公告。",
+    "regionId": "kr-r05",
+    "provinceId": "kr-36",
+    "cityId": "kr-12860",
+    "region": "光州・全南地區",
+    "province": "全羅南道",
+    "city": "珍島郡"
+  },
+  {
+    "id": "kr-festival-ulsan-ueco-kid-world-winter-2026",
+    "title": "蔚山 UECO 冬季兒童體驗樂園",
+    "original": "2026~2027 유에코 상상체험 키즈월드",
+    "kind": "festival",
+    "category": "親子室內活動",
+    "start": "2026-12-19",
+    "end": "2027-03-01",
+    "status": "announced",
+    "venue": "蔚山展覽會議中心 UECO，展場 A+B1",
+    "sourceUrl": "https://www.ueco.or.kr/schedule/full/1041",
+    "sources": [
+      {
+        "name": "蔚山展覽會議中心",
+        "url": "https://www.ueco.or.kr/schedule/full/1041"
+      }
+    ],
+    "description": "會展場館官方排定的期間限定室內親子體驗；適合冬季遇雨家庭順遊。",
+    "verified": "2026-12-17",
+    "evidence": "場館官方單項頁與會展日曆一致列新活動12/19–3/1及展廳。",
+    "time": "每日開放時段與休館日未在可查場館索引列出，行前查當日。",
+    "booking": "票價及身高／歲數限制以主辦為準。",
+    "transport": "地圖搜尋 UECO，不要從慶州或釜山的同名展會路線前往。",
+    "regionId": "kr-r07",
+    "provinceId": "kr-26",
+    "cityId": "kr-31710",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "蔚山廣域市",
+    "city": "蔚州郡"
+  },
+  {
+    "id": "kr-festival-tongyeong-international-music-2027",
+    "title": "2027 統營國際音樂節",
+    "original": "2027 통영국제음악제",
+    "kind": "festival",
+    "category": "音樂節",
+    "start": "2027-03-26",
+    "end": "2027-04-04",
+    "status": "announced",
+    "venue": "統營國際音樂廳（含音樂廳及黑盒子劇場）",
+    "sourceUrl": "https://www.timf.org/kr/sub/timf/notice.asp?bid=1&idx=3844&mode=view&page=1",
+    "sources": [
+      {
+        "name": "統營國際音樂財團最新節目公告",
+        "url": "https://www.timf.org/kr/sub/timf/notice.asp?bid=1&idx=3844&mode=view&page=1"
+      }
+    ],
+    "description": "以想像之旅為主題，安排樂團、室內樂及聲樂演出。適合參照場次安排一趟慶南海港行程，不將單場重複計為節慶。",
+    "verified": "2026-12-17",
+    "evidence": "主辦新版活動頁明載3/26–4/4，官網售票節目對應日期場館；較舊頁面售票日已更新。",
+    "time": "各場不同；開幕日有晚間音樂會，查官網節目。",
+    "booking": "官方最新資料為12/16開始一般預售，單場票況及年齡限制各異。",
+    "transport": "前往慶尚南道統營市 Keunbalgae 1-gil 38，晚場先安排回程。",
+    "regionId": "kr-r07",
+    "provinceId": "kr-38",
+    "cityId": "kr-48220",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "慶尚南道",
+    "city": "統營市"
   }
 ]

@@ -4528,5 +4528,99 @@
     "detail": "同一官方頁主標題是十二月已結束的耶誕場，這筆引用內文公布的下一場次，不沿用前場時段。",
     "verified": "2026-12-17",
     "status": "announced"
+  },
+  {
+    "id": "jp-261217-night4-himeji-yearend-ennichi",
+    "kind": "shopping",
+    "country": "日本",
+    "title": "姬路大手前公園歲末緣日",
+    "original": "縁日兵庫ひめじ2026",
+    "region": "關西",
+    "prefecture": "兵庫縣",
+    "city": "姬路市",
+    "venue": "大手前公園",
+    "sourceUrl": "https://www.himeji-kanko.jp/event/2066/",
+    "source": "姬路觀光會議局",
+    "start": "2026-12-29",
+    "end": "2026-12-30",
+    "months": [
+      12
+    ],
+    "category": "季節限定市集",
+    "description": "姬路城附近的歲末緣日，有飲食、物販及舞台活動。",
+    "detail": "10:00–16:00，實際場次見官網。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-night4-sakai-national-food-market",
+    "kind": "shopping",
+    "country": "日本",
+    "title": "LaLaport 堺全國美食市集",
+    "original": "全国うまいもの市",
+    "region": "關西",
+    "prefecture": "大阪府",
+    "city": "堺市",
+    "venue": "LaLaport 堺",
+    "sourceUrl": "https://mitsui-shopping-park.com/lalaport/sakai/event/3689028.html",
+    "source": "LaLaport 堺",
+    "start": "2026-12-24",
+    "end": "2027-01-07",
+    "months": [
+      1,
+      12
+    ],
+    "category": "食品展售",
+    "description": "商場歲末與新年期間展售日本各地食品與伴手禮。",
+    "detail": "個別品牌供應依館方公告。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-night4-takatsuki-star-used-pop",
+    "kind": "shopping",
+    "country": "日本",
+    "title": "高槻阪急期間限定偶像二手周邊市集",
+    "original": "スタランド",
+    "region": "關西",
+    "prefecture": "大阪府",
+    "city": "高槻市",
+    "venue": "Tower Records 高槻阪急 Square 店",
+    "sourceUrl": "https://janiland.jp/event/takatsuki-202612/",
+    "source": "スタランド販售方",
+    "start": "2026-12-12",
+    "end": "2027-01-04",
+    "months": [
+      1,
+      12
+    ],
+    "category": "主題商品快閃",
+    "description": "期間限定販售日本偶像團體二手官方商品。",
+    "detail": "館方年末年初營業時間另行查核。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-night4-osaka-kansai-comitia78",
+    "kind": "shopping",
+    "country": "日本",
+    "title": "大阪關西 COMITIA 78 原創漫畫市集",
+    "original": "関西コミティア78",
+    "region": "關西",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "INTEX 大阪2號館",
+    "sourceUrl": "https://www.k-comitia.com/",
+    "source": "關西 COMITIA",
+    "start": "2027-01-24",
+    "end": "2027-01-24",
+    "months": [
+      1
+    ],
+    "category": "手作與創作者市集",
+    "description": "原創漫畫同人誌即賣會，可認識創作者及自出版作品。",
+    "detail": "11:00–15:00，入場方式請查主辦官網。",
+    "verified": "2026-12-17",
+    "status": "announced"
   }
 ]

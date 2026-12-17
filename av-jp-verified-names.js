@@ -1253,5 +1253,95 @@ export const japanNameCorrections = {
     "pref": "29",
     "source": "https://www.japan.travel/tw/spot/2000/",
     "sourceJa": "https://www.horyuji.or.jp/"
+  },
+  "28-himeji-castle": {
+    "zh": "姬路城",
+    "local": "姫路城",
+    "alias": "",
+    "original": "姬路城",
+    "method": "official-bilingual-Hyogo",
+    "pref": "28",
+    "source": "https://www.japan.travel/tw/spot/1030/",
+    "sourceJa": "https://www.himeji-kanko.jp/modelcourse/1/"
+  },
+  "28-koko-en-himeji": {
+    "zh": "好古園",
+    "local": "好古園",
+    "alias": "姬路好古園",
+    "original": "姬路好古園",
+    "method": "official-bilingual-Hyogo",
+    "pref": "28",
+    "source": "https://www.japan.travel/tw/spot/1029/",
+    "sourceJa": "https://www.himeji-kanko.jp/modelcourse/1/"
+  },
+  "28-Q3054354": {
+    "zh": "書寫山圓教寺",
+    "local": "書寫山圓教寺（書写山円教寺）",
+    "alias": "",
+    "original": "書寫山圓教寺",
+    "method": "official-bilingual-Hyogo",
+    "pref": "28",
+    "source": "https://www.japan.travel/tw/tw/japan-magazine/exploring-himeji-castle-in-depth/",
+    "sourceJa": "https://www.city.himeji.lg.jp/kanko/0000002085.html"
+  },
+  "28-akashi-kaikyo-bridge": {
+    "zh": "明石海峽大橋",
+    "local": "明石海峡大橋",
+    "alias": "",
+    "original": "明石海峽大橋",
+    "method": "official-bilingual-Hyogo",
+    "pref": "28",
+    "source": "https://www.japan.travel/tw/spot/1049/",
+    "sourceJa": "https://www.feel-kobe.jp/facilities/0000000055/"
+  },
+  "28-takeda-castle-ruins": {
+    "zh": "竹田城舊址",
+    "local": "竹田城跡",
+    "alias": "竹田城跡",
+    "original": "竹田城跡",
+    "method": "official-bilingual-Hyogo",
+    "pref": "28",
+    "source": "https://www.japan.travel/tw/spot/1023/",
+    "sourceJa": "https://www.city.asago.hyogo.jp/site/takeda/index.html"
+  },
+  "28-meriken-park": {
+    "zh": "美利堅公園",
+    "local": "メリケンパーク",
+    "alias": "",
+    "original": "美利堅公園",
+    "method": "official-bilingual-Hyogo",
+    "pref": "28",
+    "source": "https://www.japan.travel/tw/spot/1038/",
+    "sourceJa": "https://www.feel-kobe.jp/facilities/0000000144/"
+  },
+  "28-nunobiki-waterfalls": {
+    "zh": "布引瀑布",
+    "local": "布引の滝",
+    "alias": "",
+    "original": "布引瀑布",
+    "method": "official-bilingual-Hyogo",
+    "pref": "28",
+    "source": "https://www.japan.travel/tw/spot/1035/",
+    "sourceJa": "https://www.city.kobe.lg.jp/d49614/kuyakusho/chuoku/shoukai/nunoichi/index.html"
+  },
+  "28-神戶布引香草園": {
+    "zh": "神戶布引香草園",
+    "local": "神戸布引ハーブ園／ロープウェイ",
+    "alias": "",
+    "original": "神戶布引香草園",
+    "method": "official-bilingual-Hyogo",
+    "pref": "28",
+    "source": "https://www.hyogo-tourism.jp/zh-TW/spot/detail_1016.html",
+    "sourceJa": "https://www.kobeherb.com/"
+  },
+  "arima-onsen": {
+    "zh": "有馬溫泉",
+    "local": "有馬温泉",
+    "alias": "",
+    "original": "有馬溫泉",
+    "method": "official-bilingual-Hyogo",
+    "pref": "28",
+    "source": "https://www.japan.travel/tw/spot/1025/",
+    "sourceJa": "https://www.feel-kobe.jp/area-guide/arima/"
   }
 }

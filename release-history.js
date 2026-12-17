@@ -1,6 +1,10 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.4.20',date:'2026-12-17',title:'日韓節慶及景點照片補強',material:false,sections:{
+    '日本資料':['新增已核實的歲末與冬季活動、購物活動及大阪景點實景照。'],
+    '韓國資料':['新增已公告的珍島、蔚山及統營活動；未變更韓國景點資料。']
+  }},
   {version:'V2.4.19',date:'2026-12-17',title:'大阪景點實景照片補強',material:false,sections:{
     '日本資料':['補上已核對地點與授權的大阪景點實景照片，保留每張照片的來源及授權標示。']
   }},
