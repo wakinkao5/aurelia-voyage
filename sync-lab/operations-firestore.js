@@ -102,12 +102,13 @@ export function operationsFirestore({sdk,db,auth}){
       sdk.getDocFromServer(sdk.doc(db,'avOperationsActivity','_auth_live')).then(d=>d.data()).catch(()=>null),
       sdk.getDocsFromServer(sdk.query(sdk.collection(db,'avOperationsLogins'),
        sdk.where('authTime','>=',Math.floor(Date.parse(dateOffset(today,-29)+'T00:00:00+08:00')/1000)),
-       sdk.orderBy('authTime','desc'),sdk.limit(LOGIN_LIMIT+1))).catch(()=>null)
+       sdk.limit(LOGIN_LIMIT+1))).catch(()=>null)
     ]);
     if(auth.currentUser?.uid!==user.uid||!auth.currentUser?.emailVerified||auth.currentUser.email?.toLowerCase()!==ADMIN_EMAIL)throw Error('session-changed');
     const activeRows=days.docs.map(d=>d.data());
     const observed=summarizeActivity(activeRows,today,members.docs.map(d=>d.data()));
-    const loginRows=logins?.docs.map(d=>d.data()).filter(d=>d.uid&&d.email)??[];
+    const loginRows=(logins?.docs.map(d=>d.data()).filter(d=>d.uid&&d.email&&Number.isSafeInteger(d.authTime)&&d.authTime>0)??[])
+      .sort((a,b)=>b.authTime-a.authTime);
     observed.verifiedSignedIn=new Set(loginRows.map(d=>d.uid)).size;
     const summaryByUid=new Map();
     for(const a of activeRows){
@@ -116,9 +117,9 @@ export function operationsFirestore({sdk,db,auth}){
       row.books30+=Number.isSafeInteger(a.booksCreated)&&a.booksCreated>0?a.booksCreated:0;
       summaryByUid.set(a.uid,row);
     }
-    const history=loginRows.slice(0,100).map(d=>({...d,...summaryByUid.get(d.uid)}));
+    const history=(logins?.size>LOGIN_LIMIT?[]:loginRows.slice(0,100)).map(d=>({...d,...summaryByUid.get(d.uid)}));
     const result={...observed,...reconcileAuthStats(snapshot,today,observed),
-      today,loginLedgerReady:!!logins,history,historyLimited:(logins?.size??0)>100,partial:members.size>MEMBER_LIMIT||days.size>DAY_LIMIT||(logins?.size??0)>LOGIN_LIMIT};
+      today,loginLedgerReady:!!logins&&logins.size<=LOGIN_LIMIT,history,historyLimited:(logins?.size??0)>100,partial:members.size>MEMBER_LIMIT||days.size>DAY_LIMIT||(logins?.size??0)>LOGIN_LIMIT};
     cache={uid:user.uid,today,at:Date.now(),result};return result;
   })();
   pending={uid:user.uid,promise};
