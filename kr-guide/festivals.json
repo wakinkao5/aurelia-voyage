@@ -3426,5 +3426,36 @@
         "url": "https://smart.science.go.kr/scienceMuseum/area/view.action?museum_id=MU0000000069"
       }
     ]
+  },
+  {
+    "id": "kr-festival-busan-gwangbok-balcony-music-finale-2026",
+    "title": "釜山光復路陽台音樂秀・十二月最終場",
+    "original": "12월 발코니 뮤직쇼 앤 스트릿 페스타",
+    "kind": "festival",
+    "category": "街頭表演",
+    "venue": "釜山中區光復路行人徒步區",
+    "description": "12月19日17:00–20:00為陽台音樂秀最終場；街頭市集與遊行屬12月12日子活動，不列入本場。",
+    "sourceUrl": "https://www.visitbusan.net/schedule/view.do?boardId=BBS_0000009&dataSid=6524&menuCd=DOM_000000204019000000",
+    "verified": "2026-12-18",
+    "evidence": "Visit Busan公告；韓國文化體育觀光部交叉查核",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-21",
+    "cityId": "kr-26110",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "釜山廣域市",
+    "city": "中區",
+    "start": "2026-12-19",
+    "end": "2026-12-19",
+    "sources": [
+      {
+        "name": "Visit Busan",
+        "url": "https://www.visitbusan.net/schedule/view.do?boardId=BBS_0000009&dataSid=6524&menuCd=DOM_000000204019000000"
+      },
+      {
+        "name": "韓國文化體育觀光部",
+        "url": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pRo=2&pSeq=13470"
+      }
+    ]
   }
 ]

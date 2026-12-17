@@ -1826,5 +1826,36 @@
         "url": "https://www.coex.co.kr/exhibitions/%EC%84%A4%EB%A7%9E%EC%9D%B4-%EB%AA%85%EC%A0%88%EC%84%A0%EB%AC%BC%EC%A0%84-4/"
       }
     ]
+  },
+  {
+    "id": "kr-shopping-jeju-museum-christmas-art-market-2026",
+    "title": "濟州現代美術館聖誕藝術市集",
+    "original": "제주현대미술관 아트마켓 Be a Collector 2026",
+    "kind": "shopping",
+    "category": "藝術市集",
+    "venue": "濟州現代美術館生態美術教育館",
+    "description": "12月19日11:00–16:00，六位創作者展售銀飾、木工、陶藝、版畫與插畫等作品；另有聖誕手作。",
+    "sourceUrl": "https://www.visitjeju.net/kr/festival/view?contentsid=CNTS_300000000015342&menuId=DOM_000001718007000000",
+    "verified": "2026-12-18",
+    "evidence": "濟州觀光公社公告；濟州日報交叉查核",
+    "status": "announced",
+    "regionId": "kr-r08",
+    "provinceId": "kr-39",
+    "cityId": "kr-50110",
+    "region": "濟州地區",
+    "province": "濟州特別自治道",
+    "city": "濟州市",
+    "start": "2026-12-19",
+    "end": "2026-12-19",
+    "sources": [
+      {
+        "name": "濟州觀光公社",
+        "url": "https://www.visitjeju.net/kr/festival/view?contentsid=CNTS_300000000015342&menuId=DOM_000001718007000000"
+      },
+      {
+        "name": "濟州日報",
+        "url": "https://m.jejunews.com/news/articleView.html?idxno=2229263"
+      }
+    ]
   }
 ]
