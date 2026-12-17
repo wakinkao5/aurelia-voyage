@@ -1,0 +1,79 @@
+[
+  {
+    "name": "감천문화마을",
+    "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=72535",
+    "token": "감내2로 203",
+    "district": "사하구",
+    "proof": "official public webpage accessed independently via searchable text view; title or Korean name and full road number checked; language field applies to the exact location"
+  },
+  {
+    "name": "순천만습지",
+    "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=96129",
+    "token": "순천만길 513-25",
+    "district": "순천시",
+    "proof": "official public webpage accessed independently via searchable text view; title or Korean name and full road number checked; language field applies to the exact location"
+  },
+  {
+    "name": "산정호수",
+    "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=90689",
+    "token": "산정호수로 402",
+    "district": "포천시",
+    "proof": "official public webpage accessed independently via searchable text view; title or Korean name and full road number checked; language field applies to the exact location"
+  },
+  {
+    "name": "경인미술관",
+    "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=95125",
+    "token": "인사동10길 11-4",
+    "district": "종로구",
+    "proof": "official public webpage accessed independently via searchable text view; title or Korean name and full road number checked; language field applies to the exact location"
+  },
+  {
+    "name": "유진식당",
+    "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=45652",
+    "token": "종로17길 40",
+    "district": "종로구",
+    "proof": "official public webpage accessed independently via searchable text view; title or Korean name and full road number checked; language field applies to the exact location"
+  },
+  {
+    "name": "온양민속박물관",
+    "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110771",
+    "token": "충무로 123",
+    "district": "아산시",
+    "proof": "official public webpage accessed independently via searchable text view; title or Korean name and full road number checked; language field applies to the exact location"
+  },
+  {
+    "name": "고려청자박물관",
+    "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=106399",
+    "token": "청자촌길 33",
+    "district": "강진군",
+    "proof": "official public webpage accessed independently via searchable text view; title or Korean name and full road number checked; language field applies to the exact location"
+  },
+  {
+    "name": "구곡폭포",
+    "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=93996",
+    "token": "강촌구곡길 254",
+    "district": "춘천시",
+    "proof": "official public webpage accessed independently via searchable text view; title or Korean name and full road number checked; language field applies to the exact location"
+  },
+  {
+    "name": "백범김구기념관",
+    "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=66341",
+    "token": "임정로 26",
+    "district": "용산구",
+    "proof": "official public webpage accessed independently via searchable text view; title or Korean name and full road number checked; language field applies to the exact location"
+  },
+  {
+    "name": "국립세계문자박물관",
+    "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=229373",
+    "token": "센트럴로 217",
+    "district": "연수구",
+    "proof": "official public webpage accessed independently via searchable text view; title or Korean name and full road number checked; language field applies to the exact location"
+  },
+  {
+    "name": "탈방",
+    "url": "https://korean.visitseoul.net/attractions/%ED%83%88%EB%B0%A9/KOP025929",
+    "token": "인사동길 48",
+    "district": "종로구",
+    "proof": "official public webpage accessed independently via searchable text view; title or Korean name and full road number checked; language field applies to the exact location"
+  }
+]

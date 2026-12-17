@@ -1,0 +1,120 @@
+[
+  {
+    "name": "감천문화마을",
+    "zh": "釜山甘川文化村",
+    "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=72535",
+    "token": "감내2로 203",
+    "district": "사하구",
+    "introZh": "釜山沙下區的山坡聚落，階梯式住宅沿山勢分布。小巷中有公共藝術，也保留居民生活空間。",
+    "introKo": null,
+    "en": "Gamcheon Culture Village",
+    "enUrl": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=72894"
+  },
+  {
+    "name": "순천만습지",
+    "zh": "順天灣濕地",
+    "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=96129",
+    "token": "순천만길 513-25",
+    "district": "순천시",
+    "introZh": "可沿步道觀察順天灣的蘆葦林、潮間帶和候鳥，龍山觀景臺可遠眺彎曲水道。",
+    "introKo": null,
+    "en": "Suncheon Bay Wetland",
+    "enUrl": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=96951"
+  },
+  {
+    "name": "산정호수",
+    "zh": "抱川山井湖",
+    "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=90689",
+    "token": "산정호수로 402",
+    "district": "포천시",
+    "introZh": "抱川山間的湖泊，周邊有鳴聲山與觀音山，沿湖步道可欣賞山景。",
+    "introKo": null,
+    "en": null,
+    "enUrl": null
+  },
+  {
+    "name": "경인미술관",
+    "zh": "耕仁美術館",
+    "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=95125",
+    "token": "인사동10길 11-4",
+    "district": "종로구",
+    "introZh": "仁寺洞的美術館，設有展廳、工作室、戶外空間及傳統茶館。",
+    "introKo": "인사동에 있는 미술관으로 여러 전시실과 작업실, 야외 전시장 및 전통 찻집을 갖추고 있다.",
+    "en": "Kyung-In Museum of Fine Art",
+    "enUrl": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111088"
+  },
+  {
+    "name": "유진식당",
+    "zh": "Yujin餐廳",
+    "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=45652",
+    "token": "종로17길 40",
+    "district": "종로구",
+    "introZh": "位於首爾鐘路區的韓式餐廳，首爾未來遺產資料記載其傳承了湯飯店的經營歷史。",
+    "introKo": "서울 종로구에 있는 한식당이다. 서울미래유산은 낙원동 일대에서 이어진 국밥집 운영 역사를 소개한다.",
+    "en": "Yujin Sikdang",
+    "enUrl": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=45703"
+  },
+  {
+    "name": "온양민속박물관",
+    "zh": "溫陽民俗博物館",
+    "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110771",
+    "token": "충무로 123",
+    "district": "아산시",
+    "introZh": "位於忠清南道牙山的民俗博物館，透過常設展、特展與戶外展示介紹韓國傳統生活。",
+    "introKo": "충남 아산시에 자리한 민속박물관이다. 상설전시와 기획전시, 야외 공간을 통해 한국 전통 생활문화를 소개한다.",
+    "en": null,
+    "enUrl": null
+  },
+  {
+    "name": "고려청자박물관",
+    "zh": "康津高麗青瓷博物館",
+    "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=106399",
+    "token": "청자촌길 33",
+    "district": "강진군",
+    "introZh": "康津的博物館，主要介紹高麗青瓷、陶瓷製作與當地的青瓷文化。",
+    "introKo": null,
+    "en": "Goryeo Celadon Museum",
+    "enUrl": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=351&vcontsId=188321"
+  },
+  {
+    "name": "구곡폭포",
+    "zh": "九曲瀑布",
+    "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=93996",
+    "token": "강촌구곡길 254",
+    "district": "춘천시",
+    "introZh": "春川南山面的瀑布景點，入口設有步道，可搭配附近文背村安排健行。",
+    "introKo": null,
+    "en": "Gugok Falls",
+    "enUrl": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=94019"
+  },
+  {
+    "name": "백범김구기념관",
+    "zh": "白凡金九紀念館",
+    "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=66341",
+    "token": "임정로 26",
+    "district": "용산구",
+    "introZh": "首爾龍山的紀念館，館內以展覽和遺物介紹韓國獨立運動人士金九的一生。",
+    "introKo": null,
+    "en": null,
+    "enUrl": null
+  },
+  {
+    "name": "국립세계문자박물관",
+    "zh": "國立世界文字博物館",
+    "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=229373",
+    "token": "센트럴로 217",
+    "district": "연수구",
+    "introZh": "位於仁川松島，透過展示介紹世界各地的文字系統及其歷史。",
+    "introKo": null,
+    "en": null,
+    "enUrl": null
+  },
+  {
+    "name": "탈방",
+    "url": "https://korean.visitseoul.net/attractions/%ED%83%88%EB%B0%A9/KOP025929",
+    "token": "인사동길 48",
+    "district": "종로구",
+    "introZh": "仁寺洞的傳統面具工藝店，展示以木材製作的河回面具和多種韓國傳統面具。",
+    "introKo": "인사동의 전통 탈 공예점이다. 나무로 만든 하회탈 등 여러 종류의 한국 전통 탈과 제작 문화를 소개한다."
+  }
+]
