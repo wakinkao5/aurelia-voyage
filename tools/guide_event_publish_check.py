@@ -42,6 +42,10 @@ def identity(s):
     return re.sub(r'[^\w]', '', normalize(s))
 
 SOURCE_RULES = {
+    'www.ataminews.gr.jp': ('festival','靜岡縣',r'/event/(?:208|355)',''),
+    'www.at-nagasaki.jp': ('festival','長崎縣',r'/(?:event/51739|news/1482)',''),
+    'www.visit-hokkaido.jp': ('festival','北海道',r'/event/detail_(?:11013|11029|12229)\.html',''),
+    'murin-an.jp': ('festival','京都府',r'/events/202701010-0103/',''),
     'event.city.kobe.lg.jp': ('festival','兵庫縣',r'/event/IQF9HamsbvotFogaDhCp',''),
     'web.pref.hyogo.lg.jp': ('festival','兵庫縣',r'/kk18/20260729\.html',''),
     'www.feel-kobe.jp': ('festival','兵庫縣',r'/event/[0-9]+/',''),
@@ -78,7 +82,9 @@ def date_patterns(start, end, require_year):
     if a.month == b.month and a.year == b.year:
         finish = '(?:' + finish + rf'|(?<!\d)0?{b.day}日' + DAY + ')'
     explicit = pattern(a, require_year) + RANGE + finish
-    out = [explicit]
+    compact_day = lambda x: rf'0?{x.month}[./]0?{x.day}(?!\d)' + DAY + WEEKDAY
+    compact_explicit_year = rf'(?<!\d){a.year}[年./-]' + compact_day(a) + RANGE + rf'(?:{b.year}[年./-])?' + compact_day(b)
+    out = [explicit, compact_explicit_year]
     if not require_year:
         compact = lambda x: rf'0?{x.month}[./]0?{x.day}(?!\d)' + DAY + WEEKDAY
         out.append(r'(?<!\d)' + compact(a) + RANGE + compact(b))

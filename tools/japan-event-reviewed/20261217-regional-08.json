@@ -1,0 +1,233 @@
+[
+  {
+    "record": {
+      "id": "jp-261217-kyoto-murin-an",
+      "kind": "festival",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "京都府",
+      "city": "京都市",
+      "start": "2027-01-01",
+      "end": "2027-01-03",
+      "title": "無鄰菴新春庭園導覽與茶菓",
+      "original": "お正月特別ガイドと特別茶菓子",
+      "venue": "無鄰菴",
+      "sourceUrl": "https://murin-an.jp/events/202701010-0103/",
+      "source": "無鄰菴官方",
+      "description": "新年在日式庭園聽短講，可另選購節慶茶菓。",
+      "category": "其他特色活動",
+      "detail": "場次、交通與費用依官方公告。",
+      "months": [
+        1
+      ],
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "お正月特別ガイドと特別茶菓子",
+      "無鄰菴"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-atami-plum",
+      "kind": "festival",
+      "country": "日本",
+      "region": "中部",
+      "prefecture": "靜岡縣",
+      "city": "熱海市",
+      "start": "2027-01-09",
+      "end": "2027-03-07",
+      "title": "熱海梅園梅花祭",
+      "original": "第83回熱海梅園梅まつり",
+      "venue": "熱海梅園",
+      "sourceUrl": "https://www.ataminews.gr.jp/event/355",
+      "source": "熱海市官方觀光網站",
+      "description": "依花期可欣賞早開和晚開的梅花；園內節目請看當日公告。",
+      "category": "花卉與季節",
+      "detail": "場次、交通與費用依官方公告。",
+      "months": [
+        1,
+        2,
+        3
+      ],
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "第83回熱海梅園梅まつり",
+      "熱海梅園"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-atami-itogawa-sakura",
+      "kind": "festival",
+      "country": "日本",
+      "region": "中部",
+      "prefecture": "靜岡縣",
+      "city": "熱海市",
+      "start": "2027-01-09",
+      "end": "2027-02-07",
+      "title": "熱海糸川早櫻祭",
+      "original": "第17回あたみ桜糸川桜まつり",
+      "venue": "糸川遊步道",
+      "sourceUrl": "https://www.ataminews.gr.jp/event/208",
+      "source": "熱海市官方觀光網站",
+      "description": "沿糸川散步看熱海早櫻；開花與夜間點燈依公告。",
+      "category": "花卉與季節",
+      "detail": "場次、交通與費用依官方公告。",
+      "months": [
+        1,
+        2
+      ],
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "第17回あたみ桜糸川桜まつり",
+      "糸川遊歩道"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-hokkaido-shikotsu-ice",
+      "kind": "festival",
+      "country": "日本",
+      "region": "北海道",
+      "prefecture": "北海道",
+      "city": "千歲市",
+      "start": "2027-01-30",
+      "end": "2027-02-23",
+      "title": "支笏湖冰濤祭",
+      "original": "支笏湖氷濤まつり",
+      "venue": "支笏湖溫泉",
+      "sourceUrl": "https://www.visit-hokkaido.jp/event/detail_11029.html",
+      "source": "北海道官方觀光網站",
+      "description": "利用支笏湖湖水做成冰雕，入夜後有彩色燈光。",
+      "category": "冬季燈飾",
+      "detail": "場次、交通與費用依官方公告。",
+      "months": [
+        1,
+        2
+      ],
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "支笏湖氷濤まつり",
+      "支笏湖温泉"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-hokkaido-siaf",
+      "kind": "festival",
+      "country": "日本",
+      "region": "北海道",
+      "prefecture": "北海道",
+      "city": "札幌市",
+      "start": "2027-01-16",
+      "end": "2027-02-21",
+      "title": "札幌國際藝術祭 2027",
+      "original": "札幌国際芸術祭2027",
+      "venue": "札幌市民藝廊等多個會場",
+      "sourceUrl": "https://www.visit-hokkaido.jp/event/detail_12229.html",
+      "source": "北海道官方觀光網站",
+      "description": "以雪為主題的跨場館藝術展，個別會場日期不完全相同。",
+      "category": "其他特色活動",
+      "detail": "場次、交通與費用依官方公告。",
+      "months": [
+        1,
+        2
+      ],
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "札幌国際芸術祭2027",
+      "札幌市民ギャラリー"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-hokkaido-asahikawa-winter",
+      "kind": "festival",
+      "country": "日本",
+      "region": "北海道",
+      "prefecture": "北海道",
+      "city": "旭川市",
+      "start": "2027-02-06",
+      "end": "2027-02-11",
+      "title": "旭川冬祭",
+      "original": "旭川冬まつり",
+      "venue": "旭橋河畔、和平通購物公園等",
+      "sourceUrl": "https://www.visit-hokkaido.jp/event/detail_11013.html",
+      "source": "北海道官方觀光網站",
+      "description": "旭川的雪與冰活動，主會場設於旭橋河畔，另有市區展示。",
+      "category": "冬季燈飾",
+      "detail": "場次、交通與費用依官方公告。",
+      "months": [
+        2
+      ],
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "旭川冬まつり",
+      "旭橋河畔会場"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-nagasaki-nomozaki",
+      "kind": "festival",
+      "country": "日本",
+      "region": "九州",
+      "prefecture": "長崎縣",
+      "city": "長崎市",
+      "start": "2027-01-17",
+      "end": "2027-02-07",
+      "title": "野母崎水仙祭",
+      "original": "のもざき水仙まつり",
+      "venue": "野母崎恐龍公園 水仙之丘",
+      "sourceUrl": "https://www.at-nagasaki.jp/event/51739",
+      "source": "長崎市官方觀光網站",
+      "description": "公園山坡可賞水仙並眺望海面，花況依季節與天氣。",
+      "category": "花卉與季節",
+      "detail": "場次、交通與費用依官方公告。",
+      "months": [
+        1,
+        2
+      ],
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "のもざき水仙まつり",
+      "水仙の丘"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-nagasaki-adachi",
+      "kind": "festival",
+      "country": "日本",
+      "region": "九州",
+      "prefecture": "長崎縣",
+      "city": "長崎市",
+      "start": "2026-12-19",
+      "end": "2027-01-11",
+      "title": "安達充畫業 55 週年特展",
+      "original": "あだち充展",
+      "venue": "出島會展中心",
+      "sourceUrl": "https://www.at-nagasaki.jp/news/1482",
+      "source": "長崎市官方觀光網站",
+      "description": "紀念漫畫家安達充畫業 55 年的展覽。入場與休館資訊見主辦公告。",
+      "category": "其他特色活動",
+      "detail": "場次、交通與費用依官方公告。",
+      "months": [
+        12,
+        1
+      ],
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "あだち充展",
+      "出島メッセ長崎"
+    ]
+  }
+]
