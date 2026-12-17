@@ -1,0 +1,92 @@
+[
+  {
+    "record": {
+      "id": "jp-261217-kyoto-torifes",
+      "kind": "shopping",
+      "country": "日本",
+      "title": "京都鳥主題手作市集",
+      "original": "鳥フェス京都2027",
+      "region": "關西",
+      "prefecture": "京都府",
+      "city": "京都市",
+      "venue": "京都府綜合見本市會館 京都Pulse Plaza 第一展示場",
+      "sourceUrl": "https://kotoricafe.jp/torifes/2249",
+      "source": "活動主辦單位",
+      "start": "2027-01-23",
+      "end": "2027-01-24",
+      "months": [
+        1
+      ],
+      "category": "手作與創作者市集",
+      "description": "展售鳥主題原創雜貨及手作作品。",
+      "detail": "開放時間與入場資訊依主辦公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "鳥フェス京都2027",
+      "パルスプラザ",
+      "2027年1月23日",
+      "2027年1月24日"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-kyoto-bunfree11",
+      "kind": "shopping",
+      "country": "日本",
+      "title": "京都文學創作市集第11屆",
+      "original": "文学フリマ京都11",
+      "region": "關西",
+      "prefecture": "京都府",
+      "city": "京都市",
+      "venue": "京都市勸業館 Miyako Messe",
+      "sourceUrl": "https://bunfree.net/event/kyoto11/",
+      "source": "活動主辦單位",
+      "start": "2027-01-17",
+      "end": "2027-01-17",
+      "months": [
+        1
+      ],
+      "category": "手作與創作者市集",
+      "description": "作者與出版團體展售文學作品及獨立出版物。",
+      "detail": "開放時間與入場資訊依主辦公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "文学フリマ京都11",
+      "みやこめっせ",
+      "2027年1月17日"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-itoshima-craft15",
+      "kind": "shopping",
+      "country": "日本",
+      "title": "糸島手作嘉年華15週年",
+      "original": "糸島ハンドメイドカーニバル’2027",
+      "region": "九州",
+      "prefecture": "福岡縣",
+      "city": "糸島市",
+      "venue": "志摩中央公園步道",
+      "sourceUrl": "https://www.handmade-carnival.com/",
+      "source": "活動主辦單位",
+      "start": "2027-04-23",
+      "end": "2027-04-25",
+      "months": [
+        4
+      ],
+      "category": "手作與創作者市集",
+      "description": "展售布作、木工、皮件及飾品，另有手作體驗。",
+      "detail": "開放時間與入場資訊依主辦公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "糸島ハンドメイドカーニバル",
+      "志摩中央公園プロムナード",
+      "4月23日",
+      "4月24日",
+      "4月25日"
+    ]
+  }
+]
