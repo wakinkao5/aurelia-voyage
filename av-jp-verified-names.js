@@ -1857,5 +1857,29 @@ export const japanNameCorrections = {
     "pref": "16",
     "source": "https://visit-toyama-japan.com/zh-TW/places-to-go/80397",
     "zh": "富山縣美術館"
+  },
+  "Q43064611": {
+    "local": "金沢蓄音器館",
+    "method": "official-tourism-name",
+    "original": "金沢蓄音器館",
+    "pref": "17",
+    "source": "https://visitkanazawa.jp/tw/attractions/detail_10065.html",
+    "zh": "金澤留聲機館"
+  },
+  "Q3297759": {
+    "local": "石川県立美術館",
+    "method": "official-tourism-name",
+    "original": "石川県立美術館",
+    "pref": "17",
+    "source": "https://www.ishibi.pref.ishikawa.jp/tw/access/",
+    "zh": "石川縣立美術館"
+  },
+  "Q136486637": {
+    "local": "魯山人寓居跡 いろは草庵",
+    "method": "official-tourism-name",
+    "original": "魯山人寓居跡 いろは草庵",
+    "pref": "17",
+    "source": "https://iroha.kagashi-ss.com/chinese-guide/",
+    "zh": "魯山人寓居跡 伊魯哈草庵"
   }
 };
