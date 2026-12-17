@@ -1929,5 +1929,21 @@ export const japanNameCorrections = {
     "pref": "19",
     "source": "https://www.mlit.go.jp/tagengo-db/zhTW/R1-00138.html",
     "zh": "天上山公園"
+  },
+  "Q11608719": {
+    "local": "美ヶ原高原美術館",
+    "method": "official-tourism-name",
+    "original": "美ヶ原高原美術館",
+    "pref": "20",
+    "source": "https://www.japan.travel/tw/spot/1350/",
+    "zh": "美原高原美術館"
+  },
+  "Q11666522": {
+    "local": "飯田市川本喜八郎人形美術館",
+    "method": "official-tourism-name",
+    "original": "飯田市川本喜八郎人形美術館",
+    "pref": "20",
+    "source": "https://db.go-nagano.net/zh_tw/topics_detail6/id%3D16601",
+    "zh": "川本喜八郎偶人美術館"
   }
 };

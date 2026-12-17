@@ -2105,5 +2105,102 @@
         "url": "https://news.bucheon.go.kr/home/kor/M337742440/board.do?act=detail&idx=cb00d1a0008a85e71a41b8741facbffe1335fb282a2b4197a212f07869f71e89"
       }
     ]
+  },
+  {
+    "id": "kr-shopping-coex-k-handmade-fair-2026",
+    "title": "首爾 COEX K-Handmade 手作展售會",
+    "original": "K-핸드메이드페어 2026",
+    "kind": "shopping",
+    "category": "手作市集",
+    "venue": "首爾 COEX B館",
+    "description": "編織、陶作、木工、皮革與傳統工藝展售，另有手作課程。與同一時段在A館舉辦的工藝趨勢展不同。",
+    "sourceUrl": "https://www.k-handmade.com/seoul",
+    "verified": "2026-12-18",
+    "evidence": "K-Handmade Fair＋COEX",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11680",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "江南區",
+    "start": "2026-12-17",
+    "end": "2026-12-20",
+    "sources": [
+      {
+        "name": "K-Handmade Fair",
+        "url": "https://www.k-handmade.com/seoul"
+      },
+      {
+        "name": "COEX",
+        "url": "https://www.coex.co.kr/exhibitions/2026-k-%ED%95%B8%EB%93%9C%EB%A9%94%EC%9D%B4%EB%93%9C%ED%8E%98%EC%96%B4/"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-kintex-comicworld-stationery-dessert-2027-jan",
+    "title": "高陽原創文具與甜點快閃展",
+    "original": "문구전 mini in 코믹월드 341 일산・31회 서디페 POPUP",
+    "kind": "shopping",
+    "category": "主題展售",
+    "venue": "一山 KINTEX 第1展覽館",
+    "description": "原創插畫、文具及同人誌，另有甜點與烘焙展售。",
+    "sourceUrl": "https://comicw.net/notice_mg/72",
+    "verified": "2026-12-18",
+    "evidence": "Comic World＋Comic World活動頁＋Seoul Dessert Fair",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41287",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "高陽市 · Ilsanseo-gu",
+    "start": "2027-01-09",
+    "end": "2027-01-10",
+    "sources": [
+      {
+        "name": "Comic World",
+        "url": "https://comicw.net/notice_mg/72"
+      },
+      {
+        "name": "Comic World活動頁",
+        "url": "https://comicw.net/e/341/8"
+      },
+      {
+        "name": "Seoul Dessert Fair",
+        "url": "https://seouldessert.com/bbs/board.php?bo_table=notice&wr_id=1681"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-kintex-my-pet-fair-2027-jan",
+    "title": "高陽 My Pet Fair 寵物生活用品展",
+    "original": "마이펫페어 2027 일산 Part 1",
+    "kind": "shopping",
+    "category": "主題展售",
+    "venue": "一山 KINTEX 第2展覽館7號展廳",
+    "description": "展售寵物食品、牽繩、旅行及照護用品。10:00至18:00，17:30停止入場。",
+    "sourceUrl": "https://www.mypetfair.co.kr/overview",
+    "verified": "2026-12-18",
+    "evidence": "My Pet Fair＋My Pet Fair入場資訊",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41287",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "高陽市 · Ilsanseo-gu",
+    "start": "2027-01-15",
+    "end": "2027-01-17",
+    "sources": [
+      {
+        "name": "My Pet Fair",
+        "url": "https://www.mypetfair.co.kr/overview"
+      },
+      {
+        "name": "My Pet Fair入場資訊",
+        "url": "https://www.mypetfair.co.kr/mypetfairticket"
+      }
+    ]
   }
 ]

@@ -3971,5 +3971,32 @@
         "url": "https://www.seoul.go.kr/festa/hangang/y2026/programs?article=47344"
       }
     ]
+  },
+  {
+    "id": "kr-festival-cheongju-cheoldanggan-christmas-carol-2026",
+    "title": "清州鐵幢竿聖誕頌歌節",
+    "original": "2026 철당간 크리스마스 캐럴 페스타 <천 개의 빛, 천명의 캐럴>",
+    "kind": "festival",
+    "category": "聖誕活動",
+    "venue": "忠北道廳多功能館、龍頭寺址鐵幢竿",
+    "description": "16:00至19:30分兩段，先在忠清北道廳進行室內活動，再到城安街鐵幢竿；室內活動報名方式見主辦公告。",
+    "sourceUrl": "https://www.cbfc.or.kr/home/sub.php?menukey=6445&mod=view&no=2538350",
+    "verified": "2026-12-18",
+    "evidence": "忠北文化財團",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-33",
+    "cityId": "kr-43111",
+    "region": "忠清地區",
+    "province": "忠清北道",
+    "city": "清州市 · Sangdang-gu",
+    "start": "2026-12-24",
+    "end": "2026-12-24",
+    "sources": [
+      {
+        "name": "忠北文化財團",
+        "url": "https://www.cbfc.or.kr/home/sub.php?menukey=6445&mod=view&no=2538350"
+      }
+    ]
   }
 ]
