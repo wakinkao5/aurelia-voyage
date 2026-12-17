@@ -1,0 +1,89 @@
+{
+  "addressesAdded": [
+    "유진식당",
+    "탈방",
+    "경인미술관"
+  ],
+  "after": {
+    "address": 452,
+    "coordinates": 500,
+    "currentRegionVerified": 496,
+    "introKo": 337,
+    "introZhHant": 84,
+    "nameKo": 500,
+    "nameZhHant": 30,
+    "photoLicense": 20,
+    "photoReadable": 20
+  },
+  "allStrict": 6,
+  "basic": 448,
+  "before": {
+    "address": 449,
+    "coordinates": 500,
+    "currentRegionVerified": 496,
+    "introKo": 333,
+    "introZhHant": 73,
+    "nameKo": 500,
+    "nameZhHant": 20,
+    "photoLicense": 13,
+    "photoReadable": 13
+  },
+  "finalReadback": {
+    "file": "final-500.json",
+    "sha256": "e6552e4b62305a030d023bc78b54a5f2d9a7b67d8d2b09dfe9a46a198427ebcb",
+    "bytes": 1008261,
+    "records": 500
+  },
+  "input_sha": "10168039002de007320b0c8527cf3ac5ed98fda3b67dea9e9f53adac8f271c88",
+  "languageDictionary": {
+    "en": 2,
+    "ko": 500,
+    "zh-Hans": 30,
+    "zh-Hant": 30
+  },
+  "photoFunnel": {
+    "dedupe": "normalized source URL; one new accepted candidate maximum per place; existing rights preserved",
+    "filesTallied": 45,
+    "found": 45,
+    "license": 11,
+    "newPlaces": 7,
+    "read": 8,
+    "subject": 11
+  },
+  "priorArchiveSHA": "f44d65e77e7768fbb4e1a611e8da121f4654ea65e553a96e483a21bb3ffe7bb6",
+  "rows": 500,
+  "sources": {
+    "EnglishConfirmed": 2,
+    "directHttpConfirmed": 1,
+    "independentOfficialChecks": 11
+  },
+  "timing": {
+    "busan": 10.672,
+    "exact": 25.274,
+    "geo": 47.644,
+    "languages": 42.219,
+    "mergeAndReadback": 0.2935,
+    "onyang": 0,
+    "protectedTranslation": 11.8479
+  },
+  "verifiedBatches": 10,
+  "backup": {
+    "bytes": 360400,
+    "sha256": "3ff2bcd914dd648fbcdb2af282ba23229fe085d5de52be75b04b9eb8b4db3a36",
+    "files": 69
+  },
+  "translationGuard": {
+    "attempted": 48,
+    "priorNumericMismatch": 18,
+    "currentNumericMismatch": 1,
+    "withUntranslatedHangul": 26,
+    "manuallySampled": 6,
+    "substantiveErrorsAtLeast": 3,
+    "verifiedAfterSemanticReview": 0,
+    "alternative": "M2M100 MIT document only"
+  },
+  "ci": {
+    "id": 50031444997,
+    "conclusion": "success"
+  }
+}
