@@ -7076,5 +7076,97 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270211-ehime-handcraft",
+    "title": "愛媛手作雜貨展 2027",
+    "original": "Handmade&雑貨フェア inアイテムえひめ 2027",
+    "prefecture": "愛媛縣",
+    "city": "松山市",
+    "venue": "Item Ehime 愛媛國際貿易中心",
+    "start": "2027-02-11",
+    "end": "2027-02-14",
+    "description": "主辦場館公告的手作與雜貨展售，適合尋找手工設計與旅遊小物。實際出展名單依主辦公告。",
+    "detail": "主辦場館公告的手作與雜貨展售，適合尋找手工設計與旅遊小物。實際出展名單依主辦公告。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "四國",
+    "months": [
+      2
+    ],
+    "sourceUrl": "https://itemehime.com/event/sale/2027/02/7614/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270227-ehime-creator-pop",
+    "title": "松山 UさPop 創作者市集",
+    "original": "UさPop",
+    "prefecture": "愛媛縣",
+    "city": "松山市",
+    "venue": "愛媛縣縣民文化會館",
+    "start": "2027-02-27",
+    "end": "2027-02-28",
+    "description": "松山的原創作品活動，在愛媛縣縣民文化會館舉辦。活動安排及入場方式依主辦方公告。",
+    "detail": "松山的原創作品活動，在愛媛縣縣民文化會館舉辦。活動安排及入場方式依主辦方公告。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "四國",
+    "months": [
+      2
+    ],
+    "sourceUrl": "https://subcul-ehime.jp/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270312-kyoto-dialogue-public",
+    "title": "京都 DIALOGUE 工藝展售公眾日",
+    "original": "KYOTO CRAFTS EXHIBITION DIALOGUE 公開日",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "Hotel Kanra Kyoto、Vermillion - station",
+    "start": "2027-03-12",
+    "end": "2027-03-13",
+    "description": "京都工藝展售活動，這筆僅列一般旅客可參加的兩天。3 月 10 至 11 日為業界邀請日，不列入開放日期。",
+    "detail": "京都工藝展售活動，這筆僅列一般旅客可參加的兩天。3 月 10 至 11 日為業界邀請日，不列入開放日期。",
+    "kind": "shopping",
+    "category": "工藝展售",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      3
+    ],
+    "sourceUrl": "https://prtimes.com/main/html/rd/p/000000031.000069509.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270320-shimogamo-moritedu57",
+    "title": "下鴨第 57 屆森林手作市集",
+    "original": "第57回 森の手づくり市",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "下鴨神社 糺之森",
+    "start": "2027-03-20",
+    "end": "2027-03-21",
+    "description": "京都下鴨神社糺之森的手作市集。兩天的出展陣容可能不同，以主辦方公布為準。",
+    "detail": "京都下鴨神社糺之森的手作市集。兩天的出展陣容可能不同，以主辦方公布為準。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      3
+    ],
+    "sourceUrl": "https://www.monocro.info/moritedu/index.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]
