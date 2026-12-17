@@ -464,6 +464,14 @@ export const japanNameCorrections = {
     "sourceJa": "https://www.city.himeji.lg.jp/art/0000007568.html",
     "zh": "姬路市立美術館"
   },
+  "Q114886771": {
+    "local": "鈴鹿の森庭園",
+    "method": "official-venue-name",
+    "original": "鈴鹿の森庭園",
+    "pref": "24",
+    "source": "https://www.akatsuka.gr.jp/group/suzuka/zh/index.html",
+    "zh": "鈴鹿之森庭園"
+  },
   "Q2584900": {
     "local": "姫路市立水族館",
     "method": "official-tourism-board",
@@ -1478,6 +1486,14 @@ export const japanNameCorrections = {
     "source": "https://tw.aeonmall.global/find-a-mall",
     "sourceJa": "https://www.aeonmall.com/facility/detail/3325/",
     "zh": "永旺夢樂城KYOTO"
+  },
+  "av21-fdaf8e9f57ea91d61e7b46b1": {
+    "local": "三井アウトレットパーク　ジャズドリーム長島",
+    "method": "official-venue-name",
+    "original": "三井アウトレットパーク　ジャズドリーム長島",
+    "pref": "24",
+    "source": "https://mitsui-shopping-park.com/mop/nagashima/tw/",
+    "zh": "MITSUI OUTLET PARK 爵士之夢長島"
   },
   "av21-ff43ddde4e643358198139a4": {
     "alias": "AEON MALL 永旺購物中心 永旺梦乐城 石卷 イオンモール石巻",
