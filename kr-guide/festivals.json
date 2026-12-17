@@ -4357,5 +4357,113 @@
         "url": "https://www.dsac.or.kr/main/site/ticket/page1_1.do?proc_type=view&tidx=3558"
       }
     ]
+  },
+  {
+    "id": "kr-festival-seosan-winter-theme-park-2627",
+    "title": "瑞山冬季主題樂園",
+    "original": "서산시 겨울 테마파크",
+    "kind": "festival",
+    "category": "冬季體驗",
+    "venue": "瑞山科技谷國民體育中心旁",
+    "description": "有冬季滑冰等活動，週一通常休園。1月1日開放，各項體驗以市府公告為準。",
+    "sourceUrl": "https://www.seosan.go.kr/www/contents.do?key=8811",
+    "verified": "2026-12-18",
+    "evidence": "瑞山市政府",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-34",
+    "cityId": "kr-44210",
+    "region": "忠清地區",
+    "province": "忠清南道",
+    "city": "瑞山市",
+    "start": "2026-12-25",
+    "end": "2027-02-14",
+    "sources": [
+      {
+        "name": "瑞山市政府",
+        "url": "https://www.seosan.go.kr/www/contents.do?key=8811"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-wonju-outdoor-ice-rink-2627",
+    "title": "原州冬季戶外滑冰場",
+    "original": "2026~2027 원주 야외 아이스링크",
+    "kind": "festival",
+    "category": "冰雪體驗",
+    "venue": "原州舞蹈表演場",
+    "description": "設一般冰場及兒童冰場，週一休息；入場時段請查營運方。",
+    "sourceUrl": "https://cms.wfmc.kr/web/lay1/bbs/S1T233C237/A/6/view.do?article_seq=5944",
+    "verified": "2026-12-18",
+    "evidence": "原州市設施公團",
+    "status": "announced",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51130",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "原州市",
+    "start": "2026-12-22",
+    "end": "2027-02-14",
+    "sources": [
+      {
+        "name": "原州市設施公團",
+        "url": "https://cms.wfmc.kr/web/lay1/bbs/S1T233C237/A/6/view.do?article_seq=5944"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-jeju-one-piece-waterworld-2627",
+    "title": "濟州《航海王：大海賊時代》沉浸展",
+    "original": "원피스: 대해적시대전 아시아 투어 in 한국·제주",
+    "kind": "festival",
+    "category": "文化展演",
+    "venue": "西歸浦世界盃球場 Waterworld Jeju",
+    "description": "在西歸浦世界盃球場內舉辦的《航海王》主題展，票券與開放時間請查活動公告。",
+    "sourceUrl": "https://www.visitjeju.net/kr/festival/view?contentsid=CNTS_300000000014403&menuId=DOM_000001718007000000",
+    "verified": "2026-12-18",
+    "evidence": "濟州觀光公社",
+    "status": "announced",
+    "regionId": "kr-r08",
+    "provinceId": "kr-39",
+    "cityId": "kr-50130",
+    "region": "濟州地區",
+    "province": "濟州特別自治道",
+    "city": "西歸浦市",
+    "start": "2026-07-04",
+    "end": "2027-01-03",
+    "sources": [
+      {
+        "name": "濟州觀光公社",
+        "url": "https://www.visitjeju.net/kr/festival/view?contentsid=CNTS_300000000014403&menuId=DOM_000001718007000000"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-jeju-sanjicheon-pivot-photo-2627",
+    "title": "濟州山地川藝廊《透過攝影生活》特展",
+    "original": "피벗 제주: 사진으로 살아가기",
+    "kind": "festival",
+    "category": "文化展演",
+    "venue": "山地川藝廊2至4樓",
+    "description": "攝影特展在藝廊2至4樓展出，週一與法定假日休館。",
+    "sourceUrl": "https://m.visitjeju.net/kr/festival/view?contentsid=CNTS_300000000015350&menuId=DOM_000001718007000000",
+    "verified": "2026-12-18",
+    "evidence": "濟州觀光公社",
+    "status": "announced",
+    "regionId": "kr-r08",
+    "provinceId": "kr-39",
+    "cityId": "kr-50110",
+    "region": "濟州地區",
+    "province": "濟州特別自治道",
+    "city": "濟州市",
+    "start": "2026-12-17",
+    "end": "2027-03-14",
+    "sources": [
+      {
+        "name": "濟州觀光公社",
+        "url": "https://m.visitjeju.net/kr/festival/view?contentsid=CNTS_300000000015350&menuId=DOM_000001718007000000"
+      }
+    ]
   }
 ]

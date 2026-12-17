@@ -5694,5 +5694,143 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270124-kyoto-kamigamo-craft",
+    "title": "京都上賀茂神社手作市集（一月場）",
+    "original": "上賀茂手づくり市",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "上賀茂神社境內奈良小川沿岸",
+    "start": "2027-01-24",
+    "end": "2027-01-24",
+    "description": "一月場活動09:00至15:00，地點為神社境內奈良小川沿岸。",
+    "detail": "一月場活動09:00至15:00，地點為神社境內奈良小川沿岸。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://kamigamo-tedukuriichi.com/publics/index/145/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270124-kyoto-okazaki-fmfm-market",
+    "title": "京都岡崎公園二手與手作市集",
+    "original": "京都 岡崎公園 フリーマーケット＆ハンドメイドマルシェ",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "岡崎公園平安神宮前、神宮道與草地",
+    "start": "2027-01-24",
+    "end": "2027-01-24",
+    "description": "09:00至17:00，集合二手與手作攤位。與京都市役所前的同日市集為不同活動。",
+    "detail": "09:00至17:00，集合二手與手作攤位。與京都市役所前的同日市集為不同活動。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.fmfm-king.com/fukuoka1-24/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270131-osaka-sakai-nakamozu-zakkamura-7",
+    "title": "堺市中百舌鳥第7屆雜貨村",
+    "original": "第7回なかもず雑貨村",
+    "prefecture": "大阪府",
+    "city": "堺市",
+    "venue": "堺市產業振興中心大廳",
+    "start": "2027-01-31",
+    "end": "2027-01-31",
+    "description": "10:30至16:00，免費入場，以手作雜貨為主。",
+    "detail": "10:30至16:00，免費入場，以手作雜貨為主。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://ajukaju.com/diary/174480",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270103-osaka-hanshin-sweet-potato-fes",
+    "title": "阪神梅田烤地瓜美食展",
+    "original": "やきいもフェス® IN HANSHIN 2027",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "阪神梅田本店1樓食祭露台",
+    "start": "2027-01-03",
+    "end": "2027-01-11",
+    "description": "官方行事曆公布2027年烤地瓜主題展售日期，營業時段以後續公告為準。",
+    "detail": "官方行事曆公布2027年烤地瓜主題展售日期，營業時段以後續公告為準。",
+    "kind": "shopping",
+    "category": "季節食品展售",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.hanshin-dept.jp/hshonten/event/index.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270103-osaka-hanshin-pawned-goods-bazaar",
+    "title": "阪神梅田新春典當精品市集",
+    "original": "新春質流れ品バザール",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "阪神梅田本店8樓催場",
+    "start": "2027-01-03",
+    "end": "2027-01-11",
+    "description": "展售珠寶、腕錶及皮包等品類。最後一天17:00結束。",
+    "detail": "展售珠寶、腕錶及皮包等品類。最後一天17:00結束。",
+    "kind": "shopping",
+    "category": "限定展售",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.hanshin-dept.jp/hshonten/event/index.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270106-osaka-hankyu-le-depart-market",
+    "title": "阪急梅田旅行選物市集",
+    "original": "LE DÉPART MARCHÉ ー旅の支度から、世界へ。ー",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "阪急梅田本店1樓コトコトステージ12",
+    "start": "2027-01-06",
+    "end": "2027-01-19",
+    "description": "旅行主題期間限定選物展售，時段以百貨官方公告為準。",
+    "detail": "旅行主題期間限定選物展售，時段以百貨官方公告為準。",
+    "kind": "shopping",
+    "category": "限定展售",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.hankyu-dept.co.jp/honten/event/index.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]
