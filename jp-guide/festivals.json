@@ -10812,5 +10812,74 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270225-nara-sugawara-onda",
+    "title": "奈良菅原天滿宮祈年與御田祭",
+    "original": "おんだ祭",
+    "prefecture": "奈良縣",
+    "city": "奈良市",
+    "venue": "菅原天滿宮",
+    "start": "2027-02-25",
+    "end": "2027-02-25",
+    "description": "奈良市觀光公告列出祈年祭 10:00、御田祭 11:00。祭儀以角色演繹耕作和祈求豐收。",
+    "detail": "奈良市觀光公告列出祈年祭 10:00、御田祭 11:00。祭儀以角色演繹耕作和祈求豐收。",
+    "kind": "festival",
+    "category": "傳統祭典",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      2
+    ],
+    "sourceUrl": "https://narashikanko.or.jp/event/detail_10240.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270215-nara-kofuku-nehan",
+    "title": "奈良興福寺涅槃法會",
+    "original": "涅槃会／興福寺",
+    "prefecture": "奈良縣",
+    "city": "奈良市",
+    "venue": "興福寺",
+    "start": "2027-02-15",
+    "end": "2027-02-15",
+    "description": "奈良市觀光公告列 10:00 舉行法會，參拜至 16:00；此筆只記興福寺場。",
+    "detail": "奈良市觀光公告列 10:00 舉行法會，參拜至 16:00；此筆只記興福寺場。",
+    "kind": "festival",
+    "category": "傳統祭典",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      2
+    ],
+    "sourceUrl": "https://narashikanko.or.jp/event/detail_10239.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270211-shiga-biwako-wonder-first",
+    "title": "滋賀大津「琵琶湖奇妙之夜」劇場晚餐遊船首航",
+    "original": "びわ湖ワンダーナイト～湖魚とあなたの協奏ミステリー～",
+    "prefecture": "滋賀縣",
+    "city": "大津市",
+    "venue": "大津港發返 Bianca 號",
+    "start": "2027-02-11",
+    "end": "2027-02-11",
+    "description": "需預約的劇場晚餐遊船，本筆是 2 月 11 日首航、公告為 17:30–20:00。後續場次依船方日曆，不是每日開航。",
+    "detail": "需預約的劇場晚餐遊船，本筆是 2 月 11 日首航、公告為 17:30–20:00。後續場次依船方日曆，不是每日開航。",
+    "kind": "festival",
+    "category": "旅遊體驗",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      2
+    ],
+    "sourceUrl": "https://www.biwako-visitors.jp/event/detail/32789/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]

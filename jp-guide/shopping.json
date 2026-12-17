@@ -7398,5 +7398,32 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-260901-wakayama-arida-mikan-rally",
+    "title": "和歌山有田蜜柑巡遊集章",
+    "original": "めぐっておいしい！有田みかんスタンプラリー",
+    "prefecture": "和歌山縣",
+    "city": "有田市、湯淺町、廣川町、有田川町",
+    "venue": "有田地區指定商家及景點",
+    "start": "2026-09-01",
+    "end": "2027-01-31",
+    "description": "在指定柑橘店和景點參加數位集章，活動持續至 1 月 31 日。各店營業日與參與方式依官方公告。",
+    "detail": "在指定柑橘店和景點參加數位集章，活動持續至 1 月 31 日。各店營業日與參與方式依官方公告。",
+    "kind": "shopping",
+    "category": "地方商圈活動",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      9,
+      10,
+      11,
+      12,
+      1
+    ],
+    "sourceUrl": "https://www.pref.wakayama.lg.jp/prefg/130400/d00222787.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]
