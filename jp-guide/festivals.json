@@ -4853,5 +4853,103 @@
     "detail": "週二原則休村，遇國定假日例外；1/18–1/26 維護休村。",
     "verified": "2026-12-17",
     "status": "announced"
+  },
+  {
+    "id": "jp-261217-kyoto-bonsai-gafu",
+    "title": "雅風展：京都小品盆栽展",
+    "original": "第52回雅風展",
+    "venue": "京都市勸業館 Miyako Messe",
+    "kind": "festival",
+    "country": "日本",
+    "region": "關西",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "source": "京都市觀光協會",
+    "sourceUrl": "https://ja.kyoto.travel/event/single.php?event_id=3863",
+    "start": "2027-01-08",
+    "end": "2027-01-10",
+    "months": [
+      1
+    ],
+    "description": "新春小品盆栽展，展示日本各地的小型盆栽作品。",
+    "detail": "票價及開放時間依官方公告。",
+    "category": "其他特色活動",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-kyoto-family-science",
+    "title": "京都親子科學節",
+    "original": "科博連サイエンスフェスティバル",
+    "venue": "京都市青少年科學中心、京生態中心",
+    "kind": "festival",
+    "country": "日本",
+    "region": "關西",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "source": "京都市觀光協會",
+    "sourceUrl": "https://ja.kyoto.travel/event/single.php?event_id=9469",
+    "start": "2027-01-31",
+    "end": "2027-01-31",
+    "months": [
+      1
+    ],
+    "description": "京都多座科學館與相關機構聯合舉辦親子活動。",
+    "detail": "展位時間依官方公告。",
+    "category": "其他特色活動",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-osaka-hosoda",
+    "title": "細田守原點展",
+    "original": "細田守の原点/展",
+    "venue": "Grand Front 大阪北館 Knowledge Capital Event Lab",
+    "kind": "festival",
+    "country": "日本",
+    "region": "關西",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "source": "大阪觀光局",
+    "sourceUrl": "https://osaka-info.jp/event/hosodagenten-osaka/",
+    "start": "2026-10-28",
+    "end": "2027-01-04",
+    "months": [
+      10,
+      11,
+      12,
+      1
+    ],
+    "description": "從細田守的作品回顧創作歷程，包含《跳躍吧！時空少女》。",
+    "detail": "12 月 31 日、1 月 1 日休館。",
+    "category": "其他特色活動",
+    "verified": "2026-12-17",
+    "status": "active"
+  },
+  {
+    "id": "jp-261217-osaka-daiei-art",
+    "title": "大阪中之島美術館大英博物館日本美術展",
+    "original": "大英博物館日本美術コレクション百花繚乱",
+    "venue": "大阪中之島美術館",
+    "kind": "festival",
+    "country": "日本",
+    "region": "關西",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "source": "大阪觀光局",
+    "sourceUrl": "https://osaka-info.jp/event/nakanoshima-daiei-ten2026/",
+    "start": "2026-10-31",
+    "end": "2027-01-31",
+    "months": [
+      10,
+      11,
+      12,
+      1
+    ],
+    "description": "展出大英博物館所藏日本美術，聚焦江戶繪畫。",
+    "detail": "另有休館日，依展覽官網。",
+    "category": "其他特色活動",
+    "verified": "2026-12-17",
+    "status": "active"
   }
 ]
