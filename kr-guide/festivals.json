@@ -4052,5 +4052,63 @@
         "url": "https://young.busan.go.kr/policySupport/view.nm?bizSid=SUP0000004115&menuCd=13"
       }
     ]
+  },
+  {
+    "id": "kr-festival-bimf-variety-fantasia-2026",
+    "title": "釜山國際魔術節：聖誕奇幻秀",
+    "original": "제21회 부산국제매직페스티벌 버라이어티 판타지아",
+    "kind": "festival",
+    "category": "聖誕活動",
+    "venue": "釜山市民會館小劇場",
+    "description": "兩日均有11:00與14:00場，節目包含魔術、喜劇雜耍及氣球表演。",
+    "sourceUrl": "https://www.hibimf.org/104",
+    "verified": "2026-12-18",
+    "evidence": "釜山國際魔術節＋釜山市",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-21",
+    "cityId": "kr-26170",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "釜山廣域市",
+    "city": "東區",
+    "start": "2026-12-25",
+    "end": "2026-12-26",
+    "sources": [
+      {
+        "name": "釜山國際魔術節",
+        "url": "https://www.hibimf.org/104"
+      },
+      {
+        "name": "釜山市",
+        "url": "https://www.busan.go.kr/nbtnewsBU/1766658"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-busan-ghibli-disney-christmas-2026",
+    "title": "釜山聖誕吉卜力與迪士尼電影配樂音樂會",
+    "original": "크리스마스 지브리 & 디즈니 OST 콘서트-부산",
+    "kind": "festival",
+    "category": "冬季藝文活動",
+    "venue": "釜山音樂廳",
+    "description": "音樂會演奏吉卜力與迪士尼電影配樂，演出與購票資訊依場館公告。",
+    "sourceUrl": "https://classicbusan.busan.go.kr/product/ko/performance/253335",
+    "verified": "2026-12-18",
+    "evidence": "釜山音樂廳",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-21",
+    "cityId": "kr-26230",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "釜山廣域市",
+    "city": "釜山鎮區",
+    "start": "2026-12-22",
+    "end": "2026-12-23",
+    "sources": [
+      {
+        "name": "釜山音樂廳",
+        "url": "https://classicbusan.busan.go.kr/product/ko/performance/253335"
+      }
+    ]
   }
 ]
