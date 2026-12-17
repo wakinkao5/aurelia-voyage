@@ -2852,5 +2852,95 @@
     "region": "濟州地區",
     "province": "濟州特別自治道",
     "city": "西歸浦市"
+  },
+  {
+    "id": "kr-festival-daejeon-meditation-garden-sunrise-2027",
+    "title": "2027 大田東區冥想庭園迎曙光",
+    "original": "희망의 물결 명상정원 해맞이 행사",
+    "kind": "festival",
+    "category": "跨年迎新",
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "status": "announced",
+    "venue": "大田東區冥想庭園，秋洞680號",
+    "sourceUrl": "https://www.donggu.go.kr/dg/kor/article/noticeDataDept3/144349?pageIndex=1&searchCondition=&searchKeyword=",
+    "sources": [
+      {
+        "name": "大田東區公所",
+        "url": "https://www.donggu.go.kr/dg/kor/article/noticeDataDept3/144349?pageIndex=1&searchCondition=&searchKeyword="
+      }
+    ],
+    "description": "在大清湖畔迎接新年日出，官方安排鼓樂、民謠及許願區。",
+    "verified": "2026-12-17",
+    "evidence": "東區行政支援課12/14發布2027會期、07:00及場地。",
+    "time": "1/1 07:00開始；官方未列結束時間。",
+    "booking": "官方公告為公開迎新活動，未列票務。",
+    "transport": "導航使用名相庭園韓文 명상정원 或秋洞680號，清晨寒冷請預留抵達時間。",
+    "regionId": "kr-r03",
+    "provinceId": "kr-25",
+    "cityId": "kr-30110",
+    "region": "忠清地區",
+    "province": "大田廣域市",
+    "city": "東區"
+  },
+  {
+    "id": "kr-festival-iksan-new-year-bell-2026-27",
+    "title": "益山老城跨年敲鐘",
+    "original": "2026년 익산 제야의 종 타종행사",
+    "kind": "festival",
+    "category": "跨年迎新",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "status": "announced",
+    "venue": "益山老城文化藝術街",
+    "sourceUrl": "https://www.iksan.go.kr/board/post/view.do?boardUid=ff8080819a57232e019a582b3f2e0482&codeUids=&menuUid=&page=1&postUid=4028a611a15d074f01a2778d944a69bc",
+    "sources": [
+      {
+        "name": "益山市政府與益山文化觀光財團",
+        "url": "https://www.iksan.go.kr/board/post/view.do?boardUid=ff8080819a57232e019a582b3f2e0482&codeUids=&menuUid=&page=1&postUid=4028a611a15d074f01a2778d944a69bc"
+      }
+    ],
+    "description": "沿老城文化空間安排表演及跨年倒數；市府公告今年以影像呈現數位敲鐘，不是傳統現場鐘。",
+    "verified": "2026-12-17",
+    "evidence": "市府活動公告列日期時段及集章條件，12/16市府新聞再證實數位敲鐘。",
+    "time": "12/31 19:00至1/1 00:30。",
+    "booking": "集章遊程參與者才有食物分享資格，勿寫成所有人均可領取。",
+    "transport": "走訪益山舊市區文化藝術街，午夜後先確認回程。",
+    "regionId": "kr-r04",
+    "provinceId": "kr-35",
+    "cityId": "kr-52140",
+    "region": "全北地區",
+    "province": "全北特別自治道",
+    "city": "益山市"
+  },
+  {
+    "id": "kr-festival-mokpo-yudal-ny-bell-2027",
+    "title": "2027 木浦儒達山跨年敲鐘",
+    "original": "2027 정미년 새해맞이 타종식",
+    "kind": "festival",
+    "category": "跨年迎新",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "status": "announced",
+    "venue": "木浦儒達山市民鐘閣、露積峰一帶",
+    "sourceUrl": "https://www.mokpo.go.kr/www/mokpo_news/press_release/report_material?idx=550781&mode=view",
+    "sources": [
+      {
+        "name": "木浦市政府",
+        "url": "https://www.mokpo.go.kr/www/mokpo_news/press_release/report_material?idx=550781&mode=view"
+      }
+    ],
+    "description": "木浦跨年夜以市民代表敲鐘迎接開港130週年，觀看與代表甄選分開。",
+    "verified": "2026-12-17",
+    "evidence": "市府12月新聞刊出跨午夜精確時段及兩個相連會場，不採歷史頁日期。",
+    "time": "12/31 23:00至1/1 00:45。",
+    "booking": "敲鐘代表另有申請辦法，現場觀看條件以市府公告為準。",
+    "transport": "以儒達山露積峰一帶為目的地；注意午夜交通變動。",
+    "regionId": "kr-r05",
+    "provinceId": "kr-36",
+    "cityId": "kr-12110",
+    "region": "光州・全南地區",
+    "province": "全羅南道",
+    "city": "木浦市"
   }
 ]
