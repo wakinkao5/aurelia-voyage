@@ -1881,5 +1881,37 @@ export const japanNameCorrections = {
     "pref": "17",
     "source": "https://iroha.kagashi-ss.com/chinese-guide/",
     "zh": "魯山人寓居跡 伊魯哈草庵"
+  },
+  "Q11591489": {
+    "local": "福井県立美術館",
+    "method": "official-tourism-name",
+    "original": "福井県立美術館",
+    "pref": "18",
+    "source": "https://www.fuku-e.com/zh-TW/attractions/detail_1199.html",
+    "zh": "福井縣立美術館"
+  },
+  "Q11636403": {
+    "local": "越前がにミュージアム",
+    "method": "official-tourism-name",
+    "original": "越前がにミュージアム",
+    "pref": "18",
+    "source": "https://www.fuku-e.com/zh-TW/attractions/detail_1220.html",
+    "zh": "越前蟹博物館"
+  },
+  "Q11674251": {
+    "local": "鯖江市西山動物園",
+    "method": "official-tourism-name",
+    "original": "鯖江市西山動物園",
+    "pref": "18",
+    "source": "https://www.fuku-e.com/zh-TW/attractions/detail_1462.html",
+    "zh": "西山動物園"
+  },
+  "Q24874086": {
+    "local": "福井市美術館",
+    "method": "official-tourism-name",
+    "original": "福井市美術館",
+    "pref": "18",
+    "source": "https://www.fuku-e.com/zh-TW/attractions/detail_1203.html",
+    "zh": "福井市美術館（Art Lab 福井）"
   }
 };

@@ -3882,5 +3882,94 @@
         "url": "https://science.kma.go.kr/chungnam/html/fastival_01.php?idx=76&viewMode=view"
       }
     ]
+  },
+  {
+    "id": "kr-festival-seoul-yeouido-hangang-kites-2026",
+    "title": "首爾汝矣島漢江風箏節",
+    "original": "한강바람축제",
+    "kind": "festival",
+    "category": "季節戶外活動",
+    "venue": "汝矣島漢江公園漢江巴士碼頭旁",
+    "description": "13:00至18:00，有風箏製作及大型風箏展，部分體驗需預約。",
+    "sourceUrl": "https://hangang.seoul.go.kr/www/eventMng/detail.do?evntSn=499&mid=538",
+    "verified": "2026-12-18",
+    "evidence": "首爾市未來漢江本部＋首爾市",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11560",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "永登浦區",
+    "start": "2026-12-26",
+    "end": "2026-12-27",
+    "sources": [
+      {
+        "name": "首爾市未來漢江本部",
+        "url": "https://hangang.seoul.go.kr/www/eventMng/detail.do?evntSn=499&mid=538"
+      },
+      {
+        "name": "首爾市",
+        "url": "https://www.seoul.go.kr/festa/hangang/y2026/programs?article=47351"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-seoul-battleship-ice-kingdom-2026-27",
+    "title": "首爾艦公園冬季特展：冰雪王國",
+    "original": "서울함공원 겨울 특별전시 ‘얼음왕국으로의 초대’",
+    "kind": "festival",
+    "category": "冬季主題展覽",
+    "venue": "望遠漢江公園內首爾艦公園",
+    "description": "冬季主題陳設及合照區。10:00至18:00，最晚17:30入場，週一及元旦休館。",
+    "sourceUrl": "https://hangang.seoul.go.kr/www/eventMng/detail.do?evntSn=492&mid=538",
+    "verified": "2026-12-18",
+    "evidence": "首爾市未來漢江本部＋首爾市",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11440",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "麻浦區",
+    "start": "2026-11-14",
+    "end": "2027-01-31",
+    "sources": [
+      {
+        "name": "首爾市未來漢江本部",
+        "url": "https://hangang.seoul.go.kr/www/eventMng/detail.do?evntSn=492&mid=538"
+      },
+      {
+        "name": "首爾市",
+        "url": "https://www.seoul.go.kr/festa/hangang/y2026/programs?article=47346"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-seoul-banpo-rudolph-yacht-2026",
+    "title": "盤浦漢江聖誕馴鹿遊艇",
+    "original": "한강 크리스마스 루돌프 요트 투어",
+    "kind": "festival",
+    "category": "冬季戶外活動",
+    "venue": "盤浦漢江公園 Sebitseom 遊艇碼頭",
+    "description": "14:00至22:00依場次，含安全說明約60分鐘。惡劣天候可能取消，場次以主辦公告為準。",
+    "sourceUrl": "https://www.seoul.go.kr/festa/hangang/y2026/programs?article=47344",
+    "verified": "2026-12-18",
+    "evidence": "首爾市",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11650",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "瑞草區",
+    "start": "2026-12-19",
+    "end": "2026-12-27",
+    "sources": [
+      {
+        "name": "首爾市",
+        "url": "https://www.seoul.go.kr/festa/hangang/y2026/programs?article=47344"
+      }
+    ]
   }
 ]
