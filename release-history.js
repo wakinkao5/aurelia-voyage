@@ -1,6 +1,9 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.4.19',date:'2026-12-17',title:'大阪景點實景照片補強',material:false,sections:{
+    '日本資料':['補上已核對地點與授權的大阪景點實景照片，保留每張照片的來源及授權標示。']
+  }},
   {version:'V2.4.18',date:'2026-12-17',title:'日本景點名稱與餐飲分店查核',material:false,sections:{
     '日本資料':['補入奈良官方繁中與日文名稱、已查核的京阪與關西餐飲分店來源，以及合格實景照。沒有改動韓國景點資料或行程。']
   }},

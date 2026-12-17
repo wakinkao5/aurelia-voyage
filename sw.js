@@ -3,7 +3,7 @@ const prefix = 'aurelia-voyage-'
 const version = prefix + self.aureliaCacheVersion
 // The Japan dataset is byte-for-byte unchanged in this release. Keep V2.4.10 Japan downloads.
 // Change this data cache key only when a later release changes its Japanese catalogue.
-const catalogueCache=prefix+'2.4.18-20261217-jp-catalogue'
+const catalogueCache=prefix+'2.4.19-20261217-jp-catalogue'
 const krCache=prefix+'2.4.11-20261217-korea-geo-kr-catalogue'
 const previousShell=prefix+'2.4.17-20261217-dual-data-d'
 const scope = self.registration.scope
