@@ -1,0 +1,1742 @@
+[
+  {
+    "id": "kr-visa-90",
+    "category": "entry",
+    "title": "台灣護照到韓國觀光要辦簽證嗎？",
+    "description": "持有效台灣護照短期觀光，外交部列示可免簽停留最多 90 天。免簽不代表保證入境，也不能用於未經許可的受僱工作或長期居留。出發前查台韓官方資料，並把回程或續程機票、第一晚住宿與行程留在手機離線可打開的位置，以便需要時出示。",
+    "verified": "2026-12-17",
+    "scope": "台灣護照短期觀光",
+    "sources": [
+      {
+        "name": "外交部領事事務局｜韓國簽證及入境須知",
+        "url": "https://www.boca.gov.tw/sp-foof-countrycp-01-1-6256a-1.html"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-keta",
+    "category": "entry",
+    "title": "台灣旅客需要申請 K-ETA 嗎？",
+    "description": "依台灣外交部查證公告，台灣護照適用的 K-ETA 臨時豁免延至 2027 年 12 月 31 日。豁免只涉及電子旅行許可，不等於免填入境資料。跨年或改票時，請用實際抵韓日重查公告；若前往工作或就學，不要依短期觀光方式判斷。",
+    "verified": "2026-12-17",
+    "scope": "台灣護照；限公告適用期間",
+    "sources": [
+      {
+        "name": "外交部領事事務局｜韓國簽證及入境須知",
+        "url": "https://www.boca.gov.tw/sp-foof-countrycp-01-1-6256a-1.html"
+      },
+      {
+        "name": "韓國法務部｜電子入境卡官方指南",
+        "url": "https://e-arrivalcard.go.kr/portal/guide/eacGuide.do?locale=EN"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-arrival-outage",
+    "category": "entry",
+    "title": "電子入境卡若維修，怎麼辦？",
+    "description": "若韓國官方公告電子入境卡維修，出發前請確認當期是否改填紙本，以及可在哪裡領取。把第一晚飯店的韓文地址與聯絡方式備妥，機上或落地後可填寫。不要付費請人繞過停機，或把護照資料交給陌生網站；以抵韓當日公告為準。",
+    "verified": "2026-12-17",
+    "scope": "入境卡備用流程；當期公告優先",
+    "sources": [
+      {
+        "name": "外交部領事事務局｜韓國簽證及入境須知",
+        "url": "https://www.boca.gov.tw/sp-foof-countrycp-01-1-6256a-1.html"
+      },
+      {
+        "name": "韓國法務部｜電子入境卡官方指南",
+        "url": "https://e-arrivalcard.go.kr/portal/guide/eacGuide.do?locale=EN"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-arrival-window",
+    "category": "entry",
+    "title": "電子入境卡哪時可填，會收費嗎？",
+    "description": "電子入境卡服務正常時，可於抵韓前 3 天起（韓國時間）在官方平台免費提交。先準備護照、抵達航班、住宿地址和聯絡資訊；送出後可離線保存完成資訊。若官網另有維修或紙本措施，以當期公告為準，不要在仿冒頁面輸入護照或付款。",
+    "verified": "2026-12-17",
+    "scope": "一般電子填報流程；另查臨時措施",
+    "sources": [
+      {
+        "name": "韓國法務部｜電子入境卡官方指南",
+        "url": "https://e-arrivalcard.go.kr/portal/guide/eacGuide.do?locale=EN"
+      },
+      {
+        "name": "外交部領事事務局｜韓國簽證及入境須知",
+        "url": "https://www.boca.gov.tw/sp-foof-countrycp-01-1-6256a-1.html"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-arrival-change",
+    "category": "entry",
+    "title": "填完入境卡後換飯店，要怎麼更新？",
+    "description": "已提交電子入境卡，可依官方指南在入境審查前於原平台查詢及修正住宿、離境日期等資料。若當時適用紙本，請填實際資訊；分段住宿可先準備第一晚的韓文店名和地址。更改班機或機場後，重新核對填報資料是否仍與實際航班相符。",
+    "verified": "2026-12-17",
+    "scope": "韓國入境卡填報",
+    "sources": [
+      {
+        "name": "韓國法務部｜電子入境卡官方指南",
+        "url": "https://e-arrivalcard.go.kr/portal/guide/eacGuide.do?locale=EN"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-passport-stay",
+    "category": "entry",
+    "title": "護照效期快到了，還能出發嗎？",
+    "description": "先核對護照到期日、在韓停留日與航空公司針對該護照的登機要求。不要只看能否免簽就買不可退的票；效期很短、有污損、曾換發或姓名與機票不一致時，先向承運航空公司及韓方確認。若更新護照，訂位及已填的入境資料也要重核。",
+    "verified": "2026-12-17",
+    "scope": "出發前證件核對",
+    "sources": [
+      {
+        "name": "外交部領事事務局｜韓國簽證及入境須知",
+        "url": "https://www.boca.gov.tw/sp-foof-countrycp-01-1-6256a-1.html"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-customs-food",
+    "category": "entry",
+    "title": "從台灣帶食物入韓國要注意什麼？",
+    "description": "韓國對肉類及部分農畜產品有海關與檢疫限制。台灣旅客不要攜帶豬肉產品入韓；其他食物先看實際成分，不要以真空包裝或熟食來判斷。需申報的品項備妥原包裝標示及相關文件；分不清時主動詢問海關，而不是跟別人走同一條通道。",
+    "verified": "2026-12-17",
+    "scope": "入境韓國；依食物成分與來源",
+    "sources": [
+      {
+        "name": "韓國關稅廳｜旅客申報",
+        "url": "https://m.customs.go.kr/tms/html/mos/psnr/MOS4001004S.do"
+      },
+      {
+        "name": "外交部領事事務局｜韓國簽證及入境須知",
+        "url": "https://www.boca.gov.tw/sp-foof-countrycp-01-1-6256a-1.html"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-customs-cash",
+    "category": "entry",
+    "title": "帶很多現金入韓國需要申報嗎？",
+    "description": "入境攜帶的外幣、韓元及規定所列支付工具合計超過等值 1 萬美元，須向韓國海關申報。不要只數單一幣別；接近門檻或持有支票時，先核對海關的折算及申報範圍。若需申報，通關前主動處理並保留憑證，方便後續查驗。",
+    "verified": "2026-12-17",
+    "scope": "入境韓國；合併等值金額",
+    "sources": [
+      {
+        "name": "韓國關稅廳｜外幣申報",
+        "url": "https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?cntntsId=5124&mi=10369"
+      },
+      {
+        "name": "外交部領事事務局｜韓國簽證及入境須知",
+        "url": "https://www.boca.gov.tw/sp-foof-countrycp-01-1-6256a-1.html"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-controlled-medicine",
+    "category": "entry",
+    "title": "個人用藥可以直接帶去韓國嗎？",
+    "description": "是否列管以韓國規定為準，不能以台灣可合法處方推定免申請。若因治療必須攜帶韓方列管藥品，外交部提醒應事先取得韓國食品醫藥安全處許可，隨身攜帶診斷證明與處方。先把成分、規格和總量列好，按韓方官方期限預留申請時間。",
+    "verified": "2026-12-17",
+    "scope": "個人治療藥品，不代替官方許可",
+    "sources": [
+      {
+        "name": "外交部領事事務局｜韓國簽證及入境須知",
+        "url": "https://www.boca.gov.tw/sp-foof-countrycp-01-1-6256a-1.html"
+      },
+      {
+        "name": "韓國食品醫藥安全處｜自用列管藥品許可",
+        "url": "https://nedrug.mfds.go.kr/CCAAI01/init"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-return-meat",
+    "category": "entry",
+    "title": "韓國肉乾、香腸或含肉泡麵可以帶回台灣嗎？",
+    "description": "不建議攜帶肉乾、香腸或明確含肉的食品回台。可否入境須依原料、製法、產地及台灣當期檢疫公告，不能以熟食或真空包裝判斷。購買泡麵等加工食品前可先核對料包；若已攜帶或成分不明，抵台後主動向檢疫站詢問。回程前可先清點行李。",
+    "verified": "2026-12-17",
+    "scope": "返回台灣；依當期檢疫規定",
+    "sources": [
+      {
+        "name": "農業部防檢署｜動物產品檢疫",
+        "url": "https://www.aphia.gov.tw/ws.php?id=10726"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-carry-on-liquids",
+    "category": "entry",
+    "title": "液體伴手禮可以放手提行李嗎？",
+    "description": "從仁川國際線出境，液體、膠狀與噴霧品須按安檢規則分裝。一般單瓶容器不超過 100 毫升，集中放在 1 公升以內的透明可封口袋。不要只看實際剩量；醬料、美妝與轉機免稅品另看包裝和下一站要求，大瓶能否託運請向航空公司確認。",
+    "verified": "2026-12-17",
+    "scope": "仁川出境國際線；特例及轉機另查",
+    "sources": [
+      {
+        "name": "仁川國際機場｜出境安檢",
+        "url": "https://www.airport.kr/ap_en/1432/subview.do"
+      },
+      {
+        "name": "外交部領事事務局｜韓國簽證及入境須知",
+        "url": "https://www.boca.gov.tw/sp-foof-countrycp-01-1-6256a-1.html"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-police-112",
+    "category": "emergency",
+    "title": "在韓國遇到偷竊或人身危險，要打給誰？",
+    "description": "韓國警察緊急電話 112。先到安全位置，再說明事情、所在地址、地標和是否有人受傷；不知道門牌，可用最近的車站出口或商家招牌定位。不要自行追趕或接觸可疑人員。需要向保險公司申請理賠時，另向處理員警索取報案證明。",
+    "verified": "2026-12-17",
+    "scope": "韓國境內人身安全",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜緊急求助",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140060"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-medical-119",
+    "category": "emergency",
+    "title": "火災或緊急傷病怎麼求助？",
+    "description": "在韓國遇到火災、嚴重受傷或其他需緊急救援的情況，打 119。優先告知韓文地址或店名、所在樓層與入口，再簡短說明受困或受傷人數。若手機只顯示地圖，先讀身邊可見的地標給接線員；依指示移動，不要等旅伴到齊才求救。",
+    "verified": "2026-12-17",
+    "scope": "韓國境內緊急救援",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜緊急求助",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140060"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-tourist-1330",
+    "category": "emergency",
+    "title": "1330 和 112、119 有什麼不同？",
+    "description": "1330 是韓國觀光公社的旅遊諮詢與語言協助，可詢問交通、住宿和觀光服務。遇到立即危險先撥 112；緊急醫療或火災先撥 119，不要先等旅遊諮詢。使用境外門號或需要中文服務時，先看官網列出的撥打方式與語言選項。",
+    "verified": "2026-12-17",
+    "scope": "韓國旅遊諮詢；並非警消專線",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜緊急求助",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140060"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-taipei-seoul",
+    "category": "emergency",
+    "title": "台灣旅客在首爾遇重大急難找哪裡？",
+    "description": "依情況先向韓國警消求助，並可聯繫駐韓國台北代表部急難專線。出發前可把官方頁及急難電話存成離線資料；若已安全，再整理住宿、同行人、警局或院所名稱。急難服務不是訂票或一般觀光問路專線，普通行政問題請走代表部一般聯絡管道。",
+    "verified": "2026-12-17",
+    "scope": "台灣旅客重大急難；首爾及適用轄區",
+    "sources": [
+      {
+        "name": "外交部領事事務局｜駐韓國台北代表部",
+        "url": "https://www.boca.gov.tw/sp-foof-countrycp-03-1-6256a-03-1.html"
+      },
+      {
+        "name": "韓國觀光公社｜緊急求助",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140060"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-taipei-busan",
+    "category": "emergency",
+    "title": "在釜山及周邊遇到重大急難找誰？",
+    "description": "依事件先向韓國警方或消防求助，再按所在區域聯絡駐韓國台北代表部釜山辦事處。把官方聯絡頁、主要行程及住宿韓文地址離線保存，電話接通後先說明位置與所需協助。簽證、文件或行程詢問，則使用辦事處的一般聯絡方式。",
+    "verified": "2026-12-17",
+    "scope": "台灣旅客重大急難；釜山辦事處轄區",
+    "sources": [
+      {
+        "name": "外交部領事事務局｜駐釜山辦事處",
+        "url": "https://www.boca.gov.tw/sp-foof-countrycp-03-2-aff61-03-1.html"
+      },
+      {
+        "name": "韓國觀光公社｜緊急求助",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140060"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-passport-lost",
+    "category": "emergency",
+    "title": "護照遺失後第一步要做什麼？",
+    "description": "先確定自己安全，再向當地警方報案，索取可交給駐外館處的報案證明。聯絡適當的台北代表部時，告知原訂離境時間、是否有身分證或影本及是否需要緊急旅行文件。不要假定護照影本可以直接登機，也不要把證件照片發到公開社團。",
+    "verified": "2026-12-17",
+    "scope": "台灣旅客證件遺失",
+    "sources": [
+      {
+        "name": "外交部領事事務局｜旅外急難服務",
+        "url": "https://www.boca.gov.tw/cp-88-245-94c13-1.html"
+      },
+      {
+        "name": "外交部領事事務局｜駐韓國台北代表部",
+        "url": "https://www.boca.gov.tw/sp-foof-countrycp-03-1-6256a-03-1.html"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-consular-help",
+    "category": "emergency",
+    "title": "駐外館處能代付醫藥費或幫忙改票嗎？",
+    "description": "駐外館處急難服務著重聯繫、資訊與必要協助，不等同醫療付款或旅遊客服。若需要現場救護先打 119；情況穩定後儘快請同行者聯絡保險公司，並保留診斷、收據、航班與住宿資料。改票或安排住宿則向航空公司、旅館或原訂購平台聯繫。",
+    "verified": "2026-12-17",
+    "scope": "台灣旅客；醫療付款及理賠依保單",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜緊急求助",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140060"
+      },
+      {
+        "name": "外交部領事事務局｜旅外急難服務",
+        "url": "https://www.boca.gov.tw/cp-88-245-94c13-1.html"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-trip-register",
+    "category": "emergency",
+    "title": "海外遇到天災前，怎麼讓家人掌握行程？",
+    "description": "出國前可使用台灣領事事務局的出國登錄留下旅程及緊急聯絡人，另外把住宿、航班與第二個聯絡方式留給信任的人。遭遇天災時先遵從當地警消或住宿方指示；移動到新地點而且安全後，再主動傳所在位置給親友，不必等社群轉發。",
+    "verified": "2026-12-17",
+    "scope": "台灣旅客出國前及災害應變",
+    "sources": [
+      {
+        "name": "外交部領事事務局｜出國登錄",
+        "url": "https://www.boca.gov.tw/sp-abre-main-1.html"
+      },
+      {
+        "name": "外交部領事事務局｜旅外急難服務",
+        "url": "https://www.boca.gov.tw/cp-88-245-94c13-1.html"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-hospital-language",
+    "category": "emergency",
+    "title": "在韓國看醫生不會韓文怎麼辦？",
+    "description": "有急症先撥 119，不必先自行找會說中文的診所。一般就醫可請住宿櫃台或 1330 協助詢問；若預約國際門診，也應核對語言和服務時段。出發前整理用藥成分、過敏及重要病史，與護照一併準備，避免臨時無法用外語說明。",
+    "verified": "2026-12-17",
+    "scope": "韓國旅客求助及就醫溝通",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜緊急求助",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140060"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-safety-phone",
+    "category": "emergency",
+    "title": "遇到緊急事件，但手機沒有網路怎麼辦？",
+    "description": "重要電話、地址和旅伴聯絡資訊，出發前存成離線可讀的圖片或紙本。若現地手機也無法打電話，可請車站、商店或住宿人員協助聯絡 112 或 119。先說能看到的車站出口、商家招牌或門牌，不必等地圖定位或重新連上行動網路。",
+    "verified": "2026-12-17",
+    "scope": "韓國境內求援",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜緊急求助",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140060"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-domestic-contact",
+    "category": "emergency",
+    "title": "人在台灣的家人要怎麼協助聯絡外交部？",
+    "description": "若親友在韓國遭遇重大急難，家人在台灣可撥外交部急難救助專線 0800-085-095。先備妥當事人姓名、可能的所在區域、住宿、同行者及最後聯絡時間。若現地仍有傷病或危險，請能聯絡到現場的人優先求助韓國警察或消防。",
+    "verified": "2026-12-17",
+    "scope": "從台灣聯絡外交部急難服務",
+    "sources": [
+      {
+        "name": "外交部領事事務局｜韓國簽證及入境須知",
+        "url": "https://www.boca.gov.tw/sp-foof-countrycp-01-1-6256a-1.html"
+      },
+      {
+        "name": "外交部領事事務局｜駐韓國台北代表部",
+        "url": "https://www.boca.gov.tw/sp-foof-countrycp-03-1-6256a-03-1.html"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-minimum",
+    "category": "tax",
+    "title": "在韓國買多少才可能退稅？",
+    "description": "在參與韓國退稅的店家，單筆一般至少 15,000 韓元才可能達到門檻，仍需符合旅客及商品攜出條件。結帳前請物色店家標示，再向店員確認同筆付款的商品能否一起辦理。不同店的付款通常各自開單，不宜自己相加判定。",
+    "verified": "2026-12-17",
+    "scope": "韓國一般購物退稅",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜綜合免稅退稅指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=489&vcontsId=248768"
+      },
+      {
+        "name": "韓國觀光公社｜免稅與退稅",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140923"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-store-sign",
+    "category": "tax",
+    "title": "門口寫 Tax Free 就一定會現場退稅嗎？",
+    "description": "不一定。部分店舖可結帳時辦即時退稅，有些只開退稅單，須到指定市區或離境站點辦理。付款前請出示護照、確認店家提供哪種方式及退稅業者；拿到單據後先看辦理地點、期限和款項是否已折抵，不要把不同流程混用。不清楚時在結帳前問。",
+    "verified": "2026-12-17",
+    "scope": "參與退稅店家；依業者流程",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜綜合免稅退稅指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=489&vcontsId=248768"
+      },
+      {
+        "name": "韓國觀光公社｜免稅與退稅",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140923"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-instant-cap",
+    "category": "tax",
+    "title": "店內即時退稅有金額上限嗎？",
+    "description": "按韓國觀光公社繁中指南，店內即時退稅的單筆門檻為 15,000 韓元以上、未滿 100 萬韓元，且旅行期間總消費金額不超過 500 萬韓元。這不是一般出境退稅的同一套上限；若未達即時退稅條件，先向店家詢問可否開立其他流程所需文件。",
+    "verified": "2026-12-17",
+    "scope": "韓國店內即時退稅；出發前再查",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜綜合免稅退稅指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=489&vcontsId=248768"
+      },
+      {
+        "name": "韓國觀光公社｜免稅與退稅",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140923"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-passport-at-store",
+    "category": "tax",
+    "title": "退稅購物時，為什麼要帶護照？",
+    "description": "退稅按旅客身分辦理，建議在付款前告訴店員並出示護照。一般刷卡簽單和消費明細不一定是退稅文件，收單後請當場核對姓名、金額、商品及是否已折抵。不同店可能要求不同資料；不要把護照交給非官方的陌生代辦服務。最好另存單據影本。",
+    "verified": "2026-12-17",
+    "scope": "韓國退稅商戶",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜綜合免稅退稅指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=489&vcontsId=248768"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-three-months",
+    "category": "tax",
+    "title": "買完退稅商品多久要帶出韓國？",
+    "description": "符合資格的商品，一般需從購買日起三個月內帶出韓國，並依實際辦理流程完成攜出確認。若改票或韓國不是最後一段行程，先核對離境日與規則。保留退稅單與購物明細，商品若需給海關查看，別到機場才從已託運行李找。也請記下購買日期。",
+    "verified": "2026-12-17",
+    "scope": "一般購物攜出退稅",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜綜合免稅退稅指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=489&vcontsId=248768"
+      },
+      {
+        "name": "韓國觀光公社｜免稅與退稅",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140923"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-luggage-order",
+    "category": "tax",
+    "title": "退稅商品要託運，機場順序怎麼排？",
+    "description": "先確認是否要展示退稅商品或取得攜出確認，再告知報到櫃台商品已放進託運箱。不要先讓行李送走才找海關。各機場的海關、機台與領款櫃位位置不同；把護照、退稅單和商品放在容易取出的位置，並依出發機場指引多留時間。",
+    "verified": "2026-12-17",
+    "scope": "韓國出境機場；實際動線依公告",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜綜合免稅退稅指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=489&vcontsId=248768"
+      },
+      {
+        "name": "仁川國際機場｜出境安檢",
+        "url": "https://www.airport.kr/ap_en/1432/subview.do"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-refund-kiosk",
+    "category": "tax",
+    "title": "掃完機場退稅單就代表收到款項嗎？",
+    "description": "不一定。機台可能只完成資料登錄或海關攜出確認，之後還要依退稅單指示領現、完成刷退資料或投遞文件。先看機台是否顯示辦理完成及退款方式，保存確認畫面和業者編號；有疑問時找該業者指定服務櫃位，而非重覆送單。",
+    "verified": "2026-12-17",
+    "scope": "韓國出境退稅；依退稅業者",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜綜合免稅退稅指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=489&vcontsId=248768"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-city-refund",
+    "category": "tax",
+    "title": "市區先領到退稅，出境還要做什麼？",
+    "description": "市區領到預退款不代表已完成商品攜出確認。部分流程需要信用卡擔保，離境時再向機台或海關辦理，未完成時可能被追扣。拿到文件就查看機場的攜出辦法及期限；在全部步驟確認前，保留單據，不要以看到款項就當作流程已結束。",
+    "verified": "2026-12-17",
+    "scope": "韓國市區預先退稅；依業者",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜綜合免稅退稅指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=489&vcontsId=248768"
+      },
+      {
+        "name": "韓國觀光公社｜免稅與退稅",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140923"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-dutyfree-distinction",
+    "category": "tax",
+    "title": "免稅店和一般商店退稅是一回事嗎？",
+    "description": "免稅店在符合條件時以免稅方式販售；一般店家的 Tax Refund 則是辦即時折抵或開立單據，讓旅客依程序退回部分款項。比價應看總實付金額、要在哪裡領貨、是否另辦退稅和返台申報規則；不要把一件商品同時算成兩次優惠。",
+    "verified": "2026-12-17",
+    "scope": "韓國免稅購物及退稅比較",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜綜合免稅退稅指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=489&vcontsId=248768"
+      },
+      {
+        "name": "韓國觀光公社｜免稅與退稅",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140923"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-refund-rate",
+    "category": "tax",
+    "title": "購物退稅會拿到標示稅率的全額嗎？",
+    "description": "不要把商品標示稅率直接當成最後的入帳比例。商品明細、退稅方式、業者手續費及實際兌付幣別都可能影響金額。擬定預算先用實付價，再看退稅文件上的退款額。若只差少量才達門檻，也先比較多買商品的支出是否值得。逐店確認較準。",
+    "verified": "2026-12-17",
+    "scope": "韓國購物退稅金額估算",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜綜合免稅退稅指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=489&vcontsId=248768"
+      },
+      {
+        "name": "韓國觀光公社｜免稅與退稅",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140923"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-refund-missing",
+    "category": "tax",
+    "title": "退稅還沒入帳，要怎麼查？",
+    "description": "先找出退稅單上的服務業者、交易編號、出境日與選擇的退款方式，再按業者正式查詢管道辦理。信用卡退款時間依業者與銀行而異；也可先看刷卡帳單是否用不同日期入帳。不要為了追查把護照完整照片或卡片安全碼貼在公開留言。",
+    "verified": "2026-12-17",
+    "scope": "已離境退稅；依業者與發卡行",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜綜合免稅退稅指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=489&vcontsId=248768"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-tmoney",
+    "category": "transport",
+    "title": "第一次到韓國要買 Tmoney 嗎？",
+    "description": "如果常搭地鐵或市區公車，Tmoney、EZL 這類可儲值的交通卡比每趟買票方便。可到便利商店或標示的售點詢問，卡片費和儲值分開計算。先小額加值，不要把整趟現金都存進去；離境前再查卡種可退餘額、手續費及指定退費地點。",
+    "verified": "2026-12-17",
+    "scope": "一般城市交通；依卡種",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜交通卡",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140663"
+      },
+      {
+        "name": "韓國觀光公社｜地鐵",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140890"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-metro-ticket",
+    "category": "transport",
+    "title": "只有一趟地鐵，也需要買儲值卡嗎？",
+    "description": "不一定。部分地鐵站可用售票機買單程票，依城市規則可能有可退的押金，到站出閘後找回收機即可。若之後還要反覆搭巴士或跨站轉乘，再比較儲值卡與單程票。不熟售票畫面時，可先把要去的車站用韓文和站號記下來。別忘了拿回押金。",
+    "verified": "2026-12-17",
+    "scope": "有單程票機的地鐵站",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜地鐵",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140890"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-transfer-tap",
+    "category": "transport",
+    "title": "搭市區公車，下車也要感應嗎？",
+    "description": "要讓票務系統記錄下車地點與轉乘，搭公車宜上、下車都感應同一張交通卡。同行人若會分開搭乘，不宜共用一張卡刷完才各自下車。轉乘優惠依城市、線路和時限而異，跨區或轉搭另一城市的交通前應核對當地規則，別預設會自動折抵。",
+    "verified": "2026-12-17",
+    "scope": "市區交通；各地制度不同",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜交通卡",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140663"
+      },
+      {
+        "name": "韓國觀光公社｜交通方式",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/planYourTravel/travelInfo/subTransportation.do"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-airport-arex",
+    "category": "transport",
+    "title": "仁川到首爾的機場鐵路怎麼選？",
+    "description": "比較直通列車和各站停車列車。直通適合要先到首爾站的人；各站停車可在其他站轉乘。兩者的車票、停靠與交通卡適用不同。從你抵達的航廈站出發，除了看車程，還要計入候車與後續轉乘；夜班飛機請先查末班和住宿的晚到規則。",
+    "verified": "2026-12-17",
+    "scope": "仁川機場鐵路",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜機場交通",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140885"
+      },
+      {
+        "name": "韓國觀光公社｜交通卡",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140663"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-airport-bus",
+    "category": "transport",
+    "title": "提大行李去飯店，機場巴士會比地鐵方便嗎？",
+    "description": "若住宿附近有巴士站且班次配合抵達時間，機場巴士可省下提行李穿越轉乘通道的麻煩。訂票前核對抵達航廈、上車月台、停靠方向和行李規定。也可用地圖查看下車後有沒有坡道或階梯；若晚上抵達，預先備好末班後的交通。",
+    "verified": "2026-12-17",
+    "scope": "機場接駁；逐線確認",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜機場交通",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140885"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-airport-confusion",
+    "category": "transport",
+    "title": "仁川機場和金浦機場怎麼分？",
+    "description": "兩座機場不是同一地點。看航空公司訂單上的代碼，ICN 為仁川、GMP 為金浦，再核對航廈和接駁路線。訂機場巴士、列車或接送時，不要只選「首爾機場」。若來回是不同航空公司或有國內轉機，應各自看票面，別套用去程的機場地址。",
+    "verified": "2026-12-17",
+    "scope": "首爾都會區兩座機場",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜機場交通",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140885"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-climate-card",
+    "category": "transport",
+    "title": "首爾氣候同行卡適合排滿跨區行程嗎？",
+    "description": "不一定。短期方案有適用路線和站點，不能當作全韓或首都圈全線通用票。用買票當日的首爾市政府適用表核對每段進站、出站與機場路線，再拿乘車筆數比較；超出範圍要準備其他付款方式，不要只因住在首爾就預設全程都能使用。",
+    "verified": "2026-12-17",
+    "scope": "首爾短期市區交通；適用範圍會調整",
+    "sources": [
+      {
+        "name": "首爾市政府｜氣候同行卡",
+        "url": "https://english.seoul.go.kr/policy/transportation/climate-card/"
+      },
+      {
+        "name": "韓國觀光公社｜交通卡",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140663"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-korail-tickets",
+    "category": "transport",
+    "title": "KTX 到車站買就好，還是應該先訂？",
+    "description": "時間固定、週末或連假出發，建議先到 KORAIL 官網查有位車次。訂票須確認出發和抵達站、方向與日期，不能以城市代替站名。安排早班車時，把住宿到車站與進站所需時間算進去；有大行李、長輩或同行小孩時多預留移動時間。",
+    "verified": "2026-12-17",
+    "scope": "KORAIL 列車；依車次",
+    "sources": [
+      {
+        "name": "KORAIL｜官方票務",
+        "url": "https://www.korail.com/global/eng/main"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-korail-pass",
+    "category": "transport",
+    "title": "KORAIL Pass 可以搭 SRT 或地鐵嗎？",
+    "description": "KORAIL 外國旅客通行券不是所有列車的共用票。官方票務列明 SRT、都會地鐵等不在適用範圍。即使想搭的 KTX 在範圍內，也要先查看選位和搭乘條件；把想搭的每段單買票價加總後，再比較通行券，不要只數旅行天數。",
+    "verified": "2026-12-17",
+    "scope": "KORAIL Pass；依票種與營運規則",
+    "sources": [
+      {
+        "name": "KORAIL｜官方票務",
+        "url": "https://www.korail.com/global/eng/main"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-bus-intercity",
+    "category": "transport",
+    "title": "高速巴士和市外巴士要去哪一座客運站？",
+    "description": "不少城市有不只一個客運站，不同路線可能從不同站發車。訂票時同時比對韓文站名、地圖地址及目的地，不要只選出發城市。若火車不到某個中小城市，可改查市外巴士，並先查回程末班；往返也可能用不同的站牌或月台。提早到站認月台。",
+    "verified": "2026-12-17",
+    "scope": "城際客運；依路線",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜高速及市外客運",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140887"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-taxi-address",
+    "category": "transport",
+    "title": "搭計程車不會韓文，怎麼說目的地？",
+    "description": "先準備目的地的韓文店名、道路門牌及地圖定位；附近地標可輔助，但不要只給中文譯名。上車前確認分店、車種及付款方式。下車可保留收據；若不慎把物品留在車上，報行程與車輛資訊，會比只記得車身顏色容易查詢。也可記下上車時間。",
+    "verified": "2026-12-17",
+    "scope": "韓國計程車",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜計程車",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140891"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-transit-exits",
+    "category": "transport",
+    "title": "同一座大地鐵站，要記哪個出口嗎？",
+    "description": "要。商圈大站的各出口可能通往不同街區。出發前把站號、轉乘路線及出口編號一起保存；推行李、帶小孩或使用輪椅時，再核對有電梯的出入口。用附近友善地標輔助辨識，別把地圖上最短的步行路線當成一定無階梯。地圖的距離僅供參考。",
+    "verified": "2026-12-17",
+    "scope": "都會地鐵；無障礙按各站查詢",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜地鐵",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140890"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-local-maps",
+    "category": "transport",
+    "title": "查韓國交通時要用哪種地圖？",
+    "description": "可用具韓國詳細路網的 NAVER Map 或 Kakao Map 交叉比對，末班與停駛仍看營運方公告。建議用韓文門牌、店名或站號搜尋，把出口、末班及目的地另存。介面改成中文後仍有店家只用韓文，跨分店不要只對照中文翻譯。",
+    "verified": "2026-12-17",
+    "scope": "導航輔助；依交通公告",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜交通 App 指南",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1590040"
+      },
+      {
+        "name": "韓國觀光公社｜韓國自駕",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140894"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-car-documents",
+    "category": "transport",
+    "title": "台灣旅客租車自駕要帶什麼文件？",
+    "description": "租車前先問業者接受哪種台灣駕照文件，是否需備國際駕照及台灣本國駕照正本，再確認年齡、駕齡、信用卡、保險及還車規則。網路預約成功不等於文件已被審核。不同業者或車種可能有額外限制，付款前宜取得明確答覆。可截圖留存租車條款。",
+    "verified": "2026-12-17",
+    "scope": "自駕；台韓規定與租車商要求",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜韓國自駕",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140894"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-last-train",
+    "category": "transport",
+    "title": "接近末班才出門，怎麼避免被困在轉乘站？",
+    "description": "分開查第一段最後班次、接得上的末段車及目的地出口，不是只看起站末班。假日、方向及支線不同可能使最後一班提早。規劃演出或夜景回程時，先把票務頁截圖，順手備好可到住宿的夜間公車或計程車方案，不必臨時從頭找。",
+    "verified": "2026-12-17",
+    "scope": "城市交通；依日期、方向與班次",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜地鐵",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140890"
+      },
+      {
+        "name": "韓國觀光公社｜交通方式",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/planYourTravel/travelInfo/subTransportation.do"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-budgetroom",
+    "category": "stay",
+    "title": "韓國住宿怎麼挑，不只看每晚價格？",
+    "description": "把住宿、拖行李的路、往返交通和取消條件一起比較。市中心看似距離短，但從沒有電梯的出口拖行李不見得好走；較遠的房價雖低，連續幾天多次轉乘也要計入時間和交通費。先固定兩三天主要目的地，再選不必來回繞路的住宿。",
+    "verified": "2026-12-17",
+    "scope": "住宿比較；依交通與館方實況",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜住宿類型",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140835"
+      },
+      {
+        "name": "韓國觀光公社｜旅行預算",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=466&vcontsId=140638"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-hanok-bed",
+    "category": "stay",
+    "title": "住韓屋一定要睡地板嗎？",
+    "description": "韓屋的床型與浴室依業者和房間而異，不能只從「韓屋」名稱推定。想睡床、需要較高座面或帶長輩同行，先確認床型、門檻、廁所是否獨立及暖房方式。查看訂的是實際房型還是示意照片，並問巷道能否讓計程車或接送直接到門口。",
+    "verified": "2026-12-17",
+    "scope": "韓屋住宿；依房型",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜韓屋住宿",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140837"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-guesthouse-shared",
+    "category": "stay",
+    "title": "Guesthouse 一定要和陌生人同房嗎？",
+    "description": "不一定。有些有多人宿舍，也備獨立房；部分共用浴室或廚房。付款前看清是預訂一張床還是一間房，並核對男女房、寢具、置物櫃、衛浴與安靜時段。若在意夜間聚會或需要半夜到館，請先向館方取得明確答覆，不要只看房型照片。",
+    "verified": "2026-12-17",
+    "scope": "民宿及青年旅館；依房型",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜Guesthouse",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140838"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-temple-overnight",
+    "category": "stay",
+    "title": "寺院寄宿跟一般旅館有什麼不同？",
+    "description": "寺院寄宿可讓旅客參與寺院日常，有的包含禪修、禮佛或用餐，不只是過夜。場次使用語言、作息、最晚報到、住宿和參與條件均不同；訂前請看官方方案是否需要全程出席。有行動需求、飲食限制或晚到可能的人，宜先告知接待方。",
+    "verified": "2026-12-17",
+    "scope": "寺院寄宿；依寺院及場次",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜寺院住宿",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=139907"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-pension-type",
+    "category": "stay",
+    "title": "韓國住宿寫 Pension，是普通飯店嗎？",
+    "description": "Pension 在韓國旅遊資訊裡是風格各異、常帶休閒度假性質的住宿，不表示固定備有廚房、烤肉設備或接駁。選鄉郊房源時要確認抵達方式、入住人數、周邊是否可採買及設施費；若不開車，也請逐段查離開時公車或計程車是否可用。",
+    "verified": "2026-12-17",
+    "scope": "度假住宿；依房源",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜Pension 住宿",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?menuSn=487&vcontsId=140680"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-included-taxes",
+    "category": "stay",
+    "title": "訂房網站怎麼看最後會收多少？",
+    "description": "先帶入入住日期、完整人數及幣別再比較。看結帳頁是否另列稅費、早餐、停車或加床，也要區分預付、現場付與可退押金。保留最終金額和條款；現場若多出費用，可出示訂單逐項問清，別因第一頁只顯示低價就認定已付完。",
+    "verified": "2026-12-17",
+    "scope": "訂房實務；非固定費率",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜住宿類型",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140835"
+      },
+      {
+        "name": "韓國觀光公社｜旅行預算",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=466&vcontsId=140638"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-late-arrival",
+    "category": "stay",
+    "title": "搭晚班飛機，住宿會留房到半夜嗎？",
+    "description": "不要假設每家都有 24 小時櫃台，小旅館及民宿可能有最後報到時限。訂前用韓國當地日期與時間告知預計到館時間，請館方提供晚到程序或門禁方式。跨午夜要確認訂房起日對得上實際房晚，並把館方聯絡電話存成離線資料。",
+    "verified": "2026-12-17",
+    "scope": "晚入住；依住宿條款",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜住宿類型",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140835"
+      },
+      {
+        "name": "韓國觀光公社｜Guesthouse",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140838"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-luggage-before",
+    "category": "stay",
+    "title": "入住前或退房後能寄放行李嗎？",
+    "description": "各旅館政策不同，要問可寄放日期、服務時段、是否收費及大件行李限制。護照、藥品和貴重物品隨身帶；如果旅館不能寄放，再找附近車站置物櫃或正式寄放點。行程離開同一區前才回去取件的人，宜把來回時間一併算進安排。",
+    "verified": "2026-12-17",
+    "scope": "住宿行李；館方各有規定",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜住宿類型",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140835"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-accessibility-room",
+    "category": "stay",
+    "title": "網站寫無障礙房，帶長輩就一定方便嗎？",
+    "description": "請向館方確認入口是否有階梯、客房與大廳是否同一層、電梯尺寸及浴室扶手。房間能進，不代表外面的坡度和地鐵出入口適合移動。使用輪椅或助行器可先提供實際尺寸，請對方確認門寬與設備，再決定是否預付或買不可退方案。",
+    "verified": "2026-12-17",
+    "scope": "住宿無障礙；逐館確認",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜住宿類型",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140835"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-extra-guests",
+    "category": "stay",
+    "title": "兩大一小訂雙人房，可以直接入住嗎？",
+    "description": "須看房型與住宿規定。先將孩子年齡和所有入住人加入訂單，確認人數上限、床型、是否能加床與早餐按幾人計費。若臨時多一人，先取得館方的書面答覆；有雙人床不等於房型能住三人，免費同住也不必然包含加床和早餐。將答覆與訂單一併保存。",
+    "verified": "2026-12-17",
+    "scope": "家庭訂房；依住宿規定",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜住宿類型",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140835"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-cancel-time",
+    "category": "stay",
+    "title": "韓國飯店免費取消截止以台灣時間算嗎？",
+    "description": "看確認信列出的時區，不能用手機顯示的台灣時間猜。將免費取消和預定扣款時間分開存入行事曆，備註當地時間與換算後的時間；從平台改期後，重新核對新訂單條款，不要以為免費取消期限會照原訂單不變。可設在提前一天提醒，不必等到最後一刻。",
+    "verified": "2026-12-17",
+    "scope": "訂房條款；依個別確認信",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜住宿類型",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140835"
+      },
+      {
+        "name": "韓國觀光公社｜旅行預算",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=466&vcontsId=140638"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-historic-neighborhood",
+    "category": "stay",
+    "title": "住北村韓屋，晚上每條巷子都能散步嗎？",
+    "description": "北村有居民生活，部分紅色管理區限制觀光訪客進入。即使住附近，也要向住宿確認合法到館路線與現場告示。不要把部分區域的時段限制當成整個北村都一樣；晚歸時可走住宿建議的路線，避開住家門口的聚集、拍照和大聲交談。",
+    "verified": "2026-12-17",
+    "scope": "首爾北村指定管理區",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜韓屋住宿",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140837"
+      },
+      {
+        "name": "首爾官方觀光網｜北村韓屋村",
+        "url": "https://english.visitseoul.net/area/Bukchon-Hanok-Village/ENP000261"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-parking-room",
+    "category": "stay",
+    "title": "訂飯店自駕，地圖上有停車場就能停嗎？",
+    "description": "先確認停車場是住宿自有、合作或公用，是否要預留、限車高、限進出時段或另收費。租休旅車、夜間報到或連假前往時，請館方提供入口門牌和停滿時的替代方案。不要只用住宿門口當導航終點，也要問退房當天的最晚取車時間。",
+    "verified": "2026-12-17",
+    "scope": "自駕住宿；依旅館與車型",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜住宿類型",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140835"
+      },
+      {
+        "name": "韓國觀光公社｜韓國自駕",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140894"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-hotel-name",
+    "category": "stay",
+    "title": "同品牌不同分館，怎麼避免訂錯或走錯？",
+    "description": "一起核對中文譯名、韓文全名、道路門牌與最近車站，不能只看品牌。把完整地址、住宿電話和訂位編號存成離線資訊；請計程車送達或寄行李時，也要說分館地址。若地圖顯示多家相似分店，利用官方確認信的門牌定位再出發。",
+    "verified": "2026-12-17",
+    "scope": "住宿名稱及地址核對",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜住宿類型",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140835"
+      },
+      {
+        "name": "韓國觀光公社｜計程車",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140891"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-krw",
+    "category": "payment",
+    "title": "韓國標價怎麼換成新台幣比較？",
+    "description": "韓國一般用韓元計價，縮寫 KRW，也可能標成 ₩ 或 원。比價先用同一個換算基準，看清商家標的是原價、折扣後還是可退稅金額，不要把手機算出的參考匯率當成交割價格。現金兌換、刷卡及提款還可能有各自的手續費。",
+    "verified": "2026-12-17",
+    "scope": "韓元標價與概算",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜貨幣與換匯",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140058"
+      },
+      {
+        "name": "Visa｜海外刷卡與提款",
+        "url": "https://www.visa.com/en-us/personal/travel/travel-cards-and-foreign-transactions"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-card-cash-mix",
+    "category": "payment",
+    "title": "去韓國只帶信用卡就夠了嗎？",
+    "description": "信用卡在不少飯店、百貨和商家可用，但個別攤位、售票設備及交通卡加值不一定能刷你的卡。建議帶少量韓元、小額鈔票和一張分開保管的備用卡。住得離車站遠、逛傳統市場或深夜抵達時，先確認第一段交通和第一餐的付款方式。",
+    "verified": "2026-12-17",
+    "scope": "一般支付；依店家及設備",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜貨幣與換匯",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140058"
+      },
+      {
+        "name": "韓國觀光公社｜交通卡",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140663"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-dcc",
+    "category": "payment",
+    "title": "刷卡機問要用台幣或韓元，該注意什麼？",
+    "description": "選台幣可能是商家或提款機提供的動態貨幣轉換，採用對方匯率及費用。若不想採用，可以拒絕轉換並要求用韓元結帳。最後看刷卡單的幣別和金額；韓元交易的實際換算及發卡行費用，依你的卡片條款，不能只拿手機匯率推算。",
+    "verified": "2026-12-17",
+    "scope": "海外刷卡；不承諾匯率",
+    "sources": [
+      {
+        "name": "Visa｜動態貨幣轉換指南",
+        "url": "https://www.visa.com/en-gb/personal/travel/dynamic-currency-conversion"
+      },
+      {
+        "name": "Visa｜海外刷卡與提款",
+        "url": "https://www.visa.com/en-us/personal/travel/travel-cards-and-foreign-transactions"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-atm",
+    "category": "payment",
+    "title": "在韓國用台灣卡提款，先查哪些費用？",
+    "description": "找標示支援相應卡組織的提款機，再確認台灣卡是否已開通海外提款、提領限額及兩端費用。機台若提出用台幣換算，可先看清匯率再決定。若拿信用卡而非提款卡操作，交易可能是預借現金，請先向發卡行查利息與手續費。有疑問先問發卡行。",
+    "verified": "2026-12-17",
+    "scope": "海外提款；依銀行與卡別",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜貨幣與換匯",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140058"
+      },
+      {
+        "name": "Visa｜動態貨幣轉換指南",
+        "url": "https://www.visa.com/en-gb/personal/travel/dynamic-currency-conversion"
+      },
+      {
+        "name": "Visa｜海外刷卡與提款",
+        "url": "https://www.visa.com/en-us/personal/travel/travel-cards-and-foreign-transactions"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-where-exchange",
+    "category": "payment",
+    "title": "韓元先在台灣換，還是到韓國再換？",
+    "description": "不必假設某一邊永遠便宜。比較同一時間、同一筆台幣可以拿到的韓元實收額，把手續費和跑一趟的交通算進去。可先準備抵達後第一段交通與簡單餐費；現金要在哪裡補，再看換匯點的營業與落地時間，避免半夜臨時找不到。",
+    "verified": "2026-12-17",
+    "scope": "匯率依時間、地點與通路",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜貨幣與換匯",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140058"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-hotel-hold",
+    "category": "payment",
+    "title": "飯店收押金，為何信用卡可用額度先變少？",
+    "description": "住宿要求刷押金前，問清是預授權還是已收款、何時解除及是否要用原卡。退房後若仍看得到金額，請先核對是在待入帳還是已正式請款，再用保留的單據請旅館與發卡行查交易。房費與押金可能分列，不要把兩筆不同項目當成重複。",
+    "verified": "2026-12-17",
+    "scope": "依住宿與發卡行條款",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜住宿類型",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140835"
+      },
+      {
+        "name": "Visa｜海外刷卡與提款",
+        "url": "https://www.visa.com/en-us/personal/travel/travel-cards-and-foreign-transactions"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-declined-card",
+    "category": "payment",
+    "title": "刷卡錯誤或跳出兩筆通知，要一直重刷嗎？",
+    "description": "不要連續盲刷。先看刷卡機結果和銀行通知，請收銀員確認前一筆是否已送出；確認後再換備用卡或現金。保留拒絕訊息、簽單與交易時間。如多筆都正式入帳，透過發卡行的官方管道查詢，不要在公開社團貼信用卡照片或交易明細。",
+    "verified": "2026-12-17",
+    "scope": "信用卡交易查核",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜貨幣與換匯",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140058"
+      },
+      {
+        "name": "Visa｜海外刷卡與提款",
+        "url": "https://www.visa.com/en-us/personal/travel/travel-cards-and-foreign-transactions"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-wallet-fallback",
+    "category": "payment",
+    "title": "只帶手機錢包，不帶實體卡可以嗎？",
+    "description": "不建議只靠手機。店家可感應付款，不表示一定支援台灣的手機錢包、卡組織和發卡行。隨身帶實體卡與小額韓元；手機缺電、端末機故障或退款要核對原卡時，才有替代方案。也不要把全部付款方式與現金放在同一件行李內。",
+    "verified": "2026-12-17",
+    "scope": "手機付款；依設備及發卡行",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜貨幣與換匯",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140058"
+      },
+      {
+        "name": "Visa｜海外刷卡與提款",
+        "url": "https://www.visa.com/en-us/personal/travel/travel-cards-and-foreign-transactions"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-voltage",
+    "category": "daily",
+    "title": "台灣買的充電器到韓國能直接用嗎？",
+    "description": "韓國一般是 220V、60Hz、雙圓孔插座。先看設備輸入標籤，若支援 100–240V 通常只需配合插孔的轉接頭；只支援 110V 的設備不要直接插。吹風機、電熱水壺等高瓦數器材尤其要核對，轉接頭不等於能改變電壓的變壓器。",
+    "verified": "2026-12-17",
+    "scope": "韓國一般市電；以設備標示為準",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜電壓及通訊",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/infoHtmlView.do?vcontsId=140059"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-esim",
+    "category": "daily",
+    "title": "第一次用韓國 eSIM，出發前該準備什麼？",
+    "description": "先查手機是否支援 eSIM 且沒有電信鎖，保存啟用說明和客服聯絡方式，確認方案由安裝、啟用或連上指定網路時開始計算。有的方案只供上網，不一定能接聽或收韓國簡訊；如果要訂位或聯繫客運服務，先核對是否要求韓國門號。",
+    "verified": "2026-12-17",
+    "scope": "通訊；依裝置與電信方案",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜電壓及通訊",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/infoHtmlView.do?vcontsId=140059"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-public-wifi",
+    "category": "daily",
+    "title": "有免費 Wi-Fi，還需要行動網路嗎？",
+    "description": "車站和一些公共場所可能有免費 Wi-Fi，但不保證山區、住宿巷弄或換乘途中都能連線。先離線存住宿地址、票券和重要電話，必要時備行動網路。辨認場館公布的網路名稱，不在不明 Wi-Fi 輸入重要密碼或卡片資料，並保留離線地圖。",
+    "verified": "2026-12-17",
+    "scope": "公共網路；涵蓋依現場",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜電壓及通訊",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/infoHtmlView.do?vcontsId=140059"
+      },
+      {
+        "name": "韓國觀光公社｜旅遊便利資訊",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140630"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-timezone",
+    "category": "daily",
+    "title": "韓國比台灣快多少時間？",
+    "description": "韓國比台灣快一小時。航班、列車、預約活動與住宿通知，通常採票券所列的所在地時間。出發前對照手機時區和票面，在行事曆上寫明當地時區。碰到跨午夜航班、訂房取消截止或同日多個預訂時，還要核對日曆日期會不會跟著改變。",
+    "verified": "2026-12-17",
+    "scope": "韓國相對台灣的時差",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜電壓及通訊",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/infoHtmlView.do?vcontsId=140059"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-holidays",
+    "category": "daily",
+    "title": "韓國春節和秋夕，店家是不是都休息？",
+    "description": "不一定。春節、秋夕城際交通需求可能集中，且每家店、博物館與景區有各自的安排。先查當年假期、替代假日，再核對商家及交通公司當天公告。連假規劃至少準備同區備案，別將官網的一般平日營業或列車時刻，直接拿來當作假期班表。",
+    "verified": "2026-12-17",
+    "scope": "韓國公眾假期；逐年及逐館核對",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜公共假日",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140038"
+      },
+      {
+        "name": "KORAIL｜官方票務",
+        "url": "https://www.korail.com/global/eng/main"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-winter",
+    "category": "daily",
+    "title": "去韓國過冬，穿一件厚外套夠嗎？",
+    "description": "建議分層穿，室外能擋風、進室內可脫下。要長時間走路，鞋底應有抓地力，雪雨過後要留意地面結冰。出發前分開看各目的地預報和風勢；從首爾去山區或海岸，實際體感和降雪常不一樣，不要拿首爾市區溫度代替整趟旅程。",
+    "verified": "2026-12-17",
+    "scope": "冬季旅遊一般準備；依區域",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜氣候與四季",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140636"
+      },
+      {
+        "name": "韓國氣象廳｜即時天氣預警",
+        "url": "https://www.weather.go.kr/neng/forecast/warning.do"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-weather-alert",
+    "category": "daily",
+    "title": "颱風或大雪，要去哪裡查最新提醒？",
+    "description": "看韓國氣象廳警報並選對所在區域，別把舊社群截圖當作即時資訊。有發布沿岸、暴雨或降雪警戒，還需要另外查航空、鐵路、渡輪或步道是否停駛與封閉；天氣和營運公告是兩件事。行程可保留能取消的預約和交通較近的室內備案。",
+    "verified": "2026-12-17",
+    "scope": "韓國現地預警；以即時公告為準",
+    "sources": [
+      {
+        "name": "韓國氣象廳｜即時天氣預警",
+        "url": "https://www.weather.go.kr/neng/forecast/warning.do"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-restaurant-break",
+    "category": "daily",
+    "title": "下午到餐廳，地圖顯示營業卻不能點餐？",
+    "description": "餐廳可能在午晚餐之間有休息時間，也可能已到最後點餐。遠程去指定店前，請先核對當日營業、休息、排隊和收單時間，最好備一間同區餐廳。只看地圖的總營業區間，不一定能判斷你抵達時是否供餐；連假或整修也可能臨時改動。",
+    "verified": "2026-12-17",
+    "scope": "依餐廳營運安排",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜在地旅遊資訊",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1592095"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-jjimjilbang",
+    "category": "daily",
+    "title": "汗蒸幕與一般澡堂有什麼不同？",
+    "description": "韓式汗蒸幕常把澡堂與不同溫度的蒸房結合。公共休憩區、館內服裝與另外付費的項目都要逐館確認。第一次先讀現場的分區與使用須知，有不適立即離開熱區；浴場等私密空間別拍照，也不要把個人毛巾或館內物品帶出規定區域。",
+    "verified": "2026-12-17",
+    "scope": "汗蒸幕依場館規定",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜在地旅遊資訊",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1592095"
+      },
+      {
+        "name": "外交部領事事務局｜韓國簽證及入境須知",
+        "url": "https://www.boca.gov.tw/sp-foof-countrycp-01-1-6256a-1.html"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-pharmacy",
+    "category": "daily",
+    "title": "旅行途中有臨時小狀況，藥局怎麼找？",
+    "description": "可在地圖搜尋「약국」並查看當日營業時間，向藥師出示症狀、正在使用的藥品及過敏資訊。不要看到商品名與台灣類似，就自行認為成分或劑量一樣；若有緊急或嚴重症狀，先依情況打 119 或就醫，不需要先為了找藥局而延誤。",
+    "verified": "2026-12-17",
+    "scope": "旅遊求助資訊；非個人用藥建議",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜在地旅遊資訊",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1592095"
+      },
+      {
+        "name": "韓國觀光公社｜緊急求助",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140060"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-metro-line",
+    "category": "etiquette",
+    "title": "首爾地鐵等車時，要站在哪裡？",
+    "description": "依月台標線在車門兩側排隊，車門開啟先留路讓乘客下車，再依序上車。人多時可把後背包移到身前或放低，行李別堵住車門。若同行人沒有同時上到車，不要卡住門等人；先約好下一站或其他安全見面點，避免擠在月台動線講電話。",
+    "verified": "2026-12-17",
+    "scope": "首爾大眾交通禮儀",
+    "sources": [
+      {
+        "name": "首爾市官方觀光網｜公共交通禮儀",
+        "url": "https://english.visitseoul.net/editorspicks/Public-Transportation-Etiquette-in-Korea/31275"
+      },
+      {
+        "name": "韓國觀光公社｜地鐵",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140890"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-priority-seats",
+    "category": "etiquette",
+    "title": "博愛座和孕婦優先座可以坐嗎？",
+    "description": "依車廂及車站標示把優先座留給需要的人，孕婦優先座可能另有專用顏色或標誌。座位暫時空著，不代表可以忽視設置用途。若同行人行走或站立困難，可請車站人員指引電梯及可及座位，搭車時也別用行李或隨身物占用空座。",
+    "verified": "2026-12-17",
+    "scope": "首爾公共交通；依車內標示",
+    "sources": [
+      {
+        "name": "首爾市官方觀光網｜公共交通禮儀",
+        "url": "https://english.visitseoul.net/editorspicks/Public-Transportation-Etiquette-in-Korea/31275"
+      },
+      {
+        "name": "韓國觀光公社｜地鐵",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140890"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-shoes",
+    "category": "etiquette",
+    "title": "在韓國什麼情況要先脫鞋？",
+    "description": "進韓屋、私人住宅或部分有暖炕的空間，先看門口是否有鞋櫃、拖鞋或高低門檻，再問屋主或店員。不是每一間餐廳都要脫鞋。若確定有這項規矩，就按指示放鞋；借用的拖鞋也不要穿進門口告示禁止的區域，保持共用入口暢通。",
+    "verified": "2026-12-17",
+    "scope": "韓屋與室內禮儀；依場所",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜韓屋住宿",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140837"
+      },
+      {
+        "name": "韓國觀光公社｜氣候與四季",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140636"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-bukchon-red",
+    "category": "etiquette",
+    "title": "北村紅區的遊客時段怎麼看？",
+    "description": "北村限制是指定的特別管理區，不是整個北村一律禁止觀光。首爾官網列示紅區觀光訪客可於 10:00–17:00 進入；出發前請再核對範圍地圖與現場公告。經過住宅時降低音量，不要堵住住家門口或到未開放的地方拍照。",
+    "verified": "2026-12-17",
+    "scope": "首爾北村紅區；依當期公告",
+    "sources": [
+      {
+        "name": "首爾官方觀光網｜北村韓屋村",
+        "url": "https://english.visitseoul.net/area/Bukchon-Hanok-Village/ENP000261"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-temple-manners",
+    "category": "etiquette",
+    "title": "參觀韓國寺廟有哪些基本禮儀？",
+    "description": "大殿及修行空間保持安靜，服裝和是否脫鞋看入口標示。遇到禮佛、僧侶用餐或訪客參拜時，不站在主要動線，也先放下相機。寺院體驗另有飲食、拍照、使用手機與服裝規則時，應依現場人員說明，而不是套用其他寺院的習慣。",
+    "verified": "2026-12-17",
+    "scope": "韓國寺院；依場館指示",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜寺院飲食與禮儀",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=227777"
+      },
+      {
+        "name": "韓國觀光公社｜寺院住宿",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=139907"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-people-photo",
+    "category": "etiquette",
+    "title": "在街上或店裡可以拍到陌生人嗎？",
+    "description": "不要把他人入鏡視為同意，尤其避開浴場、更衣處以及可能侵犯隱私的取景。若要拍到可辨認的人，先徵詢對方與場所是否允許；對方阻止就停止。拍完也不在未獲同意下公開可能侵犯他人的影像，分享街景前可檢查或裁掉可辨識的人物。",
+    "verified": "2026-12-17",
+    "scope": "保護隱私及遵守場館規則",
+    "sources": [
+      {
+        "name": "外交部領事事務局｜韓國簽證及入境須知",
+        "url": "https://www.boca.gov.tw/sp-foof-countrycp-01-1-6256a-1.html"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-palace-rules",
+    "category": "etiquette",
+    "title": "穿韓服參觀古宮，一定能免費嗎？",
+    "description": "某些古宮有符合條件的韓服免費入場，並非穿任何改良款都符合。租衣前先查要去的那座古宮的當期規則，特展或夜間開放也可能另需預約。進場後遵守圍欄與拍攝規範，不觸摸文物；取景時避免在狹小門口久留，讓其他人可以通行。",
+    "verified": "2026-12-17",
+    "scope": "韓國古宮；依場館和時段",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜古宮與韓服",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=177&vcontsId=1589263"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-tipping",
+    "category": "etiquette",
+    "title": "韓國用餐或搭車，需要給小費嗎？",
+    "description": "一般用餐不預期額外小費，不必因為是外國旅客就自行加成。若帳單另外明列服務費或其他費用，就按明細核對。團體導覽、包車若有事先約定，按約定處理；搭計程車先核對跳表或預先確認的價格，不要把日常用餐習慣套到其他服務。",
+    "verified": "2026-12-17",
+    "scope": "一般餐飲與交通；特殊服務依約定",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜韓食用餐提示",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?menuSn=903&vcontsId=140727"
+      },
+      {
+        "name": "韓國觀光公社｜計程車",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140891"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-table-courtesy",
+    "category": "etiquette",
+    "title": "吃韓式共享菜時，怎麼分食較得體？",
+    "description": "韓式飯桌常有一人份飯湯和多人共享小菜，可以先照店員說明分食。若提供公用餐具便使用，不要在共享鍋物反覆用個人吃過的筷子；同行有人飲食受限時，可把能吃的部分先分到個人盤，避免共用餐具碰到不同菜色而混淆。不確定先禮貌詢問。",
+    "verified": "2026-12-17",
+    "scope": "韓式用餐；依個別店家",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜韓國美食與餐桌",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140782"
+      },
+      {
+        "name": "韓國觀光公社｜韓食用餐提示",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?menuSn=903&vcontsId=140727"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-residential-noise",
+    "category": "etiquette",
+    "title": "住韓屋或民宿，晚上要特別留意鄰居嗎？",
+    "description": "韓屋及不少民宿位在居民真實生活的街區，並非每一條巷子或院落都對旅客開放。晚到時走館方建議路線，避免深夜在巷內大聲講電話、團體拍照或聚集等候。先看安靜時段和門禁；若拖行李聲音大，能安排下午抵達會較從容。",
+    "verified": "2026-12-17",
+    "scope": "居住街區；依住宿與現場標示",
+    "sources": [
+      {
+        "name": "首爾官方觀光網｜北村韓屋村",
+        "url": "https://english.visitseoul.net/area/Bukchon-Hanok-Village/ENP000261"
+      },
+      {
+        "name": "韓國觀光公社｜韓屋住宿",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140837"
+      },
+      {
+        "name": "韓國觀光公社｜Guesthouse",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140838"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-banchan",
+    "category": "dining",
+    "title": "韓餐小菜是附贈的嗎，可以續幾次？",
+    "description": "韓式餐桌常有小菜配主食，但是否附送、能續多少、是否自助，依店內告示及餐廳做法。想加菜先問店員，不必一開始大量取用。若有過敏或飲食禁忌，連小菜的醬料、高湯及分裝餐具都要確認，不要只問主餐能不能去掉某項配料。",
+    "verified": "2026-12-17",
+    "scope": "韓式餐廳；依店家",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜韓國美食與餐桌",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140782"
+      },
+      {
+        "name": "韓國觀光公社｜韓食用餐提示",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?menuSn=903&vcontsId=140727"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-barbecue-alone",
+    "category": "dining",
+    "title": "一個人想吃韓式烤肉，先問什麼？",
+    "description": "可問店家是否接單人入座、每桌最低要幾份、菜單標的是一份還是一組。烤肉桌常以共享設計，但不能假設每間都有相同規則。若最低量超過食量，就找一人份烤肉定食、湯飯或套餐；想去的店有分店時，也查當日的店家時段。",
+    "verified": "2026-12-17",
+    "scope": "韓式烤肉；依店家與時段",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜韓國美食與餐桌",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140782"
+      },
+      {
+        "name": "韓國觀光公社｜韓食用餐提示",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?menuSn=903&vcontsId=140727"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-bibimbap",
+    "category": "dining",
+    "title": "不吃辣可以點韓式拌飯嗎？",
+    "description": "拌飯是將飯、配料和醬一起拌，配料與醬料並非每家都一樣。怕辣可在點餐時問辣椒醬能否另放，上桌後自己少量加。不吃肉、蛋或某種食材的人應同時問是否用於配料、高湯或炒料；上桌才把看得見的配料挑掉，不等於沒接觸。",
+    "verified": "2026-12-17",
+    "scope": "韓式拌飯；配方依餐廳",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜拌飯",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=178057"
+      },
+      {
+        "name": "韓國觀光公社｜素食外食指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140732"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-cold-noodles",
+    "category": "dining",
+    "title": "水冷麵和拌冷麵有什麼差別？",
+    "description": "水冷麵是冷湯搭麵，拌冷麵多用調味醬拌食，常比水冷麵辣。兩者都可能附肉片、蛋或其他配料，麵條成分也別只靠照片判斷。怕辣可先問醬是否能分開；不吃特定食材時也請確認湯底、醃料及配菜，不要以冷湯外觀判定無肉。",
+    "verified": "2026-12-17",
+    "scope": "冷麵；食材與醬料依餐廳",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜冷麵",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/thingsToDo/foodTrip/special_view.do?vcontsId=178815"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-busan-soup",
+    "category": "dining",
+    "title": "第一次吃釜山豬肉湯飯，怎麼調味？",
+    "description": "常見是把飯和湯搭配，再用韭菜、辛奇或蝦醬調味。第一次可先喝原味，再小量加佐料；鹹度與配菜做法各店不同。這道料理本身有豬肉，桌上也可能提供蝦醬，不吃豬或不能食用甲殼類時，應先問清楚其他餐點是否用了同樣湯底。",
+    "verified": "2026-12-17",
+    "scope": "釜山鄉土料理；依各店食材",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜釜山豬肉湯飯",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=221288"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-vegetarian-broth",
+    "category": "dining",
+    "title": "菜單看起來只有青菜，素食者可以直接點嗎？",
+    "description": "不要只看菜名。韓式料理可能用鯷魚或肉高湯、魚露、蝦醬或蛋，飯捲也可能有火腿。可寫下自己不能吃的成分，請店員確認湯底、配料與調味；若不能接觸共用廚具也先說明。店家答不清楚時，選明確標示的素食店較容易安排。",
+    "verified": "2026-12-17",
+    "scope": "素食與純素；逐店確認",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜素食外食指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140732"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-food-allergy",
+    "category": "dining",
+    "title": "有食物過敏，點餐時怎麼和店員確認？",
+    "description": "把不能吃的食材寫成韓文與英文提示，補上是否需避免同鍋油、同一套餐具或一起備料。點餐前逐項問湯底、醬料和配菜；店員無法確認就選別家。不要只憑菜色外觀或把配料挑掉；若遇緊急情況，先打 119，而非等待翻譯或上網查。",
+    "verified": "2026-12-17",
+    "scope": "旅行準備與急難聯絡；非醫療診斷",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜緊急求助",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140060"
+      },
+      {
+        "name": "韓國觀光公社｜素食外食指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140732"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-halal-label",
+    "category": "dining",
+    "title": "「穆斯林友善」餐廳等於清真認證嗎？",
+    "description": "不一定。韓國觀光公社將正式清真認證、業者自我聲明與其他友善類別分開。若需要特定認證，先看認證有效性和店家的當日菜色。因信仰需要避免酒類、豬肉或共用備餐區，也可直接把要求告訴店員，不用只靠地圖標記判斷。",
+    "verified": "2026-12-17",
+    "scope": "穆斯林友善餐飲；依分級與個別店家",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜清真友善餐廳分級",
+        "url": "https://english.visitkorea.or.kr/svc/thingsToDo/subMuslimFriendly.do?menuSn=231"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-market-seafood-fees",
+    "category": "dining",
+    "title": "在市場選海鮮，再到樓上用餐會另收費嗎？",
+    "description": "以首爾鷺梁津市場為例，選好食材可帶到代客處理的餐廳，也可能另外計桌費或烹調費。買前應問海鮮的單位是每公斤、每隻或一整份，再確認料理、坐席及配菜合計多少。同行分食時，還應確認餐位費是否按人頭計算。可請店家先寫出總額。",
+    "verified": "2026-12-17",
+    "scope": "首爾鷺梁津市場；其他市場另問",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜冬季市場飲食",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=219&vcontsId=1595642"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kr-street-food-portion",
+    "category": "dining",
+    "title": "韓國街頭小吃的份量要怎麼問？",
+    "description": "辣炒年糕、魚板與糖餅的點餐單位可能是串、份或一組，先確認份量再付錢。多人一起可各買一樣分食，再決定要不要加點；若有飲食禁忌，別用外觀猜餡料，先問攤商是否加魚湯、奶蛋或其他調味，並備妥小面額韓元。點完當面核對金額。",
+    "verified": "2026-12-17",
+    "scope": "街頭小吃；依個別攤商",
+    "sources": [
+      {
+        "name": "韓國觀光公社｜冬季市場飲食",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=219&vcontsId=1595642"
+      },
+      {
+        "name": "韓國觀光公社｜韓國美食與餐桌",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140782"
+      }
+    ],
+    "aliases": []
+  }
+]

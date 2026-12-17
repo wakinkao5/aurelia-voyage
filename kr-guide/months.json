@@ -1,0 +1,1022 @@
+[
+  {
+    "month": 1,
+    "title": "1月｜冰雪與跨年",
+    "sections": {
+      "climate": "冬日乾冷，寒流與積雪可能使體感低於月均。 韓國氣象廳 1991–2020 觀測站月平均：首爾 -1.9°C、釜山 3.6°C、江原大關嶺 -6.9°C、濟州市 6.1°C。這是氣候背景，不是旅行日期的預報。",
+      "clothing": "發熱內衣、保暖中層、防風羽絨外套、毛帽手套；有結冰路段選止滑鞋。進入暖氣室內可脫外層。",
+      "places": "江原道平昌滑雪、首爾夜間燈景、東岸看日出；雪況與日出視線取決於當天條件。",
+      "events": "【年度公告】2027/1/9–1/31 華川山鱒魚冰雪節；首爾燈節接續至 2027/1/31。冰面活動仍看主辦單位當日公告。",
+      "holidays": "1/1 元旦；跨年後東岸觀日出、雪場週末交通較忙。農曆春節可能落在 1 或 2 月，勿直接套用往年日期。",
+      "shopping": "【年度公告】Korea Grand Sale 2026/12/23–2027/2/13；先看商家及優惠期限，並非全店折扣。",
+      "cautions": "雪場接駁、東海岸回程及跨城鐵路先查班表與末班；碰到大雪，查營運方公告並預留轉乘時間。"
+    },
+    "regions": [
+      {
+        "name": "地區比較",
+        "text": "首都圈偏乾冷；南部釜山沿岸相對溫和但海風強；江原山區積雪與結冰機會較高；濟州沿岸較暖，漢拏山則另查步道管制。"
+      }
+    ],
+    "scope": "全年通用規畫；四站平年值不等於區域、山頂或單日預報。季節活動不保證日期，只有標示「年度公告」的項目適用所列年份，出發前以主辦方、氣象與運輸即時公告為準。",
+    "verified": "2026-12-17",
+    "sources": [
+      {
+        "name": "韓國氣象廳｜1991–2020 氣候平年值",
+        "url": "https://data.kma.go.kr/normals/index.do"
+      },
+      {
+        "name": "韓國氣象廳｜韓國氣候表（1991–2020），月別平年值：大關嶺100、首爾108、釜山159、濟州184",
+        "url": "https://data.kma.go.kr/resources/normals/pdf_data/korea_pdf_0106_v2.pdf"
+      },
+      {
+        "name": "韓國觀光公社｜韓國四季與逐月旅遊指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?dataSetId=12&menuSn=745&vcontsId=1595362"
+      },
+      {
+        "name": "韓國觀光公社｜韓國氣候與旅遊時機（繁中）",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140826"
+      },
+      {
+        "name": "韓國觀光公社｜韓國國定假日與年度日曆",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140038"
+      },
+      {
+        "name": "韓國觀光公社｜韓國購物指南及 Korea Grand Sale",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=212&vcontsId=140734"
+      },
+      {
+        "name": "韓國觀光公社｜免稅及退稅指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140736"
+      },
+      {
+        "name": "韓國鐵道公社｜KORAIL 國際旅客訂位",
+        "url": "https://www.korail.com/global/eng/main"
+      },
+      {
+        "name": "韓國氣象廳｜官方天氣資訊",
+        "url": "https://www.weather.go.kr/"
+      },
+      {
+        "name": "韓國觀光公社｜2026–2027 冬季活動公告",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1595020"
+      },
+      {
+        "name": "韓國觀光公社｜2027 華川山鱒魚冰雪節",
+        "url": "https://english.visitkorea.or.kr/svc/sp/festivals/contentsView.do?dataSetId=297&menuSn=1040&vcontsId=96732"
+      },
+      {
+        "name": "韓國觀光公社｜2026–2027 首爾燈節",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=90101"
+      },
+      {
+        "name": "韓國觀光公社｜春節旅行指南：交通與商店營業提醒",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoHtmlView.do?vcontsId=1567033"
+      },
+      {
+        "name": "濟州特別自治道｜漢拏山步道即時管制及預約",
+        "url": "https://visithalla.jeju.go.kr/main/main.do?language=en_US"
+      }
+    ],
+    "image": "month-01.webp",
+    "imageAlt": "首爾景福宮的積雪",
+    "imageCredit": {
+      "url": "https://commons.wikimedia.org/wiki/File:Gyeongbokgung_Palace_covered_with_snow_%284270309099%29.jpg",
+      "author": "Korea.net / Korean Culture and Information Service",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "note": "等比例縮小並轉為 WebP；未裁切"
+    }
+  },
+  {
+    "month": 2,
+    "title": "2月｜冬末與春節",
+    "sections": {
+      "climate": "氣溫開始回升，寒流仍可讓清晨低於冰點。 韓國氣象廳 1991–2020 觀測站月平均：首爾 0.7°C、釜山 5.4°C、江原大關嶺 -4.6°C、濟州市 6.8°C。這是氣候背景，不是旅行日期的預報。",
+      "clothing": "厚外套及中層照帶；行程若以南部或室內為主，可用薄毛衣配防風夾克分層。",
+      "places": "江原道滑雪季尾段依雪況安排；濟州冬末可找山茶花園。遇雪或寒流可改看博物館、汗蒸幕。",
+      "events": "【年度公告】釜山溫泉川燈節 2026/12/18–2027/2/10，可搭市區地鐵前往，出發前查當日燈況。",
+      "holidays": "春節依農曆，可能落在本月；本日與連假期間的博物館、百貨及餐廳營業時間應逐店查，跨城返鄉車票宜早查。",
+      "shopping": "【年度公告】2026–2027 Korea Grand Sale 至 2027/2/13；年節禮盒先查店家營業並保留退稅單據。",
+      "cautions": "連假車票提早看 KORAIL 及客運售票公告；濟州清晨強風或積雪時確認航班，勿安排無緩衝的同日轉機。"
+    },
+    "regions": [
+      {
+        "name": "地區比較",
+        "text": "首都圈清晨仍冷；南部海港較早回暖；江原高地仍是冬裝；濟州沿岸較溫和，山茶花況與登山管制分開查。"
+      }
+    ],
+    "scope": "全年通用規畫；四站平年值不等於區域、山頂或單日預報。季節活動不保證日期，只有標示「年度公告」的項目適用所列年份，出發前以主辦方、氣象與運輸即時公告為準。",
+    "verified": "2026-12-17",
+    "sources": [
+      {
+        "name": "韓國氣象廳｜1991–2020 氣候平年值",
+        "url": "https://data.kma.go.kr/normals/index.do"
+      },
+      {
+        "name": "韓國氣象廳｜韓國氣候表（1991–2020），月別平年值：大關嶺100、首爾108、釜山159、濟州184",
+        "url": "https://data.kma.go.kr/resources/normals/pdf_data/korea_pdf_0106_v2.pdf"
+      },
+      {
+        "name": "韓國觀光公社｜韓國四季與逐月旅遊指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?dataSetId=12&menuSn=745&vcontsId=1595362"
+      },
+      {
+        "name": "韓國觀光公社｜韓國氣候與旅遊時機（繁中）",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140826"
+      },
+      {
+        "name": "韓國觀光公社｜韓國國定假日與年度日曆",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140038"
+      },
+      {
+        "name": "韓國觀光公社｜韓國購物指南及 Korea Grand Sale",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=212&vcontsId=140734"
+      },
+      {
+        "name": "韓國觀光公社｜免稅及退稅指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140736"
+      },
+      {
+        "name": "韓國鐵道公社｜KORAIL 國際旅客訂位",
+        "url": "https://www.korail.com/global/eng/main"
+      },
+      {
+        "name": "韓國氣象廳｜官方天氣資訊",
+        "url": "https://www.weather.go.kr/"
+      },
+      {
+        "name": "韓國觀光公社｜春節旅行指南：交通與商店營業提醒",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoHtmlView.do?vcontsId=1567033"
+      },
+      {
+        "name": "韓國觀光公社｜2026–2027 釜山溫泉川燈節",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=217050"
+      },
+      {
+        "name": "濟州特別自治道｜漢拏山步道即時管制及預約",
+        "url": "https://visithalla.jeju.go.kr/main/main.do?language=en_US"
+      }
+    ],
+    "image": "month-02.webp",
+    "imageAlt": "平昌龍平滑雪度假村的冬季景色（冬季示意）",
+    "imageCredit": {
+      "url": "https://commons.wikimedia.org/wiki/File:Yongpyong_Ski_Resort.JPG",
+      "author": "Mkckim",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "note": "等比例縮小並轉為 WebP；未裁切"
+    }
+  },
+  {
+    "month": 3,
+    "title": "3月｜南部先迎春",
+    "sections": {
+      "climate": "氣溫回升但日夜溫差明顯，山區仍接近冬天。 韓國氣象廳 1991–2020 觀測站月平均：首爾 6.1°C、釜山 9.1°C、江原大關嶺 0.4°C、濟州市 9.8°C。這是氣候背景，不是旅行日期的預報。",
+      "clothing": "長袖、中厚外套與圍巾，早晚可加一層；賞花走路多，選耐走的包鞋。",
+      "places": "南部先看梅花、山茱萸；三月下旬可關注鎮海與濟州櫻花，但冷暖會改變花期。",
+      "events": "【季節活動】鎮海軍港節通常在 3 月底至 4 月初一帶；下一屆日程請看當年主辦公告，花況與活動日期不一定相同。",
+      "holidays": "3/1 三一節；若與週末形成連假，熱門賞花點及近郊住宿宜先查空房與服務時段。",
+      "shopping": "首爾地下街可做雨備；到南部賞花可找市場的地方製品，先比規格、保留收據。",
+      "cautions": "賞花行程先看現地花況；鎮海可先查昌原市當年交通管制、臨時接駁與末班，不假設每屆路線相同。"
+    },
+    "regions": [
+      {
+        "name": "地區比較",
+        "text": "首都圈早晚仍冷、櫻花通常晚於濟州；南部平地春花較早；江原山區可能遇殘雪；濟州可把油菜花與櫻花分日安排。"
+      }
+    ],
+    "scope": "全年通用規畫；四站平年值不等於區域、山頂或單日預報。季節活動不保證日期，只有標示「年度公告」的項目適用所列年份，出發前以主辦方、氣象與運輸即時公告為準。",
+    "verified": "2026-12-17",
+    "sources": [
+      {
+        "name": "韓國氣象廳｜1991–2020 氣候平年值",
+        "url": "https://data.kma.go.kr/normals/index.do"
+      },
+      {
+        "name": "韓國氣象廳｜韓國氣候表（1991–2020），月別平年值：大關嶺100、首爾108、釜山159、濟州184",
+        "url": "https://data.kma.go.kr/resources/normals/pdf_data/korea_pdf_0106_v2.pdf"
+      },
+      {
+        "name": "韓國觀光公社｜韓國四季與逐月旅遊指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?dataSetId=12&menuSn=745&vcontsId=1595362"
+      },
+      {
+        "name": "韓國觀光公社｜韓國氣候與旅遊時機（繁中）",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140826"
+      },
+      {
+        "name": "韓國觀光公社｜韓國國定假日與年度日曆",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140038"
+      },
+      {
+        "name": "韓國觀光公社｜韓國購物指南及 Korea Grand Sale",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=212&vcontsId=140734"
+      },
+      {
+        "name": "韓國觀光公社｜免稅及退稅指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140736"
+      },
+      {
+        "name": "韓國鐵道公社｜KORAIL 國際旅客訂位",
+        "url": "https://www.korail.com/global/eng/main"
+      },
+      {
+        "name": "韓國氣象廳｜官方天氣資訊",
+        "url": "https://www.weather.go.kr/"
+      },
+      {
+        "name": "韓國觀光公社｜春季花期與地點參考",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=219&page=2&sContsTtl=&sort=regDt&vcontsId=1580801"
+      },
+      {
+        "name": "韓國觀光公社｜2026 櫻花預測（歷年參考，非下一年預報）",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1570512"
+      },
+      {
+        "name": "韓國國立公園公團｜步道及公園公告",
+        "url": "https://reservation.knps.or.kr/foreigner/community/board/noticeen/boardList.do"
+      },
+      {
+        "name": "濟州特別自治道｜漢拏山步道即時管制及預約",
+        "url": "https://visithalla.jeju.go.kr/main/main.do?language=en_US"
+      }
+    ],
+    "image": "month-03.webp",
+    "imageAlt": "全羅南道求禮郡山茱萸花節的傳統擊鼓表演",
+    "imageCredit": {
+      "url": "https://commons.wikimedia.org/wiki/File:Gurye_Sansuyu_Flower_Festival_in_Spring.jpg",
+      "author": "Korea.net / Korean Culture and Information Service",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "note": "等比例縮小並轉為 WebP；未裁切"
+    }
+  },
+  {
+    "month": 4,
+    "title": "4月｜追櫻與春遊",
+    "sections": {
+      "climate": "平地舒適回暖，山上與陰雨天仍偏涼。 韓國氣象廳 1991–2020 觀測站月平均：首爾 12.6°C、釜山 13.8°C、江原大關嶺 7.0°C、濟州市 14.2°C。這是氣候背景，不是旅行日期的預報。",
+      "clothing": "薄外套、長袖及摺傘；若上山，一件防風層比只穿單件毛衣更實用。",
+      "places": "首爾汝矣島、慶州與京畿花園可作選項；南部花開較早，賞花後段也可能接上重瓣櫻。",
+      "events": "【季節活動】鎮海軍港節可能跨月，首都圈有賞櫻活動；只用當年花況與主辦公告排日期，不採用舊預報。",
+      "holidays": "熱門花期週末比平日擁擠；櫻花總在同個週末盛開的假設不可靠，行程最好留一個備選日。",
+      "shopping": "花區臨時攤位宜帶零錢；如要買正式退稅商品，把購物排到市區支援退稅的門市。",
+      "cautions": "查花道入口和捷運站的動線；不把開車停車當唯一方案。江原登山先確認防火或維護封閉公告。"
+    },
+    "regions": [
+      {
+        "name": "地區比較",
+        "text": "首都圈逐步進入主要賞櫻期；南部平地可能已至花期後段；江原高地升溫慢；濟州沿岸適合海岸散步但多風。"
+      }
+    ],
+    "scope": "全年通用規畫；四站平年值不等於區域、山頂或單日預報。季節活動不保證日期，只有標示「年度公告」的項目適用所列年份，出發前以主辦方、氣象與運輸即時公告為準。",
+    "verified": "2026-12-17",
+    "sources": [
+      {
+        "name": "韓國氣象廳｜1991–2020 氣候平年值",
+        "url": "https://data.kma.go.kr/normals/index.do"
+      },
+      {
+        "name": "韓國氣象廳｜韓國氣候表（1991–2020），月別平年值：大關嶺100、首爾108、釜山159、濟州184",
+        "url": "https://data.kma.go.kr/resources/normals/pdf_data/korea_pdf_0106_v2.pdf"
+      },
+      {
+        "name": "韓國觀光公社｜韓國四季與逐月旅遊指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?dataSetId=12&menuSn=745&vcontsId=1595362"
+      },
+      {
+        "name": "韓國觀光公社｜韓國氣候與旅遊時機（繁中）",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140826"
+      },
+      {
+        "name": "韓國觀光公社｜韓國國定假日與年度日曆",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140038"
+      },
+      {
+        "name": "韓國觀光公社｜韓國購物指南及 Korea Grand Sale",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=212&vcontsId=140734"
+      },
+      {
+        "name": "韓國觀光公社｜免稅及退稅指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140736"
+      },
+      {
+        "name": "韓國鐵道公社｜KORAIL 國際旅客訂位",
+        "url": "https://www.korail.com/global/eng/main"
+      },
+      {
+        "name": "韓國氣象廳｜官方天氣資訊",
+        "url": "https://www.weather.go.kr/"
+      },
+      {
+        "name": "韓國觀光公社｜春季花期與地點參考",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=219&page=2&sContsTtl=&sort=regDt&vcontsId=1580801"
+      },
+      {
+        "name": "韓國觀光公社｜2026 櫻花預測（歷年參考，非下一年預報）",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1570512"
+      },
+      {
+        "name": "韓國國立公園公團｜步道及公園公告",
+        "url": "https://reservation.knps.or.kr/foreigner/community/board/noticeen/boardList.do"
+      },
+      {
+        "name": "濟州特別自治道｜漢拏山步道即時管制及預約",
+        "url": "https://visithalla.jeju.go.kr/main/main.do?language=en_US"
+      }
+    ],
+    "image": "month-04.webp",
+    "imageAlt": "慶尚南道鎮海鐵道旁的春季櫻花（2004 年歷史影像）",
+    "imageCredit": {
+      "url": "https://commons.wikimedia.org/wiki/File:Jinhae_Cherry_Blossoms.jpg",
+      "author": "Ken Eckert",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "等比例縮小並轉為 WebP；未裁切"
+    }
+  },
+  {
+    "month": 5,
+    "title": "5月｜青綠山色與燃燈",
+    "sections": {
+      "climate": "春末暖和，市區午後與山間夜晚有溫差。 韓國氣象廳 1991–2020 觀測站月平均：首爾 18.2°C、釜山 17.9°C、江原大關嶺 12.5°C、濟州市 18.3°C。這是氣候背景，不是旅行日期的預報。",
+      "clothing": "短袖搭薄外套、帽子、透氣鞋；登山加備水、防風層。",
+      "places": "黃梅山皇家杜鵑、漢江公園、寺院巡遊；花況需要看海拔與雨勢。",
+      "events": "【季節活動】燃燈會多在 4–5 月，與農曆佛誕連動；巡遊與點燈的日期不等於佛誕假日。",
+      "holidays": "5/5 兒童節；佛誕依農曆，實際國定假日與補假查當年。親子景點和燃燈會周邊可改排平日或提早到場。",
+      "shopping": "仁寺洞可比較工藝品，若買要送人的陶器，先問防撞包裝及是否可辦退稅。",
+      "cautions": "燃燈遊行時段避開把市區巴士當唯一交通；登山者先看步道公告及返程公車。"
+    },
+    "regions": [
+      {
+        "name": "地區比較",
+        "text": "首都圈適合公園與河岸；南部先接近初夏；江原山區夜涼；濟州風大時改在市區或室內停留。"
+      }
+    ],
+    "scope": "全年通用規畫；四站平年值不等於區域、山頂或單日預報。季節活動不保證日期，只有標示「年度公告」的項目適用所列年份，出發前以主辦方、氣象與運輸即時公告為準。",
+    "verified": "2026-12-17",
+    "sources": [
+      {
+        "name": "韓國氣象廳｜1991–2020 氣候平年值",
+        "url": "https://data.kma.go.kr/normals/index.do"
+      },
+      {
+        "name": "韓國氣象廳｜韓國氣候表（1991–2020），月別平年值：大關嶺100、首爾108、釜山159、濟州184",
+        "url": "https://data.kma.go.kr/resources/normals/pdf_data/korea_pdf_0106_v2.pdf"
+      },
+      {
+        "name": "韓國觀光公社｜韓國四季與逐月旅遊指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?dataSetId=12&menuSn=745&vcontsId=1595362"
+      },
+      {
+        "name": "韓國觀光公社｜韓國氣候與旅遊時機（繁中）",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140826"
+      },
+      {
+        "name": "韓國觀光公社｜韓國國定假日與年度日曆",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140038"
+      },
+      {
+        "name": "韓國觀光公社｜韓國購物指南及 Korea Grand Sale",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=212&vcontsId=140734"
+      },
+      {
+        "name": "韓國觀光公社｜免稅及退稅指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140736"
+      },
+      {
+        "name": "韓國鐵道公社｜KORAIL 國際旅客訂位",
+        "url": "https://www.korail.com/global/eng/main"
+      },
+      {
+        "name": "韓國氣象廳｜官方天氣資訊",
+        "url": "https://www.weather.go.kr/"
+      },
+      {
+        "name": "韓國觀光公社｜春季花期與地點參考",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=219&page=2&sContsTtl=&sort=regDt&vcontsId=1580801"
+      },
+      {
+        "name": "韓國觀光公社｜燃燈會與佛誕日期說明",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1589555"
+      },
+      {
+        "name": "韓國國立公園公團｜步道及公園公告",
+        "url": "https://reservation.knps.or.kr/foreigner/community/board/noticeen/boardList.do"
+      },
+      {
+        "name": "濟州特別自治道｜漢拏山步道即時管制及預約",
+        "url": "https://visithalla.jeju.go.kr/main/main.do?language=en_US"
+      }
+    ],
+    "image": "month-05.webp",
+    "imageAlt": "首爾燃燈會的燈籠；活動日期隨農曆變動",
+    "imageCredit": {
+      "url": "https://commons.wikimedia.org/wiki/File:Lotus_Lantern_Festival_%28Seoul%29_09.jpg",
+      "author": "AnbyG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "等比例縮小並轉為 WebP；未裁切"
+    }
+  },
+  {
+    "month": 6,
+    "title": "6月｜繡球花與梅雨前後",
+    "sections": {
+      "climate": "初夏轉暖，梅雨可能從月中下旬或月底影響各地；非每年同日開始。 韓國氣象廳 1991–2020 觀測站月平均：首爾 22.7°C、釜山 21.0°C、江原大關嶺 16.2°C、濟州市 21.7°C。這是氣候背景，不是旅行日期的預報。",
+      "clothing": "短袖、速乾層、輕雨衣與鞋套或防潑鞋；用防水袋裝手機與護照。",
+      "places": "濟州繡球花適合看當週花況；晴天可跑海岸，雨天安排市區展館或室內市場。",
+      "events": "【季節活動】江陵端午祭依農曆五月初五前後舉行；慶尚南道與濟州初夏也有繡球花景點，但不預先推定花祭日期。",
+      "holidays": "6/6 顯忠日；如遇連假，景點、地方祭典和機票需求可能增加，查當年假期與活動時段。",
+      "shopping": "雨兆時可用百貨與地下街替代露天市集；市場個別攤位可能只收現金。",
+      "cautions": "轉場當日查降雨與航班、渡船公告；遇暴雨改搭市區交通，不走溪谷步道或積水河岸。"
+    },
+    "regions": [
+      {
+        "name": "地區比較",
+        "text": "首都圈暖濕並可能遇陣雨；南部入夏而較潮；江原高地較涼但步道濕滑；濟州先關注梅雨，東西岸另查天氣。"
+      }
+    ],
+    "scope": "全年通用規畫；四站平年值不等於區域、山頂或單日預報。季節活動不保證日期，只有標示「年度公告」的項目適用所列年份，出發前以主辦方、氣象與運輸即時公告為準。",
+    "verified": "2026-12-17",
+    "sources": [
+      {
+        "name": "韓國氣象廳｜1991–2020 氣候平年值",
+        "url": "https://data.kma.go.kr/normals/index.do"
+      },
+      {
+        "name": "韓國氣象廳｜韓國氣候表（1991–2020），月別平年值：大關嶺100、首爾108、釜山159、濟州184",
+        "url": "https://data.kma.go.kr/resources/normals/pdf_data/korea_pdf_0106_v2.pdf"
+      },
+      {
+        "name": "韓國觀光公社｜韓國四季與逐月旅遊指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?dataSetId=12&menuSn=745&vcontsId=1595362"
+      },
+      {
+        "name": "韓國觀光公社｜韓國氣候與旅遊時機（繁中）",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140826"
+      },
+      {
+        "name": "韓國觀光公社｜韓國國定假日與年度日曆",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140038"
+      },
+      {
+        "name": "韓國觀光公社｜韓國購物指南及 Korea Grand Sale",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=212&vcontsId=140734"
+      },
+      {
+        "name": "韓國觀光公社｜免稅及退稅指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140736"
+      },
+      {
+        "name": "韓國鐵道公社｜KORAIL 國際旅客訂位",
+        "url": "https://www.korail.com/global/eng/main"
+      },
+      {
+        "name": "韓國氣象廳｜官方天氣資訊",
+        "url": "https://www.weather.go.kr/"
+      },
+      {
+        "name": "韓國氣象廳｜梅雨季氣候統計",
+        "url": "https://data.kma.go.kr/climate/rainySeason/selectRainySeasonList.do?pgmNo=113"
+      },
+      {
+        "name": "韓國觀光公社｜端午及傳統節日",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1566965"
+      },
+      {
+        "name": "韓國國立公園公團｜步道及公園公告",
+        "url": "https://reservation.knps.or.kr/foreigner/community/board/noticeen/boardList.do"
+      },
+      {
+        "name": "濟州特別自治道｜漢拏山步道即時管制及預約",
+        "url": "https://visithalla.jeju.go.kr/main/main.do?language=en_US"
+      }
+    ],
+    "image": "month-06.webp",
+    "imageAlt": "全羅南道寶城茶園的綠色茶壟",
+    "imageCredit": {
+      "url": "https://commons.wikimedia.org/wiki/File:Korea-Boseong-Green.tea-06.jpg",
+      "author": "~Mers",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "note": "等比例縮小並轉為 WebP；未裁切"
+    }
+  },
+  {
+    "month": 7,
+    "title": "7月｜梅雨與夏季海岸",
+    "sections": {
+      "climate": "韓國盛夏常同時遇到梅雨與悶熱；月均數字不代表日最高溫。 韓國氣象廳 1991–2020 觀測站月平均：首爾 25.3°C、釜山 24.4°C、江原大關嶺 19.6°C、濟州市 26.2°C。這是氣候背景，不是旅行日期的預報。",
+      "clothing": "透氣速乾衣、摺傘、帽子、防曬及防水袋，比只帶一件厚雨衣更方便。",
+      "places": "安排海雲臺或大川海岸的晴天短行程，另準備水族館、博物館或市場當雨備。",
+      "events": "【季節活動】保寧泥漿節多在 7 月至 8 月交界，年度場次、票價與防雨措施查主辦公告。",
+      "holidays": "7 月下旬暑假出遊增多；熱門海邊週末住宿提早看。7/17 是否連成假期應查當年官方日曆。",
+      "shopping": "戶外購物時注意短時強雨；室內商場安排在較熱的午後，退稅商品先比店家條件。",
+      "cautions": "看海水浴場當日開放範圍及管制；暴雨時取消溪谷、溯溪與涉水，自駕路段預留繞行。"
+    },
+    "regions": [
+      {
+        "name": "地區比較",
+        "text": "首都圈高溫陣雨；南部海岸常濕熱；江原高地較涼但溪流水位可快速變化；濟州看風浪、船班與海灘旗幟。"
+      }
+    ],
+    "scope": "全年通用規畫；四站平年值不等於區域、山頂或單日預報。季節活動不保證日期，只有標示「年度公告」的項目適用所列年份，出發前以主辦方、氣象與運輸即時公告為準。",
+    "verified": "2026-12-17",
+    "sources": [
+      {
+        "name": "韓國氣象廳｜1991–2020 氣候平年值",
+        "url": "https://data.kma.go.kr/normals/index.do"
+      },
+      {
+        "name": "韓國氣象廳｜韓國氣候表（1991–2020），月別平年值：大關嶺100、首爾108、釜山159、濟州184",
+        "url": "https://data.kma.go.kr/resources/normals/pdf_data/korea_pdf_0106_v2.pdf"
+      },
+      {
+        "name": "韓國觀光公社｜韓國四季與逐月旅遊指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?dataSetId=12&menuSn=745&vcontsId=1595362"
+      },
+      {
+        "name": "韓國觀光公社｜韓國氣候與旅遊時機（繁中）",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140826"
+      },
+      {
+        "name": "韓國觀光公社｜韓國國定假日與年度日曆",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140038"
+      },
+      {
+        "name": "韓國觀光公社｜韓國購物指南及 Korea Grand Sale",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=212&vcontsId=140734"
+      },
+      {
+        "name": "韓國觀光公社｜免稅及退稅指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140736"
+      },
+      {
+        "name": "韓國鐵道公社｜KORAIL 國際旅客訂位",
+        "url": "https://www.korail.com/global/eng/main"
+      },
+      {
+        "name": "韓國氣象廳｜官方天氣資訊",
+        "url": "https://www.weather.go.kr/"
+      },
+      {
+        "name": "韓國氣象廳｜梅雨季氣候統計",
+        "url": "https://data.kma.go.kr/climate/rainySeason/selectRainySeasonList.do?pgmNo=113"
+      },
+      {
+        "name": "韓國觀光公社｜地方節慶與年度日期",
+        "url": "https://english.visitkorea.or.kr/svc/sp/festivals/contentsView.do?dataSetId=298&menuSn=1040&vcontsId=1591835"
+      },
+      {
+        "name": "韓國國立公園公團｜步道及公園公告",
+        "url": "https://reservation.knps.or.kr/foreigner/community/board/noticeen/boardList.do"
+      },
+      {
+        "name": "濟州特別自治道｜漢拏山步道即時管制及預約",
+        "url": "https://visithalla.jeju.go.kr/main/main.do?language=en_US"
+      }
+    ],
+    "image": "month-07.webp",
+    "imageAlt": "七月釜山海雲臺海岸與都市天際線",
+    "imageCredit": {
+      "url": "https://commons.wikimedia.org/wiki/File:Haeundae_District_and_Beach.jpg",
+      "author": "Masterhatch",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "等比例縮小並轉為 WebP；未裁切"
+    }
+  },
+  {
+    "month": 8,
+    "title": "8月｜海水浴場與暑假高峰",
+    "sections": {
+      "climate": "本月多地接近全年最暖時段，體感還受濕度、日曬與海風影響。 韓國氣象廳 1991–2020 觀測站月平均：首爾 26.1°C、釜山 26.1°C、江原大關嶺 19.7°C、濟州市 27.2°C。這是氣候背景，不是旅行日期的預報。",
+      "clothing": "淺色透氣衣、遮陽帽、防曬、補水、輕外套；室內空調與戶外熱差大。",
+      "places": "釜山海雲臺與廣安里可排清晨或傍晚；濟州海岸依天氣挑景點，正午改室內。",
+      "events": "【季節活動】泥漿節部分年度延伸到 8 月，海灘夏季節目各區不同；勿把往年公告當今年時刻表。",
+      "holidays": "8/15 光復節；配合暑假與週末，熱門海灘、國內航班與離島選位要較早安排。",
+      "shopping": "海邊景點不急買高價用品，必備品可先在市區買；夜間市場注意攤位營業日及付現需求。",
+      "cautions": "強風、颱風或浪況不佳時先查民航、客船及海灘管制，離島返程保留一段備用時間。"
+    },
+    "regions": [
+      {
+        "name": "地區比較",
+        "text": "首都圈酷熱時採早晚戶外；南部沿岸海浴需求旺；江原山區仍有午後雷雨；濟州行程須留彈性避風浪。"
+      }
+    ],
+    "scope": "全年通用規畫；四站平年值不等於區域、山頂或單日預報。季節活動不保證日期，只有標示「年度公告」的項目適用所列年份，出發前以主辦方、氣象與運輸即時公告為準。",
+    "verified": "2026-12-17",
+    "sources": [
+      {
+        "name": "韓國氣象廳｜1991–2020 氣候平年值",
+        "url": "https://data.kma.go.kr/normals/index.do"
+      },
+      {
+        "name": "韓國氣象廳｜韓國氣候表（1991–2020），月別平年值：大關嶺100、首爾108、釜山159、濟州184",
+        "url": "https://data.kma.go.kr/resources/normals/pdf_data/korea_pdf_0106_v2.pdf"
+      },
+      {
+        "name": "韓國觀光公社｜韓國四季與逐月旅遊指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?dataSetId=12&menuSn=745&vcontsId=1595362"
+      },
+      {
+        "name": "韓國觀光公社｜韓國氣候與旅遊時機（繁中）",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140826"
+      },
+      {
+        "name": "韓國觀光公社｜韓國國定假日與年度日曆",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140038"
+      },
+      {
+        "name": "韓國觀光公社｜韓國購物指南及 Korea Grand Sale",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=212&vcontsId=140734"
+      },
+      {
+        "name": "韓國觀光公社｜免稅及退稅指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140736"
+      },
+      {
+        "name": "韓國鐵道公社｜KORAIL 國際旅客訂位",
+        "url": "https://www.korail.com/global/eng/main"
+      },
+      {
+        "name": "韓國氣象廳｜官方天氣資訊",
+        "url": "https://www.weather.go.kr/"
+      },
+      {
+        "name": "韓國觀光公社｜地方節慶與年度日期",
+        "url": "https://english.visitkorea.or.kr/svc/sp/festivals/contentsView.do?dataSetId=298&menuSn=1040&vcontsId=1591835"
+      },
+      {
+        "name": "韓國氣象廳｜梅雨季氣候統計",
+        "url": "https://data.kma.go.kr/climate/rainySeason/selectRainySeasonList.do?pgmNo=113"
+      },
+      {
+        "name": "韓國國立公園公團｜步道及公園公告",
+        "url": "https://reservation.knps.or.kr/foreigner/community/board/noticeen/boardList.do"
+      },
+      {
+        "name": "濟州特別自治道｜漢拏山步道即時管制及預約",
+        "url": "https://visithalla.jeju.go.kr/main/main.do?language=en_US"
+      }
+    ],
+    "image": "month-08.webp",
+    "imageAlt": "八月江原道束草海灘旁的商店",
+    "imageCredit": {
+      "url": "https://commons.wikimedia.org/wiki/File:Korea-Sokcho-Beach.jpg",
+      "author": "Tim Walker",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "note": "等比例縮小並轉為 WebP；未裁切"
+    }
+  },
+  {
+    "month": 9,
+    "title": "9月｜初秋與中秋假期",
+    "sections": {
+      "climate": "暑熱多轉緩，南部和濟州仍偏暖；早秋降雨與颱風仍可能影響交通。 韓國氣象廳 1991–2020 觀測站月平均：首爾 21.6°C、釜山 22.6°C、江原大關嶺 14.6°C、濟州市 23.3°C。這是氣候背景，不是旅行日期的預報。",
+      "clothing": "短袖配薄長袖、防風層與摺傘；上山備較暖中層與止滑鞋。",
+      "places": "慶州古蹟與漢江步道適合晴天；月底江原高地可能開始轉色，不保證大片紅葉。",
+      "events": "【季節活動】中秋民俗或安東假面舞活動多在初秋，可查當年是否舉辦與正式日程。",
+      "holidays": "中秋節依農曆八月十五，可能落在 9 或 10 月。鐵路、客運及國內航班容易吃緊，部分店家與場館在正日休息。",
+      "shopping": "中秋前市場可找松餅與節慶禮盒；若希望連假購物，先核對百貨、超市與市場休息日。",
+      "cautions": "若碰到中秋，先訂跨城往返再訂住宿；市區用地鐵較容易調整，搭船、登山都需複查當天風雨。"
+    },
+    "regions": [
+      {
+        "name": "地區比較",
+        "text": "首都圈感受初秋較明顯；南部及濟州仍有夏季餘溫；江原山區早晚先冷；濟州遇強風時不把海上行程塞滿。"
+      }
+    ],
+    "scope": "全年通用規畫；四站平年值不等於區域、山頂或單日預報。季節活動不保證日期，只有標示「年度公告」的項目適用所列年份，出發前以主辦方、氣象與運輸即時公告為準。",
+    "verified": "2026-12-17",
+    "sources": [
+      {
+        "name": "韓國氣象廳｜1991–2020 氣候平年值",
+        "url": "https://data.kma.go.kr/normals/index.do"
+      },
+      {
+        "name": "韓國氣象廳｜韓國氣候表（1991–2020），月別平年值：大關嶺100、首爾108、釜山159、濟州184",
+        "url": "https://data.kma.go.kr/resources/normals/pdf_data/korea_pdf_0106_v2.pdf"
+      },
+      {
+        "name": "韓國觀光公社｜韓國四季與逐月旅遊指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?dataSetId=12&menuSn=745&vcontsId=1595362"
+      },
+      {
+        "name": "韓國觀光公社｜韓國氣候與旅遊時機（繁中）",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140826"
+      },
+      {
+        "name": "韓國觀光公社｜韓國國定假日與年度日曆",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140038"
+      },
+      {
+        "name": "韓國觀光公社｜韓國購物指南及 Korea Grand Sale",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=212&vcontsId=140734"
+      },
+      {
+        "name": "韓國觀光公社｜免稅及退稅指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140736"
+      },
+      {
+        "name": "韓國鐵道公社｜KORAIL 國際旅客訂位",
+        "url": "https://www.korail.com/global/eng/main"
+      },
+      {
+        "name": "韓國氣象廳｜官方天氣資訊",
+        "url": "https://www.weather.go.kr/"
+      },
+      {
+        "name": "韓國觀光公社｜中秋節旅行指南：交通與商店營業提醒",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1593350"
+      },
+      {
+        "name": "韓國觀光公社｜地方節慶與年度日期",
+        "url": "https://english.visitkorea.or.kr/svc/sp/festivals/contentsView.do?dataSetId=298&menuSn=1040&vcontsId=1591835"
+      },
+      {
+        "name": "韓國觀光公社｜2026 紅葉預測（歷年參考，非下一年預報）",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1593230"
+      },
+      {
+        "name": "韓國國立公園公團｜步道及公園公告",
+        "url": "https://reservation.knps.or.kr/foreigner/community/board/noticeen/boardList.do"
+      },
+      {
+        "name": "濟州特別自治道｜漢拏山步道即時管制及預約",
+        "url": "https://visithalla.jeju.go.kr/main/main.do?language=en_US"
+      }
+    ],
+    "image": "month-09.webp",
+    "imageAlt": "韓國秋夕應節松餅（송편）；節日日期隨農曆變動",
+    "imageCredit": {
+      "url": "https://commons.wikimedia.org/wiki/File:Korean_rice_cake-Songpyeon-01.jpg",
+      "author": "linlilian",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "note": "等比例縮小並轉為 WebP；未裁切"
+    }
+  },
+  {
+    "month": 10,
+    "title": "10月｜楓紅與秋季節慶",
+    "sections": {
+      "climate": "多地秋高氣爽，但山區早晚和空曠海岸的體感低很多。 韓國氣象廳 1991–2020 觀測站月平均：首爾 15.0°C、釜山 17.9°C、江原大關嶺 8.8°C、濟州市 18.6°C。這是氣候背景，不是旅行日期的預報。",
+      "clothing": "長袖、中層、防風外套與步行鞋；看夜間燈節或登山需加衣。",
+      "places": "雪嶽山常較早進入賞楓期，首都圈與南部的紅葉時間因海拔與年度冷暖而不同；秋季可搭配南怡島銀杏。",
+      "events": "【季節活動】晉州南江流燈節為秋季代表，也可查首都圈與地方秋季活動；不沿用已結束年度的日期。",
+      "holidays": "10/3 開天節、10/9 韓文日；中秋亦可能落在本月。熱門紅葉點在週末、連假及尖峰時段可遇排隊。",
+      "shopping": "混搭在地市集與市區購物；想買工藝品可先比材質與出處，夜間摺疊保暖衣實用。",
+      "cautions": "賞楓不要把纜車或山區客運視為必有座位；確認末班、管制及雪嶽山等國立公園步道開放。"
+    },
+    "regions": [
+      {
+        "name": "地區比較",
+        "text": "首都圈陸續轉秋色；南部平地相對晚；江原高地首波秋色多較早；濟州沿岸仍溫和，漢拏山視海拔改變。"
+      }
+    ],
+    "scope": "全年通用規畫；四站平年值不等於區域、山頂或單日預報。季節活動不保證日期，只有標示「年度公告」的項目適用所列年份，出發前以主辦方、氣象與運輸即時公告為準。",
+    "verified": "2026-12-17",
+    "sources": [
+      {
+        "name": "韓國氣象廳｜1991–2020 氣候平年值",
+        "url": "https://data.kma.go.kr/normals/index.do"
+      },
+      {
+        "name": "韓國氣象廳｜韓國氣候表（1991–2020），月別平年值：大關嶺100、首爾108、釜山159、濟州184",
+        "url": "https://data.kma.go.kr/resources/normals/pdf_data/korea_pdf_0106_v2.pdf"
+      },
+      {
+        "name": "韓國觀光公社｜韓國四季與逐月旅遊指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?dataSetId=12&menuSn=745&vcontsId=1595362"
+      },
+      {
+        "name": "韓國觀光公社｜韓國氣候與旅遊時機（繁中）",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140826"
+      },
+      {
+        "name": "韓國觀光公社｜韓國國定假日與年度日曆",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140038"
+      },
+      {
+        "name": "韓國觀光公社｜韓國購物指南及 Korea Grand Sale",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=212&vcontsId=140734"
+      },
+      {
+        "name": "韓國觀光公社｜免稅及退稅指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140736"
+      },
+      {
+        "name": "韓國鐵道公社｜KORAIL 國際旅客訂位",
+        "url": "https://www.korail.com/global/eng/main"
+      },
+      {
+        "name": "韓國氣象廳｜官方天氣資訊",
+        "url": "https://www.weather.go.kr/"
+      },
+      {
+        "name": "韓國觀光公社｜2026 紅葉預測（歷年參考，非下一年預報）",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1593230"
+      },
+      {
+        "name": "韓國觀光公社｜中秋節旅行指南：交通與商店營業提醒",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1593350"
+      },
+      {
+        "name": "韓國觀光公社｜地方節慶與年度日期",
+        "url": "https://english.visitkorea.or.kr/svc/sp/festivals/contentsView.do?dataSetId=298&menuSn=1040&vcontsId=1591835"
+      },
+      {
+        "name": "韓國國立公園公團｜步道及公園公告",
+        "url": "https://reservation.knps.or.kr/foreigner/community/board/noticeen/boardList.do"
+      },
+      {
+        "name": "濟州特別自治道｜漢拏山步道即時管制及預約",
+        "url": "https://visithalla.jeju.go.kr/main/main.do?language=en_US"
+      }
+    ],
+    "image": "month-10.webp",
+    "imageAlt": "十月雪嶽山的紅葉與山景",
+    "imageCredit": {
+      "url": "https://commons.wikimedia.org/wiki/File:Seoraksan_in_the_Fall_1-_%EC%84%A4%EC%95%85%EC%82%B0_%EB%8B%A8%ED%92%8D.jpg",
+      "author": "Joycekim77",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "note": "等比例縮小並轉為 WebP；未裁切"
+    }
+  },
+  {
+    "month": 11,
+    "title": "11月｜晚秋銀杏與海港",
+    "sections": {
+      "climate": "平地明顯轉涼；山區近冬季，常比市區先遇霜凍。 韓國氣象廳 1991–2020 觀測站月平均：首爾 7.5°C、釜山 11.9°C、江原大關嶺 2.3°C、濟州市 13.3°C。這是氣候背景，不是旅行日期的預報。",
+      "clothing": "薄羽絨或厚外套、長褲與圍巾；海港夜間看活動加防風層。",
+      "places": "首爾宮闕與街道銀杏尾季、南部晚秋色；北方高地可能早已落葉，不把往年峰期當保證。",
+      "events": "【季節活動】釜山煙火節通常在 11 月前後，請查當年主辦公告與觀賞區限制；不要使用過往場次規畫行程。",
+      "holidays": "無固定本月假期作訂票依據；賞秋週末、夜間活動或照公告加開場次仍可能使地鐵出口與住宿擁擠。",
+      "shopping": "可把外套、美妝購物排在傍晚後的室內；假日期間百貨未必同時打烊，請查分店。",
+      "cautions": "看海港大型活動先備返程地鐵與步行替代路線；山區步道先查季節性管制與地面結冰。"
+    },
+    "regions": [
+      {
+        "name": "地區比較",
+        "text": "首都圈日照縮短且轉冷；南部沿岸較暖；江原部分高地已入冬；濟州岸邊較溫和，漢拏山需獨立看天氣與入山規則。"
+      }
+    ],
+    "scope": "全年通用規畫；四站平年值不等於區域、山頂或單日預報。季節活動不保證日期，只有標示「年度公告」的項目適用所列年份，出發前以主辦方、氣象與運輸即時公告為準。",
+    "verified": "2026-12-17",
+    "sources": [
+      {
+        "name": "韓國氣象廳｜1991–2020 氣候平年值",
+        "url": "https://data.kma.go.kr/normals/index.do"
+      },
+      {
+        "name": "韓國氣象廳｜韓國氣候表（1991–2020），月別平年值：大關嶺100、首爾108、釜山159、濟州184",
+        "url": "https://data.kma.go.kr/resources/normals/pdf_data/korea_pdf_0106_v2.pdf"
+      },
+      {
+        "name": "韓國觀光公社｜韓國四季與逐月旅遊指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?dataSetId=12&menuSn=745&vcontsId=1595362"
+      },
+      {
+        "name": "韓國觀光公社｜韓國氣候與旅遊時機（繁中）",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140826"
+      },
+      {
+        "name": "韓國觀光公社｜韓國國定假日與年度日曆",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140038"
+      },
+      {
+        "name": "韓國觀光公社｜韓國購物指南及 Korea Grand Sale",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=212&vcontsId=140734"
+      },
+      {
+        "name": "韓國觀光公社｜免稅及退稅指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140736"
+      },
+      {
+        "name": "韓國鐵道公社｜KORAIL 國際旅客訂位",
+        "url": "https://www.korail.com/global/eng/main"
+      },
+      {
+        "name": "韓國氣象廳｜官方天氣資訊",
+        "url": "https://www.weather.go.kr/"
+      },
+      {
+        "name": "韓國觀光公社｜2026 紅葉預測（歷年參考，非下一年預報）",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1593230"
+      },
+      {
+        "name": "韓國觀光公社｜釜山煙火節",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=102094"
+      },
+      {
+        "name": "韓國國立公園公團｜步道及公園公告",
+        "url": "https://reservation.knps.or.kr/foreigner/community/board/noticeen/boardList.do"
+      },
+      {
+        "name": "濟州特別自治道｜漢拏山步道即時管制及預約",
+        "url": "https://visithalla.jeju.go.kr/main/main.do?language=en_US"
+      }
+    ],
+    "image": "month-11.webp",
+    "imageAlt": "首爾文廟的十一月銀杏實景",
+    "imageCredit": {
+      "url": "https://commons.wikimedia.org/wiki/File:%EC%84%9C%EC%9A%B8_%EB%AC%B8%EB%AC%98_%EC%9D%80%ED%96%89%EB%82%98%EB%AC%B4.jpg",
+      "author": "Korean Cultural Heritage Administration（문화재청）",
+      "license": "KOGL Type 1",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "note": "等比例縮小並轉為 WebP；未裁切"
+    }
+  },
+  {
+    "month": 12,
+    "title": "12月｜冬燈與跨年準備",
+    "sections": {
+      "climate": "冬季偏乾冷，北方與山區可能積雪、結冰；各地首雪日期不固定。 韓國氣象廳 1991–2020 觀測站月平均：首爾 0.2°C、釜山 5.8°C、江原大關嶺 -4.5°C、濟州市 8.3°C。這是氣候背景，不是旅行日期的預報。",
+      "clothing": "羽絨外套、保暖中層、帽手套、止滑鞋；海邊夜間再加防風層。",
+      "places": "首爾清溪川夜燈、釜山沿岸夜景及江原滑雪；沿海看日出需等天氣和活動當日公告。",
+      "events": "【年度公告】首爾燈節 2026/12/11–2027/1/31；釜山溫泉川燈節 2026/12/18–2027/2/10，夜間動線和燈況照各區公告。",
+      "holidays": "12/25 聖誕節為國定假日；跨年夜熱門廣場及觀日出目的地人多，確認延長班次而非自行預設。",
+      "shopping": "【年度公告】Korea Grand Sale 2026/12/23 開始，至 2027/2/13；參與方案有不同期間，退稅另查條件。",
+      "cautions": "下雪時雪場接駁、道路及航班可能變動；跨年把最後一段回住宿的交通與候補路線先定下來。"
+    },
+    "regions": [
+      {
+        "name": "地區比較",
+        "text": "首都圈更需保暖、首雪不保證；南部釜山沿岸相對溫和但海風冷；江原高地可看雪但依天氣開放；濟州岸上比漢拏山溫和許多。"
+      }
+    ],
+    "scope": "全年通用規畫；四站平年值不等於區域、山頂或單日預報。季節活動不保證日期，只有標示「年度公告」的項目適用所列年份，出發前以主辦方、氣象與運輸即時公告為準。",
+    "verified": "2026-12-17",
+    "sources": [
+      {
+        "name": "韓國氣象廳｜1991–2020 氣候平年值",
+        "url": "https://data.kma.go.kr/normals/index.do"
+      },
+      {
+        "name": "韓國氣象廳｜韓國氣候表（1991–2020），月別平年值：大關嶺100、首爾108、釜山159、濟州184",
+        "url": "https://data.kma.go.kr/resources/normals/pdf_data/korea_pdf_0106_v2.pdf"
+      },
+      {
+        "name": "韓國觀光公社｜韓國四季與逐月旅遊指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?dataSetId=12&menuSn=745&vcontsId=1595362"
+      },
+      {
+        "name": "韓國觀光公社｜韓國氣候與旅遊時機（繁中）",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140826"
+      },
+      {
+        "name": "韓國觀光公社｜韓國國定假日與年度日曆",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140038"
+      },
+      {
+        "name": "韓國觀光公社｜韓國購物指南及 Korea Grand Sale",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=212&vcontsId=140734"
+      },
+      {
+        "name": "韓國觀光公社｜免稅及退稅指南",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140736"
+      },
+      {
+        "name": "韓國鐵道公社｜KORAIL 國際旅客訂位",
+        "url": "https://www.korail.com/global/eng/main"
+      },
+      {
+        "name": "韓國氣象廳｜官方天氣資訊",
+        "url": "https://www.weather.go.kr/"
+      },
+      {
+        "name": "韓國觀光公社｜2026–2027 冬季活動公告",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1595020"
+      },
+      {
+        "name": "韓國觀光公社｜2026–2027 首爾燈節",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=90101"
+      },
+      {
+        "name": "韓國觀光公社｜2026–2027 釜山溫泉川燈節",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=217050"
+      },
+      {
+        "name": "韓國國立公園公團｜步道及公園公告",
+        "url": "https://reservation.knps.or.kr/foreigner/community/board/noticeen/boardList.do"
+      },
+      {
+        "name": "濟州特別自治道｜漢拏山步道即時管制及預約",
+        "url": "https://visithalla.jeju.go.kr/main/main.do?language=en_US"
+      }
+    ],
+    "image": "month-12.webp",
+    "imageAlt": "十二月太白山山頂附近的積雪與冬季山景",
+    "imageCredit": {
+      "url": "https://commons.wikimedia.org/wiki/File:Taebaeksan_2016_12_30_winter.jpg",
+      "author": "Jyuri08",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "note": "等比例縮小並轉為 WebP；未裁切"
+    }
+  }
+]

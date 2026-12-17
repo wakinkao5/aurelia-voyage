@@ -25,7 +25,7 @@ import {VERSION,book as validateBook,parse,snapshot,spot,spotFields,requestField
 import {decodeLink,drawQr,encodeLink,shareHash} from './share-link.js'
 import {toolboxCatalog,toolboxCountries,toolboxFor,toolboxIcons} from './toolbox.js'
 import {renderExchange} from './av-exchange.js'
-import {renderJapanGuideCards,renderJapanGuide} from './jp-travel-guide.js'
+import {renderJapanGuideCards,renderJapanGuide,renderTravelGuide} from './jp-travel-guide.js'
 import {renderFeedback,renderFeedbackAdmin} from './av-feedback.js'
 import {renderGuideMaintenanceAlert} from './jp-guide-maintenance.js'
 import {renderReleaseHistory,createUpdatePrompter} from './av-updates.js'
@@ -225,13 +225,13 @@ function heading(title,desc) {
   else main.append(...elements)
 }
 const mobileHubPages=new Set(['world','plan','encyclopedia','books','toolbox'])
-const deepPages=new Set(['japanGuide','favorites','today','book','invite','shared','share','restore','operations','updates','contact','about','settings'])
-const defaultParent={japanGuide:'world',favorites:'encyclopedia',today:'books',book:'books',invite:'books',
+const deepPages=new Set(['japanGuide','countryGuide','favorites','today','book','invite','shared','share','restore','operations','updates','contact','about','settings'])
+const defaultParent={japanGuide:'world',countryGuide:'world',favorites:'encyclopedia',today:'books',book:'books',invite:'books',
   shared:'books',share:'books',restore:'settings',operations:'settings',updates:'home',contact:'home',about:'home',settings:'home'}
 const parentViews=[]
 let nestedGuideLookup=false
 const backLabels={home:'首頁',world:'探索世界',books:'我的旅遊書',book:'旅遊書',toolbox:'旅遊工具箱',
-  settings:'設定',encyclopedia:'景點百科',japanGuide:'日本旅遊指南'}
+  settings:'設定',encyclopedia:'景點百科',japanGuide:'日本旅遊指南',countryGuide:'韓國旅遊指南'}
 let worldLastSelection=null
 let restoreWorldSelection=null
 let currentNavTurn=0
@@ -276,7 +276,7 @@ function go(next,id,mode='working',planSeed,backFromDepth=false) {
   const top=parentViews.at(-1)
   const returning=Boolean(top&&top.view===next&&(!id||top.id===id))
   let saved=null
-  const drill=previous==='japanGuide'&&next==='encyclopedia'&&jpGuideAttraction!==null&&!returning
+  const drill=next==='encyclopedia'&&!returning&&((previous==='japanGuide'&&jpGuideAttraction!==null)||(previous==='countryGuide'&&countryGuideSeed!==null))
   if(returning){saved=parentViews.pop();if(backFromDepth){id=saved.id;mode=saved.mode;planSeed=saved.seed}}
   else if(next==='home'){parentViews.length=0}
   else if(previous!==next||openId!==id){
@@ -419,7 +419,7 @@ async function render() {
   document.body.classList.toggle('av-interior',interiorPages.has(view))
   document.body.classList.toggle('av-books-interior',['books','book','today','invite'].includes(view))
   document.body.classList.toggle('av-tools-interior',view==='toolbox')
-  document.body.classList.toggle('av-jp-guide',view==='japanGuide')
+  document.body.classList.toggle('av-jp-guide',['japanGuide','countryGuide'].includes(view))
   document.body.classList.toggle('av-exchange-mode',view==='exchange')
   document.body.classList.toggle('av-world-interior',view==='world')
   document.body.classList.toggle('av-plan-interior',view==='plan')
@@ -438,7 +438,7 @@ async function render() {
       shortcuts&&action([directoryIcon('favorite'),'我的最愛'],()=>go('favorites'),{class:'favorite-entry'}))
     main.append(bar)
   }
-  if(compactPage&&view!=='japanGuide'){
+  if(compactPage&&!['japanGuide','countryGuide'].includes(view)){
     const parent=parentViews.at(-1)?.view||defaultParent[view]||'home'
     const back=action('‹ 返回'+(backLabels[parent]||'上一頁'),()=>goDepthBack(),{class:'av-depth-back'})
     // Place compact return control outside content so existing first-child and form guards keep working.
@@ -679,26 +679,38 @@ function japanGuidePage(){
     return go('encyclopedia')
   }}))
 }
-let countryGuideSeed=null, countryGuideState=null
-function openCountryGuide(selection={country:'韓國'}){
+let countryGuideSeed=null,countryGuideState=null,countryGuideUi={},countryGuideBack='world'
+function openCountryGuide(selection={country:'韓國'},back='world'){
   countryGuideState=selection
+  countryGuideUi={}
+  countryGuideBack=back
   return go('countryGuide')
 }
 function countryGuidePage(){
   const state=countryGuideState||{country:'韓國'}
-  heading('韓國旅遊指南')
+  const code=catalogueCountry(state.country)
+  if(!code){
+    main.append(card(el('h1',{},'旅遊指南'),el('p',{},'這個國家的指南尚未建置。'),action('‹ 返回',()=>goDepthBack(countryGuideBack))))
+    return
+  }
   const root=el('div',{class:'av-country-geo-grid'})
   const indicator=el('p',{role:'status',class:'meta'},'正在載入地理選單…')
-  let current=state
-  main.append(card(root,indicator,el('h2',{},'節慶及購物活動'),el('p',{},'地理篩選已接通；韓國節慶及購物活動目前尚未建置。'),
-    row(action('查看所選地區景點',()=>{countryGuideSeed={country:current.country,geo:current.geo};return go('encyclopedia')}),action('返回探索世界',()=>go('world')))))
-  const code=catalogueCountry(state.country)
-  if(!code){indicator.textContent='這個國家的指南尚未建置。';return}
-  void loadCountryGeography(code).then(config=>{if(!root.isConnected)return
-    mountGeographyControls({root,config,state,scope:'guide',singleCity:true,onChange:s=>{
-      current=s;indicator.textContent=[s.country,s.region,...s.cities].filter(Boolean).join(' › ')+' · 指南及活動共用此地理條件'
+  const geo=el('details',{class:'jpg-region-info av-guide-geography',open:Boolean(state.geo?.regionId)},
+    el('summary',{},'選擇韓國地區'),root,indicator)
+  const find=(query='')=>{
+    const current=countryGuideState||state
+    countryGuideSeed={country:current.country,geo:query?undefined:current.geo,query}
+    return go('encyclopedia')
+  }
+  geo.append(action('查看所選地區景點',()=>find(),{class:'jpg-geo-browse'}))
+  main.append(renderTravelGuide({country:code,state:countryGuideUi,geography:geo,
+    onBack:()=>goDepthBack(countryGuideBack),onFindPlaces:find}))
+  void loadCountryGeography(code).then(config=>{if(!root.isConnected||!config)return
+    mountGeographyControls({root,config,state,scope:'guide',singleCity:true,onChange:selection=>{
+      countryGuideState=selection
+      indicator.textContent=[selection.country,selection.region,...selection.cities].filter(Boolean).join(' › ')+'。地區選擇用於查找景點；小知識和月指南的適用範圍另有標示。'
     }})
-  }).catch(()=>{indicator.textContent='無法載入地理選單。'})
+  }).catch(()=>{indicator.textContent='尚未快取地理選單，連線後可使用。指南不受影響。'})
 }
 function world() {
   const heroImage = el('img',{width:720,height:358,decoding:'async'})
@@ -737,7 +749,7 @@ function world() {
         countryGuideSeed={country:selection.country,geo:location,category:selection.geoCategory}
         return go('encyclopedia')
       })
-      discoveries.append(el('h2',{},'探索景點'),row(browse,action('韓國旅遊指南',()=>openCountryGuide(selection))))
+      discoveries.append(el('h2',{},'探索景點'),row(browse,action('韓國旅遊指南',()=>openCountryGuide(selection,'world'))))
       const strip=el('div',{class:'guide-results av-guide-card-grid'})
       const statusText=el('p',{role:'status',class:'meta'},'正在載入韓國景點…')
       discoveries.append(statusText,strip)
@@ -802,7 +814,7 @@ function toolbox() {
   const flags={JP:'🇯🇵',KR:'🇰🇷',TW:'🇹🇼'}
   for(const option of scope.options)option.textContent=flags[option.value]+' '+toolboxCountries[option.value]
   const focused=el('section',{class:'tool-directory-section','aria-labelledby':'toolbox-specific-title'})
-  const jpGuideShortcut=action('旅遊指南',()=>scope.value==='JP'?openJapanGuide('toolbox'):openCountryGuide({country:toolboxCountries[scope.value]}),{class:'av-tool-guide-246'})
+  const jpGuideShortcut=action('旅遊指南',()=>scope.value==='JP'?openJapanGuide('toolbox'):openCountryGuide({country:toolboxCountries[scope.value]},'toolbox'),{class:'av-tool-guide-246'})
   const official=(item,href,label)=>el('a',{class:'tool-directory-link',href,target:'_blank',rel:'noopener noreferrer',
     'aria-label':item.name+'：'+label+'（另開視窗）'},label,el('span',{'aria-hidden':'true'},' ↗'))
   const appLabel=(href,fallback)=>href.startsWith('https://apps.apple.com/')?'iPhone App':
@@ -2632,7 +2644,7 @@ function encyclopedia() {
   const region=select('guide-region',[''])
   const regionField=field('日本區域',region)
   const city=select('guide-city',[''])
-  const search=input('guide-search',guideQuery??'',{type:'search',placeholder:'例如：二年坂、神社、維多利亞港'})
+  const search=input('guide-search',gSeed?.query??guideQuery??'',{type:'search',placeholder:'例如：二年坂、神社、維多利亞港'})
   search.maxLength=96
   const cityField=field('城市或地區',city)
   const filters=el('div',{class:'guide-filters'},field('目的地',destination),regionField,prefField,cityField,countryFields)

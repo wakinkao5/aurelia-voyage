@@ -1,0 +1,8 @@
+# AV travel guide data contract
+
+Country guide descriptors live in `country-travel-guides.js` (country code, localized label, time zone, data directory, supported tabs). The UI reads `knowledge.json` and `months.json` on demand. Japan's existing data and optional events feed stay separate. A country without verified event listings need not expose an events tab.
+
+- **Knowledge:** array of unique `id`, stable `category` (stay, transport, tax, dining, etiquette, payment, entry, emergency, daily), question `title`, `description`, `scope`, `verified` (ISO date), and `sources` (HTTPS URL + display name). Optional `aliases` can make search easier. A last-reviewed date is not an effective date or guarantee.
+- **Months:** array of 12 numbered rows with `title`, configured `sections`, `regions` with `name/text`, `scope`, `verified`, and `sources`. Do not imply that an undated annual celebration is announced. Cite the official organizer for a confirmed occurrence; use historical climatology only to describe typical conditions. Outdated annual dates should not be carried forward.
+- **Media:** one same-origin representative photo per month. Store `image`, `imageAlt`, and `imageCredit` (source page, author, exact license, license URL and changes). Publish only if subject, time/season, permissions and readable bytes were checked. If any check fails, omit the image and enter it on the hold list. A seasonal photo is not a current report.
+- **Offline:** the service worker warms the basic app shell, then caches guide datasets and visited images on demand. Sources are links to their publishers and are not available offline. No analytics, membership data or trips are in the guide datasets.
