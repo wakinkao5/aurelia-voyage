@@ -2986,5 +2986,67 @@
         "url": "https://cobe.co.kr/__page/exco/summary.php"
       }
     ]
+  },
+  {
+    "id": "kr-shopping-seoul-health-lifestyle-expo-2027",
+    "title": "首爾健康生活用品博覽會",
+    "original": "제11회 서울 건강산업 박람회",
+    "kind": "shopping",
+    "category": "消費生活展",
+    "venue": "首爾 COEX B2 展廳",
+    "description": "第11屆首爾健康產業博覽會展出保健食品、睡眠與恢復用品、運動用品。入場依主辦公告。",
+    "sourceUrl": "https://www.dong-afairs.co.kr/sub_introduction/fair2.php?p_idx=343",
+    "verified": "2026-12-18",
+    "evidence": "東亞展覽＋COEX",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11680",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "江南區",
+    "start": "2027-01-21",
+    "end": "2027-01-24",
+    "sources": [
+      {
+        "name": "東亞展覽",
+        "url": "https://www.dong-afairs.co.kr/sub_introduction/fair2.php?p_idx=343"
+      },
+      {
+        "name": "COEX",
+        "url": "https://www.coex.co.kr/exhibitions/%EC%A0%9C11%ED%9A%8C-%EC%84%9C%EC%9A%B8-%EA%B1%B4%EA%B0%95%EC%82%B0%EC%97%85-%EB%B0%95%EB%9E%8C%ED%9A%8C/"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-coex-housing-brands-2027",
+    "title": "首爾住宅品牌與室內用品展",
+    "original": "2027 하우징브랜드페어",
+    "kind": "shopping",
+    "category": "消費生活展",
+    "venue": "首爾 COEX A 展廳",
+    "description": "展出住宅品牌、室內設計及廚房、寢具等居家商品。主辦提供一般訪客登記。",
+    "sourceUrl": "https://www.dong-afairs.co.kr/sub_introduction/fair2.php?p_idx=306",
+    "verified": "2026-12-18",
+    "evidence": "東亞展覽＋COEX 日程",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11680",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "江南區",
+    "start": "2027-01-21",
+    "end": "2027-01-24",
+    "sources": [
+      {
+        "name": "東亞展覽",
+        "url": "https://www.dong-afairs.co.kr/sub_introduction/fair2.php?p_idx=306"
+      },
+      {
+        "name": "COEX 日程",
+        "url": "https://www.coex.co.kr/event/full-schedules/?list_type=LIST&search_end_date=2027.12.12&search_start_date=2026.12.12&var_page=4"
+      }
+    ]
   }
 ]
