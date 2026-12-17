@@ -1,6 +1,8 @@
 import {area,areaMatches,sitesFor,eventMonths,archiveCode,geographyLabel} from './jp-event-filter.js';
 import {applyGuideOverlay,loadPublicGuideOverlay} from './jp-guide-maintenance.js';
 import {countryTravelGuides} from './country-travel-guides.js';
+import {loadCountryGeography} from './av-country-geography.js';
+import {koreanEventStatus,koreanEventsFilter} from './kr-event-filter.js';
 import {verifiedPhoto} from './guide-photo-index.js';
 // Public guide data loads by country and section; no account or itinerary writes.
 const routeTabs=[
@@ -100,6 +102,67 @@ function search(label,action){
 function legend(label,mark){
   return el('span',{class:'jpg-symbol','aria-hidden':'true'},mark||label.slice(0,1));
 }
+function eventCountryChooser(guide,onSwitchCountry){
+  if(!onSwitchCountry)return null;
+  const sel=el('select',{'aria-label':'活動國家'},Object.values(countryTravelGuides).filter(x=>x.events).map(g=>option(g.country,g.label)));
+  sel.value=guide.country;
+  sel.addEventListener('change',()=>{if(sel.value!==guide.country)onSwitchCountry(sel.value);});
+  return el('label',{class:'jpg-event-country'},'國家',sel);
+}
+function koreaEventsView(rows,onFindPlaces,state,guide,geo,onSwitchCountry){
+  const today=guideDay(guide.timeZone);
+  const seed=state.eventsGeo||{};
+  const f=state.events??={region:seed.regionId||'',province:seed.provinceId||'',city:seed.cityIds?.[0]||'',
+    month:'',kind:'',category:'',status:'',q:'',limit:15};
+  f.today=today;
+  const content=el('div'),types=el('div',{class:'jpg-event-types',role:'group','aria-label':'活動類型'});
+  const localName=x=>x?.name?.zhHant||x?.zhHant||x?.label||x?.ko||x?.id||'';
+  const choices=(label,key,options,placeholder,change)=>{
+    const sel=el('select',{'aria-label':label,'data-kr-event-filter':key});
+    const update=(opts)=>{sel.replaceChildren(option('',placeholder),...opts.map(([v,name])=>option(String(v),name)));
+      if(!Array.from(sel.options).some(x=>x.value===f[key]))f[key]='';
+      sel.value=f[key];};
+    update(options);sel.disabled=!options.length;
+    sel.addEventListener('change',()=>{f[key]=sel.value;f.limit=15;change?.();draw();});
+    return {update,sel,wrap:el('label',{},label,sel)};
+  };
+  const toChoices=xs=>xs.map(x=>[x.id,localName(x)]);
+  const subProvinces=()=>toChoices(geo.provinces.filter(x=>!f.region||x.regionId===f.region));
+  const subCities=()=>toChoices(geo.cities.filter(x=>f.province&&x.provinceId===f.province));
+  const region=choices('韓國旅遊區域','region',toChoices(geo.regions),'全部區域',()=>{
+    f.province='';f.city='';province.update(subProvinces());city.update([]);city.sel.disabled=true;
+  });
+  const province=choices('一級行政區','province',subProvinces(),'全部一級行政區',()=>{
+    f.city='';const rows=subCities();city.update(rows);city.sel.disabled=!rows.length;
+  });
+  const city=choices('城市／市郡區','city',subCities(),'全部城市');
+  const month=choices('月份','month',monthIds.map(n=>[n,n+' 月']),'全部月份');
+  const categories=choices('活動分類','category',[...new Set(rows.map(r=>r.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-TW')).map(x=>[x,x]),'全部分類');
+  const statuses=choices('活動狀態','status',[
+     ['announced','官方已公布'],['ongoing','進行中'],['recurring','例年舉辦／日期未公布'],
+     ['ended','已結束'],['postponed','延期'],['cancelled','取消']
+  ],'有效活動');
+  for(const [id,name] of [['','全部活動'],['festival','節慶祭典'],['shopping','購物情報']])
+    types.append(btn(name,()=>{f.kind=id;f.limit=15;draw();},{'data-kind':id,'aria-pressed':'false'}));
+  const input=search('搜尋中文、韓文名稱或場地',()=>{f.q=input.value;f.limit=15;draw()});input.value=f.q;
+  function draw(){
+    for(const b of types.children)b.setAttribute('aria-pressed',String(b.dataset.kind===f.kind));
+    const filtered=koreanEventsFilter(rows,f,geo);
+    paginate(content,filtered,r=>eventCard(r,today,onFindPlaces,guide),f.limit,f,draw);
+    if(!filtered.length)content.append(el('p',{},'這組條件目前沒有已核實的活動。可改查全國或清除篩選。'),
+      btn('清除篩選',()=>{
+       for(const k of ['region','province','city','month','category','status','kind','q'])f[k]='';
+       f.limit=15;input.value='';
+       for(const x of [region,month,categories,statuses])x.sel.value='';
+       province.update(subProvinces());city.update([]);city.sel.disabled=true;draw();
+      }));
+  }
+  draw();
+  const updated=rows.map(r=>r.verified).filter(Boolean).sort().at(-1)||'尚無資料';
+  return el('div',{class:'jpg-events jpg-kr-events'},
+    types,el('div',{class:'jpg-filters jpg-event-scope'},eventCountryChooser(guide,onSwitchCountry),region.wrap,province.wrap,city.wrap,month.wrap,categories.wrap,statuses.wrap),
+    input,el('p',{class:'jpg-freshness'},'資料查證至 '+updated+'。確切日期看主辦單位；例年活動的月份只供規劃。指定地區不會把全國性活動當成該地的地方活動。'),content);
+}
 export function renderJapanGuideCards(open){
   const photos=[
     verifiedPhoto({prefCode:'26',city:'京都',name:'三年坂'}),
@@ -183,22 +246,22 @@ function monthView(rows,onFindPlaces,state,guide){
     for(const b of buttons.children)b.setAttribute('aria-pressed',String(Number(b.dataset.month)===active));
     const row=rows.find(r=>r.month===active);
     if(!row){body.replaceChildren(el('p',{},'該月份資料尚在核實。'));return;}
-    const hero=guide.events?null:image(row.image,row.imageAlt||'',guide);
+    const hero=guide.country==='JP'?null:image(row.image,row.imageAlt||'',guide);
     body.replaceChildren(
-      !guide.events&&row.title&&el('h2',{},row.title),
-      !guide.events&&el('p',{class:'jpg-freshness'},'氣候為歷年概況，並非當年預報；活動如未標明已確認日期，請以主辦方公告為準。'),
+      guide.country==='KR'&&row.title&&el('h2',{},row.title),
+      guide.country==='KR'&&el('p',{class:'jpg-freshness'},'氣候為歷年概況，並非當年預報；活動如未標明已確認日期，請以主辦方公告為準。'),
       hero&&el('figure',{class:'jpg-month-image'},hero,el('figcaption',{},row.imageAlt,'（季節代表照片，不表示當前天候）')),
       el('div',{class:'jpg-month-sections'},(guide.monthTopics||monthTopics).map(([id,title])=>el('section',{class:'jpg-month-tile'},
         el('h3',{},title),el('p',{},row.sections[id]),
-        id==='holidays'&&guide.events&&el('div',{class:'jpg-live-holidays'}),
+        id==='holidays'&&guide.country==='JP'&&el('div',{class:'jpg-live-holidays'}),
         id==='places'&&onFindPlaces&&(row.placeNames?.length?row.placeNames.map(name=>btn('查 '+name,()=>onFindPlaces(name))):btn('到 AV 景點百科查找',()=>onFindPlaces()))))),
-      el('details',{class:'jpg-region-info'},el('summary',{},guide.events?'展開日本各地氣候差異（歷史平均，非即時預報）':'展開'+guide.label+'各地氣候差異（歷年概況，非即時預報）'),
+      el('details',{class:'jpg-region-info'},el('summary',{},guide.country==='JP'?'展開日本各地氣候差異（歷史平均，非即時預報）':'展開'+guide.label+'各地氣候差異（歷年概況，非即時預報）'),
         el('dl',{},(row.regions||[]).map(x=>[el('dt',{},x.name),el('dd',{},x.text)]))),
       row.imageCredit&&el('details',{class:'jpg-month-credit'},el('summary',{},'月份照片來源與授權'),
         el('p',{},row.imageAlt,'｜',row.imageCredit.author,'｜',
           sourceLink(row.imageCredit.license,row.imageCredit.licenseUrl),'｜',sourceLink('原始實景照片',row.imageCredit.url),
           '。',row.imageCredit.note||'AV 縮放及 WebP 轉檔。')),
-      !guide.events&&row.scope&&el('p',{class:'jpg-location'},'適用：'+row.scope),
+      guide.country==='KR'&&row.scope&&el('p',{class:'jpg-location'},'適用：'+row.scope),
       sourceBlock(row));
     const destination=body.querySelector('.jpg-live-holidays');
     if(destination)void guideOverlay().then(overlay=>{
@@ -213,20 +276,20 @@ function monthView(rows,onFindPlaces,state,guide){
   }
   draw();requestAnimationFrame(center);return el('div',{class:'jpg-calendar'},buttons,body);
 }
-function eventCard(row,today,onFindPlaces){
-  const status=eventStatus(row,today);
+function eventCard(row,today,onFindPlaces,guide=countryTravelGuides.JP){
+  const status=guide.country==='KR'&&row.category==='定期傳統市集'?'定期市集｜依開市日':eventStatus(row,today);
   const dates=row.start?(row.end&&row.end!==row.start?row.start+' ～ '+row.end:row.start):
-    '通常 '+eventMonths(row).join('、')+' 月';
-  const img=image(row.image,row.title+' 代表圖');
+    row.category==='定期傳統市集'?'依固定市集開市日': '通常 '+eventMonths(row).join('、')+' 月（非正式日期）';
+  const img=image(row.image,row.title+' 代表圖',guide);
   return el('details',{class:'jpg-event','data-kind':row.kind,'data-event-id':row.id},
     el('summary',{},
       img?el('div',{class:'jpg-event-media'},img):el('div',{class:'jpg-event-media jpg-no-photo','aria-hidden':'true'},el('span',{},row.kind==='shopping'?'購':'祭'),el('small',{},'類別示意')),
       el('span',{class:'jpg-event-summary'},
-        el('span',{class:'jpg-kicker'},[geographyLabel(row),row.category].filter(Boolean).join('｜')),
+        el('span',{class:'jpg-kicker'},[guide.country==='KR'?(row.scope==='national'?'全韓國':row.scope==='multi'?'跨地區｜'+[...new Set(row.scopeLocations.map(x=>x.province))].join('・'):[row.region,row.province,row.city].filter(Boolean).join('・')||'韓國'):geographyLabel(row),row.category].filter(Boolean).join('｜')),
         el('strong',{},row.title),el('span',{class:'jpg-event-date'},dates),el('span',{class:'jpg-badge','data-event-status':status},status),
         el('span',{class:'jpg-excerpt'},row.description))),
     el('div',{class:'jpg-detail'},
-      row.original&&el('p',{lang:'ja'},row.original),row.detail&&el('p',{},row.detail),
+      row.original&&el('p',{lang:guide.country==='KR'?'ko':'ja'},row.original),row.detail&&el('p',{},row.detail),
       el('dl',{class:'jpg-event-fields'},[['日期',dates],['時間',row.time],['地點',row.venue],['交通',row.transport],
         ['門票／預約',row.booking]].filter(x=>x[1]).map(([k,v])=>[el('dt',{},k),el('dd',{},v)])),
       row.placeReference&&onFindPlaces&&btn('在 AV 查場地：'+row.placeReference.title,()=>onFindPlaces(row.placeReference.title)),
@@ -301,7 +364,7 @@ function eventsView(rows,onFindPlaces,state){
     checks.month.wrap,checks.prefecture.wrap,checks.city.wrap),input,advanced,freshness,content);
 }
 export function renderJapanGuide(options={}){return renderTravelGuide({...options,country:'JP'})}
-export function renderTravelGuide({country='JP',initial='knowledge',onBack,onFindPlaces,state={},geography=null}={}){
+export function renderTravelGuide({country='JP',initial='knowledge',onBack,onFindPlaces,state={},geography=null,onSwitchCountry=null}={}){
   country=String(country).toUpperCase();
   const guide=countryTravelGuides[country];
   if(!guide)throw Error('未建置旅遊指南');
@@ -315,13 +378,18 @@ export function renderTravelGuide({country='JP',initial='knowledge',onBack,onFin
   async function activate(id){
     if(!available.some(x=>x[0]===id))id='knowledge';
     selected=id;state.tab=id;section.dataset.guideTab=id;const token=++generation;
+    if(geography)geography.hidden=id==='events';
     for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.jpgTab===id));
     panel.setAttribute('aria-busy','true');panel.replaceChildren(el('p',{role:'status'},'正在載入'+guide.label+'旅遊指南…'));
     try{
       let node;
       if(id==='knowledge')node=faqView(await load(id,guide),state,guide);
       else if(id==='months')node=monthView(await load(id,guide),onFindPlaces,state,guide);
-      else node=eventsView((await Promise.all([load('festivals'),load('shopping')])).flat(),onFindPlaces,state);
+      else {
+        const [data,geo]=await Promise.all([Promise.all([load('festivals',guide),load('shopping',guide)]),guide.country==='KR'?loadCountryGeography('KR'):null]);
+        if(guide.country==='KR')node=koreaEventsView(data.flat(),onFindPlaces,state,guide,geo,onSwitchCountry);
+        else node=el('div',{},eventCountryChooser(guide,onSwitchCountry),eventsView(data.flat(),onFindPlaces,state));
+      }
       if(token===generation&&selected===id)panel.replaceChildren(node);
     }catch{
       if(token===generation)panel.replaceChildren(el('p',{role:'status'},'此區資料尚未快取，請連線後再試。'),

@@ -19,3 +19,14 @@
     graphic.append(glyph)
     return graphic
   }
+
+export function categoryCheckmark(){
+  const root=document.createElement('span')
+  root.className='av-category-check';root.setAttribute('aria-hidden','true')
+  const ns='http://www.w3.org/2000/svg'
+  const svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path')
+  for(const [name,value] of Object.entries({viewBox:'0 0 16 16',fill:'none',focusable:'false'}))svg.setAttribute(name,value)
+  for(const [name,value] of Object.entries({d:'m3 8 3.25 3.25L13 4.5',stroke:'currentColor','stroke-width':'2.8','stroke-linecap':'round','stroke-linejoin':'round'}))path.setAttribute(name,value)
+  svg.append(path);root.append(svg)
+  return root
+}

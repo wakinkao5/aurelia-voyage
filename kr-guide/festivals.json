@@ -1,0 +1,2316 @@
+[
+  {
+    "id": "kr-festival-seomyeon-light-2026",
+    "title": "西面燈節",
+    "original": "서면 빛 축제",
+    "kind": "festival",
+    "category": "燈光藝術",
+    "venue": "西面一帶",
+    "description": "西面商街設置夜間燈飾與拍照裝置。",
+    "sourceUrl": "https://www.visitbusan.net/schedule/view.do?boardId=BBS_0000009&dataSid=6507",
+    "verified": "2026-12-17",
+    "evidence": "官方 Visit Busan 活動行事曆",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-21",
+    "cityId": "kr-26230",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "釜山廣域市",
+    "city": "釜山鎮區",
+    "start": "2026-10-29",
+    "end": "2027-02-14",
+    "sources": [
+      {
+        "name": "官方主辦或政府活動公告",
+        "url": "https://www.visitbusan.net/schedule/view.do?boardId=BBS_0000009&dataSid=6507"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-incheon-paradise-alpine-2026",
+    "title": "百樂達斯城高山冬日慶典",
+    "original": "파라다이스시티 알파인 홀리데이",
+    "kind": "festival",
+    "category": "冬季體驗",
+    "venue": "Paradise City",
+    "description": "旅館公共空間布置北歐滑雪村風格冬日裝飾。",
+    "sourceUrl": "https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD26121613293320795",
+    "verified": "2026-12-17",
+    "evidence": "仁川市觀光單項活動頁",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-23",
+    "cityId": "kr-28155",
+    "region": "首都圈",
+    "province": "仁川廣域市",
+    "city": "永宗區",
+    "start": "2026-11-13",
+    "end": "2027-01-03",
+    "sources": [
+      {
+        "name": "官方主辦或政府活動公告",
+        "url": "https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD26121613293320795"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-millak-luce-2026",
+    "title": "民樂 Luce 冬季燈節",
+    "original": "밀락 루체 페스타",
+    "kind": "festival",
+    "category": "燈光藝術",
+    "venue": "民樂濱水公園一帶",
+    "description": "海濱光雕活動，本屆有山茶花主題展示。",
+    "sourceUrl": "https://www.visitbusan.net/schedule/view.do?boardId=BBS_0000009&dataSid=6508",
+    "verified": "2026-12-17",
+    "evidence": "官方 Visit Busan 行事曆配對活動標題與跨年日期",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-21",
+    "cityId": "kr-26500",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "釜山廣域市",
+    "city": "水營區",
+    "start": "2026-11-14",
+    "end": "2027-01-10",
+    "sources": [
+      {
+        "name": "官方主辦或政府活動公告",
+        "url": "https://www.visitbusan.net/schedule/view.do?boardId=BBS_0000009&dataSid=6508"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-ansan-winter-light-2026",
+    "title": "安山冬日光之國",
+    "original": "안산 겨울 빛의 나라",
+    "kind": "festival",
+    "category": "燈光藝術",
+    "venue": "安山文化廣場",
+    "description": "聖誕樹、光雕與拍照區；官方僅說明部分景觀延到一月，不延長本活動結束日。",
+    "sourceUrl": "https://gnews.gg.go.kr/news/news_detail.do?number=202612040900047141C049&s_code=C401",
+    "verified": "2026-12-17",
+    "evidence": "京畿道官方新聞列出主活動及部分延展",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "region": "首都圈",
+    "province": "京畿道",
+    "start": "2026-11-21",
+    "end": "2026-12-31",
+    "sources": [
+      {
+        "name": "官方主辦或政府活動公告",
+        "url": "https://gnews.gg.go.kr/news/news_detail.do?number=202612040900047141C049&s_code=C401"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-incheon-yeonsu-christmas-2026",
+    "title": "延壽區聖誕樹文化節",
+    "original": "크리스마스트리 문화축제",
+    "kind": "festival",
+    "category": "燈光藝術",
+    "venue": "區公所本廳韓馬音廣場、第二廳舍松島廣場",
+    "description": "兩地分別於 11/25、11/26 點燈，後續每晚展示。",
+    "sourceUrl": "https://www.yeonsu.go.kr/main/community/notify/report.asp?page=v&seq=29724",
+    "verified": "2026-12-17",
+    "evidence": "延壽區公所報導兩場日期及展示截止",
+    "status": "announced",
+    "time": "17:00–22:00",
+    "regionId": "kr-r01",
+    "provinceId": "kr-23",
+    "cityId": "kr-28185",
+    "region": "首都圈",
+    "province": "仁川廣域市",
+    "city": "延壽區",
+    "start": "2026-11-25",
+    "end": "2027-01-15",
+    "sources": [
+      {
+        "name": "官方主辦或政府活動公告",
+        "url": "https://www.yeonsu.go.kr/main/community/notify/report.asp?page=v&seq=29724"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-incheon-gyeyang-christmas-2026",
+    "title": "桂陽區聖誕樹文化活動",
+    "original": "크리스마스트리 문화행사",
+    "kind": "festival",
+    "category": "燈光藝術",
+    "venue": "桂陽區公所南側廣場",
+    "description": "區公所南側廣場展示大型聖誕樹、夜間照明與拍照區。",
+    "sourceUrl": "https://itour.incheon.go.kr/tourinfo/ntbd/detail.do?bbsNo=56357",
+    "verified": "2026-12-17",
+    "evidence": "仁川市觀光十二月專題列出區域及日期",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-23",
+    "cityId": "kr-28245",
+    "region": "首都圈",
+    "province": "仁川廣域市",
+    "city": "桂陽區",
+    "start": "2026-11-26",
+    "end": "2027-01-31",
+    "sources": [
+      {
+        "name": "官方主辦或政府活動公告",
+        "url": "https://itour.incheon.go.kr/tourinfo/ntbd/detail.do?bbsNo=56357"
+      },
+      {
+        "name": "桂陽區公所活動原圖記錄",
+        "url": "https://www.kogl.or.kr/recommend/recommendDivView.do?division=img&recommendIdx=178911"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-daejeon-city-tree-2026",
+    "title": "大田市府聖誕燈景",
+    "original": "대전시청 성탄절 대형 트리",
+    "kind": "festival",
+    "category": "燈光藝術",
+    "venue": "大田市廳南門廣場",
+    "description": "大田市府公布的歲末大型聖誕樹與廣場燈景；開幕點燈活動已結束，現列展出期間。",
+    "sourceUrl": "https://www.daejeon.go.kr/its/ItsdjNormalboardView.do?boardGubun=itsdj01&boardSeq=3999&menuSeq=5945",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-25",
+    "cityId": "kr-30170",
+    "region": "忠清地區",
+    "province": "大田廣域市",
+    "city": "西區",
+    "start": "2026-11-27",
+    "end": "2027-01-30",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://www.daejeon.go.kr/its/ItsdjNormalboardView.do?boardGubun=itsdj01&boardSeq=3999&menuSeq=5945"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-haeundae-light-2026",
+    "title": "海雲臺燈節",
+    "original": "해운대 빛축제",
+    "kind": "festival",
+    "category": "燈光藝術",
+    "venue": "龜南路及海水浴場",
+    "description": "從龜南路延伸到海邊的冬夜燈飾，展期按第 13 屆官方專頁。",
+    "sourceUrl": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=12038",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-21",
+    "cityId": "kr-26350",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "釜山廣域市",
+    "city": "海雲台區",
+    "start": "2026-11-28",
+    "end": "2027-01-10",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=12038"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-gangnam-media-2026",
+    "title": "江南媒體冬季藝術節",
+    "original": "강남아이즈 미디어 윈터페스타",
+    "kind": "festival",
+    "category": "燈光藝術",
+    "venue": "三成站廣場一帶",
+    "description": "三成站周邊有媒體藝術及冬季街頭演出，場次另查。",
+    "sourceUrl": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=13577",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11680",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "江南區",
+    "start": "2026-12-03",
+    "end": "2026-12-27",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=13577"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-gapyeong-garden-light-2026",
+    "title": "晨靜樹木園五色星光庭園展",
+    "original": "아침고요수목원 오색별빛정원전",
+    "kind": "festival",
+    "category": "燈光藝術",
+    "venue": "晨靜樹木園",
+    "description": "樹木園步道及主題庭園的季節性燈飾。",
+    "sourceUrl": "https://gnews.gg.go.kr/news/news_detail.do?number=202612040900047141C049&s_code=C401",
+    "verified": "2026-12-17",
+    "evidence": "京畿道政府官方新聞列有日期及場地",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41820",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "加平郡",
+    "start": "2026-12-04",
+    "end": "2027-03-14",
+    "sources": [
+      {
+        "name": "官方主辦或政府活動公告",
+        "url": "https://gnews.gg.go.kr/news/news_detail.do?number=202612040900047141C049&s_code=C401"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-gwangbok-tree-2026",
+    "title": "釜山光復路冬季燈樹節",
+    "original": "광복로 겨울빛 트리축제",
+    "kind": "festival",
+    "category": "燈光藝術",
+    "venue": "釜山中區光復路",
+    "description": "光復路沿街設有節慶燈樹，表演場次以官方公告為準。",
+    "sourceUrl": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=13400",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-21",
+    "cityId": "kr-26110",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "釜山廣域市",
+    "city": "中區",
+    "start": "2026-12-04",
+    "end": "2027-01-31",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=13400"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-yangpyeong-ice-2026",
+    "title": "楊平冰魚・鱒魚節",
+    "original": "양평빙송어축제",
+    "kind": "festival",
+    "category": "冰雪體驗",
+    "venue": "楊平鳳上二里一帶",
+    "description": "以魚類和雪地遊憩為主，適用票種與可體驗內容依當日規定。",
+    "sourceUrl": "https://korean.visitkorea.or.kr/kfes/detail/fstvlDetail.do?cmsCntntsId=1762432",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41830",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "楊平郡",
+    "start": "2026-12-05",
+    "end": "2027-03-07",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://korean.visitkorea.or.kr/kfes/detail/fstvlDetail.do?cmsCntntsId=1762432"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-cheonggye-light-2026",
+    "title": "清溪川之光",
+    "original": "청계천의 빛",
+    "kind": "festival",
+    "category": "燈光藝術",
+    "venue": "清溪廣場",
+    "description": "廣場的冬季燈光展，公告時段 18:00–22:00，與展至 1 月底的首爾燈節不同。",
+    "sourceUrl": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=13572",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11110",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "鐘路區",
+    "start": "2026-12-11",
+    "end": "2026-12-31",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=13572"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-gwanghwamun-light-2026",
+    "title": "首爾光影節・光化門",
+    "original": "서울라이트 광화문",
+    "kind": "festival",
+    "category": "燈光藝術",
+    "venue": "光化門廣場",
+    "description": "整體光影展期至 1 月 10 日；光化門投影至 1 月 3 日。",
+    "sourceUrl": "https://news.seoul.go.kr/culture/archives/535691",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11110",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "鐘路區",
+    "start": "2026-12-11",
+    "end": "2027-01-10",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://news.seoul.go.kr/culture/archives/535691"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-seoul-lantern-2026",
+    "title": "首爾燈節",
+    "original": "서울빛초롱축제",
+    "kind": "festival",
+    "category": "燈光藝術",
+    "venue": "清溪川清溪廣場至三一橋",
+    "description": "清溪川河畔的燈藝展，官方列示每日 18:00–23:00。",
+    "sourceUrl": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=13396",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11110",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "鐘路區",
+    "start": "2026-12-11",
+    "end": "2027-01-31",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=13396"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-seoul-light-ddp-winter-2026",
+    "title": "首爾光影 DDP 冬季篇",
+    "original": "서울라이트 DDP 겨울",
+    "kind": "festival",
+    "category": "燈光藝術",
+    "venue": "東大門設計廣場 DDP",
+    "description": "十二月聖誕裝置；大型外牆投影為 12/17–12/31；一月改為常態光影節目，並非主展延長。",
+    "sourceUrl": "https://english.seoul.go.kr/2026-seoul-winter-festival/",
+    "verified": "2026-12-17",
+    "evidence": "市府公布三分期，整體期間含前後活動",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11140",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "中區",
+    "start": "2026-12-11",
+    "end": "2027-01-31",
+    "sources": [
+      {
+        "name": "官方主辦或政府活動公告",
+        "url": "https://english.seoul.go.kr/2026-seoul-winter-festival/"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-acc-winter-2026",
+    "title": "光州亞洲文化殿堂冬季慶典",
+    "original": "2026 ACC 윈터 페스타",
+    "kind": "festival",
+    "category": "冬季慶典",
+    "venue": "國立亞洲文化殿堂亞洲文化廣場",
+    "description": "亞洲文化廣場有冬季市集與親子活動，市府公告時段 17:00–21:00。",
+    "sourceUrl": "https://news.jeonnam-gwangju.go.kr/gallery.es?act=view&bid=0009&list_no=7152&mid=a50101000000&obid=0009&tab_type=data",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r05",
+    "provinceId": "kr-24",
+    "cityId": "kr-12210",
+    "region": "光州・全南地區",
+    "province": "光州廣域市",
+    "city": "東區",
+    "start": "2026-12-18",
+    "end": "2026-12-27",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://news.jeonnam-gwangju.go.kr/gallery.es?act=view&bid=0009&list_no=7152&mid=a50101000000&obid=0009&tab_type=data"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-hampyeong-light-2026",
+    "title": "咸平冬季燈節",
+    "original": "함평 겨울빛축제",
+    "kind": "festival",
+    "category": "燈光藝術",
+    "venue": "咸平世博公園及咸平邑市區",
+    "description": "冬夜媒體藝術與聖誕燈景；保留景觀不等於節慶延長。",
+    "sourceUrl": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=12970",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r05",
+    "provinceId": "kr-36",
+    "cityId": "kr-12820",
+    "region": "光州・全南地區",
+    "province": "全羅南道",
+    "city": "咸平郡",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=12970"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-oncheoncheon-light-2026",
+    "title": "溫泉川燈節",
+    "original": "온천천 빛축제",
+    "kind": "festival",
+    "category": "燈光藝術",
+    "venue": "東萊站往壽安小學的溫泉川步道",
+    "description": "東萊區沿河規劃冬季光景，可由東萊站前往。",
+    "sourceUrl": "https://korean.visitkorea.or.kr/kfes/detail/fstvlDetail.do?fstvlCntntsId=dc91678e-3dff-402a-986a-7fd5fbfb0743",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-21",
+    "cityId": "kr-26260",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "釜山廣域市",
+    "city": "東萊區",
+    "start": "2026-12-18",
+    "end": "2027-02-10",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://korean.visitkorea.or.kr/kfes/detail/fstvlDetail.do?fstvlCntntsId=dc91678e-3dff-402a-986a-7fd5fbfb0743"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-seoul-plaza-skating-2026",
+    "title": "首爾廣場冬季滑冰場",
+    "original": "서울광장 스케이트장",
+    "kind": "festival",
+    "category": "冬季體驗",
+    "venue": "首爾廣場",
+    "description": "冬季臨時滑冰場，另有課程及市場。",
+    "sourceUrl": "https://english.seoul.go.kr/2026-seoul-winter-festival/",
+    "verified": "2026-12-17",
+    "evidence": "市府公告含兩年跨季日期",
+    "status": "announced",
+    "time": "週日～四 10:00–21:30；週五、六至翌日 00:30",
+    "booking": "可線上預約或現場購票",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11140",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "中區",
+    "start": "2026-12-18",
+    "end": "2027-02-09",
+    "sources": [
+      {
+        "name": "官方主辦或政府活動公告",
+        "url": "https://english.seoul.go.kr/2026-seoul-winter-festival/"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-bonghwa-santa-2026",
+    "title": "奉化分川聖誕村冬季慶典",
+    "original": "한겨울 분천 산타마을 축제",
+    "kind": "festival",
+    "category": "冬季慶典",
+    "venue": "小川面分川聖誕村",
+    "description": "地方基金會公布九天慶典，不採用村落常設項目的運作日期。",
+    "sourceUrl": "https://bhftf.or.kr/bbs/content.php?co_id=bhf3_m1",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r06",
+    "provinceId": "kr-37",
+    "cityId": "kr-47920",
+    "region": "大邱・慶北地區",
+    "province": "慶尚北道",
+    "city": "奉化郡",
+    "start": "2026-12-19",
+    "end": "2026-12-27",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://bhftf.or.kr/bbs/content.php?co_id=bhf3_m1"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-daecheon-winter-sea-2026",
+    "title": "大川冬海情人節",
+    "original": "대천겨울바다사랑축제",
+    "kind": "festival",
+    "category": "冬季慶典",
+    "venue": "保寧大川海水浴場泥漿廣場",
+    "description": "海邊照明和冬季展演，場次分日安排。",
+    "sourceUrl": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=12090",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-34",
+    "cityId": "kr-44180",
+    "region": "忠清地區",
+    "province": "忠清南道",
+    "city": "保寧市",
+    "start": "2026-12-24",
+    "end": "2026-12-27",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=12090"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-damyang-santa-2026",
+    "title": "潭陽聖誕老人節",
+    "original": "담양 산타축제",
+    "kind": "festival",
+    "category": "冬季慶典",
+    "venue": "潭陽水杉樂園",
+    "description": "水杉林道周邊的節慶演出與體驗。",
+    "sourceUrl": "https://news.jeonnam-gwangju.go.kr/gallery.es?act=view&bid=0009&list_no=7152&mid=a50101000000&obid=0009&tab_type=data",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r05",
+    "provinceId": "kr-36",
+    "cityId": "kr-12710",
+    "region": "光州・全南地區",
+    "province": "全羅南道",
+    "city": "潭陽市",
+    "start": "2026-12-24",
+    "end": "2026-12-25",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://news.jeonnam-gwangju.go.kr/gallery.es?act=view&bid=0009&list_no=7152&mid=a50101000000&obid=0009&tab_type=data"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-gwangju-yangnim-2026",
+    "title": "光州楊林聖誕文化慶典",
+    "original": "양림&크리스마스 문화축제",
+    "kind": "festival",
+    "category": "冬季慶典",
+    "venue": "楊林五岔路一帶",
+    "description": "兒童與合唱活動集中於兩天，裝飾延後撤場不代表主活動延長。",
+    "sourceUrl": "https://tour.gwangju.go.kr/home/board/B0049.cs?act=read&articleId=8046&m=356&pageIndex=1",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r05",
+    "provinceId": "kr-24",
+    "cityId": "kr-12270",
+    "region": "光州・全南地區",
+    "province": "光州廣域市",
+    "city": "南區",
+    "start": "2026-12-24",
+    "end": "2026-12-25",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://tour.gwangju.go.kr/home/board/B0049.cs?act=read&articleId=8046&m=356&pageIndex=1"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-pocheon-winter-2026",
+    "title": "抱川白雲溪谷冬將軍節",
+    "original": "포천백운계곡 동장군축제",
+    "kind": "festival",
+    "category": "冰雪體驗",
+    "venue": "抱川白雲溪谷",
+    "description": "溪谷規劃雪橇與釣魚類冬季體驗，項目開放依天候。",
+    "sourceUrl": "https://korean.visitkorea.or.kr/kfes/detail/fstvlDetail.do?cmsCntntsId=2802702",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41650",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "抱川市",
+    "start": "2026-12-24",
+    "end": "2027-02-09",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://korean.visitkorea.or.kr/kfes/detail/fstvlDetail.do?cmsCntntsId=2802702"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-suseong-light-2026",
+    "title": "壽城光藝術節",
+    "original": "수성빛예술제",
+    "kind": "festival",
+    "category": "燈光藝術",
+    "venue": "大邱壽城池",
+    "description": "居民參與的冬夜藝術活動，戶外展演依天候及節目表。",
+    "sourceUrl": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=12061",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r06",
+    "provinceId": "kr-22",
+    "cityId": "kr-27260",
+    "region": "大邱・慶北地區",
+    "province": "大邱廣域市",
+    "city": "壽城區",
+    "start": "2026-12-24",
+    "end": "2027-01-03",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=12061"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-ulsan-snow-2026",
+    "title": "蔚山城南洞雪花節",
+    "original": "울산 성남동 눈꽃축제",
+    "kind": "festival",
+    "category": "冬季慶典",
+    "venue": "城南洞青春街",
+    "description": "蔚山老街冬季布置、人工雪景和舞台活動。",
+    "sourceUrl": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=13403",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-26",
+    "cityId": "kr-31110",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "蔚山廣域市",
+    "city": "中區",
+    "start": "2026-12-24",
+    "end": "2026-12-27",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=13403"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-ganghwa-yangoh-icefish-2026",
+    "title": "江華兩吾冰釣節",
+    "original": "강화 양오 빙어축제",
+    "kind": "festival",
+    "category": "冬季體驗",
+    "venue": "兩吾釣場",
+    "description": "冰釣、手抄網及冰上雪橇體驗，以當日冰況為準。",
+    "sourceUrl": "https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=APD21120810001582221",
+    "verified": "2026-12-17",
+    "evidence": "仁川市觀光單項活動頁",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-23",
+    "cityId": "kr-28710",
+    "region": "首都圈",
+    "province": "仁川廣域市",
+    "city": "江華郡",
+    "start": "2026-12-25",
+    "end": "2027-02-21",
+    "sources": [
+      {
+        "name": "官方主辦或政府活動公告",
+        "url": "https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=APD21120810001582221"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-imsil-santa-2026",
+    "title": "任實聖誕老人節",
+    "original": "임실 산타축제",
+    "kind": "festival",
+    "category": "冬季慶典",
+    "venue": "任實起司主題公園",
+    "description": "任實郡公布三天的起司主題公園親子慶典。",
+    "sourceUrl": "https://www.imsil.go.kr/tour/index.imsil?menuCd=DOM_000000203001008000",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r04",
+    "provinceId": "kr-35",
+    "cityId": "kr-52750",
+    "region": "全北地區",
+    "province": "全北特別自治道",
+    "city": "仁實郡",
+    "start": "2026-12-25",
+    "end": "2026-12-27",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://www.imsil.go.kr/tour/index.imsil?menuCd=DOM_000000203001008000"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-seoulcon-2026",
+    "title": "SEOULCon 首爾創作者節",
+    "original": "서울콘",
+    "kind": "festival",
+    "category": "文化展演",
+    "venue": "東大門設計廣場 DDP",
+    "description": "創作者展會、K-pop 演出、街舞和藝術玩具展。",
+    "sourceUrl": "https://english.seoul.go.kr/2026-seoul-winter-festival/",
+    "verified": "2026-12-17",
+    "evidence": "市府單項節目公告",
+    "status": "announced",
+    "booking": "各節目參與方式不同",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11140",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "中區",
+    "start": "2026-12-29",
+    "end": "2027-01-01",
+    "sources": [
+      {
+        "name": "官方主辦或政府活動公告",
+        "url": "https://english.seoul.go.kr/2026-seoul-winter-festival/"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-bosingak-new-year-bell-2027",
+    "title": "普信閣跨年敲鐘",
+    "original": "제야의 종 타종행사",
+    "kind": "festival",
+    "category": "跨年活動",
+    "venue": "普信閣一帶",
+    "description": "跨年倒數、傳統敲鐘三十三響及舞台表演。",
+    "sourceUrl": "https://english.seoul.go.kr/2026-seoul-winter-festival/",
+    "verified": "2026-12-17",
+    "evidence": "市府單項節目公告",
+    "status": "announced",
+    "time": "23:15–翌日 00:25",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11110",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "鐘路區",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "sources": [
+      {
+        "name": "官方主辦或政府活動公告",
+        "url": "https://english.seoul.go.kr/2026-seoul-winter-festival/"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-byunsan-sunset-2026",
+    "title": "邊山歲末送日節",
+    "original": "변산해넘이축제",
+    "kind": "festival",
+    "category": "跨年迎日",
+    "venue": "扶安邊山海水浴場",
+    "description": "扶安郡政府報送的海濱年末活動，場次依主辦方。",
+    "sourceUrl": "https://www.data.go.kr/data/15013104/standard.do",
+    "verified": "2026-12-17",
+    "evidence": "政府彙整資料所列地方機關報送期程。",
+    "status": "announced",
+    "regionId": "kr-r04",
+    "provinceId": "kr-35",
+    "cityId": "kr-52800",
+    "region": "全北地區",
+    "province": "全北特別自治道",
+    "city": "扶安郡",
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://www.data.go.kr/data/15013104/standard.do"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-countdown-busan-2026",
+    "title": "釜山跨年倒數",
+    "original": "카운트다운 부산",
+    "kind": "festival",
+    "category": "跨年迎日",
+    "venue": "廣安里海水浴場",
+    "description": "海岸跨年活動由 KNN 與水營區合作，返程另看交通安排。",
+    "sourceUrl": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=12967",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-21",
+    "cityId": "kr-26500",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "釜山廣域市",
+    "city": "水營區",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=12967"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-ganjeolgot-sunrise-2026",
+    "title": "蔚州艮絕岬迎日活動",
+    "original": "간절곶 해맞이",
+    "kind": "festival",
+    "category": "跨年迎日",
+    "venue": "艮絕岬海岸",
+    "description": "蔚山東海岸迎日活動，以會場及海況公告為準。",
+    "sourceUrl": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=13574",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-26",
+    "cityId": "kr-31710",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "蔚山廣域市",
+    "city": "蔚州郡",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=13574"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-geojesendoff-2026",
+    "title": "巨濟長承浦港歲末煙火節",
+    "original": "장승포항송년불꽃축제",
+    "kind": "festival",
+    "category": "跨年迎日",
+    "venue": "長承浦港濱水公園",
+    "description": "巨濟官方標準資料所列港區歲末活動。",
+    "sourceUrl": "https://www.data.go.kr/data/15013104/standard.do",
+    "verified": "2026-12-17",
+    "evidence": "政府彙整資料所列地方機關報送期程。",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-38",
+    "cityId": "kr-48310",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "慶尚南道",
+    "city": "巨濟市",
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://www.data.go.kr/data/15013104/standard.do"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-haenam-sunrise-2026",
+    "title": "海南地之尾送日迎日節",
+    "original": "해넘이해맞이축제",
+    "kind": "festival",
+    "category": "跨年迎日",
+    "venue": "海南郡地之尾村",
+    "description": "海南郡資料列明跨年迎日與地方活動，出發前核對交通。",
+    "sourceUrl": "https://www.data.go.kr/data/15013104/standard.do",
+    "verified": "2026-12-17",
+    "evidence": "政府彙整資料所列地方機關報送期程。",
+    "status": "announced",
+    "regionId": "kr-r05",
+    "provinceId": "kr-36",
+    "cityId": "kr-12790",
+    "region": "光州・全南地區",
+    "province": "全羅南道",
+    "city": "海南郡",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://www.data.go.kr/data/15013104/standard.do"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-homigot-sunrise-2026",
+    "title": "虎尾岬韓民族迎日節",
+    "original": "호미곶한민족해맞이축전",
+    "kind": "festival",
+    "category": "跨年迎日",
+    "venue": "浦項虎尾岬迎日廣場",
+    "description": "東岸迎日活動，鄰近相生之手地標；請查看海岸動線。",
+    "sourceUrl": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94048",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r06",
+    "provinceId": "kr-37",
+    "cityId": "kr-47111",
+    "region": "大邱・慶北地區",
+    "province": "慶尚北道",
+    "city": "浦項市 · Nam-gu",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94048"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-jeongdongjin-sunrise-2026",
+    "title": "正東津迎日節",
+    "original": "정동진 해맞이 축제",
+    "kind": "festival",
+    "category": "跨年迎日",
+    "venue": "正東津沙漏公園",
+    "description": "沙漏公園附近的海岸迎日活動，跨夜請確認回程列車。",
+    "sourceUrl": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94041",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51150",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "江陵市",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94041"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-jeonju-countdown-2026",
+    "title": "全州除夕慶典",
+    "original": "전주제야축제",
+    "kind": "festival",
+    "category": "跨年迎日",
+    "venue": "全州市廳周邊",
+    "description": "全州市廳前有傳統打擊表演與跨年倒數。",
+    "sourceUrl": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=13406",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r04",
+    "provinceId": "kr-35",
+    "cityId": "kr-m-52111",
+    "region": "全北地區",
+    "province": "全北特別自治道",
+    "city": "全州市",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=13406"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-jumunjin-sunrise-2026",
+    "title": "注文津迎日與煙火節",
+    "original": "정미년 해맞이 행사 with 주문진 도깨비 불꽃 축제",
+    "kind": "festival",
+    "category": "跨年迎日",
+    "venue": "江陵注文津一帶",
+    "description": "江陵另一處冬季海岸迎年活動，會場不同於正東津。",
+    "sourceUrl": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=13573",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51150",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "江陵市",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=13573"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-seocheon-maryang-2026",
+    "title": "舒川馬梁津港迎日祭",
+    "original": "서천 마량진항 해넘이 해돋이 행사",
+    "kind": "festival",
+    "category": "跨年迎日",
+    "venue": "舒川馬梁津港",
+    "description": "漁港的歲末觀夕陽與新年迎日，返程確認節日時刻。",
+    "sourceUrl": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=12980",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-34",
+    "cityId": "kr-44770",
+    "region": "忠清地區",
+    "province": "忠清南道",
+    "city": "舒川郡",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=12980"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-seongsan-sunrise-2026",
+    "title": "濟州城山日出節",
+    "original": "성산일출축제",
+    "kind": "festival",
+    "category": "跨年迎日",
+    "venue": "城山日出峰周邊",
+    "description": "主辦方公布兩天跨年活動，登峰依當日管制。",
+    "sourceUrl": "https://www.sunrisefestival.kr/",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r08",
+    "provinceId": "kr-39",
+    "cityId": "kr-50130",
+    "region": "濟州地區",
+    "province": "濟州特別自治道",
+    "city": "西歸浦市",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://www.sunrisefestival.kr/"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-yeosu-hyangiram-2026",
+    "title": "麗水向日庵日出節",
+    "original": "여수 향일암 일출제",
+    "kind": "festival",
+    "category": "跨年迎日",
+    "venue": "麗水向日庵一帶",
+    "description": "向日庵附近迎新年；出發前另看會場動線與管制。",
+    "sourceUrl": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1595295",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r05",
+    "provinceId": "kr-36",
+    "cityId": "kr-12130",
+    "region": "光州・全南地區",
+    "province": "全羅南道",
+    "city": "麗水市",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1595295"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-achasan-sunrise-2027",
+    "title": "首爾峨嵯山迎日節",
+    "original": "광진구 아차산 새해맞이 축제",
+    "kind": "festival",
+    "category": "跨年迎日",
+    "venue": "峨嵯山和諧廣場",
+    "description": "廣津區的元旦迎日，已公布 06:00–10:00。",
+    "sourceUrl": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=13579",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11215",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "廣津區",
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=13579"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-cheonulsan-sunrise-2027",
+    "title": "大邱天乙山迎日活動",
+    "original": "천을산 해맞이",
+    "kind": "festival",
+    "category": "跨年迎日",
+    "venue": "天乙山山頂",
+    "description": "壽城區報送的元旦山頂迎日，冬季上山另查開放情況。",
+    "sourceUrl": "https://www.data.go.kr/data/15013104/standard.do",
+    "verified": "2026-12-17",
+    "evidence": "政府彙整資料所列地方機關報送期程。",
+    "status": "announced",
+    "regionId": "kr-r06",
+    "provinceId": "kr-22",
+    "cityId": "kr-27260",
+    "region": "大邱・慶北地區",
+    "province": "大邱廣域市",
+    "city": "壽城區",
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://www.data.go.kr/data/15013104/standard.do"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-mapo-haneul-sunrise-2027",
+    "title": "首爾麻浦天空公園元旦迎日",
+    "original": "2027 신년 해맞이 축제",
+    "kind": "festival",
+    "category": "跨年迎日",
+    "venue": "天空公園東側山頂",
+    "description": "麻浦區報送的元旦活動，交通與接駁另依公園公告。",
+    "sourceUrl": "https://www.data.go.kr/data/15013104/standard.do",
+    "verified": "2026-12-17",
+    "evidence": "政府彙整資料所列地方機關報送期程。",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11440",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "麻浦區",
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://www.data.go.kr/data/15013104/standard.do"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-pyeongchang-trout-2027",
+    "title": "平昌鱒魚節",
+    "original": "평창송어축제",
+    "kind": "festival",
+    "category": "冰雪體驗",
+    "venue": "珍富面五臺川會場",
+    "description": "江原平昌的鱒魚主題冬慶，不沿用往年票價。",
+    "sourceUrl": "https://korean.visitkorea.or.kr/kfes/detail/fstvlDetail.do?cmsCntntsId=386053",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51760",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "平昌郡",
+    "start": "2027-01-01",
+    "end": "2027-01-31",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://korean.visitkorea.or.kr/kfes/detail/fstvlDetail.do?cmsCntntsId=386053"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-hongcheon-ice-2027",
+    "title": "洪川江冰雪節",
+    "original": "홍천강 꽁꽁축제",
+    "kind": "festival",
+    "category": "冬季體驗",
+    "venue": "洪川江河岸停車場一帶",
+    "description": "洪川江冰釣、浮橋釣魚及冬季節目。",
+    "sourceUrl": "https://xn--9y5b95fmvab9w.kr/Home/H60000/H60100/html",
+    "verified": "2026-12-17",
+    "evidence": "洪川文化財團旗下官方節慶網站",
+    "status": "announced",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51720",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "洪川郡",
+    "start": "2027-01-08",
+    "end": "2027-01-24",
+    "sources": [
+      {
+        "name": "官方主辦或政府活動公告",
+        "url": "https://xn--9y5b95fmvab9w.kr/Home/H60000/H60100/html"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-hwacheon-ice-2027",
+    "title": "華川山鱒魚節",
+    "original": "얼음나라화천 산천어축제",
+    "kind": "festival",
+    "category": "冰雪體驗",
+    "venue": "華川川一帶",
+    "description": "以山鱒魚與冬季活動為主，冰面開放仍視安全與天氣公告。",
+    "sourceUrl": "https://english.visitkorea.or.kr/svc/sp/festivals/contentsView.do?dataSetId=297&menuSn=1040&vcontsId=96732",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51790",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "華川郡",
+    "start": "2027-01-09",
+    "end": "2027-01-31",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://english.visitkorea.or.kr/svc/sp/festivals/contentsView.do?dataSetId=297&menuSn=1040&vcontsId=96732"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-cheorwon-ice-2027",
+    "title": "鐵原漢灘江冰上健行節",
+    "original": "철원 한탄강 얼음트레킹 축제",
+    "kind": "festival",
+    "category": "冰雪體驗",
+    "venue": "鐵原漢灘江水上步道",
+    "description": "沿漢灘江峽谷看冬景；頁面含上屆說明，不沿用上屆票價及場次。",
+    "sourceUrl": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=12985",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51780",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "鐵原郡",
+    "start": "2027-01-16",
+    "end": "2027-02-14",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pSeq=12985"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-gongju-roasted-chestnut-2027",
+    "title": "公州冬季烤栗子節",
+    "original": "겨울공주 군밤축제",
+    "kind": "festival",
+    "category": "美食物產",
+    "venue": "錦江新館公園與美勒島",
+    "description": "可接觸公州栗子和烤栗子體驗，另有季節市集。",
+    "sourceUrl": "https://cnc.cacf.or.kr/main/html/sub02/02.html?mng_no=10062&mode=V",
+    "verified": "2026-12-17",
+    "evidence": "忠南文化入口明示 2027 日期及地點",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-34",
+    "cityId": "kr-44150",
+    "region": "忠清地區",
+    "province": "忠清南道",
+    "city": "公州市",
+    "start": "2027-01-20",
+    "end": "2027-01-24",
+    "sources": [
+      {
+        "name": "官方主辦或政府活動公告",
+        "url": "https://cnc.cacf.or.kr/main/html/sub02/02.html?mng_no=10062&mode=V"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-sangju-dried-persimmon-2027",
+    "title": "尚州柿餅節",
+    "original": "상주곶감축제",
+    "kind": "festival",
+    "category": "美食物產",
+    "venue": "太平聖代慶尚監營公園",
+    "description": "尚州柿餅銷售及甜點活動，介紹當地柿子農業。",
+    "sourceUrl": "https://www.sangju.go.kr/gotgamfestival/",
+    "verified": "2026-12-17",
+    "evidence": "尚州市官方活動頁明示日期及地點",
+    "status": "announced",
+    "regionId": "kr-r06",
+    "provinceId": "kr-37",
+    "cityId": "kr-47250",
+    "region": "大邱・慶北地區",
+    "province": "慶尚北道",
+    "city": "尚州市",
+    "start": "2027-01-22",
+    "end": "2027-01-24",
+    "sources": [
+      {
+        "name": "官方主辦或政府活動公告",
+        "url": "https://www.sangju.go.kr/gotgamfestival/"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-yeongdong-dried-persimmon-2027",
+    "title": "永同柿餅節",
+    "original": "영동곶감축제",
+    "kind": "festival",
+    "category": "美食物產",
+    "venue": "永同川河床停車場一帶",
+    "description": "柿餅農產市集、甜點手作與冬季遊樂。",
+    "sourceUrl": "https://www.yd21.go.kr/ydft/html/sub01/010401.html",
+    "verified": "2026-12-17",
+    "evidence": "永同郡文化觀光財團公布日期及活動概況",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-33",
+    "cityId": "kr-43740",
+    "region": "忠清地區",
+    "province": "忠清北道",
+    "city": "永同郡",
+    "start": "2027-01-22",
+    "end": "2027-01-24",
+    "sources": [
+      {
+        "name": "官方主辦或政府活動公告",
+        "url": "https://www.yd21.go.kr/ydft/html/sub01/010401.html"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-daegwallyeong-snow-2027",
+    "title": "大關嶺雪花節",
+    "original": "대관령눈꽃축제",
+    "kind": "festival",
+    "category": "冬季體驗",
+    "venue": "大關嶺雪花節會場",
+    "description": "高原雪雕和雪上活動，依官方天氣安全通知。",
+    "sourceUrl": "https://www.snowfestival.net/",
+    "verified": "2026-12-17",
+    "evidence": "主辦首頁明示 2027 年活動日期",
+    "status": "announced",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51760",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "平昌郡",
+    "start": "2027-01-29",
+    "end": "2027-02-09",
+    "sources": [
+      {
+        "name": "官方主辦或政府活動公告",
+        "url": "https://www.snowfestival.net/"
+      },
+      {
+        "name": "主辦委員會個別公告",
+        "url": "https://www.snowfestival.net/notice?idx=201"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-taebaeksan-snow-2027",
+    "title": "太白山雪節",
+    "original": "태백산 눈축제",
+    "kind": "festival",
+    "category": "冬季體驗",
+    "venue": "太白山國立公園一帶",
+    "description": "以雪雕與高地冬景為特色。",
+    "sourceUrl": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00293185&fileSeq=1&fileType=BFDTL#page=4",
+    "verified": "2026-12-17",
+    "evidence": "太白市文化財團第34屆活動官方提案書載 1/30–2/9，太白市12/17對外消息同；KTO英頁日期疑誤沿用上屆，未採。",
+    "status": "announced",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51190",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "太白市",
+    "start": "2027-01-30",
+    "end": "2027-02-09",
+    "sources": [
+      {
+        "name": "官方主辦或政府活動公告",
+        "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00293185&fileSeq=1&fileType=BFDTL#page=4"
+      },
+      {
+        "name": "太白市 12 月 17 日對外說明（媒體轉載）",
+        "url": "https://www.kukinews.com/article/view/kuk202612170130"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-nonsan-strawberry-expo-2027",
+    "title": "論山世界草莓博覽會",
+    "original": "2027 논산세계딸기산업엑스포",
+    "kind": "festival",
+    "category": "農產美食",
+    "venue": "忠清南道論山，依博覽會會場公告",
+    "description": "省級觀光處公告的草莓博覽會；不是往年論山草莓節的日期延用。",
+    "sourceUrl": "https://tour.chungnam.go.kr/prog/fstvl/kor/sub02_02_02/view.do?fstvlNo=273",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-34",
+    "cityId": "kr-44230",
+    "region": "忠清地區",
+    "province": "忠清南道",
+    "city": "論山市",
+    "start": "2027-02-26",
+    "end": "2027-03-21",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://tour.chungnam.go.kr/prog/fstvl/kor/sub02_02_02/view.do?fstvlNo=273"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-lotus-lantern-main-2027",
+    "title": "首爾燃燈會主要活動",
+    "original": "연등회",
+    "kind": "festival",
+    "category": "傳統文化",
+    "venue": "首爾鐘路一帶，依各場地圖",
+    "description": "主辦方公告 5 月 8 日燈籠遊行及 9 日文化活動，不含其他場次。",
+    "sourceUrl": "https://www.llf.or.kr/",
+    "verified": "2026-12-17",
+    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11110",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "鐘路區",
+    "start": "2027-05-08",
+    "end": "2027-05-09",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://www.llf.or.kr/"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-cheorwon-hwagang-2027",
+    "title": "鐵原花江螺類體驗節",
+    "original": "제21회 철원 화강 다슬기축제",
+    "kind": "festival",
+    "category": "自然體驗",
+    "venue": "金化生活體育公園及花江",
+    "description": "鐵原郡報送第 21 屆會期，河川體驗的水域開放另依現場。",
+    "sourceUrl": "https://www.data.go.kr/data/15013104/standard.do",
+    "verified": "2026-12-17",
+    "evidence": "政府彙整資料所列地方機關報送期程。",
+    "status": "announced",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51780",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "鐵原郡",
+    "start": "2027-08-05",
+    "end": "2027-08-07",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://www.data.go.kr/data/15013104/standard.do"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-cheorwon-taebong-2027",
+    "title": "鐵原泰封祭",
+    "original": "제45회 태봉제",
+    "kind": "festival",
+    "category": "傳統文化",
+    "venue": "鐵原綜合運動場",
+    "description": "鐵原郡報送的第 45 屆日期，詳細場次尚待公布。",
+    "sourceUrl": "https://www.data.go.kr/data/15013104/standard.do",
+    "verified": "2026-12-17",
+    "evidence": "政府彙整資料所列地方機關報送期程。",
+    "status": "announced",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51780",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "鐵原郡",
+    "start": "2027-10-01",
+    "end": "2027-10-02",
+    "sources": [
+      {
+        "name": "官方網站",
+        "url": "https://www.data.go.kr/data/15013104/standard.do"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-boseong-tea-recurring",
+    "title": "寶城綠茶節",
+    "original": "보성다향대축제",
+    "kind": "festival",
+    "category": "農產美食",
+    "venue": "全南寶城郡（下屆細址待主辦公布）",
+    "description": "保留為季節規劃參考。下一屆確切日期、場次及費用請查主辦公告。",
+    "sourceUrl": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588",
+    "verified": "2026-12-17",
+    "evidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "status": "recurring",
+    "regionId": "kr-r05",
+    "provinceId": "kr-36",
+    "cityId": "kr-12750",
+    "region": "光州・全南地區",
+    "province": "全羅南道",
+    "city": "寶城郡",
+    "months": [
+      5
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "sources": [
+      {
+        "name": "文化體育觀光部／政府文化入口",
+        "url": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588"
+      },
+      {
+        "name": "官方季節參考",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=95749"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-bucheon-comics-recurring",
+    "title": "富川國際漫畫節",
+    "original": "부천국제만화축제",
+    "kind": "festival",
+    "category": "藝術文化",
+    "venue": "京畿道富川市（下屆細址待主辦公布）",
+    "description": "保留為季節規劃參考。下一屆確切日期、場次及費用請查主辦公告。",
+    "sourceUrl": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588",
+    "verified": "2026-12-17",
+    "evidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "status": "recurring",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-m-41192",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "富川市",
+    "months": [
+      9
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "sources": [
+      {
+        "name": "文化體育觀光部／政府文化入口",
+        "url": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588"
+      },
+      {
+        "name": "官方季節參考",
+        "url": "https://bucheon.go.kr/site/homepage/menu/viewMenu?menuid=145007001"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-bupyeong-pungmul-recurring",
+    "title": "仁川富平風物節",
+    "original": "부평풍물대축제",
+    "kind": "festival",
+    "category": "傳統文化",
+    "venue": "仁川富平區（下屆細址待主辦公布）",
+    "description": "保留為季節規劃參考。下一屆確切日期、場次及費用請查主辦公告。",
+    "sourceUrl": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588",
+    "verified": "2026-12-17",
+    "evidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "status": "recurring",
+    "regionId": "kr-r01",
+    "provinceId": "kr-23",
+    "cityId": "kr-28237",
+    "region": "首都圈",
+    "province": "仁川廣域市",
+    "city": "富平區",
+    "months": [
+      10
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "sources": [
+      {
+        "name": "文化體育觀光部／政府文化入口",
+        "url": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588"
+      },
+      {
+        "name": "官方季節參考",
+        "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=86849"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-busan-rock-recurring",
+    "title": "釜山國際搖滾音樂節",
+    "original": "부산국제록페스티벌",
+    "kind": "festival",
+    "category": "音樂表演",
+    "venue": "釜山廣域市（下屆細址待主辦公布）",
+    "description": "保留為季節規劃參考。下一屆確切日期、場次及費用請查主辦公告。",
+    "sourceUrl": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588",
+    "verified": "2026-12-17",
+    "evidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "status": "recurring",
+    "regionId": "kr-r07",
+    "provinceId": "kr-21",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "釜山廣域市",
+    "months": [
+      10
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "sources": [
+      {
+        "name": "文化體育觀光部／政府文化入口",
+        "url": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588"
+      },
+      {
+        "name": "官方季節參考",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=104295"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-cheongsong-apple-recurring",
+    "title": "青松蘋果節",
+    "original": "청송사과축제",
+    "kind": "festival",
+    "category": "農產美食",
+    "venue": "慶尚北道青松郡（下屆細址待主辦公布）",
+    "description": "保留為季節規劃參考。下一屆確切日期、場次及費用請查主辦公告。",
+    "sourceUrl": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588",
+    "verified": "2026-12-17",
+    "evidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "status": "recurring",
+    "regionId": "kr-r06",
+    "provinceId": "kr-37",
+    "cityId": "kr-47750",
+    "region": "大邱・慶北地區",
+    "province": "慶尚北道",
+    "city": "青松郡",
+    "months": [
+      11
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "sources": [
+      {
+        "name": "文化體育觀光部／政府文化入口",
+        "url": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588"
+      },
+      {
+        "name": "官方季節參考",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=85156"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-daegu-chimac-recurring",
+    "title": "大邱炸雞啤酒節",
+    "original": "대구치맥페스티벌",
+    "kind": "festival",
+    "category": "農產美食",
+    "venue": "大邱廣域市（下屆細址待主辦公布）",
+    "description": "保留為季節規劃參考。下一屆確切日期、場次及費用請查主辦公告。",
+    "sourceUrl": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588",
+    "verified": "2026-12-17",
+    "evidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "status": "recurring",
+    "regionId": "kr-r06",
+    "provinceId": "kr-22",
+    "region": "大邱・慶北地區",
+    "province": "大邱廣域市",
+    "months": [
+      7
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "sources": [
+      {
+        "name": "文化體育觀光部／政府文化入口",
+        "url": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588"
+      },
+      {
+        "name": "官方季節參考",
+        "url": "https://english.visitkorea.or.kr/svc/sp/festivals/contentsView.do?dataSetId=297&menuSn=1040&vcontsId=80237"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-dongnae-history-recurring",
+    "title": "東萊邑城歷史節",
+    "original": "동래읍성역사축제",
+    "kind": "festival",
+    "category": "傳統文化",
+    "venue": "釜山東萊區（下屆細址待主辦公布）",
+    "description": "保留為季節規劃參考。下一屆確切日期、場次及費用請查主辦公告。",
+    "sourceUrl": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588",
+    "verified": "2026-12-17",
+    "evidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "status": "recurring",
+    "regionId": "kr-r07",
+    "provinceId": "kr-21",
+    "cityId": "kr-26260",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "釜山廣域市",
+    "city": "東萊區",
+    "months": [
+      10
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "sources": [
+      {
+        "name": "文化體育觀光部／政府文化入口",
+        "url": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588"
+      },
+      {
+        "name": "官方季節參考",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=176174"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-eumseong-pumba-recurring",
+    "title": "陰城 Pumba 民俗節",
+    "original": "음성품바축제",
+    "kind": "festival",
+    "category": "傳統文化",
+    "venue": "忠清北道陰城郡（下屆細址待主辦公布）",
+    "description": "保留為季節規劃參考。下一屆確切日期、場次及費用請查主辦公告。",
+    "sourceUrl": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588",
+    "verified": "2026-12-17",
+    "evidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "status": "recurring",
+    "regionId": "kr-r03",
+    "provinceId": "kr-33",
+    "cityId": "kr-43770",
+    "region": "忠清地區",
+    "province": "忠清北道",
+    "city": "陰城郡",
+    "months": [
+      6
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "sources": [
+      {
+        "name": "文化體育觀光部／政府文化入口",
+        "url": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588"
+      },
+      {
+        "name": "官方季節參考",
+        "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=103990"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-gangneung-coffee-recurring",
+    "title": "江陵咖啡節",
+    "original": "강릉커피축제",
+    "kind": "festival",
+    "category": "農產美食",
+    "venue": "江原江陵市（下屆細址待主辦公布）",
+    "description": "保留為季節規劃參考。下一屆確切日期、場次及費用請查主辦公告。",
+    "sourceUrl": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588",
+    "verified": "2026-12-17",
+    "evidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "status": "recurring",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51150",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "江陵市",
+    "months": [
+      10
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "sources": [
+      {
+        "name": "文化體育觀光部／政府文化入口",
+        "url": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588"
+      },
+      {
+        "name": "官方季節參考",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=93786"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-gwangalli-eobang-recurring",
+    "title": "釜山廣安里漁坊節",
+    "original": "광안리어방축제",
+    "kind": "festival",
+    "category": "傳統文化",
+    "venue": "釜山水營區（下屆細址待主辦公布）",
+    "description": "保留為季節規劃參考。下一屆確切日期、場次及費用請查主辦公告。",
+    "sourceUrl": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588",
+    "verified": "2026-12-17",
+    "evidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "status": "recurring",
+    "regionId": "kr-r07",
+    "provinceId": "kr-21",
+    "cityId": "kr-26500",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "釜山廣域市",
+    "city": "水營區",
+    "months": [
+      6
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "sources": [
+      {
+        "name": "文化體育觀光部／政府文化入口",
+        "url": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588"
+      },
+      {
+        "name": "官方季節參考",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=162234"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-gwangju-kimchi-recurring",
+    "title": "光州辛奇節",
+    "original": "광주김치축제",
+    "kind": "festival",
+    "category": "農產美食",
+    "venue": "光州市區（下屆細址待主辦公布）",
+    "description": "保留為季節規劃參考。下一屆確切日期、場次及費用請查主辦公告。",
+    "sourceUrl": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588",
+    "verified": "2026-12-17",
+    "evidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "status": "recurring",
+    "regionId": "kr-r05",
+    "provinceId": "kr-24",
+    "region": "光州・全南地區",
+    "province": "光州廣域市",
+    "months": [
+      10
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "sources": [
+      {
+        "name": "文化體育觀光部／政府文化入口",
+        "url": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588"
+      },
+      {
+        "name": "官方季節參考",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=198450"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-incheon-pentaport-recurring",
+    "title": "仁川 Pentaport 搖滾節",
+    "original": "인천펜타포트 락 페스티벌",
+    "kind": "festival",
+    "category": "音樂表演",
+    "venue": "仁川廣域市（下屆細址待主辦公布）",
+    "description": "保留為季節規劃參考。下一屆確切日期、場次及費用請查主辦公告。",
+    "sourceUrl": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588",
+    "verified": "2026-12-17",
+    "evidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "status": "recurring",
+    "regionId": "kr-r01",
+    "provinceId": "kr-23",
+    "region": "首都圈",
+    "province": "仁川廣域市",
+    "months": [
+      8
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "sources": [
+      {
+        "name": "文化體育觀光部／政府文化入口",
+        "url": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588"
+      },
+      {
+        "name": "官方季節參考",
+        "url": "https://english.visitkorea.or.kr/svc/sp/festivals/contentsView.do?dataSetId=297&menuSn=1040&vcontsId=104014"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-jeongseon-arirang-recurring",
+    "title": "旌善阿里郎節",
+    "original": "정선아리랑제",
+    "kind": "festival",
+    "category": "傳統文化",
+    "venue": "江原旌善郡（下屆細址待主辦公布）",
+    "description": "保留為季節規劃參考。下一屆確切日期、場次及費用請查主辦公告。",
+    "sourceUrl": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588",
+    "verified": "2026-12-17",
+    "evidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "status": "recurring",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51770",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "旌善郡",
+    "months": [
+      10
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "sources": [
+      {
+        "name": "文化體育觀光部／政府文化入口",
+        "url": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588"
+      },
+      {
+        "name": "官方季節參考",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=96240"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-miryang-arirang-recurring",
+    "title": "密陽阿里郎節",
+    "original": "밀양아리랑대축제",
+    "kind": "festival",
+    "category": "傳統文化",
+    "venue": "慶尚南道密陽市（下屆細址待主辦公布）",
+    "description": "保留為季節規劃參考。下一屆確切日期、場次及費用請查主辦公告。",
+    "sourceUrl": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588",
+    "verified": "2026-12-17",
+    "evidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "status": "recurring",
+    "regionId": "kr-r07",
+    "provinceId": "kr-38",
+    "cityId": "kr-48270",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "慶尚南道",
+    "city": "密陽市",
+    "months": [
+      5
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "sources": [
+      {
+        "name": "文化體育觀光部／政府文化入口",
+        "url": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588"
+      },
+      {
+        "name": "官方季節參考",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=67241"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-sejong-hangeul-recurring",
+    "title": "世宗韓文慶典",
+    "original": "세종한글축제",
+    "kind": "festival",
+    "category": "傳統文化",
+    "venue": "世宗特別自治市（下屆細址待主辦公布）",
+    "description": "保留為季節規劃參考。下一屆確切日期、場次及費用請查主辦公告。",
+    "sourceUrl": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588",
+    "verified": "2026-12-17",
+    "evidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "status": "recurring",
+    "regionId": "kr-r03",
+    "provinceId": "kr-29",
+    "cityId": "kr-36110",
+    "region": "忠清地區",
+    "province": "世宗特別自治市",
+    "city": "世宗市",
+    "months": [
+      10
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "sources": [
+      {
+        "name": "文化體育觀光部／政府文化入口",
+        "url": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588"
+      },
+      {
+        "name": "官方季節參考",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=79136"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-siheung-gaetgol-recurring",
+    "title": "始興潮溝生態節",
+    "original": "시흥갯골축제",
+    "kind": "festival",
+    "category": "自然體驗",
+    "venue": "京畿道始興市（下屆細址待主辦公布）",
+    "description": "保留為季節規劃參考。下一屆確切日期、場次及費用請查主辦公告。",
+    "sourceUrl": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588",
+    "verified": "2026-12-17",
+    "evidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "status": "recurring",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41390",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "始興市",
+    "months": [
+      9
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "sources": [
+      {
+        "name": "文化體育觀光部／政府文化入口",
+        "url": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588"
+      },
+      {
+        "name": "官方季節參考",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=67047"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-suwon-hwaseong-recurring",
+    "title": "水原華城文化節",
+    "original": "수원화성문화제",
+    "kind": "festival",
+    "category": "傳統文化",
+    "venue": "京畿道水原市（下屆細址待主辦公布）",
+    "description": "保留為季節規劃參考。下一屆確切日期、場次及費用請查主辦公告。",
+    "sourceUrl": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588",
+    "verified": "2026-12-17",
+    "evidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "status": "recurring",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-m-41111",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "水原市",
+    "months": [
+      10
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "sources": [
+      {
+        "name": "文化體育觀光部／政府文化入口",
+        "url": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588"
+      },
+      {
+        "name": "官方季節參考",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=93504"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-ulsan-onggi-recurring",
+    "title": "蔚山陶甕節",
+    "original": "울산옹기축제",
+    "kind": "festival",
+    "category": "傳統文化",
+    "venue": "蔚山蔚州郡（下屆細址待主辦公布）",
+    "description": "保留為季節規劃參考。下一屆確切日期、場次及費用請查主辦公告。",
+    "sourceUrl": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588",
+    "verified": "2026-12-17",
+    "evidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "status": "recurring",
+    "regionId": "kr-r07",
+    "provinceId": "kr-26",
+    "cityId": "kr-31710",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "蔚山廣域市",
+    "city": "蔚州郡",
+    "months": [
+      5
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "sources": [
+      {
+        "name": "文化體育觀光部／政府文化入口",
+        "url": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588"
+      },
+      {
+        "name": "官方季節參考",
+        "url": "https://english.visitkorea.or.kr/svc/sp/festivals/contentsView.do?dataSetId=297&menuSn=1040&vcontsId=96317"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-yeoncheon-paleolithic-recurring",
+    "title": "漣川舊石器節",
+    "original": "연천구석기축제",
+    "kind": "festival",
+    "category": "傳統文化",
+    "venue": "京畿道漣川郡（下屆細址待主辦公布）",
+    "description": "保留為季節規劃參考。下一屆確切日期、場次及費用請查主辦公告。",
+    "sourceUrl": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588",
+    "verified": "2026-12-17",
+    "evidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "status": "recurring",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41800",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "漣川郡",
+    "months": [
+      5
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "sources": [
+      {
+        "name": "文化體育觀光部／政府文化入口",
+        "url": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588"
+      },
+      {
+        "name": "官方季節參考",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=96354"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-yeongam-wangin-recurring",
+    "title": "靈巖王仁文化節",
+    "original": "영암왕인문화축제",
+    "kind": "festival",
+    "category": "傳統文化",
+    "venue": "全南靈巖郡（下屆細址待主辦公布）",
+    "description": "保留為季節規劃參考。下一屆確切日期、場次及費用請查主辦公告。",
+    "sourceUrl": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588",
+    "verified": "2026-12-17",
+    "evidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "status": "recurring",
+    "regionId": "kr-r05",
+    "provinceId": "kr-36",
+    "cityId": "kr-12800",
+    "region": "光州・全南地區",
+    "province": "全羅南道",
+    "city": "靈巖郡",
+    "months": [
+      4
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "文化體育觀光部 2026–2027 年指定名單及往屆官方季節記錄，不能當作下一屆確切會期。",
+    "sources": [
+      {
+        "name": "文化體育觀光部／政府文化入口",
+        "url": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=588"
+      },
+      {
+        "name": "官方季節參考",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=96295"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-yeouido-spring-recurring",
+    "title": "永登浦汝矣島春花節",
+    "original": "영등포 여의도 봄꽃축제",
+    "kind": "festival",
+    "category": "花季",
+    "venue": "首爾永登浦汝矣西路（下屆細址待主辦公布）",
+    "description": "保留為季節規劃參考。下一屆確切日期、場次及費用請查主辦公告。",
+    "sourceUrl": "https://www.culture.go.kr/portal/cltBnf/cltSup/view.do?indRow=327&menuNo=200104&rcrtSn=256575&sWord=&selectType=&viewTp=3&weekju=&yearmonth=",
+    "verified": "2026-12-17",
+    "evidence": "主辦相關政府文化平台已刊出 2027 活動預告，確切日程未列。",
+    "status": "recurring",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11560",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "永登浦區",
+    "months": [
+      4
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "主辦相關政府文化平台已刊出 2027 活動預告，確切日程未列。",
+    "sources": [
+      {
+        "name": "文化體育觀光部／政府文化入口",
+        "url": "https://www.culture.go.kr/portal/cltBnf/cltSup/view.do?indRow=327&menuNo=200104&rcrtSn=256575&sWord=&selectType=&viewTp=3&weekju=&yearmonth="
+      },
+      {
+        "name": "官方季節參考",
+        "url": "https://www.culture.go.kr/portal/cltBnf/cltSup/view.do?indRow=327&menuNo=200104&rcrtSn=256575&sWord=&selectType=&viewTp=3&weekju=&yearmonth="
+      }
+    ]
+  }
+]

@@ -1,1 +1,1 @@
-self.aureliaCacheVersion = "2.4.12-20261217-korea-guide"
+self.aureliaCacheVersion = "2.4.13-20261217-korea-events"

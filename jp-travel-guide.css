@@ -99,7 +99,13 @@ body.av-jp-guide #main{width:min(calc(100% - 1.2rem),1000px);padding-top:.65rem}
 @media(max-width:490px){.jpg-entry-grid .jpg-entry{min-height:120px}}
 
 /* The Korean guide reuses the Japan cards, search and calendar styles. */
-.jpg-page[data-guide-country=KR] .jpg-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Match the three Japan tabs when Korean event data is enabled. */
+.jpg-page .av-guide-geography[hidden]{display:none}
+.jpg-event-country{display:grid;gap:.24rem;min-width:0;color:#325444;font-weight:725}
+.jpg-page[data-guide-country=JP] .jpg-view>.jpg-event-country,.jpg-page[data-guide-country=JP] .jpg-view>div>.jpg-event-country{max-width:15rem;margin:0 0 .6rem}
+.jpg-event-scope{grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr))}
+.jpg-event-scope label,.jpg-event-scope select{min-width:0;max-width:100%}
+@media(max-width:550px){.jpg-event-scope{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .av-guide-geography{margin:0 0 .8rem;}
 .av-guide-geography .av-country-geo-grid,.av-guide-geography .meta{margin:.25rem .68rem .5rem;}
 .av-guide-geography .jpg-geo-browse{margin:0 .68rem .65rem;}

@@ -1,6 +1,11 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.4.13',date:'2026-12-17',title:'韓國節慶購物首批上架與九大分類統一',material:false,sections:{
+    '韓國旅遊指南':['由探索世界與旅遊工具箱開啟相同節慶購物資料。可依月份、地區、城市、活動分類、狀態及語言搜尋，並保留返回前的篩選。'],
+    '九大分類':['景點百科、行程靈感和詳細行程偏好統一分類卡片。保留各色、單選與複選；放大空心框與深綠底白勾的選取提示。']
+  }},
+
   {version:'V2.4.12',date:'2026-12-17',title:'韓國旅遊指南',material:false,sections:{
     '韓國旅遊指南':['探索世界與旅遊工具箱共用同一套韓國指南。小知識可依分類與全文搜尋；月份可切換查看季節概況、照片與來源。'],
     '資料與驗證':['韓國與日本內容分開。保留七大頁面、既有九大景點分類與地區連動。韓國景點、日本資料與旅遊書未修改。']

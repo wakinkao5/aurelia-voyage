@@ -1,0 +1,949 @@
+[
+  {
+    "id": "kr-shopping-shinsegae-holiday-market-2026",
+    "title": "新世界百貨 Holiday Market（分店日期不同）",
+    "original": "신세계백화점 홀리데이 마켓",
+    "kind": "shopping",
+    "category": "百貨限定活動",
+    "venue": "首爾明洞本店、江南店、大田 Art & Science、釜山 Centum City",
+    "description": "同一品牌四個已確認分店，各有不同營業期間，主要販售聖誕禮物與季節商品。",
+    "sourceUrl": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=219&vcontsId=1595981",
+    "verified": "2026-12-17",
+    "evidence": "KTO 活動時程列四間店的個別展期；同一企劃收錄為一筆。",
+    "status": "announced",
+    "time": "江南 10/30–12/28；大田 11/13–12/29；明洞本店 11/24–12/31；釜山 11/27–12/30。",
+    "booking": "會員優惠有分店、特定商品與資格限制，非全店通用。",
+    "transport": "導航依選擇分店，勿把江南、明洞與釜山視為同店。",
+    "scope": "multi",
+    "scopeLocations": [
+      {
+        "regionId": "kr-r01",
+        "provinceId": "kr-11",
+        "cityId": "kr-11140",
+        "region": "首都圈",
+        "province": "首爾特別市",
+        "city": "中區",
+        "start": "2026-11-24",
+        "end": "2026-12-31"
+      },
+      {
+        "regionId": "kr-r01",
+        "provinceId": "kr-11",
+        "cityId": "kr-11650",
+        "region": "首都圈",
+        "province": "首爾特別市",
+        "city": "瑞草區",
+        "start": "2026-10-30",
+        "end": "2026-12-28"
+      },
+      {
+        "regionId": "kr-r07",
+        "provinceId": "kr-21",
+        "cityId": "kr-26350",
+        "region": "釜山・蔚山・慶南地區",
+        "province": "釜山廣域市",
+        "city": "海雲台區",
+        "start": "2026-11-27",
+        "end": "2026-12-30"
+      },
+      {
+        "regionId": "kr-r03",
+        "provinceId": "kr-25",
+        "cityId": "kr-30200",
+        "region": "忠清地區",
+        "province": "大田廣域市",
+        "city": "儒城區",
+        "start": "2026-11-13",
+        "end": "2026-12-29"
+      }
+    ],
+    "start": "2026-10-30",
+    "end": "2026-12-31",
+    "sources": [
+      {
+        "name": "韓國觀光公社：2026 百貨聖誕活動",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=219&vcontsId=1595981"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-hyundai-seoul-h-village-2026",
+    "title": "汝矣島 The Hyundai Seoul H-Village 聖誕限定活動",
+    "original": "더현대 서울 H빌리지 크리스마스",
+    "kind": "shopping",
+    "category": "百貨限定活動",
+    "venue": "The Hyundai Seoul 5 樓 Sounds Forest",
+    "description": "室內花園以紐約聖誕街景為主題，保留期間限定場次與選物展區；並非普通百貨折扣。",
+    "sourceUrl": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=219&vcontsId=1595981",
+    "verified": "2026-12-17",
+    "evidence": "KTO 列場館、每小時場次和分段預約；將其他分店無獨立日期的裝飾留出。",
+    "status": "announced",
+    "time": "10:30–19:30，每場約一小時。",
+    "booking": "可看 The Hyundai Hi 或現場候位；12/24–31 場次從 12/17 開放預約，不代表仍有位。",
+    "transport": "找汝矣島 The Hyundai Seoul，非其他現代百貨。",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11560",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "永登浦區",
+    "start": "2026-11-10",
+    "end": "2026-12-31",
+    "sources": [
+      {
+        "name": "韓國觀光公社：2026 百貨聖誕活動",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=219&vcontsId=1595981"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-lotte-jamsil-town-xmas-2026",
+    "title": "蠶室樂天城聖誕市集",
+    "original": "롯데타운 크리스마스 마켓",
+    "kind": "shopping",
+    "category": "百貨限定活動",
+    "venue": "樂天世界購物城，蠶室",
+    "description": "百貨園區內的期間限定聖誕市集；不是明洞本店的燈飾展。",
+    "sourceUrl": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=219&vcontsId=1595981",
+    "verified": "2026-12-17",
+    "evidence": "KTO 明分蠶室市集和明洞展區，列預約與一般入場資訊。",
+    "status": "announced",
+    "time": "11:30–22:00。",
+    "booking": "一般入場免費，可用樂天百貨 App；付費快速通關另按主辦公告。",
+    "transport": "前往蠶室樂天世界購物城，不要導航至明洞樂天百貨。",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11710",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "松坡區",
+    "start": "2026-11-19",
+    "end": "2027-01-03",
+    "sources": [
+      {
+        "name": "韓國觀光公社：2026 百貨聖誕活動",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=219&vcontsId=1595981"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-jeju-weihnachten-2026",
+    "title": "西歸浦 Weihnachten 聖誕市集",
+    "original": "바이나흐튼 크리스마스 마켓",
+    "kind": "shopping",
+    "category": "季節市集",
+    "venue": "Weihnachten 聖誕博物館外，安德面平和路 654",
+    "description": "聖誕博物館周邊開設季節性攤位，販售裝飾小物及食物；市集與常設博物館須看不同營業條件。",
+    "sourceUrl": "https://www.visitjeju.net/kr/themtour/view?contentsid=CNTS_300000000015307&menuId=DOM_000002000000000221",
+    "verified": "2026-12-17",
+    "evidence": "濟州官方觀光頁正文與海報敘明年度跨年市集。",
+    "status": "announced",
+    "time": "依活動與個別攤位公告。",
+    "booking": "市集免費入場；博物館另計。",
+    "transport": "導航至 서귀포시 안덕면 평화로 654。",
+    "regionId": "kr-r08",
+    "provinceId": "kr-39",
+    "cityId": "kr-50130",
+    "region": "濟州地區",
+    "province": "濟州特別自治道",
+    "city": "西歸浦市",
+    "start": "2026-11-21",
+    "end": "2027-01-03",
+    "sources": [
+      {
+        "name": "濟州觀光公社 VISITJEJU",
+        "url": "https://www.visitjeju.net/kr/themtour/view?contentsid=CNTS_300000000015307&menuId=DOM_000002000000000221"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-busan-christmas-village-2026",
+    "title": "釜山聖誕購物村",
+    "original": "크리스마스 빌리지 부산 2026",
+    "kind": "shopping",
+    "category": "季節市集",
+    "venue": "釜山電影殿堂 Busan Cinema Center",
+    "description": "聖誕主題市集布置在電影殿堂，可安排夜間逛攤。日期並非整段每天開，12/21 起才改每天。",
+    "sourceUrl": "https://www.busan.go.kr/eng/bsevents/1762667",
+    "verified": "2026-12-17",
+    "evidence": "釜山市官方明列 2026 日期、開市日、會場及主辦售票；不採 KTO 百貨附帶段落的 2025 年份。",
+    "status": "announced",
+    "time": "11/26–12/20 每週四至日；12/21–25 每天。平日 16:00–22:00／週末與 12/24–25 11:00–22:00。",
+    "booking": "主辦頁有票務資訊，請先查看。",
+    "transport": "導航至釜山電影殿堂，非海雲臺沙灘。",
+    "regionId": "kr-r07",
+    "provinceId": "kr-21",
+    "cityId": "kr-26350",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "釜山廣域市",
+    "city": "海雲台區",
+    "start": "2026-11-26",
+    "end": "2026-12-25",
+    "sources": [
+      {
+        "name": "釜山廣域市活動日曆",
+        "url": "https://www.busan.go.kr/eng/bsevents/1762667"
+      },
+      {
+        "name": "活動主辦：Market Chango",
+        "url": "https://www.marketchango.com/CHRISTMAS_VILLAGE_BUSAN_2026"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-ulsan-xmas-2026",
+    "title": "蔚山大公園聖誕市集",
+    "original": "2026 울산 크리스마스 마켓",
+    "kind": "shopping",
+    "category": "季節市集",
+    "venue": "蔚山大公園正門風車一帶",
+    "description": "地方商家攤位、冬季點心和體驗活動，可配合晚間逛公園。",
+    "sourceUrl": "https://www.ulsan.go.kr/u/rep/bbs/view.do?bbsId=BBS_0000000000000027&dataId=185379&mId=001004003001000000",
+    "verified": "2026-12-17",
+    "evidence": "市府新聞稿與觀光公告均明列正門風車及聖誕週例外開市日。",
+    "status": "announced",
+    "time": "每週五、六 18:00–22:00；12/23–26 每晚。",
+    "booking": "個別攤位及付費體驗看主辦公告。",
+    "transport": "目的地請選蔚山大公園正門（정문），不是其他入口。",
+    "regionId": "kr-r07",
+    "provinceId": "kr-26",
+    "cityId": "kr-31140",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "蔚山廣域市",
+    "city": "南區",
+    "start": "2026-11-27",
+    "end": "2026-12-26",
+    "sources": [
+      {
+        "name": "蔚山廣域市新聞稿",
+        "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?bbsId=BBS_0000000000000027&dataId=185379&mId=001004003001000000"
+      },
+      {
+        "name": "蔚山觀光公告",
+        "url": "https://www.ulsan.go.kr/tour/korean/bbs/view.ulsan?bbsId=BBS_0000000000000014&dataId=4354&mId=001006005000000000"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-jeju-christmas-village-2026",
+    "title": "濟州聖誕村手作市集",
+    "original": "제주 크리스마스 빌리지",
+    "kind": "shopping",
+    "category": "季節市集",
+    "venue": "濟州城安教會前院，中央路 470",
+    "description": "在戶外燈飾旁逛手作與跳蚤市集；活動期間也安排兒童體驗和週六演出。",
+    "sourceUrl": "https://www.visitjeju.net/kr/themtour/view?contentsid=CNTS_300000000015307&menuId=DOM_000002000000000221",
+    "verified": "2026-12-17",
+    "evidence": "濟州官方觀光頁正文列日期、指定會場及實體手作攤；並非全年販售。",
+    "status": "announced",
+    "time": "官方未統一列每個攤位營業時段；以主辦公告為準。",
+    "booking": "依各體驗安排，並遵守場方禮拜時間提醒。",
+    "transport": "濟州市中央路 470；官方提醒週末停車可能較滿。",
+    "regionId": "kr-r08",
+    "provinceId": "kr-39",
+    "cityId": "kr-50110",
+    "region": "濟州地區",
+    "province": "濟州特別自治道",
+    "city": "濟州市",
+    "start": "2026-11-28",
+    "end": "2026-12-25",
+    "sources": [
+      {
+        "name": "濟州觀光公社 VISITJEJU",
+        "url": "https://www.visitjeju.net/kr/themtour/view?contentsid=CNTS_300000000015307&menuId=DOM_000002000000000221"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-ohslow-incheon-2026",
+    "title": "仁川 Oh Slow 復古聖誕市集",
+    "original": "오슬로우 빈티지 크리스마스 마켓",
+    "kind": "shopping",
+    "category": "季節市集",
+    "venue": "仁川想像平台 Sangsang Platform 1 館、2 館與休息區",
+    "description": "以古著、復古用品、手作品和季節點心為主，週次攤位有差異。僅週五至週日開，不是跨期每天。",
+    "sourceUrl": "https://ohslowmarket.com/",
+    "verified": "2026-12-17",
+    "evidence": "KTO 會場欄寫 Art Platform，但其地址、仁川官方及主辦頁均指向 Sangsang Platform；採主辦會場與九個開市日。",
+    "status": "announced",
+    "time": "12/4–6、11–13、18–20，11:00–19:00。",
+    "booking": "主辦列網路 8,000 韓元、現場 10,000 韓元；是否可售看當日。",
+    "transport": "搜尋仁川想像平台（인천 상상플랫폼）或月尾路 33，勿導航到 Incheon Art Platform。",
+    "regionId": "kr-r01",
+    "provinceId": "kr-23",
+    "cityId": "kr-28125",
+    "region": "首都圈",
+    "province": "仁川廣域市",
+    "city": "濟物浦區",
+    "start": "2026-12-04",
+    "end": "2026-12-20",
+    "sources": [
+      {
+        "name": "Oh Slow 市集主辦官網",
+        "url": "https://ohslowmarket.com/"
+      },
+      {
+        "name": "Oh Slow：售票與交通",
+        "url": "https://ohslowmarket.com/tickets"
+      },
+      {
+        "name": "仁川官方觀光平台",
+        "url": "https://itour.incheon.go.kr/tourinfo/ntbd/detail.do?bbsNo=56357"
+      },
+      {
+        "name": "韓國觀光公社 VISITKOREA",
+        "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=231882"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-gwanghwamun-market-2026",
+    "title": "首爾光化門冬季市集",
+    "original": "2026 광화문 마켓",
+    "kind": "shopping",
+    "category": "季節市集",
+    "venue": "光化門廣場與世宗路公園",
+    "description": "地方店家展售手工藝、當季裝飾與冬季小吃。市集與首爾燈節並行，但兩者結束日不同。",
+    "sourceUrl": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=184179",
+    "verified": "2026-12-17",
+    "evidence": "KTO 場地、主辦、日期與時段欄。",
+    "status": "announced",
+    "time": "週日到四 17:30–22:00；週五與六 17:30–22:30。",
+    "booking": "免費入場。",
+    "transport": "可查光化門站出口及步行動線。",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11110",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "鐘路區",
+    "start": "2026-12-11",
+    "end": "2027-01-10",
+    "sources": [
+      {
+        "name": "韓國觀光公社 VISITKOREA",
+        "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=184179"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-yongsan-xmas-atelier-2026",
+    "title": "龍山聖誕工坊藝術市集",
+    "original": "용산 크리스마스 아틀리에",
+    "kind": "shopping",
+    "category": "季節市集",
+    "venue": "龍山文化財團，梨泰院路 274",
+    "description": "可逛聖誕裝飾和藝術作品，也有禮物包裝與體驗；藝術課程需另行預約。",
+    "sourceUrl": "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=989",
+    "verified": "2026-12-17",
+    "evidence": "首爾市活動頁列會期、免費入場和市集與課程的預約差別。",
+    "status": "announced",
+    "time": "13:00–19:00。",
+    "booking": "市集免費；部分文化課程須事先預約。",
+    "transport": "以龍山文化財團（이태원로 274）查市區交通。",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11170",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "龍山區",
+    "start": "2026-12-11",
+    "end": "2026-12-20",
+    "sources": [
+      {
+        "name": "首爾市文化入口網站",
+        "url": "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=989"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-jeju-jaguri-beach-xmas-2026",
+    "title": "西歸浦海岸聖誕冬季市集",
+    "original": "2026 비치크리스마스 자구리문화예술공원 윈터마켓",
+    "kind": "shopping",
+    "category": "季節市集",
+    "venue": "西歸浦自求里文化藝術公園 Jaguri",
+    "description": "海岸邊設冬季攤位並安排演出。與同系列已結束的咸德海岸場次分開，只列仍可造訪的西歸浦場。",
+    "sourceUrl": "https://www.visitjeju.net/kr/themtour/view?contentsid=CNTS_300000000015307&menuId=DOM_000002000000000221",
+    "verified": "2026-12-17",
+    "evidence": "濟州官方觀光頁正文分列兩地日期；自求里另有冬季市集。",
+    "status": "announced",
+    "time": "18:00–22:00，海風或降雨可能變更。",
+    "booking": "依主辦節目資訊，活動可能受天候影響。",
+    "transport": "導航至 자구리문화예술공원，不是咸德海水浴場。",
+    "regionId": "kr-r08",
+    "provinceId": "kr-39",
+    "cityId": "kr-50130",
+    "region": "濟州地區",
+    "province": "濟州特別自治道",
+    "city": "西歸浦市",
+    "start": "2026-12-17",
+    "end": "2026-12-24",
+    "sources": [
+      {
+        "name": "濟州觀光公社 VISITJEJU",
+        "url": "https://www.visitjeju.net/kr/themtour/view?contentsid=CNTS_300000000015307&menuId=DOM_000002000000000221"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-ddp-xmas-2026",
+    "title": "東大門 DDP 聖誕設計市集",
+    "original": "DDP 상생마켓: 크리스마스마켓",
+    "kind": "shopping",
+    "category": "季節市集",
+    "venue": "東大門設計廣場 DDP Market",
+    "description": "東大門在地店家與設計品牌展售禮物、節慶裝飾及生活用品。",
+    "sourceUrl": "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=1001",
+    "verified": "2026-12-17",
+    "evidence": "首爾市活動頁列有三日會期、時段及會場。",
+    "status": "announced",
+    "time": "12:00–20:00，可能依營運調整。",
+    "booking": "入場細節請看 DDP 或首爾市活動頁。",
+    "transport": "可查東大門歷史文化公園站。",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11140",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "中區",
+    "start": "2026-12-18",
+    "end": "2026-12-20",
+    "sources": [
+      {
+        "name": "首爾市文化入口網站",
+        "url": "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=1001"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-grand-sale-2027",
+    "title": "韓國購物優惠季 Korea Grand Sale 2027",
+    "original": "2027 코리아그랜드세일",
+    "kind": "shopping",
+    "category": "全國購物季",
+    "venue": "韓國境內參與商家；明洞設活動服務中心",
+    "description": "為國際旅客推出的冬季購物與旅遊活動。2027 屆以美食為主題；優惠和預約按品牌及方案，並非全商家同折扣。",
+    "sourceUrl": "https://en.koreagrandsale.co.kr/kgs",
+    "verified": "2026-12-17",
+    "evidence": "主辦方和 KTO 均確認 53 日活動窗口；全國優惠不登記為首爾單一會場。",
+    "status": "announced",
+    "time": "優惠依各門市；明洞服務中心公開時段另查。",
+    "booking": "部分體驗需報名；購物優惠看參與門市、適用資格與期限。",
+    "transport": "依各商家分布；若只找服務中心，可搜尋明洞 Noon Square。",
+    "scope": "national",
+    "start": "2026-12-23",
+    "end": "2027-02-13",
+    "sources": [
+      {
+        "name": "訪韓委員會官方活動",
+        "url": "https://en.koreagrandsale.co.kr/kgs"
+      },
+      {
+        "name": "訪韓委員會：年度專案",
+        "url": "https://vkc.or.kr/en/main-project/korea-grand-sale/"
+      },
+      {
+        "name": "韓國觀光公社 VISITKOREA",
+        "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=40029"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-daejeon-hanbit-2026",
+    "title": "大田韓光塔聖誕手作市集",
+    "original": "한빛 크리스마스 마켓",
+    "kind": "shopping",
+    "category": "季節市集",
+    "venue": "大田世博科學公園韓光塔廣場",
+    "description": "聖誕夜間活動內有手作市集、工藝體驗與餐車，市府公布整體活動時段。",
+    "sourceUrl": "https://daejeon.go.kr/its/ItsdjNormalboardView.do?boardGubun=itsdj01&boardSeq=3999&menuSeq=5935",
+    "verified": "2026-12-17",
+    "evidence": "大田市政府當月活動專文確認日期、地點及市集項目。",
+    "status": "announced",
+    "time": "17:30–21:00（整體活動）",
+    "regionId": "kr-r03",
+    "provinceId": "kr-25",
+    "cityId": "kr-30200",
+    "region": "忠清地區",
+    "province": "大田廣域市",
+    "city": "儒城區",
+    "start": "2026-12-25",
+    "end": "2026-12-25",
+    "sources": [
+      {
+        "name": "大田廣域市政府月刊",
+        "url": "https://daejeon.go.kr/its/ItsdjNormalboardView.do?boardGubun=itsdj01&boardSeq=3999&menuSeq=5935"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-bongpyeong-5day",
+    "title": "平昌蓬坪五日市集",
+    "original": "봉평전통시장",
+    "kind": "shopping",
+    "category": "定期傳統市集",
+    "venue": "강원특별자치도 평창군 봉평면 허생원장터길 15",
+    "description": "可找蕎麥麵、蕎麥食品及地方小吃。",
+    "sourceUrl": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=70561",
+    "verified": "2026-12-17",
+    "evidence": "韓國政府標準資料（2026-11-09）與 KTO 明列同一開市日規則；常設攤及個別節日不等於定期場。",
+    "status": "recurring",
+    "time": "每月 2、7、12、17、22、27 日；營業時段與特殊休市出發前另查。",
+    "booking": "買賣依攤商；建議備少量韓元。",
+    "transport": "請以韓文店名或政府道路地址 강원특별자치도 평창군 봉평면 허생원장터길 15 查地圖。",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51760",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "平昌郡",
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "韓國政府標準資料（2026-11-09）與 KTO 明列同一開市日規則；常設攤及個別節日不等於定期場。",
+    "sources": [
+      {
+        "name": "韓國觀光公社 VISITKOREA",
+        "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=70561"
+      },
+      {
+        "name": "韓國政府公共資料平台：全國傳統市場標準資料",
+        "url": "https://www.data.go.kr/data/15012894/standard.do"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-bukpyeong-5day",
+    "title": "東海北坪五日市集",
+    "original": "북평민속시장",
+    "kind": "shopping",
+    "category": "定期傳統市集",
+    "venue": "강원특별자치도 동해시 갯목길 1-1",
+    "description": "市集在東海市，可看東岸與江原農產的攤販。",
+    "sourceUrl": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=75448",
+    "verified": "2026-12-17",
+    "evidence": "韓國政府標準資料（2026-11-09）與 KTO 明列同一開市日規則；常設攤及個別節日不等於定期場。",
+    "status": "recurring",
+    "time": "每月 3、8、13、18、23、28 日；營業時段與特殊休市出發前另查。",
+    "booking": "買賣依攤商；建議備少量韓元。",
+    "transport": "請以韓文店名或政府道路地址 강원특별자치도 동해시 갯목길 1-1 查地圖。",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51170",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "東海市",
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "韓國政府標準資料（2026-11-09）與 KTO 明列同一開市日規則；常設攤及個別節日不等於定期場。",
+    "sources": [
+      {
+        "name": "韓國觀光公社 VISITKOREA",
+        "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=75448"
+      },
+      {
+        "name": "韓國政府公共資料平台：全國傳統市場標準資料",
+        "url": "https://www.data.go.kr/data/15012894/standard.do"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-goseong-jeju-5day",
+    "title": "西歸浦高城五日市集",
+    "original": "고성오일시장",
+    "kind": "shopping",
+    "category": "定期傳統市集",
+    "venue": "제주특별자치도 서귀포시 성산읍 고성오조로 93",
+    "description": "濟州東南城山邑的定期攤市，請與江原、慶南的高城地名分開。",
+    "sourceUrl": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=214574",
+    "verified": "2026-12-17",
+    "evidence": "韓國政府標準資料（2026-11-09）與 KTO 明列同一開市日規則；常設攤及個別節日不等於定期場。",
+    "status": "recurring",
+    "time": "每月 4、9、14、19、24、29 日（當月有 29 日才適用）；營業時段與特殊休市出發前另查。",
+    "booking": "買賣依攤商；建議備少量韓元。",
+    "transport": "請以韓文店名或政府道路地址 제주특별자치도 서귀포시 성산읍 고성오조로 93 查地圖。",
+    "regionId": "kr-r08",
+    "provinceId": "kr-39",
+    "cityId": "kr-50130",
+    "region": "濟州地區",
+    "province": "濟州特別自治道",
+    "city": "西歸浦市",
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "韓國政府標準資料（2026-11-09）與 KTO 明列同一開市日規則；常設攤及個別節日不等於定期場。",
+    "sources": [
+      {
+        "name": "韓國觀光公社 VISITKOREA",
+        "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=214574"
+      },
+      {
+        "name": "韓國政府公共資料平台：全國傳統市場標準資料",
+        "url": "https://www.data.go.kr/data/15012894/standard.do"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-hallim-5day",
+    "title": "濟州翰林民俗五日市集",
+    "original": "한림민속오일시장(한림오일시장)",
+    "kind": "shopping",
+    "category": "定期傳統市集",
+    "venue": "제주특별자치도 제주시 한림읍 한수풀로4길 10",
+    "description": "濟州西部的地方傳統市場，與翰林每日市場不同。",
+    "sourceUrl": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=184478",
+    "verified": "2026-12-17",
+    "evidence": "韓國政府標準資料（2026-11-09）與 KTO 明列同一開市日規則；常設攤及個別節日不等於定期場。",
+    "status": "recurring",
+    "time": "每月 4、9、14、19、24、29 日（當月有 29 日才適用）；營業時段與特殊休市出發前另查。",
+    "booking": "買賣依攤商；建議備少量韓元。",
+    "transport": "請以韓文店名或政府道路地址 제주특별자치도 제주시 한림읍 한수풀로4길 10 查地圖。",
+    "regionId": "kr-r08",
+    "provinceId": "kr-39",
+    "cityId": "kr-50110",
+    "region": "濟州地區",
+    "province": "濟州特別自治道",
+    "city": "濟州市",
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "韓國政府標準資料（2026-11-09）與 KTO 明列同一開市日規則；常設攤及個別節日不等於定期場。",
+    "sources": [
+      {
+        "name": "韓國觀光公社 VISITKOREA",
+        "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=184478"
+      },
+      {
+        "name": "韓國政府公共資料平台：全國傳統市場標準資料",
+        "url": "https://www.data.go.kr/data/15012894/standard.do"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-jeongseon-5day",
+    "title": "旌善阿里郎五日市集",
+    "original": "정선아리랑시장",
+    "kind": "shopping",
+    "category": "定期傳統市集",
+    "venue": "강원특별자치도 정선군 정선읍 봉양7길 39",
+    "description": "可找江原山菜、雜糧與地方食物；不要平日撲空。",
+    "sourceUrl": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=106009",
+    "verified": "2026-12-17",
+    "evidence": "韓國政府標準資料（2026-11-09）與 KTO 明列同一開市日規則；常設攤及個別節日不等於定期場。",
+    "status": "recurring",
+    "time": "每月 2、7、12、17、22、27 日；營業時段與特殊休市出發前另查。",
+    "booking": "買賣依攤商；建議備少量韓元。",
+    "transport": "請以韓文店名或政府道路地址 강원특별자치도 정선군 정선읍 봉양7길 39 查地圖。",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51770",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "旌善郡",
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "韓國政府標準資料（2026-11-09）與 KTO 明列同一開市日規則；常設攤及個別節日不等於定期場。",
+    "sources": [
+      {
+        "name": "韓國觀光公社 VISITKOREA",
+        "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=106009"
+      },
+      {
+        "name": "韓國政府公共資料平台：全國傳統市場標準資料",
+        "url": "https://www.data.go.kr/data/15012894/standard.do"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-sale-festa-recurring",
+    "title": "韓國購物節 K-Sale Festa（下屆日期待公布）",
+    "original": "K-세일페스타",
+    "kind": "shopping",
+    "category": "全國購物季",
+    "venue": "韓國境內參與通路；無單一入場場地",
+    "description": "近年於秋季辦理，參與通路大多為大型店家、超市及網路商城；2026 屆已於 11 月 15 日結束，與外國旅客冬季 Korea Grand Sale 不同。",
+    "sourceUrl": "https://www.k-salefesta.co.kr/en",
+    "verified": "2026-12-17",
+    "evidence": "2024 與 2026 官方資料可證實多屆辦理；2026 已結束，尚無 2027 確認日程；月份只標常見規畫區間。",
+    "status": "recurring",
+    "time": "依主辦方、店家或市集當天公告。",
+    "booking": "請依活動頁或主辦方當次公告確認。",
+    "transport": "請用上列會場名稱查城市公共交通與返程。",
+    "scope": "national",
+    "months": [
+      10,
+      11
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "2024 與 2026 官方資料可證實多屆辦理；2026 已結束，尚無 2027 確認日程；月份只標常見規畫區間。",
+    "sources": [
+      {
+        "name": "K-Sale Festa 官方網站",
+        "url": "https://www.k-salefesta.co.kr/en"
+      },
+      {
+        "name": "韓國產業通商資源部：2026 會期佐證",
+        "url": "https://www.korea.net/Government/Briefing-Room/Press-Releases/view?articleId=2019298&insttCode=A260129&type=N"
+      },
+      {
+        "name": "韓國政府：2024 往屆紀錄",
+        "url": "https://www.korea.net/NewsFocus/Business/view?articleId=260902&koreanId=260891"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-sehwa-5day",
+    "title": "濟州細花五日市集",
+    "original": "세화오일시장",
+    "kind": "shopping",
+    "category": "定期傳統市集",
+    "venue": "제주특별자치도 제주시 구좌읍 해맞이해안로 1412",
+    "description": "可與細花海岸安排同日；市集與其他攤位營業以現場為準。",
+    "sourceUrl": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=177411",
+    "verified": "2026-12-17",
+    "evidence": "韓國政府標準資料（2026-11-09）與 KTO 明列同一開市日規則；常設攤及個別節日不等於定期場。",
+    "status": "recurring",
+    "time": "每月 5、10、15、20、25、30 日（當月有 30 日才適用）；營業時段與特殊休市出發前另查。",
+    "booking": "買賣依攤商；建議備少量韓元。",
+    "transport": "請以韓文店名或政府道路地址 제주특별자치도 제주시 구좌읍 해맞이해안로 1412 查地圖。",
+    "regionId": "kr-r08",
+    "provinceId": "kr-39",
+    "cityId": "kr-50110",
+    "region": "濟州地區",
+    "province": "濟州特別自治道",
+    "city": "濟州市",
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "韓國政府標準資料（2026-11-09）與 KTO 明列同一開市日規則；常設攤及個別節日不等於定期場。",
+    "sources": [
+      {
+        "name": "韓國觀光公社 VISITKOREA",
+        "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=177411"
+      },
+      {
+        "name": "韓國政府公共資料平台：全國傳統市場標準資料",
+        "url": "https://www.data.go.kr/data/15012894/standard.do"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-suncheon-aretjang-5day",
+    "title": "順天下市集五日場",
+    "original": "순천시아랫장(순천아랫장)",
+    "kind": "shopping",
+    "category": "定期傳統市集",
+    "venue": "전남광주통합특별시 순천시 장평로 60",
+    "description": "場地鄰近 KTX 順天站，可把地方小吃與市場步行串在同一行程。",
+    "sourceUrl": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=186387",
+    "verified": "2026-12-17",
+    "evidence": "韓國政府標準資料（2026-11-09）與 KTO 明列同一開市日規則；常設攤及個別節日不等於定期場。",
+    "status": "recurring",
+    "time": "每月 2、7、12、17、22、27 日；營業時段與特殊休市出發前另查。",
+    "booking": "買賣依攤商；建議備少量韓元。",
+    "transport": "請以韓文店名或政府道路地址 전남광주통합특별시 순천시 장평로 60 查地圖。",
+    "regionId": "kr-r05",
+    "provinceId": "kr-36",
+    "cityId": "kr-12150",
+    "region": "光州・全南地區",
+    "province": "全羅南道",
+    "city": "順天市",
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "韓國政府標準資料（2026-11-09）與 KTO 明列同一開市日規則；常設攤及個別節日不等於定期場。",
+    "sources": [
+      {
+        "name": "韓國觀光公社 VISITKOREA",
+        "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=186387"
+      },
+      {
+        "name": "韓國政府公共資料平台：全國傳統市場標準資料",
+        "url": "https://www.data.go.kr/data/15012894/standard.do"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-yangyang-5day",
+    "title": "襄陽傳統五日市集",
+    "original": "양양전통시장",
+    "kind": "shopping",
+    "category": "定期傳統市集",
+    "venue": "강원특별자치도 양양군 양양읍 남문5길 9",
+    "description": "可逛地方菜蔬及季節性山產；不能將常設區與定期攤位混為一談。",
+    "sourceUrl": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=112544",
+    "verified": "2026-12-17",
+    "evidence": "韓國政府標準資料（2026-11-09）與 KTO 明列同一開市日規則；常設攤及個別節日不等於定期場。",
+    "status": "recurring",
+    "time": "每月 4、9、14、19、24、29 日（當月有 29 日才適用）；營業時段與特殊休市出發前另查。",
+    "booking": "買賣依攤商；建議備少量韓元。",
+    "transport": "請以韓文店名或政府道路地址 강원특별자치도 양양군 양양읍 남문5길 9 查地圖。",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51830",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "襄陽郡",
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "韓國政府標準資料（2026-11-09）與 KTO 明列同一開市日規則；常設攤及個別節日不等於定期場。",
+    "sources": [
+      {
+        "name": "韓國觀光公社 VISITKOREA",
+        "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=112544"
+      },
+      {
+        "name": "韓國政府公共資料平台：全國傳統市場標準資料",
+        "url": "https://www.data.go.kr/data/15012894/standard.do"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-yongmun-5day",
+    "title": "楊平龍門千年五日市集",
+    "original": "용문천년시장",
+    "kind": "shopping",
+    "category": "定期傳統市集",
+    "venue": "경기도 양평군 용문면 용문시장2길 11",
+    "description": "龍門站前可逛定期市集及本地農產；搭京義中央線可到龍門站。",
+    "sourceUrl": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=188912",
+    "verified": "2026-12-17",
+    "evidence": "韓國政府標準資料（2026-11-09）與 KTO 明列同一開市日規則；常設攤及個別節日不等於定期場。",
+    "status": "recurring",
+    "time": "每月 5、10、15、20、25、30 日（當月有 30 日才適用）；營業時段與特殊休市出發前另查。",
+    "booking": "買賣依攤商；建議備少量韓元。",
+    "transport": "請以韓文店名或政府道路地址 경기도 양평군 용문면 용문시장2길 11 查地圖。",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41830",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "楊平郡",
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "韓國政府標準資料（2026-11-09）與 KTO 明列同一開市日規則；常設攤及個別節日不等於定期場。",
+    "sources": [
+      {
+        "name": "韓國觀光公社 VISITKOREA",
+        "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=188912"
+      },
+      {
+        "name": "韓國政府公共資料平台：全國傳統市場標準資料",
+        "url": "https://www.data.go.kr/data/15012894/standard.do"
+      }
+    ]
+  }
+]

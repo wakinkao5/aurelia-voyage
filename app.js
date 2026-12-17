@@ -1,4 +1,4 @@
-import {categoryIcon} from './av-category-icons.js'
+import {categoryIcon,categoryCheckmark} from './av-category-icons.js'
 import {placeTitle} from './av-place-names.js'
 import {loadCountryGeography,mountGeographyControls} from './av-country-geography.js'
 import {catalogueCountry,cataloguePlace,queryCountryCatalogue,matchesCountryGeo} from './av-country-catalog.js'
@@ -671,7 +671,7 @@ function openJapanGuide(back,initial='knowledge'){
   return go('japanGuide')
 }
 function japanGuidePage(){
-  main.append(renderJapanGuide({initial:jpGuideSection,state:jpGuideUi,onBack:()=>{
+  main.append(renderJapanGuide({initial:jpGuideSection,state:jpGuideUi,onSwitchCountry:()=>parentViews.at(-1)?.view==='countryGuide'?goDepthBack('countryGuide'):openCountryGuide({country:'韓國'},'japanGuide','events'),onBack:()=>{
     jpWorldReturn=jpGuideBack==='world'
     return goDepthBack(jpGuideBack)
   },onFindPlaces:(query='')=>{
@@ -680,9 +680,9 @@ function japanGuidePage(){
   }}))
 }
 let countryGuideSeed=null,countryGuideState=null,countryGuideUi={},countryGuideBack='world'
-function openCountryGuide(selection={country:'韓國'},back='world'){
+function openCountryGuide(selection={country:'韓國'},back='world',initial='knowledge'){
   countryGuideState=selection
-  countryGuideUi={}
+  countryGuideUi={tab:initial,eventsGeo:selection.geo}
   countryGuideBack=back
   return go('countryGuide')
 }
@@ -704,10 +704,12 @@ function countryGuidePage(){
   }
   geo.append(action('查看所選地區景點',()=>find(),{class:'jpg-geo-browse'}))
   main.append(renderTravelGuide({country:code,state:countryGuideUi,geography:geo,
+    onSwitchCountry:()=>parentViews.at(-1)?.view==='japanGuide'?goDepthBack('japanGuide'):openJapanGuide('countryGuide','events'),
     onBack:()=>goDepthBack(countryGuideBack),onFindPlaces:find}))
   void loadCountryGeography(code).then(config=>{if(!root.isConnected||!config)return
     mountGeographyControls({root,config,state,scope:'guide',singleCity:true,onChange:selection=>{
       countryGuideState=selection
+      if(!countryGuideUi.events)countryGuideUi.eventsGeo=selection.geo
       indicator.textContent=[selection.country,selection.region,...selection.cities].filter(Boolean).join(' › ')+'。地區選擇用於查找景點；小知識和月指南的適用範圍另有標示。'
     }})
   }).catch(()=>{indicator.textContent='尚未快取地理選單，連線後可使用。指南不受影響。'})
@@ -1208,8 +1210,14 @@ async function plan() {
     const previous=Array.isArray(requestData[name])?requestData[name]:[]
     // Legacy preferences remain unchanged when a previously saved book is opened or saved.
     const old=name==='interests'?previous.filter(v=>!values.includes(v)):[]
-    const list=values.map(value=>el('label',{class:'check'},input(name,value,{type:'checkbox',checked:previous.includes(value)}),value))
-    return el('fieldset',{},el('legend',{},t.fields[name]),row(list),
+    const interest=name==='interests'
+    const list=values.map((value,i)=>{
+      const control=input(name,value,{type:'checkbox',checked:previous.includes(value)});
+      if(!interest)return el('label',{class:'check'},control,value)
+      const {id}=guideCategories[i]
+      return el('label',{class:'check guide-cat-tile','data-guide-category':id},control,categoryIcon(id),el('span',{},value),categoryCheckmark())
+    })
+    return el('fieldset',{},el('legend',{},t.fields[name]),interest?el('div',{class:'guide-cat-grid av-plan-interest-grid'},list):row(list),
       ...old.map(value=>input(name,value,{type:'hidden'})),
       old.length?el('p',{class:'meta'},'舊版偏好原樣保留：'+old.join('、')):null)
   }
@@ -2683,7 +2691,7 @@ function encyclopedia() {
     update()
   }
   for(const item of guideCategories)byTag.set(item.id,
-    action([categoryIcon(item.id),el('span',{},item.label)],()=>choose(item.id),
+    action([categoryIcon(item.id),el('span',{},item.label),categoryCheckmark()],()=>choose(item.id),
       {class:'guide-cat-tile','data-guide-category':item.id,'aria-pressed':'false'}))
   facets.append(el('p',{class:'guide-cat-title'},el('span',{},'景點分類'),el('small',{},'再點同一類可取消')),
     el('div',{class:'guide-cat-grid'},...guideCategories.map(item=>byTag.get(item.id))))
