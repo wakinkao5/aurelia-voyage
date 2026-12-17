@@ -1,0 +1,140 @@
+{
+  "githubActionsRun": 50023657036,
+  "workflowJobReports": [
+    {
+      "officialPreview": {
+        "http": 200,
+        "seconds": 7.771,
+        "bytes": 1560990,
+        "truncated": false
+      },
+      "previewRowsInPayload": 499,
+      "sample": 150,
+      "parseSeconds": 0.055,
+      "regionsInSample": {
+        "경남": 50,
+        "서울": 43,
+        "부산": 20,
+        "인천": 1,
+        "강원": 13,
+        "충북": 2,
+        "경북": 4,
+        "전남": 17
+      },
+      "descriptionsInSample": 150,
+      "connections": {
+        "heritage": {
+          "http": 200,
+          "seconds": 1.519,
+          "bytes": 7023,
+          "truncated": false,
+          "records": 10,
+          "root": "result",
+          "officialTotal": "17982"
+        },
+        "kto_ko": {
+          "http": 401,
+          "seconds": 0.54,
+          "bytes": 186,
+          "truncated": false,
+          "apiCode": "20"
+        },
+        "kto_zh_cn": {
+          "http": 401,
+          "seconds": 0.563,
+          "bytes": 186,
+          "truncated": false,
+          "apiCode": "20"
+        },
+        "kto_zh_tw": {
+          "http": 401,
+          "seconds": 0.43,
+          "bytes": 186,
+          "truncated": false,
+          "apiCode": "20"
+        },
+        "wikidata": {
+          "http": 200,
+          "seconds": 0.274,
+          "bytes": 37003,
+          "truncated": false,
+          "apiCode": null,
+          "languages": [
+            "ko",
+            "zh-hant",
+            "zh-tw"
+          ],
+          "P18": 1,
+          "P625": 0
+        },
+        "commons": {
+          "http": 200,
+          "seconds": 0.397,
+          "bytes": 2624,
+          "truncated": false,
+          "apiCode": null,
+          "licenses": [
+            "CC BY-SA 4.0"
+          ]
+        }
+      }
+    },
+    {
+      "startIndex": 20,
+      "endIndex": 150,
+      "acceptedUnique": 150,
+      "counts": {
+        "休閒娛樂": 1,
+        "旅遊體驗": 4,
+        "觀光景點": 139,
+        "自然景觀": 5,
+        "宗教文化": 1
+      },
+      "elapsedSeconds": 0.00135
+    }
+  ],
+  "standardStructured": {
+    "officialTotal": 887,
+    "rows": 150,
+    "csvRoundtrip": 150,
+    "rowsWithCoordinateFields": 150,
+    "rowsWithKoreanDescription": 150,
+    "secondsToConvert": 0.003,
+    "metadataFetch": {
+      "http": 200,
+      "seconds": 3.775,
+      "bytes": 5846,
+      "truncated": false
+    },
+    "jsonFetch": {
+      "http": 200,
+      "seconds": 2.272,
+      "bytes": 146067,
+      "truncated": false
+    }
+  },
+  "openNationalDatasetReportedTotals": {
+    "designatedAttractions": 887,
+    "traditionalMarkets": 1403,
+    "museumsGalleries": 1073,
+    "trails": 1344,
+    "heritageItems": 17982
+  },
+  "seoul": {
+    "source": "https://data.seoul.go.kr/dataList/OA-21050/A/1/datasetView.do",
+    "officialApiTotal": 2603,
+    "rowsRequested": 5,
+    "http": 200,
+    "elapsedSeconds": 4.883
+  },
+  "jejuPublisherRows": 6002,
+  "photoMatchExample": {
+    "place": "景福宮入口光化門月臺",
+    "authorityId": "Q482485",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:%EA%B4%91%ED%99%94%EB%AC%B8_%EC%9B%94%EB%8C%80.jpg",
+    "imageScope": "入口月臺，不當成整座宮殿照片",
+    "creator": "서울관광 아카이브",
+    "license": "KOGL Type 1",
+    "imageNotPublished": true
+  }
+}
