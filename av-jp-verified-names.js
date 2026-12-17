@@ -1969,5 +1969,21 @@ export const japanNameCorrections = {
     "pref": "25",
     "source": "https://global.biwako-visitors.jp/zh-hant/things-to-do/22020/",
     "zh": "安土城天主 信長館"
+  },
+  "Q11375890": {
+    "local": "人と防災未来センター",
+    "method": "official-tourism-name",
+    "original": "人と防災未来センター",
+    "pref": "28",
+    "source": "https://www.dri.ne.jp/tc/",
+    "zh": "人與防災未來中心"
+  },
+  "Q11426136": {
+    "local": "城崎マリンワールド",
+    "method": "official-tourism-name",
+    "original": "城崎マリンワールド",
+    "pref": "28",
+    "source": "https://marineworld.hiyoriyama.co.jp/china",
+    "zh": "城崎海洋世界"
   }
 };
