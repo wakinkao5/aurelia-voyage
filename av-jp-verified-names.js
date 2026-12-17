@@ -1961,5 +1961,13 @@ export const japanNameCorrections = {
     "pref": "23",
     "source": "https://luckycat.ne.jp/mb/?page_id=90",
     "zh": "招財貓博物館"
+  },
+  "Q3945402": {
+    "local": "安土城天主 信長の館",
+    "method": "official-tourism-name",
+    "original": "安土城天主信長之館",
+    "pref": "25",
+    "source": "https://global.biwako-visitors.jp/zh-hant/things-to-do/22020/",
+    "zh": "安土城天主 信長館"
   }
 };
