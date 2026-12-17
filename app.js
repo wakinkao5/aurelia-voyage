@@ -1,3 +1,4 @@
+import {placeTitle} from './av-place-names.js'
 import {guideCategories,classifyPlace,isAdultPlace,originalTags} from './guide-categories.js'
 import {linkedLibrary,compareLegacy} from './sync-lab/joint-binding.js'
 import {ADMIN_EMAIL,taipeiDay,operationPlace} from './sync-lab/operations-metrics.js'
@@ -670,7 +671,7 @@ function world() {
       const places=curatedGuide.filter(p=>p.destination===selection.country&&
         (!selection.region||[p.region,p.pref].includes(selection.region)||selection.cities.includes(p.city))&&
         (!selection.cities.length||selection.cities.includes(p.city))).slice(0,6)
-      if(places.length)discoveries.append(el('h2',{},'探索景點'),el('div',{class:'guide-results'},places.map(place=>guideCard(place))))
+      if(places.length)discoveries.append(el('h2',{},'探索景點'),el('div',{class:'guide-results av-guide-card-grid'},places.map(place=>guideCard(place))))
     }
   }})
   main.append(scene,el('section',{class:'card world-pickers','aria-labelledby':'world-picker-title'},
@@ -2139,10 +2140,10 @@ function japanStopVisual(entry){
   if(matches.length===1)return matches[0]
   return id?{id,photo:verifiedPhoto({id})}:null
 }
-function navigationButton(place,matched){
+function navigationButton(place,matched,displayName=place.name){
   const href=navigationUrl(place,matched)
   return href?el('a',{href,target:'_blank',rel:'noopener noreferrer',class:'button map-navigation',
-    'aria-label':'地圖導航：'+place.name},'地圖導航 ↗'):null
+    'aria-label':'地圖導航：'+displayName},'地圖導航 ↗'):null
 }
 function spotCard(entry, print=false, showSource=true, country='',orderGrip=null) {
   const image = !print && entry.photoCredit && url(entry.photo)
@@ -2343,20 +2344,25 @@ function guideCard(s,item=placeFavorite(s),mainCategoryLabel){
   const details=el('details',{class:'av-detail'},el('summary',{},'查看詳細介紹'),
     el('p',{},s.nationalRecord?(s.intro||'資料由公開地點索引彙整。營業、開放或地址未核得時，請以現場或官方資訊為準。'):(s.basic?location+' ・ '+s.tags.join('、')+'（Wikidata '+s.id+'）':s.intro)),
     s.transport&&s.transport.length>46?el('p',{},s.transport):null,
-    s.local&&el('p',{},'日文名稱：'+s.local),mainCategoryLabel&&s.tags.length&&el('p',{class:'meta'},'原始標籤：'+s.tags.join('、')),s.address&&el('p',{},'地址：'+s.address),s.duration&&el('p',{},'建議停留：'+s.duration),s.hours&&el('p',{},'營業與休館：'+s.hours),s.caution&&el('p',{},s.caution),
+    s.local&&el('p',{},(s.destination==='日本'?'日文名稱：':'當地名稱：')+s.local),mainCategoryLabel&&s.tags.length&&el('p',{class:'meta'},'原始標籤：'+s.tags.join('、')),s.address&&el('p',{},'地址：'+s.address),s.duration&&el('p',{},'建議停留：'+s.duration),s.hours&&el('p',{},'營業與休館：'+s.hours),s.caution&&el('p',{},s.caution),
     el('div',{},s.source&&link(s.source,s.basic?'資料來源':'官方資訊'),
       s.name==='尖沙咀海濱長廊'&&link('https://www.avenueofstars.com.hk/en/','沿線星光大道'),
       s.name==='國油雙峰塔'&&link('https://www.malaysia.travel/explore/petronas-twin-tower-orig','馬來西亞觀光局'),
       extra&&link(extra,'看官方照片'),
       s.officialSources?.map((href,index)=>link(href,'官方參考 '+(index+2))),s.map&&link(s.map,'地圖')))
   details.ontoggle=()=>{details.firstChild.textContent=details.open?'收合詳細介紹':'查看詳細介紹'}
-  const card=el('article',{class:'guide-spot av-place'},el('div',{class:'guide-spot-copy'},
+  const label=placeTitle(s,item)
+  const body=el('div',{class:'av-spot-body'},
     el('p',{class:'guide-location'},location),el('div',{class:'av-spot-heading'},
-      el('h2',{tabindex:'-1'},s.name),navigationButton(s)),
+      el('div',{class:'av-spot-title'},
+        el('h2',{tabindex:'-1',lang:label.primaryLang},label.primary),
+        label.secondary&&el('p',{class:'av-spot-local',lang:label.secondaryLang},label.secondary)),
+      navigationButton(s,undefined,label.primary)),
     el('div',{class:'guide-labels'},(mainCategoryLabel?[mainCategoryLabel]:s.tags).map(tag=>el('span',{},tag))),
     summary&&el('p',{class:'guide-desc'},summary),
-    s.transport?el('p',{class:'guide-transit'},el('strong',{},'交通　'),s.transport.length>46?s.transport.slice(0,43)+'…':s.transport):null,
-    action('＋ 加入行程',()=>addGuidePlace(s,{fromFavorites:view==='favorites'}),{class:'guide-add-place-button','aria-label':'加入行程：'+s.name}),details),favoriteButton(item))
+    s.transport?el('p',{class:'guide-transit'},el('strong',{},'交通　'),s.transport.length>46?s.transport.slice(0,43)+'…':s.transport):null)
+  const card=el('article',{class:'guide-spot av-place'},el('div',{class:'guide-spot-copy'},body,
+    action('＋ 加入行程',()=>addGuidePlace(s,{fromFavorites:view==='favorites'}),{class:'guide-add-place-button','aria-label':'加入行程：'+label.primary}),details),favoriteButton(item))
   if(s.photo)attachPhoto(card,s.photo)
   else if(s.nationalRecord){
     const placeholder=el('div',{class:'jp-catalog-placeholder','aria-hidden':'true'},guideIllustration(s.tags))
@@ -2371,7 +2377,11 @@ function guideCard(s,item=placeFavorite(s),mainCategoryLabel){
         setTimeout(()=>io.disconnect(),15000)
       }else setTimeout(load,0)
     }
-  }else enrich(card,s)
+  }else{
+    const blank=el('div',{class:'av-spot-empty-media','aria-hidden':'true'})
+    card.prepend(blank)
+    enrich(card,s,()=>blank.remove())
+  }
   return card
 }
 const curatedGuide=curatedCatalogue.map(indexGuide)
@@ -2481,6 +2491,7 @@ function favoritesPage(){
       control.value=options.includes(previous)?previous:''
     }
     const visible=items.filter(item=>filters.every(({key,control})=>!control.value||values(item,key).includes(control.value)))
+    results.classList.toggle('av-guide-card-grid',visible.length>1&&visible.every(item=>item.kind!=='route'))
     results.replaceChildren(...(visible.length?visible.map(item=>item.kind==='route'?routeCard(item):guideCard(item.place,item)):
       [el('p',{class:'lead'},items.length?'沒有符合篩選條件的收藏。':'在景點或一日遊路線點愛心，就能收藏到這裡。')]))
   }
@@ -2528,7 +2539,7 @@ function encyclopedia() {
   const filters=el('div',{class:'guide-filters'},field('目的地',destination),regionField,prefField,field('城市或地區',city))
   const facets=el('div',{class:'guide-categories','aria-label':'景點主分類',role:'group'})
   const summary=el('p',{class:'guide-count',role:'status','aria-live':'polite'})
-  const results=el('div',{class:'guide-results'})
+  const results=el('div',{class:'guide-results av-guide-card-grid'})
   const routes=dayRoutePanel()
   const pageSize=24
   let category='',subCategory='',offset=0,loading=false,loadError=false,timer,manifest,api,querySerial=0,lastCount=0

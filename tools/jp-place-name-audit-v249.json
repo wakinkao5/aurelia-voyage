@@ -1,0 +1,251 @@
+{
+  "counts": {
+    "published": 49944,
+    "existingRecorded": 1478,
+    "remaining": 48370,
+    "resolvedFromPending": 96,
+    "verifiedReview": 98,
+    "displayTitleChanged": 94,
+    "officialVerifiedSameTitle": 4,
+    "sourceJapaneseOriginal": 39780,
+    "missingSourceJapanese": 10164
+  },
+  "prefectures": {
+    "01": {
+      "published": 1760,
+      "pending": 1617,
+      "titleChanged": 7
+    },
+    "02": {
+      "published": 874,
+      "pending": 843,
+      "titleChanged": 1
+    },
+    "03": {
+      "published": 798,
+      "pending": 773,
+      "titleChanged": 2
+    },
+    "04": {
+      "published": 1678,
+      "pending": 1643,
+      "titleChanged": 3
+    },
+    "05": {
+      "published": 731,
+      "pending": 706,
+      "titleChanged": 2
+    },
+    "06": {
+      "published": 946,
+      "pending": 920,
+      "titleChanged": 3
+    },
+    "07": {
+      "published": 1183,
+      "pending": 1159,
+      "titleChanged": 1
+    },
+    "08": {
+      "published": 1010,
+      "pending": 993,
+      "titleChanged": 4
+    },
+    "09": {
+      "published": 1087,
+      "pending": 1055,
+      "titleChanged": 2
+    },
+    "10": {
+      "published": 992,
+      "pending": 963,
+      "titleChanged": 2
+    },
+    "11": {
+      "published": 1400,
+      "pending": 1366,
+      "titleChanged": 7
+    },
+    "12": {
+      "published": 1464,
+      "pending": 1418,
+      "titleChanged": 3
+    },
+    "13": {
+      "published": 2266,
+      "pending": 2139,
+      "titleChanged": 1
+    },
+    "14": {
+      "published": 1881,
+      "pending": 1821,
+      "titleChanged": 1
+    },
+    "15": {
+      "published": 956,
+      "pending": 932,
+      "titleChanged": 0
+    },
+    "16": {
+      "published": 674,
+      "pending": 654,
+      "titleChanged": 2
+    },
+    "17": {
+      "published": 960,
+      "pending": 941,
+      "titleChanged": 3
+    },
+    "18": {
+      "published": 876,
+      "pending": 868,
+      "titleChanged": 0
+    },
+    "19": {
+      "published": 893,
+      "pending": 875,
+      "titleChanged": 0
+    },
+    "20": {
+      "published": 1167,
+      "pending": 1134,
+      "titleChanged": 4
+    },
+    "21": {
+      "published": 1040,
+      "pending": 1005,
+      "titleChanged": 1
+    },
+    "22": {
+      "published": 1471,
+      "pending": 1441,
+      "titleChanged": 0
+    },
+    "23": {
+      "published": 1730,
+      "pending": 1682,
+      "titleChanged": 4
+    },
+    "24": {
+      "published": 975,
+      "pending": 968,
+      "titleChanged": 4
+    },
+    "25": {
+      "published": 915,
+      "pending": 894,
+      "titleChanged": 1
+    },
+    "26": {
+      "published": 1429,
+      "pending": 1369,
+      "titleChanged": 4
+    },
+    "27": {
+      "published": 1945,
+      "pending": 1869,
+      "titleChanged": 4
+    },
+    "28": {
+      "published": 1589,
+      "pending": 1553,
+      "titleChanged": 5
+    },
+    "29": {
+      "published": 982,
+      "pending": 963,
+      "titleChanged": 3
+    },
+    "30": {
+      "published": 847,
+      "pending": 832,
+      "titleChanged": 1
+    },
+    "31": {
+      "published": 662,
+      "pending": 641,
+      "titleChanged": 2
+    },
+    "32": {
+      "published": 505,
+      "pending": 488,
+      "titleChanged": 0
+    },
+    "33": {
+      "published": 1278,
+      "pending": 1251,
+      "titleChanged": 2
+    },
+    "34": {
+      "published": 1056,
+      "pending": 1022,
+      "titleChanged": 1
+    },
+    "35": {
+      "published": 598,
+      "pending": 583,
+      "titleChanged": 0
+    },
+    "36": {
+      "published": 659,
+      "pending": 642,
+      "titleChanged": 1
+    },
+    "37": {
+      "published": 876,
+      "pending": 854,
+      "titleChanged": 2
+    },
+    "38": {
+      "published": 859,
+      "pending": 837,
+      "titleChanged": 1
+    },
+    "39": {
+      "published": 465,
+      "pending": 447,
+      "titleChanged": 2
+    },
+    "40": {
+      "published": 1213,
+      "pending": 1152,
+      "titleChanged": 6
+    },
+    "41": {
+      "published": 500,
+      "pending": 478,
+      "titleChanged": 0
+    },
+    "42": {
+      "published": 634,
+      "pending": 606,
+      "titleChanged": 0
+    },
+    "43": {
+      "published": 769,
+      "pending": 731,
+      "titleChanged": 1
+    },
+    "44": {
+      "published": 868,
+      "pending": 834,
+      "titleChanged": 0
+    },
+    "45": {
+      "published": 497,
+      "pending": 484,
+      "titleChanged": 1
+    },
+    "46": {
+      "published": 899,
+      "pending": 875,
+      "titleChanged": 0
+    },
+    "47": {
+      "published": 1087,
+      "pending": 1049,
+      "titleChanged": 0
+    }
+  },
+  "scope": "Published 47 shards, joined by stable ID, corroborated coordinate and original title with read-only source warehouse. Pending means no explicit existing Traditional evidence or independently confirmed label, not that every pending display string is wrong."
+}

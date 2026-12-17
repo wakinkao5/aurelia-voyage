@@ -1,0 +1,988 @@
+/* Branch- and place-specific evidence; no fallback transliteration. */
+export const japanNameCorrections = {
+  "26-伏見稻荷大社": {
+    "local": "伏見稲荷大社",
+    "method": "official-tourism-board",
+    "original": "伏見稻荷大社",
+    "pref": "26",
+    "source": "https://kyoto.travel/tw/getting-around/",
+    "sourceJa": "https://ja.kyoto.travel/feature/traffic.php",
+    "zh": "伏見稻荷大社"
+  },
+  "26-八坂神社": {
+    "local": "八坂神社",
+    "method": "official-tourism-board",
+    "original": "八坂神社",
+    "pref": "26",
+    "source": "https://kyoto.travel/tw/getting-around/",
+    "sourceJa": "https://ja.kyoto.travel/feature/traffic.php",
+    "zh": "八坂神社"
+  },
+  "26-清水寺": {
+    "local": "清水寺",
+    "method": "official-tourism-board",
+    "original": "清水寺",
+    "pref": "26",
+    "source": "https://kyoto.travel/tw/getting-around/",
+    "sourceJa": "https://ja.kyoto.travel/feature/traffic.php",
+    "zh": "清水寺"
+  },
+  "26-金閣寺": {
+    "local": "鹿苑寺（金閣寺）",
+    "method": "official-tourism-board",
+    "original": "金閣寺",
+    "pref": "26",
+    "source": "https://kyoto.travel/tw/getting-around/",
+    "sourceJa": "https://ja.kyoto.travel/feature/traffic.php",
+    "zh": "金閣寺"
+  },
+  "av21-07660408e361841e883ba791": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 高岡 イオンモール高岡",
+    "local": "イオンモール高岡",
+    "method": "official-exact-branch-via-branch-website",
+    "original": "イオンモール",
+    "pref": "16",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://takaoka-aeonmall.com/",
+    "zh": "永旺夢樂城高岡"
+  },
+  "av21-08e857e7d333fe2cc94f54eb": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 今治新都市永旺夢樂城 イオンモール今治新都市",
+    "local": "イオンモール今治新都市",
+    "method": "official-tourism-board-branch",
+    "original": "イオンモール今治新都市",
+    "pref": "38",
+    "source": "https://ehime.travel/zh-tw/articles/imabari-event-map-06/",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index6.html",
+    "zh": "今治新都市永旺夢樂城"
+  },
+  "av21-0c5e0cee0201e8ff69643207": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 浦和美園 イオンモール浦和美園",
+    "local": "イオンモール浦和美園",
+    "method": "official-zh-Hans-verified-conversion",
+    "original": "イオンモール浦和美園",
+    "pref": "11",
+    "source": "https://www.aeonmall.com/ch/sustainability/data/",
+    "sourceJa": "https://www.aeonmall.com/facility/",
+    "zh": "永旺夢樂城浦和美園"
+  },
+  "av21-0c67fd525b60d3a711cbd1ed": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 廣島府中 イオンモール広島府中",
+    "local": "イオンモール広島府中",
+    "method": "official-exact-branch",
+    "original": "イオンモール広島府中",
+    "pref": "34",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index6.html",
+    "zh": "永旺夢樂城廣島府中"
+  },
+  "av21-0d2935495cbc18870d43360b": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 直方 イオンモール直方",
+    "local": "イオンモール直方",
+    "method": "verified-tenant-zh-tw",
+    "original": "イオンモール",
+    "pref": "40",
+    "source": "https://stores.sanrio.co.jp/zh_hant/0544100",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index7.html",
+    "zh": "永旺夢樂城直方"
+  },
+  "av21-0e27582f471461d0ec425134": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 佐野新都市 イオンモール佐野新都市",
+    "identitySource": "https://mapfan.com/spots/SCQQA%2CJ%2CTA",
+    "local": "イオンモール佐野新都市",
+    "method": "official-zh-Hans-verified-conversion-with-coordinate-corroboration",
+    "original": "イオンモール",
+    "pref": "09",
+    "source": "https://www.aeonmall.com/ch/sustainability/data/",
+    "sourceJa": "https://www.aeonmall.com/facility/detail/1385/",
+    "zh": "永旺夢樂城佐野新都市"
+  },
+  "av21-1137f60bcead303c0bf1e334": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 木曾川 イオンモール木曽川",
+    "local": "イオンモール木曽川",
+    "method": "official-documented-alias",
+    "original": "イオンモール木曽川キリオ",
+    "pref": "23",
+    "source": "https://www.aeonmall.com/ir/pdf/report/13.pdf#page=6",
+    "sourceJa": "https://tw.aeonmall.global/find-a-mall",
+    "zh": "永旺夢樂城木曾川"
+  },
+  "av21-1720ad5ab7936b1f1a233194": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 綾川 イオンモール綾川",
+    "local": "イオンモール綾川",
+    "method": "official-exact-branch-via-branch-website",
+    "original": "イオンモール",
+    "pref": "37",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeon.jp/sc/ayagawa/",
+    "zh": "永旺夢樂城綾川"
+  },
+  "av21-1a11dc96ade8c7aaf5e13d01": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 佐野新都市 イオンモール佐野新都市",
+    "local": "イオンモール佐野新都市",
+    "method": "official-zh-Hans-verified-conversion",
+    "original": "イオンモール佐野新都市",
+    "pref": "09",
+    "source": "https://www.aeonmall.com/ch/sustainability/data/",
+    "sourceJa": "https://www.aeonmall.com/facility/",
+    "zh": "永旺夢樂城佐野新都市"
+  },
+  "av21-1e41c06076679398fb98030b": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 山形南 イオンモール山形南",
+    "identitySource": "https://mapfan.com/spots/SC5AQ%2CF0J0%2CQR",
+    "local": "イオンモール山形南",
+    "method": "official-zh-Hans-verified-conversion-with-coordinate-corroboration",
+    "original": "イオンモール",
+    "pref": "06",
+    "source": "https://www.aeonmall.com/ch/sustainability/data/",
+    "sourceJa": "https://www.aeonmall.com/facility/detail/1276/",
+    "zh": "永旺夢樂城山形南"
+  },
+  "av21-2431c6786819e726ca28397c": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 福岡 イオンモール福岡",
+    "local": "イオンモール福岡",
+    "method": "official-exact-branch",
+    "original": "イオンモール福岡",
+    "pref": "40",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index7.html",
+    "zh": "永旺夢樂城福岡"
+  },
+  "av21-257db578f82d4ef5748351af": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 鳥取北 イオンモール鳥取北",
+    "identitySource": "https://mapfan.com/spots/S5CAQ%2C0EK6%2CBVSX60",
+    "local": "イオンモール鳥取北",
+    "method": "official-exact-branch-with-coordinate-corroboration",
+    "original": "イオンモール",
+    "pref": "31",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeon.jp/sc/tottorikita/",
+    "zh": "永旺夢樂城鳥取北"
+  },
+  "av21-25944f7af090c643feafc270": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 永旺LakeTown kaze イオンレイクタウンkaze",
+    "local": "イオンレイクタウンkaze",
+    "method": "official-exact-branch",
+    "original": "イオンレイクタウン kaze",
+    "pref": "11",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index4.html",
+    "zh": "永旺LakeTown kaze"
+  },
+  "av21-25afa65310901e00c17f0807": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 水戶內原 イオンモール水戸内原",
+    "local": "イオンモール水戸内原",
+    "method": "official-exact-branch",
+    "original": "イオンモール水戸内原",
+    "pref": "08",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index4.html",
+    "zh": "永旺夢樂城水戶內原"
+  },
+  "av21-262a3a7482e916220dcd11f2": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 旭川西 イオンモール旭川西",
+    "local": "イオンモール旭川西",
+    "method": "official-operator-zh-tw-branch",
+    "original": "イオンモール旭川西",
+    "pref": "01",
+    "source": "https://map.aeon-hokkaido.jp/ah-store/spot/list?address=01204&lang=zh-tw&search=address",
+    "sourceJa": "https://www.aeonmall.com/facility/",
+    "zh": "永旺夢樂城旭川西"
+  },
+  "av21-2701e14bac6a52235fdfb076": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 八幡東 イオンモール八幡東",
+    "local": "イオンモール八幡東",
+    "method": "official-exact-branch",
+    "original": "イオンモール八幡東",
+    "pref": "40",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index7.html",
+    "zh": "永旺夢樂城八幡東"
+  },
+  "av21-2ba802920523a2a747217b27": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 大曲 イオンモール大曲",
+    "local": "イオンモール大曲",
+    "method": "official-zh-Hans-verified-conversion",
+    "original": "イオンモール大曲",
+    "pref": "05",
+    "source": "https://www.aeonmall.com/ch/sustainability/data/",
+    "sourceJa": "https://www.aeonmall.com/facility/",
+    "zh": "永旺夢樂城大曲"
+  },
+  "av21-2f7b198d26ce4342817ce42f": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 福津 イオンモール福津",
+    "local": "イオンモール福津",
+    "method": "official-zh-Hans-verified-conversion-via-branch-website",
+    "original": "イオンモール",
+    "pref": "40",
+    "source": "https://www.aeonmall.com/ch/business/shoplist.html",
+    "sourceJa": "https://fukutsu-aeonmall.com/",
+    "zh": "永旺夢樂城福津"
+  },
+  "av21-341f13e167c019f83ce3934f": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 盛岡 イオンモール盛岡",
+    "local": "イオンモール盛岡",
+    "method": "official-exact-branch",
+    "original": "イオンモール盛岡",
+    "pref": "03",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index4.html",
+    "zh": "永旺夢樂城盛岡"
+  },
+  "av21-34bacb167960870567ee6656": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 札幌発寒 イオンモール札幌発寒",
+    "local": "イオンモール札幌発寒",
+    "method": "official-operator-zh-tw-branch",
+    "original": "イオンモール札幌発寒",
+    "pref": "01",
+    "source": "https://map.aeon-hokkaido.jp/ah-store/spot/list?address=01107&lang=zh-tw&search=address",
+    "sourceJa": "https://www.aeon.jp/sc/sapporohassamu/",
+    "zh": "永旺夢樂城札幌発寒"
+  },
+  "av21-3a8f770b5ab0df967d7cc7dc": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 TONAMI イオンモールとなみ",
+    "local": "イオンモールとなみ",
+    "method": "official-zh-Hans-verified-conversion-via-branch-website",
+    "original": "イオンモール",
+    "pref": "16",
+    "source": "https://www.aeonmall.com/ch/sustainability/data/",
+    "sourceJa": "https://tonami-aeonmall.com/",
+    "zh": "永旺夢樂城TONAMI"
+  },
+  "av21-3dc740158b9f77d300e9cb07": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 大日 イオンモール大日",
+    "local": "イオンモール大日",
+    "method": "official-exact-branch",
+    "original": "イオンモール大日",
+    "pref": "27",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index6.html",
+    "zh": "永旺夢樂城大日"
+  },
+  "av21-3e893acd4c42127eaa2fdaf9": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 松本 イオンモール松本",
+    "local": "イオンモール松本",
+    "method": "official-exact-branch-via-branch-website",
+    "original": "イオンモール",
+    "pref": "20",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://matsumoto-aeonmall.com/",
+    "zh": "永旺夢樂城松本"
+  },
+  "av21-3e929937294f8377610b6e14": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 松本 イオンモール松本",
+    "local": "イオンモール松本",
+    "method": "official-exact-branch-via-branch-website",
+    "original": "イオンモール",
+    "pref": "20",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://matsumoto-aeonmall.com/",
+    "zh": "永旺夢樂城松本"
+  },
+  "av21-446d6a2649fbcff83db70a96": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 三川 イオンモール三川",
+    "local": "イオンモール三川",
+    "method": "official-zh-Hans-verified-conversion",
+    "original": "イオンモール三川",
+    "pref": "06",
+    "source": "https://www.aeonmall.com/ch/sustainability/data/",
+    "sourceJa": "https://www.aeonmall.com/facility/",
+    "zh": "永旺夢樂城三川"
+  },
+  "av21-45e0076f3180c87402cf9aa5": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 永旺LakeTown mori イオンレイクタウンmori",
+    "local": "イオンレイクタウンmori",
+    "method": "official-exact-branch",
+    "original": "イオンレイクタウン mori",
+    "pref": "11",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index4.html",
+    "zh": "永旺LakeTown mori"
+  },
+  "av21-464fc4f381d228a08182c6b3": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 東員 イオンモール東員",
+    "local": "イオンモール東員",
+    "method": "official-zh-Hans-verified-conversion-via-branch-website",
+    "original": "イオンモール",
+    "pref": "24",
+    "source": "https://www.aeonmall.com/ch/sustainability/data/",
+    "sourceJa": "https://toin-aeonmall.com/",
+    "zh": "永旺夢樂城東員"
+  },
+  "av21-4dd62bcdd85a8a038e2a3372": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 磐城小名濱 イオンモールいわき小名浜",
+    "identitySource": "https://mapfan.com/spots/SCYHC%2CJ%2CVW4",
+    "local": "イオンモールいわき小名浜",
+    "method": "official-exact-branch-with-coordinate-corroboration",
+    "original": "イオンモール",
+    "pref": "07",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/facility/detail/1283/",
+    "zh": "永旺夢樂城磐城小名濱"
+  },
+  "av21-4ffedc49814cdf481a75fc31": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 和歌山 イオンモール和歌山",
+    "local": "イオンモール和歌山",
+    "method": "official-exact-branch",
+    "original": "イオンモール和歌山",
+    "pref": "30",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index6.html",
+    "zh": "永旺夢樂城和歌山"
+  },
+  "av21-505f5b6e707915178ddbbc95": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 釧路昭和 イオンモール釧路昭和",
+    "local": "イオンモール釧路昭和",
+    "method": "official-operator-zh-tw-branch",
+    "original": "イオンモール釧路昭和",
+    "pref": "01",
+    "source": "https://map.aeon-hokkaido.jp/ah-store/spot/list?address=01206&lang=zh-tw&search=address",
+    "sourceJa": "https://www.aeonmall.com/facility/",
+    "zh": "永旺夢樂城釧路昭和"
+  },
+  "av21-558707d5b125d2fd1b4c1974": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 伊丹 イオンモール伊丹",
+    "local": "イオンモール伊丹",
+    "method": "verified-tenant-zh-tw",
+    "original": "イオンモール伊丹",
+    "pref": "28",
+    "source": "https://store.welcia.co.jp/welcia/spot/detail?category=01.02.06&code=6780D&lang=zh-tw",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index6.html",
+    "zh": "永旺夢樂城伊丹"
+  },
+  "av21-585bc9414d630f59e85b8a72": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 RINKU泉南 イオンモールりんくう泉南",
+    "local": "イオンモールりんくう泉南",
+    "method": "official-exact-branch-via-branch-website",
+    "original": "イオンモール",
+    "pref": "27",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://rinkusennan-aeonmall.com/",
+    "zh": "永旺夢樂城RINKU泉南"
+  },
+  "av21-586dda769b61be5ab467881f": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 高知 東館 イオンモール高知 東館",
+    "local": "イオンモール高知 東館",
+    "method": "official-named-building",
+    "original": "イオンモール高知　東館",
+    "pref": "39",
+    "source": "https://space-media.aeonmall.com/buildings/kochi",
+    "sourceJa": "https://tw.aeonmall.global/find-a-mall",
+    "zh": "永旺夢樂城高知 東館"
+  },
+  "av21-58d9b50f817a36fd15695052": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 筑波 イオンモールつくば",
+    "local": "イオンモールつくば",
+    "method": "official-exact-branch",
+    "original": "イオンモールつくば",
+    "pref": "08",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index4.html",
+    "zh": "永旺夢樂城筑波"
+  },
+  "av21-5b2702d6bd54a213a041c95c": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 堺北花田 イオンモール堺北花田",
+    "local": "イオンモール堺北花田",
+    "method": "official-exact-branch",
+    "original": "イオンモール堺北花田",
+    "pref": "27",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index6.html",
+    "zh": "永旺夢樂城堺北花田"
+  },
+  "av21-5d7f58d8fb19788abf0c1097": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 秋田 イオンモール秋田",
+    "local": "イオンモール秋田",
+    "method": "official-exact-branch",
+    "original": "イオンモール秋田",
+    "pref": "05",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index4.html",
+    "zh": "永旺夢樂城秋田"
+  },
+  "av21-5e4cc15e9ff583a3583591f5": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 德島 イオンモール徳島",
+    "local": "イオンモール徳島",
+    "method": "official-exact-branch-via-branch-website",
+    "original": "イオンモール",
+    "pref": "36",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://tokushima-aeonmall.com/",
+    "zh": "永旺夢樂城德島"
+  },
+  "av21-5ec41fe1d3d65127f128bba4": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 姬路大津 イオンモール姫路大津",
+    "local": "イオンモール姫路大津",
+    "method": "official-zh-Hans-verified-conversion-via-branch-website",
+    "original": "イオンモール",
+    "pref": "28",
+    "source": "https://www.aeonmall.com/ch/business/shoplist.html",
+    "sourceJa": "https://www.aeon.jp/sc/himejiootsu/",
+    "zh": "永旺夢樂城姬路大津"
+  },
+  "av21-625ea4eec71e8aed27d92102": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 白山 イオンモール白山",
+    "local": "イオンモール白山",
+    "method": "official-exact-branch",
+    "original": "イオンモール白山",
+    "pref": "17",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index5.html",
+    "zh": "永旺夢樂城白山"
+  },
+  "av21-68856cd22388da905e46c0a8": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 大垣 イオンモール大垣",
+    "local": "イオンモール大垣",
+    "method": "official-zh-Hans-verified-conversion",
+    "original": "イオンモール大垣",
+    "pref": "21",
+    "source": "https://www.aeonmall.com/ch/sustainability/data/",
+    "sourceJa": "https://www.aeonmall.com/facility/",
+    "zh": "永旺夢樂城大垣"
+  },
+  "av21-68a52875d0cc0628ea6f6417": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 苫小牧 イオンモール苫小牧",
+    "local": "イオンモール苫小牧",
+    "method": "official-operator-zh-tw-branch",
+    "original": "イオンモール苫小牧",
+    "pref": "01",
+    "source": "https://map.aeon-hokkaido.jp/ah-store/spot/list?address=01213&lang=zh-tw&search=address",
+    "sourceJa": "https://tomakomai.aeonmallhokkaido.com/",
+    "zh": "永旺夢樂城苫小牧"
+  },
+  "av21-68bc3bf8a775407b405251df": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 武藏村山 イオンモールむさし村山",
+    "local": "イオンモールむさし村山",
+    "method": "official-exact-branch-via-branch-website",
+    "original": "イオンモール",
+    "pref": "13",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://musashimurayama-aeonmall.com/",
+    "zh": "永旺夢樂城武藏村山"
+  },
+  "av21-6cb5998da85378e6c061a60d": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 四日市北 イオンモール四日市北",
+    "local": "イオンモール四日市北",
+    "method": "official-zh-Hans-verified-conversion-via-branch-website",
+    "original": "イオンモール",
+    "pref": "24",
+    "source": "https://www.aeonmall.com/ch/sustainability/data/",
+    "sourceJa": "https://www.aeon.jp/sc/yokkaichikita/",
+    "zh": "永旺夢樂城四日市北"
+  },
+  "av21-7402c1efd7b87b0e34352e3b": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 京都桂川 イオンモール京都桂川",
+    "local": "イオンモール京都桂川",
+    "method": "official-exact-branch",
+    "original": "イオンモール京都桂川",
+    "pref": "26",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index6.html",
+    "zh": "永旺夢樂城京都桂川"
+  },
+  "av21-746e5ce5a21c8857b23eea46": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 盛岡南 イオンモール盛岡南",
+    "local": "イオンモール盛岡南",
+    "method": "official-zh-Hans-verified-conversion",
+    "original": "イオンモール盛岡南",
+    "pref": "03",
+    "source": "https://www.aeonmall.com/ch/sustainability/data/",
+    "sourceJa": "https://www.aeonmall.com/facility/",
+    "zh": "永旺夢樂城盛岡南"
+  },
+  "av21-764fb379c510ba54cc3cf700": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 旭川站前 イオンモール旭川駅前",
+    "local": "イオンモール旭川駅前",
+    "method": "official-exact-branch",
+    "original": "イオンモール旭川駅前",
+    "pref": "01",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index4.html",
+    "zh": "永旺夢樂城旭川站前"
+  },
+  "av21-7896b363c4176d0c4081eabf": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 熱田 イオンモール熱田",
+    "local": "イオンモール熱田",
+    "method": "official-exact-branch",
+    "original": "イオンモール熱田",
+    "pref": "23",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index5.html",
+    "zh": "永旺夢樂城熱田"
+  },
+  "av21-7982e497cf8ef861766bea14": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 日根野 イオンモール日根野",
+    "local": "イオンモール日根野",
+    "method": "official-zh-Hans-verified-conversion-via-branch-website",
+    "original": "イオンモール",
+    "pref": "27",
+    "source": "https://www.aeonmall.com/ch/business/shoplist.html",
+    "sourceJa": "https://www.aeon.jp/sc/hineno/",
+    "zh": "永旺夢樂城日根野"
+  },
+  "av21-7abcc037cb90ef6a227170fc": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 須坂 イオンモール須坂",
+    "identitySource": "https://commons.wikimedia.org/wiki/Category:AEON_MALL_Suzaka",
+    "local": "イオンモール須坂",
+    "method": "official-exact-branch-with-coordinate-corroboration",
+    "original": "イオンモール",
+    "pref": "20",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/facility/detail/2164/",
+    "zh": "永旺夢樂城須坂"
+  },
+  "av21-7cfef64e5a02ba27bee60082": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 札幌苗穗 イオンモール札幌苗穂",
+    "local": "イオンモール札幌苗穂",
+    "method": "official-operator-zh-tw-branch",
+    "original": "イオンモール札幌苗穂",
+    "pref": "01",
+    "source": "https://map.aeon-hokkaido.jp/ah-store/spot/list?address=01103&lang=zh-tw&search=address",
+    "sourceJa": "https://www.aeon.jp/sc/sapporonaebo/",
+    "zh": "永旺夢樂城札幌苗穗"
+  },
+  "av21-7d87ecc77c4cff6b9a98eb1e": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 下田 イオンモール下田",
+    "local": "イオンモール下田",
+    "method": "official-zh-Hans-verified-conversion",
+    "original": "イオンモール下田",
+    "pref": "02",
+    "source": "https://www.aeonmall.com/ch/sustainability/data/",
+    "sourceJa": "https://www.aeonmall.com/facility/",
+    "zh": "永旺夢樂城下田"
+  },
+  "av21-7e7293788522e5dd5fa28422": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 岡山 イオンモール岡山",
+    "local": "イオンモール岡山",
+    "method": "official-exact-branch",
+    "original": "イオンモール岡山",
+    "pref": "33",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index6.html",
+    "zh": "永旺夢樂城岡山"
+  },
+  "av21-7f0b65b1272848f30b7fa77f": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 高崎 イオンモール高崎",
+    "local": "イオンモール高崎",
+    "method": "official-exact-branch",
+    "original": "イオンモール高崎",
+    "pref": "10",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index4.html",
+    "zh": "永旺夢樂城高崎"
+  },
+  "av21-7f48117edb1f6081fad5e08d": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 太田 イオンモール太田",
+    "local": "イオンモール太田",
+    "method": "official-exact-branch-via-branch-website",
+    "original": "イオンモール",
+    "pref": "10",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://ota-aeonmall.com/",
+    "zh": "永旺夢樂城太田"
+  },
+  "av21-7fa12b68fe61da9717df4427": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 水戶內原 イオンモール水戸内原",
+    "local": "イオンモール水戸内原",
+    "method": "official-exact-branch-via-branch-website",
+    "original": "イオンモール",
+    "pref": "08",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://mitouchihara-aeonmall.com/",
+    "zh": "永旺夢樂城水戶內原"
+  },
+  "av21-813a2fee0139ba7c78df69ec": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 松本 イオンモール松本",
+    "local": "イオンモール松本",
+    "method": "official-exact-branch-via-branch-website",
+    "original": "イオンモール",
+    "pref": "20",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://matsumoto-aeonmall.com/",
+    "zh": "永旺夢樂城松本"
+  },
+  "av21-876cc4d11078941a70f190ea": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 津南 イオンモール津南",
+    "local": "イオンモール津南",
+    "method": "official-zh-Hans-verified-conversion",
+    "original": "イオンモール津南",
+    "pref": "24",
+    "source": "https://www.aeonmall.com/ch/sustainability/data/",
+    "sourceJa": "https://www.aeonmall.com/facility/",
+    "zh": "永旺夢樂城津南"
+  },
+  "av21-8b775d3a9efe20e5417571a0": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 高松 イオンモール高松",
+    "local": "イオンモール高松",
+    "method": "official-exact-branch-via-branch-website",
+    "original": "イオンモール",
+    "pref": "37",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeon.jp/sc/takamatsu/",
+    "zh": "永旺夢樂城高松"
+  },
+  "av21-8b9912fb565a3f9139ebf6a8": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 大高 イオンモール大高",
+    "local": "イオンモール大高",
+    "method": "official-zh-Hans-verified-conversion-via-branch-website",
+    "original": "イオンモール",
+    "pref": "23",
+    "source": "https://www.aeonmall.com/ch/sustainability/data/",
+    "sourceJa": "https://odaka-aeonmall.com/",
+    "zh": "永旺夢樂城大高"
+  },
+  "av21-8bebadb55ab06de7fe46239a": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 川口前川 イオンモール川口前川",
+    "local": "イオンモール川口前川",
+    "method": "official-exact-branch",
+    "original": "イオンモール川口前川",
+    "pref": "11",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index4.html",
+    "zh": "永旺夢樂城川口前川"
+  },
+  "av21-8c06d5ecd632b46c3fca04f7": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 札幌平岡 イオンモール札幌平岡",
+    "local": "イオンモール札幌平岡",
+    "method": "official-operator-zh-tw-branch",
+    "original": "イオンモール札幌平岡",
+    "pref": "01",
+    "source": "https://map.aeon-hokkaido.jp/ah-store/spot/list?address=01110&lang=zh-tw&search=address",
+    "sourceJa": "https://www.aeon.jp/sc/sapporohiraoka/",
+    "zh": "永旺夢樂城札幌平岡"
+  },
+  "av21-92cc2ac2bab194e6fa09fc61": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 Nagoya Dome前 イオンモールナゴヤドーム前",
+    "identitySource": "https://mapfan.com/spots/SCQQA%2CJ%2CW9",
+    "local": "イオンモールナゴヤドーム前",
+    "method": "official-exact-branch-with-coordinate-corroboration",
+    "original": "イオンモール",
+    "pref": "23",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index5.html",
+    "zh": "永旺夢樂城Nagoya Dome前"
+  },
+  "av21-935337b8f60c46f8d3e0f822": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 新小鬆 イオンモール新小松",
+    "local": "イオンモール新小松",
+    "method": "official-exact-branch-via-branch-website",
+    "original": "イオンモール",
+    "pref": "17",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://shinkomatsu-aeonmall.com/",
+    "zh": "永旺夢樂城新小鬆"
+  },
+  "av21-9abf335e8b1ca2bead918f65": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 大和 イオンモール大和",
+    "local": "イオンモール大和",
+    "method": "official-zh-Hans-verified-conversion",
+    "original": "イオンモール大和",
+    "pref": "14",
+    "source": "https://www.aeonmall.com/ch/sustainability/data/",
+    "sourceJa": "https://www.aeonmall.com/facility/",
+    "zh": "永旺夢樂城大和"
+  },
+  "av21-9d9280bfd572e3d9ee9e9073": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 川口 イオンモール川口",
+    "local": "イオンモール川口",
+    "method": "official-zh-Hans-verified-conversion",
+    "original": "イオンモール川口",
+    "pref": "11",
+    "source": "https://www.aeonmall.com/ch/sustainability/data/",
+    "sourceJa": "https://www.aeonmall.com/facility/",
+    "zh": "永旺夢樂城川口"
+  },
+  "av21-9e4d649a3182ccb571127555": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 名取 イオンモール名取",
+    "local": "イオンモール名取",
+    "method": "official-exact-branch",
+    "original": "イオンモール名取",
+    "pref": "04",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index4.html",
+    "zh": "永旺夢樂城名取"
+  },
+  "av21-a3afa1b162639385469080dd": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 大和郡山 イオンモール大和郡山",
+    "local": "イオンモール大和郡山",
+    "method": "official-exact-branch",
+    "original": "イオンモール大和郡山",
+    "pref": "29",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index6.html",
+    "zh": "永旺夢樂城大和郡山"
+  },
+  "av21-a4795ed3162fcb4d11e8d051": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 福岡伊都 イオンモール福岡伊都",
+    "local": "イオンモール福岡伊都",
+    "method": "official-operator-zh-tw-branch",
+    "original": "イオンモール",
+    "pref": "40",
+    "source": "https://www.aeon-kyushu.com.tw/zh_TW/shops",
+    "sourceJa": "https://www.aeonmall.com/facility/",
+    "zh": "永旺夢樂城福岡伊都"
+  },
+  "av21-aa007852db5ea2d78b69fc40": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 天童 イオンモール天童",
+    "local": "イオンモール天童",
+    "method": "official-exact-branch-via-branch-website",
+    "original": "イオンモール",
+    "pref": "06",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://tendo-aeonmall.com/",
+    "zh": "永旺夢樂城天童"
+  },
+  "av21-acb9b8756bc40ba8b3f6c547": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 下妻 イオンモール下妻",
+    "local": "イオンモール下妻",
+    "method": "official-zh-Hans-verified-conversion",
+    "original": "イオンモール下妻",
+    "pref": "08",
+    "source": "https://www.aeonmall.com/ch/sustainability/data/",
+    "sourceJa": "https://www.aeonmall.com/facility/",
+    "zh": "永旺夢樂城下妻"
+  },
+  "av21-b3c3f17d61613060820599e0": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 KYOTO イオンモールKYOTO",
+    "identitySource": "https://www.navitime.co.jp/poi?spot=02398-10000768",
+    "local": "イオンモールKYOTO",
+    "method": "official-exact-branch-with-coordinate-corroboration",
+    "original": "イオンモール京都",
+    "pref": "26",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/facility/detail/3325/",
+    "zh": "永旺夢樂城KYOTO"
+  },
+  "av21-b53bc13d23eb02aebc59a6ad": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 銚子 イオンモール銚子",
+    "local": "イオンモール銚子",
+    "method": "official-zh-Hans-verified-conversion-via-branch-website",
+    "original": "イオンモール",
+    "pref": "12",
+    "source": "https://www.aeonmall.com/ch/sustainability/data/",
+    "sourceJa": "https://www.aeon.jp/sc/choshi/",
+    "zh": "永旺夢樂城銚子"
+  },
+  "av21-b87ca7d850e204258df6d987": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 草津 イオンモール草津",
+    "local": "イオンモール草津",
+    "method": "official-exact-branch",
+    "original": "イオンモール草津",
+    "pref": "25",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index6.html",
+    "zh": "永旺夢樂城草津"
+  },
+  "av21-bc53b0b36d15dda336be28cb": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 日吉津 イオンモール日吉津",
+    "local": "イオンモール日吉津",
+    "method": "official-exact-branch",
+    "original": "イオンモール日吉津",
+    "pref": "31",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index6.html",
+    "zh": "永旺夢樂城日吉津"
+  },
+  "av21-be07af7c92776bfefdd48752": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 富谷 イオンモール富谷",
+    "local": "イオンモール富谷",
+    "method": "official-zh-Hans-verified-conversion",
+    "original": "イオンモール富谷",
+    "pref": "04",
+    "source": "https://www.aeonmall.com/ch/sustainability/data/",
+    "sourceJa": "https://www.aeonmall.com/facility/",
+    "zh": "永旺夢樂城富谷"
+  },
+  "av21-c10cd197de05489e5ab22b12": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 姬路River City イオンモール姫路リバーシティー",
+    "local": "イオンモール姫路リバーシティー",
+    "method": "verified-tenant-zh-tw",
+    "original": "イオンモール",
+    "pref": "28",
+    "source": "https://stores.sanrio.co.jp/zh_hant/4986100",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index6.html",
+    "zh": "永旺夢樂城姬路River City"
+  },
+  "av21-c3dd2dfdcb03f21b89c49a89": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 熊本 イオンモール熊本",
+    "local": "イオンモール熊本",
+    "method": "official-exact-branch-via-branch-website",
+    "original": "イオンモール",
+    "pref": "43",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://kumamoto-aeonmall.com/",
+    "zh": "永旺夢樂城熊本"
+  },
+  "av21-c4e36697963dfab8c0ec2bbd": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 KAHOKU イオンモールかほく",
+    "local": "イオンモールかほく",
+    "method": "official-zh-Hans-verified-conversion",
+    "original": "イオンモールかほく",
+    "pref": "17",
+    "source": "https://www.aeonmall.com/ch/sustainability/data/",
+    "sourceJa": "https://www.aeonmall.com/facility/",
+    "zh": "永旺夢樂城KAHOKU"
+  },
+  "av21-c84ea2cf67f205e1c4426234": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 神戶北 イオンモール神戸北",
+    "local": "イオンモール神戸北",
+    "method": "official-exact-branch",
+    "original": "イオンモール神戸北",
+    "pref": "28",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index6.html",
+    "zh": "永旺夢樂城神戶北"
+  },
+  "av21-cd89d8447dc8e0ac8c6a7a65": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 大牟田 イオンモール大牟田",
+    "local": "イオンモール大牟田",
+    "method": "official-zh-Hans-verified-conversion",
+    "original": "イオンモール大牟田",
+    "pref": "40",
+    "source": "https://www.aeonmall.com/ch/about/history.html",
+    "sourceJa": "https://www.aeonmall.com/facility/",
+    "zh": "永旺夢樂城大牟田"
+  },
+  "av21-d1e172eedc322b9c714ea90f": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 鈴鹿 イオンモール鈴鹿",
+    "local": "イオンモール鈴鹿",
+    "method": "official-exact-branch-via-branch-website",
+    "original": "イオンモール",
+    "pref": "24",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://suzuka-aeonmall.com/",
+    "zh": "永旺夢樂城鈴鹿"
+  },
+  "av21-d23dfd67e24e3862adf28341": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 高知 本館 イオンモール高知 本館",
+    "local": "イオンモール高知 本館",
+    "method": "official-named-building",
+    "original": "イオンモール高知　本館",
+    "pref": "39",
+    "source": "https://space-media.aeonmall.com/buildings/kochi",
+    "sourceJa": "https://tw.aeonmall.global/find-a-mall",
+    "zh": "永旺夢樂城高知 本館"
+  },
+  "av21-d4b2d0398fd8dcc101c5486b": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 與野 イオンモール与野",
+    "local": "イオンモール与野",
+    "method": "official-zh-Hans-verified-conversion",
+    "original": "イオンモール与野",
+    "pref": "11",
+    "source": "https://www.aeonmall.com/ch/sustainability/data/",
+    "sourceJa": "https://www.aeonmall.com/facility/",
+    "zh": "永旺夢樂城與野"
+  },
+  "av21-da35f9f372da2dc74b81b747": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 宮崎 イオンモール宮崎",
+    "identitySource": "https://mapfan.com/spots/SCYHC%2CJ%2CAS",
+    "local": "イオンモール宮崎",
+    "method": "official-exact-branch-with-coordinate-corroboration",
+    "original": "イオンモール",
+    "pref": "45",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/facility/detail/4122/",
+    "zh": "永旺夢樂城宮崎"
+  },
+  "av21-de62bfb9167847f1a0023e8d": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 羽生 イオンモール羽生",
+    "local": "イオンモール羽生",
+    "method": "official-exact-branch",
+    "original": "イオンモール羽生",
+    "pref": "11",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index4.html",
+    "zh": "永旺夢樂城羽生"
+  },
+  "av21-e733b07bcb6b5e4e0f4d9b65": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 倉敷 イオンモール倉敷",
+    "local": "イオンモール倉敷",
+    "method": "official-exact-branch",
+    "original": "イオンモール倉敷",
+    "pref": "33",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index6.html",
+    "zh": "永旺夢樂城倉敷"
+  },
+  "av21-e8a6f61aeb84bb5d20578d15": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 加西北條 イオンモール加西北条",
+    "local": "イオンモール加西北条",
+    "method": "official-zh-Hans-verified-conversion-via-branch-website",
+    "original": "イオンモール",
+    "pref": "28",
+    "source": "https://www.aeonmall.com/ch/business/shoplist.html",
+    "sourceJa": "https://kasaihojyo-aeonmall.com/",
+    "zh": "永旺夢樂城加西北條"
+  },
+  "av21-e9402a67e27e0d27a8527116": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 成田 イオンモール成田",
+    "local": "イオンモール成田",
+    "method": "official-exact-branch",
+    "original": "イオンモール成田",
+    "pref": "12",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index4.html",
+    "zh": "永旺夢樂城成田"
+  },
+  "av21-ea8ba00c5d7463c2959124c4": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 船橋 イオンモール船橋",
+    "local": "イオンモール船橋",
+    "method": "official-zh-Hans-verified-conversion-via-branch-website",
+    "original": "イオンモール",
+    "pref": "12",
+    "source": "https://www.aeonmall.com/ch/sustainability/data/",
+    "sourceJa": "https://www.aeon.jp/sc/funabashi/",
+    "zh": "永旺夢樂城船橋"
+  },
+  "av21-ed5b485dce187ccf5a7adeff": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 奈良登美之丘 イオンモール奈良登美ヶ丘",
+    "local": "イオンモール奈良登美ヶ丘",
+    "method": "verified-tenant-zh-tw",
+    "original": "イオンモール奈良登美ヶ丘",
+    "pref": "29",
+    "source": "https://www.granup.co.jp/zh-TW/kujistore/玉光堂イオンモール奈良登美ヶ丘店607",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index6.html",
+    "zh": "永旺夢樂城奈良登美之丘"
+  },
+  "av21-ef717dc7b89a20c7b4550017": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 京都五條 イオンモール京都五条",
+    "local": "イオンモール京都五条",
+    "method": "official-exact-branch",
+    "original": "イオンモール 京都五条",
+    "pref": "26",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index6.html",
+    "zh": "永旺夢樂城京都五條"
+  },
+  "av21-f6ed086b10645d05a4c08bba": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 橿原 イオンモール橿原",
+    "local": "イオンモール橿原",
+    "method": "official-exact-branch",
+    "original": "イオンモール橿原",
+    "pref": "29",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index6.html",
+    "zh": "永旺夢樂城橿原"
+  },
+  "av21-f9f640f419ff096c7d455f74": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 KYOTO イオンモールKYOTO",
+    "identitySource": "https://mapcarta.com/ja/W202088298",
+    "local": "イオンモールKYOTO",
+    "method": "official-exact-branch-with-coordinate-corroboration",
+    "original": "イオンモール京都",
+    "pref": "26",
+    "source": "https://tw.aeonmall.global/find-a-mall",
+    "sourceJa": "https://www.aeonmall.com/facility/detail/3325/",
+    "zh": "永旺夢樂城KYOTO"
+  },
+  "av21-ff43ddde4e643358198139a4": {
+    "alias": "AEON MALL 永旺購物中心 永旺梦乐城 石卷 イオンモール石巻",
+    "local": "イオンモール石巻",
+    "method": "official-zh-Hans-verified-conversion",
+    "original": "イオンモール石巻",
+    "pref": "04",
+    "source": "https://www.aeonmall.com/ch/sustainability/data/",
+    "sourceJa": "https://www.aeonmall.com/facility/",
+    "zh": "永旺夢樂城石卷"
+  }
+}

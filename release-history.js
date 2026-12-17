@@ -1,6 +1,10 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.4.9',date:'2026-12-17',title:'日本景點名稱與卡片對齊',material:false,sections:{
+    '景點名稱':['主標題優先顯示有依據的繁體中文名稱，下方保留當地原名；尚未核實的景點沿用原始名稱。'],
+    '景點卡片':['電腦同排照片、加入行程、詳細介紹及授權區對齊；手機保持單欄。']
+  }},
   {version:'V2.4.8',date:'2026-12-17',title:'會員登入與網站分享',material:true,notificationId:13,sections:{
     '會員登入':['帳號必須由 Firebase 驗證。登入頁明確提供密碼與 Email 連結入口；舊裝置的本機旅遊書不會因更新而刪除。'],
     '營運統計':['現有帳號、已觀測登入與每日活動分開，歷史資料不足時明確標示。'],

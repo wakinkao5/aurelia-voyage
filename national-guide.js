@@ -1,3 +1,4 @@
+import {verifiedJapanTitle} from './av-place-names.js'
 import {browseQuality} from './guide-browse-quality.js'
 const ROOT=new URL('./jp222/',import.meta.url)
 const cache=new Map()
@@ -95,8 +96,15 @@ export async function queryCatalog({pref='',region='',city='',category='',terms=
    const queryStage=async regionId=>{
      const data=await file('s'+regionId+'.json')
      if(!Array.isArray(data))throw Error('catalog-index-invalid')
-     return data.filter(([code,,place,cat,txt])=>set.has(code)&&cityMatches(place,city)&&(!category||cat===category)
-       && terms.every(x=>txt.includes(x)||n(labels[cat]).includes(x)))
+     const matches=[]
+     for(const row of data){
+       const [code,key,place,cat,index]=row
+       if(!set.has(code)||!cityMatches(place,city)||category&&cat!==category)continue
+       const label=verifiedJapanTitle(key,code)
+       const txt=label?n(label.zh)+' '+index+' '+n(label.local)+' '+n(label.alias):index
+       if(terms.every(x=>txt.includes(x)||n(labels[cat]).includes(x)))matches.push(txt===index?row:[code,key,place,cat,txt])
+     }
+     return matches
    }
    let matched=[]
    for(let i=0;i<regionIds.length;i+=3)matched.push(...(await Promise.all(regionIds.slice(i,i+3).map(queryStage))).flat())
