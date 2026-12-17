@@ -1601,5 +1601,45 @@ export const japanNameCorrections = {
     "pref": "43",
     "source": "https://kumamoto-guide.jp/tw/spots/detail/56",
     "zh": "武藏塚公園"
+  },
+  "Q11334334": {
+    "local": "ブセナ海中公園",
+    "method": "official-tourism-name",
+    "original": "ブセナ海中公園",
+    "pref": "47",
+    "source": "https://www.japan.travel/tw/spot/591/",
+    "zh": "部瀨名海中公園"
+  },
+  "Q11383094": {
+    "local": "佐喜眞美術館",
+    "method": "official-tourism-name",
+    "original": "佐喜眞美術館",
+    "pref": "47",
+    "source": "https://sakima.jp/tw.html",
+    "zh": "佐喜真美術館"
+  },
+  "Q11552583": {
+    "local": "沖縄こどもの国",
+    "method": "official-tourism-name",
+    "original": "沖縄こどもの国",
+    "pref": "47",
+    "source": "https://www.okzm.jp/information-cht/",
+    "zh": "沖繩兒童王國"
+  },
+  "Q132154132": {
+    "local": "エイサー会館",
+    "method": "official-tourism-name",
+    "original": "エイサー会館",
+    "pref": "47",
+    "source": "https://eisa-museum.jp/zhtw/",
+    "zh": "Eisa會館"
+  },
+  "Q48744697": {
+    "local": "沖縄空手会館",
+    "method": "official-tourism-name",
+    "original": "沖縄空手会館",
+    "pref": "47",
+    "source": "https://visitokinawajapan.com/zh-hant/travel-inspiration/journey-through-okinawan-karate/",
+    "zh": "沖繩空手道會館"
   }
 };
