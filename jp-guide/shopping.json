@@ -6223,5 +6223,28 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270123-kagoshima-kanoya-kushira-market",
+    "title": "鹿屋串良二十三夜市集",
+    "original": "くしら二十三や市",
+    "prefecture": "鹿兒島縣",
+    "city": "鹿屋市",
+    "venue": "鹿屋市串良總合支所周邊",
+    "start": "2027-01-23",
+    "end": "2027-01-24",
+    "description": "自江戶末期延續的冬季市集，官網公布為期兩天。",
+    "detail": "自江戶末期延續的冬季市集，官網公布為期兩天。",
+    "kind": "shopping",
+    "category": "季節限定市集",
+    "country": "日本",
+    "region": "九州",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.kagoshima-kankou.com/event/20030",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]
