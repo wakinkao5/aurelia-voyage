@@ -3579,5 +3579,99 @@
     "detail": "活動公告 10:00–19:00，免費入場。",
     "verified": "2026-12-17",
     "status": "announced"
+  },
+  {
+    "id": "jp-261217-kyoto-daimaru-audrey",
+    "kind": "shopping",
+    "country": "日本",
+    "title": "京都大丸 AUDREY 草莓甜點特賣",
+    "original": "オードリー期間限定販売",
+    "region": "關西",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "大丸京都店 地下食品活動區",
+    "sourceUrl": "https://www.daimaru.co.jp/kyoto/topics/gochipara_saiji_yokoku.html",
+    "source": "大丸京都店",
+    "start": "2026-12-26",
+    "end": "2027-01-05",
+    "months": [
+      12,
+      1
+    ],
+    "category": "百貨快閃",
+    "description": "草莓甜點品牌 AUDREY 於大丸京都店限期販售。",
+    "detail": "1 月 1 日、2 日休店。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-osaka-miki-characters",
+    "kind": "shopping",
+    "country": "日本",
+    "title": "大阪高島屋 MIKI HOUSE 角色市集",
+    "original": "チエコサクPOP UP＆ミキハウスキャラクターマーケット",
+    "region": "關西",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "大阪高島屋 6 樓嬰童服飾賣場",
+    "sourceUrl": "https://www.takashimaya.co.jp/osaka/topics/10_1_20261125122618/?category=baby-kids",
+    "source": "大阪高島屋",
+    "start": "2026-12-16",
+    "end": "2027-01-12",
+    "months": [
+      12,
+      1
+    ],
+    "category": "百貨特色活動",
+    "description": "限期展售兔子角色 Chieco 與 MIKI HOUSE 的服飾及雜貨。",
+    "detail": "1 月 1 日、2 日全館休業。",
+    "verified": "2026-12-17",
+    "status": "active"
+  },
+  {
+    "id": "jp-261217-osaka-cape-horn-jan",
+    "kind": "shopping",
+    "country": "日本",
+    "title": "大阪高島屋 CAPE HORN 冬衣快閃",
+    "original": "CAPE HORN POP UP SHOP 大阪",
+    "region": "關西",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "大阪高島屋 2 樓 POP UP STATION",
+    "sourceUrl": "https://www.takashimaya.co.jp/store/special/casestudy/news.html?id=2601",
+    "source": "高島屋 CS case study",
+    "start": "2027-01-06",
+    "end": "2027-01-19",
+    "months": [
+      1
+    ],
+    "category": "百貨快閃",
+    "description": "在大阪店展售 CAPE HORN 冬季外套與限定款。",
+    "detail": "本資料只列大阪店檔期。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-nagoya-matsuzakaya-gold",
+    "kind": "shopping",
+    "country": "日本",
+    "title": "名古屋松坂屋金工藝展售",
+    "original": "大黄金展 金製品の展示・販売会",
+    "region": "中部",
+    "prefecture": "愛知縣",
+    "city": "名古屋市",
+    "venue": "松坂屋名古屋店 本館 7 樓大催事場",
+    "sourceUrl": "https://www.matsuzakaya.co.jp/nagoya/topics/1_lux_event_ougonten_2701.html",
+    "source": "松坂屋名古屋店",
+    "start": "2027-01-03",
+    "end": "2027-01-11",
+    "months": [
+      1
+    ],
+    "category": "百貨特色活動",
+    "description": "名古屋松坂屋展售金製工藝品。",
+    "detail": "1/3 提早開店，末日 18:00 結束。",
+    "verified": "2026-12-17",
+    "status": "announced"
   }
 ]

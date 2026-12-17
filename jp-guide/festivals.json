@@ -5328,5 +5328,29 @@
     "detail": "場館公告點燈時間 16:00–21:00。",
     "verified": "2026-12-17",
     "status": "active"
+  },
+  {
+    "id": "jp-261217-kyoto-sakurai-art",
+    "kind": "festival",
+    "country": "日本",
+    "title": "京都大丸櫻井敬史日本畫展",
+    "original": "桜井敬史展～箔と岩絵の具の輝き～",
+    "region": "關西",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "大丸京都店 6 樓美術畫廊",
+    "sourceUrl": "https://www.daimaru.co.jp/kyoto/topics/art_information.html",
+    "source": "大丸京都店",
+    "start": "2026-12-30",
+    "end": "2027-01-12",
+    "months": [
+      12,
+      1
+    ],
+    "category": "其他特色活動",
+    "description": "展出櫻井敬史以金屬箔、岩繪顏料描繪的街景作品。",
+    "detail": "跨年營業時間以大丸公告為準。",
+    "verified": "2026-12-17",
+    "status": "announced"
   }
 ]
