@@ -42,6 +42,13 @@ def identity(s):
     return re.sub(r'[^\w]', '', normalize(s))
 
 SOURCE_RULES = {
+    'hma.handmade-marche.jp': ('shopping','靜岡縣',r'/about/',''),
+    'ngy.handmade-marche.jp': ('shopping','愛知縣',r'/about/',''),
+    'tokyo.handmade-marche.jp': ('shopping','東京都',r'/about/',''),
+    'spr.handmade-marche.jp': ('shopping','北海道',r'/about/',''),
+    'handmade-marche.jp': ('shopping','神奈川縣',r'/about/',''),
+    'niwanowa.info': ('shopping','千葉縣',r'/about_entry/',''),
+    'japanhobbyshow.jp': ('shopping','東京都',r'/',''),
     'narashikanko.or.jp': ('festival','奈良縣',r'/event/detail_(?:10243|10443|10249|10242|10179)\.html',''),
     'shizuokamatsuri.com': ('festival','靜岡縣',r'/guide/',''),
     'fuku-iro.jp': ('festival','福井縣',r'/event/detail_10331\.html',''),

@@ -1,0 +1,198 @@
+[
+  {
+    "record": {
+      "id": "jp-261217-hamamatsu-handmade",
+      "kind": "shopping",
+      "country": "日本",
+      "title": "濱松手作市集 2027",
+      "original": "浜松ハンドメイドマルシェ2027",
+      "region": "中部",
+      "prefecture": "靜岡縣",
+      "city": "濱松市",
+      "venue": "Act City 濱松展示活動廳",
+      "sourceUrl": "https://hma.handmade-marche.jp/about/",
+      "source": "活動主辦單位",
+      "start": "2027-01-23",
+      "end": "2027-01-24",
+      "months": [
+        1
+      ],
+      "category": "手作與創作者市集",
+      "description": "手作工藝品、飾品與生活小物展售，另有手作體驗。",
+      "detail": "正式展出陣容、門票及當日資訊以主辦方公告為準。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "浜松ハンドメイドマルシェ2027",
+      "アクトシティ浜松展示イベントホール"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-nagoya-handmade",
+      "kind": "shopping",
+      "country": "日本",
+      "title": "名古屋手作市集 2027",
+      "original": "名古屋ハンドメイドマルシェ2027",
+      "region": "中部",
+      "prefecture": "愛知縣",
+      "city": "名古屋市",
+      "venue": "吹上會館",
+      "sourceUrl": "https://ngy.handmade-marche.jp/about/",
+      "source": "活動主辦單位",
+      "start": "2027-01-30",
+      "end": "2027-01-31",
+      "months": [
+        1
+      ],
+      "category": "手作與創作者市集",
+      "description": "手作工藝品、飾品與生活小物展售，另有手作體驗。",
+      "detail": "正式展出陣容、門票及當日資訊以主辦方公告為準。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "名古屋ハンドメイドマルシェ2027",
+      "吹上ホール"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-tokyo-handmade-spring",
+      "kind": "shopping",
+      "country": "日本",
+      "title": "東京春季手作市集 2027",
+      "original": "東京ハンドメイドマルシェ2027春",
+      "region": "關東",
+      "prefecture": "東京都",
+      "city": "文京區",
+      "venue": "東京巨蛋城 Prism Hall",
+      "sourceUrl": "https://tokyo.handmade-marche.jp/about/",
+      "source": "活動主辦單位",
+      "start": "2027-04-17",
+      "end": "2027-04-18",
+      "months": [
+        4
+      ],
+      "category": "手作與創作者市集",
+      "description": "手作工藝品、飾品與生活小物展售，另有手作體驗。",
+      "detail": "正式展出陣容、門票及當日資訊以主辦方公告為準。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "東京ハンドメイドマルシェ2027春",
+      "東京ドームシティプリズムホール"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-sapporo-handmade",
+      "kind": "shopping",
+      "country": "日本",
+      "title": "札幌手作市集 2027",
+      "original": "札幌ハンドメイドマルシェ2027",
+      "region": "北海道",
+      "prefecture": "北海道",
+      "city": "札幌市",
+      "venue": "Tsudome 會館",
+      "sourceUrl": "https://spr.handmade-marche.jp/about/",
+      "source": "活動主辦單位",
+      "start": "2027-04-24",
+      "end": "2027-04-25",
+      "months": [
+        4
+      ],
+      "category": "手作與創作者市集",
+      "description": "手作工藝品、飾品與生活小物展售，另有手作體驗。",
+      "detail": "正式展出陣容、門票及當日資訊以主辦方公告為準。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "札幌ハンドメイドマルシェ2027",
+      "つどーむ"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-yokohama-handmade",
+      "kind": "shopping",
+      "country": "日本",
+      "title": "橫濱手作市集 2027",
+      "original": "ヨコハマハンドメイドマルシェ2027",
+      "region": "關東",
+      "prefecture": "神奈川縣",
+      "city": "橫濱市",
+      "venue": "Pacifico 橫濱 B、C、D 展廳",
+      "sourceUrl": "https://handmade-marche.jp/about/",
+      "source": "活動主辦單位",
+      "start": "2027-06-26",
+      "end": "2027-06-27",
+      "months": [
+        6
+      ],
+      "category": "手作與創作者市集",
+      "description": "手作工藝品、飾品與生活小物展售，另有手作體驗。",
+      "detail": "正式展出陣容、門票及當日資訊以主辦方公告為準。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "ヨコハマハンドメイドマルシェ2027",
+      "パシフィコ横浜展示ホールb・c・d"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-chiba-niwanowa",
+      "kind": "shopping",
+      "country": "日本",
+      "title": "千葉佐倉 Niwanowa 工藝市集",
+      "original": "にわのわ アート＆クラフトフェア・チバ",
+      "region": "關東",
+      "prefecture": "千葉縣",
+      "city": "佐倉市",
+      "venue": "佐倉城址公園本丸周邊",
+      "sourceUrl": "https://niwanowa.info/about_entry/",
+      "source": "活動主辦單位",
+      "start": "2027-06-05",
+      "end": "2027-06-06",
+      "months": [
+        6
+      ],
+      "category": "手作與創作者市集",
+      "description": "千葉創作者為主的手作與藝術展售。",
+      "detail": "正式展出陣容、門票及當日資訊以主辦方公告為準。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "にわのわ",
+      "佐倉城址公園本丸跡周辺"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-tokyo-japan-hobby-show",
+      "kind": "shopping",
+      "country": "日本",
+      "title": "第 51 屆日本手作展",
+      "original": "第51回2027日本ホビーショー",
+      "region": "關東",
+      "prefecture": "東京都",
+      "city": "江東區",
+      "venue": "東京 Big Sight 西 3、4 館",
+      "sourceUrl": "https://japanhobbyshow.jp/",
+      "source": "活動主辦單位",
+      "start": "2027-09-03",
+      "end": "2027-09-05",
+      "months": [
+        9
+      ],
+      "category": "手作與創作者市集",
+      "description": "手作、材料與創作者展售，並有手作體驗。",
+      "detail": "正式展出陣容、門票及當日資訊以主辦方公告為準。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "第51回2027日本ホビーショー",
+      "東京ビッグサイト西3・4ホール"
+    ]
+  }
+]
