@@ -6275,5 +6275,248 @@
         "url": "https://www.wonju.go.kr/baekunart/ctyhllCldrView.do?ctyhllCldrNo=3509&from=cal&key=627&searchLgd=7"
       }
     ]
+  },
+  {
+    "id": "kr-festival-incheon-kicc-2027",
+    "title": "2027 韓國國際合唱大賽",
+    "original": "2027 한국국제합창대회",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "仁川松島全球校區",
+    "description": "合唱團於松島全球校區參與賽會；公開場次和入場安排以主辦節目為準。",
+    "sourceUrl": "https://ifac.or.kr/culturalInfo/cuturalEvents/performanceSrch/view.do?eventSn=13894&key=m2501152621396",
+    "verified": "2026-12-18",
+    "evidence": "主辦場館",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-23",
+    "cityId": "kr-28185",
+    "region": "首都圈",
+    "province": "仁川廣域市",
+    "city": "延壽區",
+    "start": "2027-02-16",
+    "end": "2027-02-20",
+    "sources": [
+      {
+        "name": "主辦場館",
+        "url": "https://ifac.or.kr/culturalInfo/cuturalEvents/performanceSrch/view.do?eventSn=13894&key=m2501152621396"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-incheon-music-city-2627",
+    "title": "音樂城市仁川：仁川市立博物館特展",
+    "original": "음악도시 인천",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "仁川市立博物館二樓",
+    "description": "仁川市立博物館的免費特展，介紹仁川在地音樂文化。",
+    "sourceUrl": "https://ifac.or.kr/culturalInfo/cuturalEvents/performanceSrch/view.do?eventSn=13940&key=m2501152621396",
+    "verified": "2026-12-18",
+    "evidence": "主辦場館",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-23",
+    "cityId": "kr-28185",
+    "region": "首都圈",
+    "province": "仁川廣域市",
+    "city": "延壽區",
+    "start": "2026-11-03",
+    "end": "2027-01-31",
+    "sources": [
+      {
+        "name": "主辦場館",
+        "url": "https://ifac.or.kr/culturalInfo/cuturalEvents/performanceSrch/view.do?eventSn=13940&key=m2501152621396"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-incheon-national-maritime-sea-nearby-2627",
+    "title": "我們身邊的海",
+    "original": "우리 곁의 바다",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "國立仁川海洋博物館二樓",
+    "description": "國立仁川海洋博物館的免費展覽，從生活角度認識海洋。",
+    "sourceUrl": "https://ifac.or.kr/culturalInfo/cuturalEvents/performanceSrch/view.do?eventSn=13938&key=m2501152621396",
+    "verified": "2026-12-18",
+    "evidence": "主辦場館",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-23",
+    "cityId": "kr-28125",
+    "region": "首都圈",
+    "province": "仁川廣域市",
+    "city": "濟物浦區",
+    "start": "2026-11-11",
+    "end": "2027-03-01",
+    "sources": [
+      {
+        "name": "主辦場館",
+        "url": "https://ifac.or.kr/culturalInfo/cuturalEvents/performanceSrch/view.do?eventSn=13938&key=m2501152621396"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-incheon-tale-two-cities-2027",
+    "title": "音樂劇《雙城記》仁川場",
+    "original": "뮤지컬 두 도시 이야기",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "仁川文化藝術會館大劇場",
+    "description": "此筆為仁川文化藝術會館大劇場的《雙城記》場次，與同期小劇場的親子劇不同。",
+    "sourceUrl": "https://www.incheon.go.kr/res/RE050101/pblprfrDspyView?curPage=5&progrmSn=11080&resveGroupSn=5&resveProgrmSeCode=C",
+    "verified": "2026-12-18",
+    "evidence": "主辦場館",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-23",
+    "cityId": "kr-28200",
+    "region": "首都圈",
+    "province": "仁川廣域市",
+    "city": "南洞區",
+    "start": "2027-02-20",
+    "end": "2027-02-21",
+    "sources": [
+      {
+        "name": "主辦場館",
+        "url": "https://www.incheon.go.kr/res/RE050101/pblprfrDspyView?curPage=5&progrmSn=11080&resveGroupSn=5&resveProgrmSeCode=C"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-incheon-winter-11058",
+    "title": "仁川親子音樂劇《Let It Go》",
+    "original": "렛잇고",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "仁川文化藝術會館小劇場",
+    "description": "仁川文化藝術會館小劇場的親子音樂劇，實際場次及入場條件以館方公告為準。",
+    "sourceUrl": "https://www.incheon.go.kr/art/ART010101/view?progrmSn=11058&resveGroupSn=5&resveProgrmSeCode=C&srchMonth=&srchYear=",
+    "verified": "2026-12-18",
+    "evidence": "主辦場館",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-23",
+    "cityId": "kr-28200",
+    "region": "首都圈",
+    "province": "仁川廣域市",
+    "city": "南洞區",
+    "start": "2027-01-23",
+    "end": "2027-01-24",
+    "sources": [
+      {
+        "name": "主辦場館",
+        "url": "https://www.incheon.go.kr/art/ART010101/view?progrmSn=11058&resveGroupSn=5&resveProgrmSeCode=C&srchMonth=&srchYear="
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-incheon-winter-11059",
+    "title": "仁川原創音樂劇《Cookie Man》",
+    "original": "쿠키맨",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "仁川文化藝術會館小劇場",
+    "description": "一日演出，實際開演時間與入場方式以館方節目頁為準。",
+    "sourceUrl": "https://www.incheon.go.kr/art/ART010101/view?progrmSn=11059&resveGroupSn=5&resveProgrmSeCode=C&srchMonth=&srchYear=",
+    "verified": "2026-12-18",
+    "evidence": "主辦場館",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-23",
+    "cityId": "kr-28200",
+    "region": "首都圈",
+    "province": "仁川廣域市",
+    "city": "南洞區",
+    "start": "2027-01-27",
+    "end": "2027-01-27",
+    "sources": [
+      {
+        "name": "主辦場館",
+        "url": "https://www.incheon.go.kr/art/ART010101/view?progrmSn=11059&resveGroupSn=5&resveProgrmSeCode=C&srchMonth=&srchYear="
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-incheon-winter-11043",
+    "title": "仁川市立交響樂團新年音樂會",
+    "original": "인천시립교향악단 신년음악회",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "仁川文化藝術會館大劇場",
+    "description": "仁川市立交響樂團於會館大劇場舉行新年音樂會。",
+    "sourceUrl": "https://www.incheon.go.kr/art/ART010101/view?progrmSn=11043&resveGroupSn=5&resveProgrmSeCode=C&srchMonth=&srchYear=",
+    "verified": "2026-12-18",
+    "evidence": "主辦場館",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-23",
+    "cityId": "kr-28200",
+    "region": "首都圈",
+    "province": "仁川廣域市",
+    "city": "南洞區",
+    "start": "2027-01-29",
+    "end": "2027-01-29",
+    "sources": [
+      {
+        "name": "主辦場館",
+        "url": "https://www.incheon.go.kr/art/ART010101/view?progrmSn=11043&resveGroupSn=5&resveProgrmSeCode=C&srchMonth=&srchYear="
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-incheon-winter-11064",
+    "title": "仁川親子音樂劇《白雪公主》",
+    "original": "백설공주",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "仁川文化藝術會館小劇場",
+    "description": "於仁川文化藝術會館小劇場演出的親子音樂劇。",
+    "sourceUrl": "https://www.incheon.go.kr/art/ART010101/view?progrmSn=11064&resveGroupSn=5&resveProgrmSeCode=C&srchMonth=&srchYear=",
+    "verified": "2026-12-18",
+    "evidence": "主辦場館",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-23",
+    "cityId": "kr-28200",
+    "region": "首都圈",
+    "province": "仁川廣域市",
+    "city": "南洞區",
+    "start": "2027-02-17",
+    "end": "2027-02-17",
+    "sources": [
+      {
+        "name": "主辦場館",
+        "url": "https://www.incheon.go.kr/art/ART010101/view?progrmSn=11064&resveGroupSn=5&resveProgrmSeCode=C&srchMonth=&srchYear="
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-incheon-winter-11065",
+    "title": "仁川親子舞台劇《媽媽小雉雞》",
+    "original": "엄마까투리",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "仁川文化藝術會館小劇場",
+    "description": "韓國親子動畫改編的舞台演出。此為小劇場節目，不是大劇場同日演出的《雙城記》。",
+    "sourceUrl": "https://www.incheon.go.kr/art/ART010101/view?progrmSn=11065&resveGroupSn=5&resveProgrmSeCode=C&srchMonth=&srchYear=",
+    "verified": "2026-12-18",
+    "evidence": "主辦場館",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-23",
+    "cityId": "kr-28200",
+    "region": "首都圈",
+    "province": "仁川廣域市",
+    "city": "南洞區",
+    "start": "2027-02-20",
+    "end": "2027-02-21",
+    "sources": [
+      {
+        "name": "主辦場館",
+        "url": "https://www.incheon.go.kr/art/ART010101/view?progrmSn=11065&resveGroupSn=5&resveProgrmSeCode=C&srchMonth=&srchYear="
+      }
+    ]
   }
 ]
