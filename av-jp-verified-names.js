@@ -1985,5 +1985,13 @@ export const japanNameCorrections = {
     "pref": "28",
     "source": "https://marineworld.hiyoriyama.co.jp/china",
     "zh": "城崎海洋世界"
+  },
+  "Q11376381": {
+    "local": "仁摩サンドミュージアム",
+    "method": "official-tourism-name",
+    "original": "仁摩サンドミュージアム",
+    "pref": "32",
+    "source": "https://www.japan.travel/tw/spot/2310/",
+    "zh": "仁摩砂之博物館"
   }
 };
