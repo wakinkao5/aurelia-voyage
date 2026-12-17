@@ -7030,5 +7030,51 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270313-hokkaido-sapporo-hand-to-heart",
+    "title": "札幌 SCARTS 手作雜貨市集",
+    "original": "手づくり雑貨&雑貨マルシェ hand to heart",
+    "prefecture": "北海道",
+    "city": "札幌市",
+    "venue": "札幌市民交流廣場 SCARTS",
+    "start": "2027-03-13",
+    "end": "2027-03-14",
+    "description": "手作者展售原創雜貨與工藝品，此筆為札幌市民交流廣場的3月場。",
+    "detail": "手作者展售原創雜貨與工藝品，此筆為札幌市民交流廣場的3月場。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "北海道",
+    "months": [
+      3
+    ],
+    "sourceUrl": "https://www.sapporo-community-plaza.jp/event_scarts.php?num=5666",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270306-hiroshima-fukuyama-handmade-mono",
+    "title": "福山手作創物展售",
+    "original": "ハンドメイドフェスモノ2027",
+    "prefecture": "廣島縣",
+    "city": "福山市",
+    "venue": "福山 Big Rose（廣島縣立福山產業交流館）",
+    "start": "2027-03-06",
+    "end": "2027-03-07",
+    "description": "展售手作作品與食品，並安排體驗活動。福山場與廣島產業會館場不同。",
+    "detail": "展售手作作品與食品，並安排體驗活動。福山場與廣島產業會館場不同。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "中國",
+    "months": [
+      3
+    ],
+    "sourceUrl": "https://hmfmono.jimdosite.com/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]
