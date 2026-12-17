@@ -3510,5 +3510,74 @@
     "category": "百貨特色活動",
     "verified": "2026-12-17",
     "status": "active"
+  },
+  {
+    "id": "jp-261217-aomori-nightmarket-dec",
+    "kind": "shopping",
+    "country": "日本",
+    "title": "青森冬夜市（12 月場）",
+    "original": "青森夜市",
+    "region": "東北",
+    "prefecture": "青森縣",
+    "city": "青森市",
+    "venue": "睡魔之家 WA RASSE 西廣場",
+    "sourceUrl": "https://aomori-tourism.com/event/detail_10178.html",
+    "source": "青森縣觀光資訊網",
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "months": [
+      12
+    ],
+    "category": "節慶市集",
+    "description": "青森港旁的冬季夜市，有餐飲攤位。",
+    "detail": "12/26 為首場；另於 2027/2/6 同地舉辦第二場，不是每天開放。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-nagaoka-aore-xmas",
+    "kind": "shopping",
+    "country": "日本",
+    "title": "長岡 Ao-re 聖誕市集",
+    "original": "CHRISTMAS MARKET",
+    "region": "中部",
+    "prefecture": "新潟縣",
+    "city": "長岡市",
+    "venue": "Ao-re 長岡中庭、A 廳及門廳",
+    "sourceUrl": "https://ao-re.jp/event/48284",
+    "source": "Ao-re 長岡",
+    "start": "2026-12-18",
+    "end": "2026-12-20",
+    "months": [
+      12
+    ],
+    "category": "節慶市集",
+    "description": "長岡市中心的聖誕市集，在中庭及室內空間舉行。",
+    "detail": "12/18 為預熱夜，各日時間依場館。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-nagaoka-neiro-pop",
+    "kind": "shopping",
+    "country": "日本",
+    "title": "長岡音色古著快閃",
+    "original": "旅する古着屋 音色 ポップアップ出店",
+    "region": "中部",
+    "prefecture": "新潟縣",
+    "city": "長岡市",
+    "venue": "Ao-re 長岡門廳",
+    "sourceUrl": "https://ao-re.jp/event/48401",
+    "source": "Ao-re 長岡",
+    "start": "2026-12-27",
+    "end": "2026-12-28",
+    "months": [
+      12
+    ],
+    "category": "百貨快閃",
+    "description": "新潟古著店音色在長岡的兩日快閃。",
+    "detail": "活動公告 10:00–19:00，免費入場。",
+    "verified": "2026-12-17",
+    "status": "announced"
   }
 ]

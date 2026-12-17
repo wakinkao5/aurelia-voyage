@@ -5256,5 +5256,77 @@
     "detail": "節目時段及因天候異動以官方公告為準。",
     "verified": "2026-12-17",
     "status": "announced"
+  },
+  {
+    "id": "jp-261217-kikonai-misogi",
+    "kind": "festival",
+    "country": "日本",
+    "title": "木古內寒中禊祭",
+    "original": "寒中みそぎ祭り",
+    "region": "北海道",
+    "prefecture": "北海道",
+    "city": "木古內町",
+    "venue": "佐女川神社、禊濱與禊公園",
+    "sourceUrl": "https://www.town.kikonai.hokkaido.jp/kanko/event/kantyu.html",
+    "source": "木古內町",
+    "start": "2027-01-13",
+    "end": "2027-01-15",
+    "months": [
+      1
+    ],
+    "category": "傳統祭典",
+    "description": "木古內冬季神事，同期有冬季煙火和物產活動。",
+    "detail": "三天活動與場地各異，請看町公所節目表。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-aomori-winter-49",
+    "kind": "festival",
+    "country": "日本",
+    "title": "第 49 屆青森冬祭",
+    "original": "第49回 青森冬まつり",
+    "region": "東北",
+    "prefecture": "青森縣",
+    "city": "青森市",
+    "venue": "青之海公園（ASPAM 後方）",
+    "sourceUrl": "https://www.city.aomori.aomori.jp/bunka_sports_kankou/kankou/1005278/1005296/1005301.html",
+    "source": "青森市",
+    "start": "2027-02-06",
+    "end": "2027-02-07",
+    "months": [
+      2
+    ],
+    "category": "其他特色活動",
+    "description": "青森港邊的親子冬季活動。",
+    "detail": "官方公告營運時間 09:00–15:00。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-nagaoka-aollumination",
+    "kind": "festival",
+    "country": "日本",
+    "title": "長岡 Ao-re 冬季燈飾",
+    "original": "Aollumination 2026-2027",
+    "region": "中部",
+    "prefecture": "新潟縣",
+    "city": "長岡市",
+    "venue": "Ao-re 長岡中庭",
+    "sourceUrl": "https://ao-re.jp/event/48109",
+    "source": "Ao-re 長岡",
+    "start": "2026-11-13",
+    "end": "2027-02-21",
+    "months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "category": "冬季燈飾",
+    "description": "Ao-re 長岡中庭的跨年冬季燈飾。",
+    "detail": "場館公告點燈時間 16:00–21:00。",
+    "verified": "2026-12-17",
+    "status": "active"
   }
 ]
