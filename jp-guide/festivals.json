@@ -8602,5 +8602,143 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270101-wakayama-kishu-toshogu-hatsumode",
+    "title": "紀州東照宮新年初詣",
+    "original": "紀州東照宮 初詣",
+    "prefecture": "和歌山縣",
+    "city": "和歌山市",
+    "venue": "紀州東照宮（和歌浦西2-1-20）",
+    "start": "2027-01-01",
+    "end": "2027-01-03",
+    "description": "縣觀光公告列參拜時間9:00至16:30，從巴士權現前站步行約1分鐘。",
+    "detail": "縣觀光公告列參拜時間9:00至16:30，從巴士權現前站步行約1分鐘。",
+    "kind": "festival",
+    "category": "傳統文化祭典",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.wakayama-kanko.or.jp/events/detail_3978.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270101-wakayama-hinokuma-hatsumode",
+    "title": "日前神宮與國懸神宮新年初詣",
+    "original": "日前神宮・國懸神宮 初詣",
+    "prefecture": "和歌山縣",
+    "city": "和歌山市",
+    "venue": "日前神宮・國懸神宮（秋月365）",
+    "start": "2027-01-01",
+    "end": "2027-01-03",
+    "description": "同一境內兩座神宮的新年參拜。公告列參拜時間9:00至16:40，祈禱時間9:00至16:00。",
+    "detail": "同一境內兩座神宮的新年參拜。公告列參拜時間9:00至16:40，祈禱時間9:00至16:00。",
+    "kind": "festival",
+    "category": "傳統文化祭典",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.wakayama-kanko.or.jp/events/detail_3981.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270106-gifu-gujo-muikasai",
+    "title": "長瀧白山神社六日祭（奪花祭）",
+    "original": "長滝白山神社 六日祭(花奪い祭)",
+    "prefecture": "岐阜縣",
+    "city": "郡上市",
+    "venue": "長瀧白山神社",
+    "start": "2027-01-06",
+    "end": "2027-01-06",
+    "description": "13:00起奉納國指定重要無形民俗文化財「長瀧的延年」，其後進行爭取懸掛花笠的奪花儀式。",
+    "detail": "13:00起奉納國指定重要無形民俗文化財「長瀧的延年」，其後進行爭取懸掛花笠的奪花儀式。",
+    "kind": "festival",
+    "category": "傳統文化祭典",
+    "country": "日本",
+    "region": "中部",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://tabitabigujo.com/event/shirotori_muikamatsuri/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270109-aichi-nagoya-chinese-spring-festival",
+    "title": "第20屆名古屋中國春節祭",
+    "original": "第20回名古屋中国春節祭",
+    "prefecture": "愛知縣",
+    "city": "名古屋市",
+    "venue": "久屋大通公園 Edion久屋廣場",
+    "start": "2027-01-09",
+    "end": "2027-01-11",
+    "description": "三天10:00至17:00，安排春節文化及飲食活動，免費入場。",
+    "detail": "三天10:00至17:00，安排春節文化及飲食活動，免費入場。",
+    "kind": "festival",
+    "category": "傳統文化祭典",
+    "country": "日本",
+    "region": "中部",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.nagoya-info.jp/event/detail/51/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270115-gifu-hida-santeramairi",
+    "title": "飛驒古川三寺參拜",
+    "original": "飛騨古川三寺まいり2027",
+    "prefecture": "岐阜縣",
+    "city": "飛驒市",
+    "venue": "古川町市街（圓光寺、真宗寺、本光寺及瀨戶川沿岸）",
+    "start": "2027-01-15",
+    "end": "2027-01-15",
+    "description": "當地三寺參拜，瀨戶川沿岸的千本蠟燭預定16:00至20:30點燈。行程以官方公告為準。",
+    "detail": "當地三寺參拜，瀨戶川沿岸的千本蠟燭預定16:00至20:30點燈。行程以官方公告為準。",
+    "kind": "festival",
+    "category": "傳統文化祭典",
+    "country": "日本",
+    "region": "中部",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.hida-kankou.jp/features/85",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270122-shizuoka-hamamatsu-create-winter-festival",
+    "title": "濱松 Create 冬季祭",
+    "original": "2027クリエートの冬まつり",
+    "prefecture": "靜岡縣",
+    "city": "濱松市",
+    "venue": "クリエート浜松（中央區早馬町2-1）",
+    "start": "2027-01-22",
+    "end": "2027-01-24",
+    "description": "22日僅開放藝廊，23及24日10:00至16:00舉辦表演、地方物產展售及體驗活動，部分節目另須報名。",
+    "detail": "22日僅開放藝廊，23及24日10:00至16:00舉辦表演、地方物產展售及體驗活動，部分節目另須報名。",
+    "kind": "festival",
+    "category": "冬季活動",
+    "country": "日本",
+    "region": "中部",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.city.hamamatsu.shizuoka.jp/shise/koho/koho/hodohappyo/2026/12/0903.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]

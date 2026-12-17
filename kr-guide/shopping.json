@@ -2283,5 +2283,36 @@
         "url": "https://www.coex.co.kr/en/exhibitions/2027-momsholicbaby-fair/"
       }
     ]
+  },
+  {
+    "id": "kr-shopping-illustar-fes-15-2027",
+    "title": "高陽 Illustar Fes 15 原創同人展售會",
+    "original": "일러스타 페스 15",
+    "kind": "shopping",
+    "category": "主題商品展售",
+    "venue": "一山 KINTEX",
+    "description": "原創插畫及同人作品展售，展廳和票券資訊請查主辦方公告。",
+    "sourceUrl": "https://illustar.net/notice/Wb5O42ne",
+    "verified": "2026-12-18",
+    "evidence": "Illustar Fes 主辦方＋Illustar Fes 官方公告",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41287",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "高陽市 · Ilsanseo-gu",
+    "start": "2027-02-13",
+    "end": "2027-02-14",
+    "sources": [
+      {
+        "name": "Illustar Fes 主辦方",
+        "url": "https://illustar.net/notice/Wb5O42ne"
+      },
+      {
+        "name": "Illustar Fes 官方公告",
+        "url": "https://illustar.net/notice/9j5EGBAg"
+      }
+    ]
   }
 ]
