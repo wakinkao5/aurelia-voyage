@@ -119,6 +119,18 @@ export function operationsFirestore({sdk,db,auth}){
   }catch(e){recentLoginEvents.delete(event.key);throw e;}
   return true;
  }
+ const readSource=async(load)=>{
+  let timer;
+  try{
+    const data=await Promise.race([Promise.resolve().then(load),new Promise((_,reject)=>{
+      timer=setTimeout(()=>reject(Object.assign(Error('timeout'),{code:'deadline-exceeded'})),7500);
+    })]);
+    return {data,state:'ready'};
+  }catch(e){
+    const code=String(e?.code||'').split('/').at(-1);
+    return {data:null,state:['permission-denied','unavailable','failed-precondition','deadline-exceeded','resource-exhausted','unauthenticated'].includes(code)?code:'read-failed'};
+  }finally{clearTimeout(timer)}
+ };
  async function report(){
   const user=verified();
   if(user.email?.toLowerCase()!==ADMIN_EMAIL)throw Error('admin-required');
@@ -126,18 +138,20 @@ export function operationsFirestore({sdk,db,auth}){
   if(cache?.uid===user.uid&&cache.today===today&&Date.now()-cache.at<90000)return cache.result;
   if(pending?.uid===user.uid)return pending.promise;
   const promise=(async()=>{
-    const [members,days,snapshot,logins]=await Promise.all([
-      sdk.getDocsFromServer(sdk.query(sdk.collection(db,'avOperationsMembers'),sdk.limit(MEMBER_LIMIT+1))),
-      sdk.getDocsFromServer(sdk.query(sdk.collection(db,'avOperationsActivity'),sdk.where('day','>=',dateOffset(today,-29)),sdk.where('day','<=',today),sdk.limit(DAY_LIMIT+1))),
-      sdk.getDocFromServer(sdk.doc(db,'avOperationsActivity','_auth_live')).then(d=>d.data()).catch(()=>null),
-      sdk.getDocsFromServer(sdk.query(sdk.collection(db,'avOperationsLogins'),
-       sdk.where('authTime','>=',Math.floor(Date.parse(dateOffset(today,-29)+'T00:00:00+08:00')/1000)),
-       sdk.limit(LOGIN_LIMIT+1))).catch(()=>null)
+    const [m,a,s,l,presence]=await Promise.all([
+      readSource(()=>sdk.getDocsFromServer(sdk.query(sdk.collection(db,'avOperationsMembers'),sdk.limit(MEMBER_LIMIT+1)))),
+      readSource(()=>sdk.getDocsFromServer(sdk.query(sdk.collection(db,'avOperationsActivity'),sdk.where('day','>=',dateOffset(today,-29)),sdk.where('day','<=',today),sdk.limit(DAY_LIMIT+1)))),
+      readSource(()=>sdk.getDocFromServer(sdk.doc(db,'avOperationsActivity','_auth_live')).then(d=>d.data())),
+      readSource(()=>sdk.getDocsFromServer(sdk.query(sdk.collection(db,'avOperationsLogins'),
+        sdk.where('authTime','>=',Math.floor(Date.parse(dateOffset(today,-29)+'T00:00:00+08:00')/1000)),sdk.limit(LOGIN_LIMIT+1)))),
+      readSource(()=>onlineNow())
     ]);
+    const [members,days,snapshot,logins]=[m.data,a.data,s.data,l.data];
+    const memberLimit=members?.size>MEMBER_LIMIT, activityLimit=days?.size>DAY_LIMIT, loginLimit=logins?.size>LOGIN_LIMIT;
     if(auth.currentUser?.uid!==user.uid||!auth.currentUser?.emailVerified||auth.currentUser.email?.toLowerCase()!==ADMIN_EMAIL)throw Error('session-changed');
-    const activeRows=days.docs.map(d=>d.data());
-    const observed=summarizeActivity(activeRows,today,members.docs.map(d=>d.data()));
-    const loginRows=(logins?.docs.map(d=>d.data()).filter(d=>d.uid&&d.email&&Number.isSafeInteger(d.authTime)&&d.authTime>0)??[])
+    const activeRows=days&&!activityLimit?days.docs.map(d=>d.data()).filter(Boolean):[];
+    const observed=summarizeActivity(activeRows,today,[]);
+    const loginRows=(logins?.docs.map(d=>d.data()).filter(d=>d?.uid&&d.email&&Number.isSafeInteger(d.authTime)&&d.authTime>0&&d.authTime<8640000000000)??[])
       .sort((a,b)=>b.authTime-a.authTime);
     observed.verifiedSignedIn=new Set(loginRows.map(d=>d.uid)).size;
     const summaryByUid=new Map();
@@ -148,11 +162,16 @@ export function operationsFirestore({sdk,db,auth}){
       summaryByUid.set(a.uid,row);
     }
     const history=(logins?.size>LOGIN_LIMIT?[]:loginRows.slice(0,100)).map(d=>({...d,...summaryByUid.get(d.uid)}));
-    const measuredAt=Date.now();
-    const result={...observed,...reconcileAuthStats(snapshot,today,observed),
-      everUsed:members.size<=MEMBER_LIMIT?members.size:null,online:days.size<=DAY_LIMIT?countOnline(activeRows,measuredAt):null,onlineAt:measuredAt,
-      today,loginLedgerReady:!!logins&&logins.size<=LOGIN_LIMIT,history,historyLimited:(logins?.size??0)>100,partial:members.size>MEMBER_LIMIT||days.size>DAY_LIMIT||(logins?.size??0)>LOGIN_LIMIT};
-    cache={uid:user.uid,today,at:Date.now(),result};return result;
+    const metrics=reconcileAuthStats(snapshot,today,observed);
+    const sources={auth:s.state==='ready'&&!metrics.authReady?'not-ready':s.state,
+      members:memberLimit?'limit':m.state,activity:activityLimit?'limit':a.state,
+      logins:loginLimit?'limit':l.state,online:presence.data&&presence.data.count==null?'limit':presence.state};
+    const result={...observed,...metrics,
+      everUsed:members&&!memberLimit?members.size:null,online:presence.data?.count??null,onlineAt:presence.data?.at??null,
+      today,sources,activityReady:!!days&&!activityLimit,loginLedgerReady:!!logins&&!loginLimit,history,historyLimited:(logins?.size??0)>100,
+      partial:!!(memberLimit||activityLimit||loginLimit)};
+    if(Object.values(sources).every(v=>v==='ready'))cache={uid:user.uid,today,at:Date.now(),result};
+    return result;
   })();
   pending={uid:user.uid,promise};
   try{return await promise;}finally{if(pending?.promise===promise)pending=null;}
