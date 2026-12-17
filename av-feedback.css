@@ -17,3 +17,28 @@
 .av-feedback-counts span {padding:.35rem .6rem;border-radius:.5rem;background:#f0e8f6}
 .av-feedback-filters label {min-width:0;display:grid;gap:.1rem}
 @media(max-width:360px){.av-feedback-checks{grid-template-columns:minmax(0,1fr)}}
+
+/* V2.4.10: scoped station-admin feedback; the member form is unchanged. */
+.av-feedback-admin{--feedback-ink:#153e32;--feedback-border:#d9e6de;--feedback-muted:#4f665d;display:grid;align-content:start;gap:.8rem;padding:clamp(.8rem,2.6vw,1.35rem);color:var(--feedback-ink);background:#fffefa;border-color:var(--feedback-border);box-shadow:none}
+.av-feedback-admin h2{margin:0;font-size:clamp(1.16rem,2vw,1.4rem);line-height:1.3;min-width:0}
+.av-feedback-admin-header{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.av-feedback-admin button,.av-feedback-admin select{box-sizing:border-box;min-height:2.75rem;max-width:100%;border-radius:.65rem;box-shadow:none}
+.av-feedback-admin .av-feedback-refresh{width:auto;flex:none;padding:.45rem .85rem;background:#f5faf6;color:var(--feedback-ink);border:1px solid #afc8ba;font-weight:650;white-space:nowrap}
+.av-feedback-status-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.3rem,1.4vw,.7rem);margin:0}
+.av-feedback-status-card{min-width:0;display:grid;gap:.35rem;padding:clamp(.5rem,1.7vw,.75rem);background:#fff;border:1px solid var(--feedback-border);border-radius:.65rem}
+.av-feedback-status-card dt{color:var(--feedback-muted);font-size:clamp(.72rem,1.55vw,.88rem);line-height:1.25}
+.av-feedback-status-card dd{margin:0;font-size:clamp(1.18rem,2.85vw,1.65rem);font-weight:750;line-height:1.12;font-variant-numeric:tabular-nums}
+.av-feedback-status-card[data-state=pending] dd{color:#8e4e18}
+.av-feedback-status-card[data-state=active] dd{color:#245d85}
+.av-feedback-status-card[data-state=done] dd{color:#216849}
+.av-feedback-status-card[data-state=declined] dd{color:#595b67}
+.av-feedback-admin .av-feedback-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:0}
+.av-feedback-admin .av-feedback-filters label{font-size:.9rem;gap:.28rem;color:var(--feedback-muted)}
+.av-feedback-admin .av-feedback-filters select{width:100%;min-width:0;padding-block:.35rem}
+.av-feedback-admin .av-feedback-meta{margin:0;line-height:1.45}
+.av-feedback-admin .av-feedback-meta:empty{display:none}
+.av-feedback-category-counts{display:flex;flex-wrap:wrap;gap:.38rem .75rem;padding:.45rem 0;color:var(--feedback-muted);font-size:.86rem}
+.av-feedback-admin .av-feedback-row,.av-feedback-admin-empty{margin:0;border:1px solid var(--feedback-border);border-radius:.65rem;background:#fafcf9;box-shadow:none}
+.av-feedback-admin .av-feedback-row{padding:.75rem}
+.av-feedback-admin-empty{padding:.85rem;color:var(--feedback-muted)}
+@media(max-width:359px){.av-feedback-status-card{padding:.44rem .35rem}}

@@ -1080,3 +1080,11 @@ html:has(body.av-interior){scrollbar-gutter:stable both-edges}
  .av-ops-board .av-ops-metric dd{font-size:1.25rem}
  .av-ops-board .av-ops-metric .av-ops-status,.av-ops-board .av-ops-metric .av-ops-stamp{font-size:.82rem}
 }
+
+/* V2.4.10 station operations dashboard only. */
+.av-ops-insights{display:grid;min-width:0;grid-template-columns:minmax(0,1fr);gap:.75rem;align-items:stretch}
+.av-ops-insights>.av-ops-section{align-content:start}
+.av-ops-insights .av-ops-rank-grid,.av-ops-insights .av-ops-features{grid-template-columns:minmax(0,1fr)}
+@media(min-width:850px){.av-ops-insights{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.av-ops-maintenance-alert:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .8rem;padding:.65rem .8rem;border:1px solid #e6c797;border-radius:.65rem;background:#fff9ef;color:#663c0d;font-size:.87rem;line-height:1.5}
+.av-ops-maintenance-alert a{color:inherit;font-weight:700;text-decoration:underline}

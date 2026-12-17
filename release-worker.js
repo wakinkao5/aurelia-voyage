@@ -1,1 +1,1 @@
-self.aureliaCacheVersion = "2.4.9-20261217-jp-cards"
+self.aureliaCacheVersion = "2.4.10-20261217-ops-ui"

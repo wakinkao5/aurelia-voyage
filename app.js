@@ -24,6 +24,7 @@ import {toolboxCatalog,toolboxCountries,toolboxFor,toolboxIcons} from './toolbox
 import {renderExchange} from './av-exchange.js'
 import {renderJapanGuideCards,renderJapanGuide} from './jp-travel-guide.js'
 import {renderFeedback,renderFeedbackAdmin} from './av-feedback.js'
+import {renderGuideMaintenanceAlert} from './jp-guide-maintenance.js'
 import {renderReleaseHistory,createUpdatePrompter} from './av-updates.js'
 import {install,isInstalled,platform} from './install.js'
 
@@ -875,9 +876,10 @@ async function operationsPage(){
   const uid=owner()
   const panel=card(el('p',{role:'status'},'正在讀取營運統計…'))
   panel.classList.add('av-ops-board')
-  const waiting=['累計註冊會員','目前在線／近 5 分鐘有操作','曾使用過系統','累計成功登入會員（已觀測下限）','今日新增會員','本月新增會員（依可取得紀錄）','今日活躍會員（DAU）','近30日活躍會員（MAU）','近30日新建旅遊書']
+  const waiting=['累計註冊會員','目前在線／近 5 分鐘有操作','累計曾使用會員','今日新增會員','本月新增會員（依可取得紀錄）','今日活躍會員（DAU）','近30日活躍會員（MAU）','近30日新建旅遊書']
   panel.append(el('dl',{class:'av-ops-grid'},waiting.map(label=>el('div',{class:'av-ops-metric tone-green'},el('dt',{},label),el('dd',{class:'av-ops-status'},'尚無資料')))))
-  main.append(panel,renderFeedbackAdmin({runtime:accountRuntime}))
+  const maintenanceAlert=renderGuideMaintenanceAlert(()=>view==='operations'&&owner()===uid&&operationsAllowed())
+  main.append(maintenanceAlert,panel,renderFeedbackAdmin({runtime:accountRuntime}))
   try{
     const r=await accountRuntime.operations.report().catch(e=>({today:taipeiDay(),activityReady:false,
       sources:{session:['verified-account-required','admin-required','session-changed'].includes(e?.message)?e.message:'read-failed'}}))
@@ -923,8 +925,7 @@ async function operationsPage(){
       if(view==='operations'&&panel.isConnected)opsPresenceTimer=setTimeout(pollOnline,60000)
     }
     const metrics=el('dl',{class:'av-ops-grid'},
-      metric('累計註冊會員',r.registered,'green'),onlineTile,metric('曾使用過系統',r.everUsed,'violet'),
-      metric('累計成功登入會員（已觀測下限）',r.signedIn,'blue',true),
+      metric('累計註冊會員',r.registered,'green'),onlineTile,metric('累計曾使用會員',r.everUsed,'violet'),
       metric('今日新增會員',r.newToday,'rose'),metric('本月新增會員（依可取得紀錄）',r.newThisMonth,'gold'),
       metric('今日活躍會員（DAU）',r.dailyActive,'green',true),
       metric('近30日活躍會員（MAU）',r.active30Days,'blue',true),metric('近30日新建旅遊書',r.booksCreated,'violet',true))
@@ -1011,7 +1012,7 @@ async function operationsPage(){
             el('strong',{},number(n)+' 人'))
         })))
       parts.push(chart)
-      if(r.activityReady!==false)parts.push(destinationsPanel,featurePanel)
+      if(r.activityReady!==false)parts.push(el('div',{class:'av-ops-insights'},destinationsPanel,featurePanel))
     }
     parts.push(row(action('重新整理',()=>go('operations')),action('返回設定',()=>go('settings'))))
     panel.replaceChildren(...parts)

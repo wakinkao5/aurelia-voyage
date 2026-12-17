@@ -1,4 +1,3 @@
-import {renderGuideMaintenanceAdmin} from './jp-guide-maintenance.js';
 import {ADMIN_EMAIL,taipeiDay} from './sync-lab/operations-metrics.js';
 
 export const feedbackCategories=Object.freeze([
@@ -183,23 +182,29 @@ export function renderFeedback({runtime}={}){
 }
 
 export function renderFeedbackAdmin({runtime}={}){
- const section=node('section',{class:'av-feedback av-ops-section','aria-labelledby':'av-feedback-admin-title'},
-   node('h2',{id:'av-feedback-admin-title'},'使用者意見管理'));
+ const section=node('section',{class:'av-feedback av-feedback-admin av-ops-section','aria-labelledby':'av-feedback-admin-title'});
  const uid=runtime?.current?.()?.uid,api=runtime?.feedback;
  if(!uid||runtime?.email?.toLowerCase()!==ADMIN_EMAIL||!api){section.hidden=true;return section;}
  const current=()=>section.isConnected&&runtime.current()?.uid===uid&&runtime.email?.toLowerCase()===ADMIN_EMAIL;
- const summary=node('div',{class:'av-feedback-counts','aria-live':'polite'});
+ const summary=node('div',{class:'av-feedback-category-counts'});
+ const totals=node('dl',{class:'av-feedback-status-grid','aria-label':'意見處理狀態統計','aria-live':'polite'});
+ const statusCells=new Map(feedbackStatuses.map(([code,label])=>{
+   const value=node('dd',{},'—');
+   totals.append(node('div',{class:'av-feedback-status-card','data-state':code},node('dt',{},label),value));
+   return [code,value];
+ }));
  const select=node('select',{'aria-label':'依狀態篩選'},
    node('option',{value:''},'全部狀態'),feedbackStatuses.map(([code,label])=>node('option',{value:code},label)));
  const category=node('select',{'aria-label':'依分類篩選'},
    node('option',{value:''},'全部分類'),feedbackCategories.map(([code,label])=>node('option',{value:code},label)));
- const refresh=node('button',{type:'button'},'更新意見');
+ const refresh=node('button',{type:'button',class:'av-feedback-refresh','aria-label':'重新整理會員意見'},'重新整理');
  const body=node('div',{class:'av-feedback-list'});
  const hint=paragraph('',{role:'status',class:'av-feedback-meta'});
  const stats=node('details',{},node('summary',{},'各分類件數'),summary);
  const filters=node('div',{class:'av-feedback-filters'},
-   node('label',{},'狀態',select),node('label',{},'分類',category),refresh);
- section.append(renderGuideMaintenanceAdmin(()=>runtime.current()?.uid===uid&&runtime.email?.toLowerCase()===ADMIN_EMAIL&&runtime.mode?.().canSync===true),hint,stats,filters,body);
+   node('label',{},'狀態',select),node('label',{},'分類',category));
+ const titleBar=node('div',{class:'av-feedback-admin-header'},node('h2',{id:'av-feedback-admin-title'},'會員意見管理'),refresh);
+ section.append(titleBar,totals,filters,hint,stats,body);
  let rows=[],loading=false,loaded=false;
  function preview(row){
    const title=node('summary',{},stateName(row)+'｜'+names(row)+'｜'+displayTime(row.createdAt));
@@ -238,13 +243,13 @@ export function renderFeedbackAdmin({runtime}={}){
    panel.append(editor);return panel;
  }
  function counts(){
-   summary.replaceChildren(node('p',{},'待處理 '+rows.filter(r=>r.state==='pending').length+' 件'),
-     ...feedbackCategories.map(([id,label])=>node('span',{},label+' '+rows.filter(r=>r.categories?.includes(id)).length+' 件')));
+   for(const [state,cell] of statusCells)cell.textContent=String(rows.filter(r=>r.state===state).length);
+   summary.replaceChildren(...feedbackCategories.map(([id,label])=>node('span',{},label+' '+rows.filter(r=>r.categories?.includes(id)).length+' 件')));
  }
  function draw(){
    if(!loaded)return;
    const shown=rows.filter(r=>(!select.value||r.state===select.value)&&(!category.value||r.categories?.includes(category.value)));
-   body.replaceChildren(...(shown.length?shown.map(preview):[paragraph('目前沒有符合條件的意見。')]));
+   body.replaceChildren(...(shown.length?shown.map(preview):[paragraph(rows.length?'目前沒有符合條件的意見。':'目前沒有會員意見。',{class:'av-feedback-admin-empty'})]));
  }
  async function load(){
    if(loading||!current())return;
