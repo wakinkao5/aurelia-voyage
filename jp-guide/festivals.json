@@ -5187,5 +5187,74 @@
     "detail": "各會場與場次詳細安排以官方公告為準。",
     "verified": "2026-12-17",
     "status": "announced"
+  },
+  {
+    "id": "jp-261217-abashiri-drift-ice",
+    "kind": "festival",
+    "country": "日本",
+    "title": "網走鄂霍次克流冰祭",
+    "original": "あばしりオホーツク流氷まつり",
+    "region": "北海道",
+    "prefecture": "北海道",
+    "city": "網走市",
+    "venue": "網走市商港碼頭特設會場",
+    "sourceUrl": "https://www.visit-hokkaido.jp/event/detail_11032.html",
+    "source": "北海道觀光振興機構",
+    "start": "2027-02-06",
+    "end": "2027-02-07",
+    "months": [
+      2
+    ],
+    "category": "其他特色活動",
+    "description": "以流冰為主題的網走冬季祭典，設有雪雕與冰雕。",
+    "detail": "節目時段及因天候異動以官方公告為準。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-monbetsu-drift-ice",
+    "kind": "festival",
+    "country": "日本",
+    "title": "紋別流冰祭",
+    "original": "もんべつ流氷まつり",
+    "region": "北海道",
+    "prefecture": "北海道",
+    "city": "紋別市",
+    "venue": "紋別市海洋公園 Garīya 活動廣場",
+    "sourceUrl": "https://www.visit-hokkaido.jp/event/detail_11126.html",
+    "source": "北海道觀光振興機構",
+    "start": "2027-02-11",
+    "end": "2027-02-14",
+    "months": [
+      2
+    ],
+    "category": "其他特色活動",
+    "description": "以天然冰雕為主角，另有冰雪遊憩與舞台活動。",
+    "detail": "節目時段及因天候異動以官方公告為準。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-nagano-tomyo",
+    "kind": "festival",
+    "country": "日本",
+    "title": "長野燈明祭",
+    "original": "第二十四回長野灯明まつり",
+    "region": "中部",
+    "prefecture": "長野縣",
+    "city": "長野市",
+    "venue": "善光寺及周邊",
+    "sourceUrl": "https://nagano-tomyo.com/",
+    "source": "長野燈明祭執行委員會",
+    "start": "2027-02-10",
+    "end": "2027-02-14",
+    "months": [
+      2
+    ],
+    "category": "冬季燈飾",
+    "description": "善光寺一帶以燈光展示傳達和平祈願。",
+    "detail": "節目時段及因天候異動以官方公告為準。",
+    "verified": "2026-12-17",
+    "status": "announced"
   }
 ]
