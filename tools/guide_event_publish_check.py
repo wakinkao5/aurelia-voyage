@@ -135,6 +135,12 @@ def valid_url(s, kind, region):
     if p.netloc == 'www.daimaru.co.jp' and (kind,region) == ('shopping','大阪府') and not p.query:
         if p.path in ('/shinsaibashi/artglorieux/tenran/2026/art/dec_nobuhiro-yoshijima_yuya-matsumoto_1/index.html','/umedamise/artgallery/'):
             return True
+    if kind == 'shopping' and not p.query:
+        if p.netloc == 'www.hankyu-dept.co.jp' and region == '福岡縣' and re.fullmatch(r'/hakata/shopnews/detail/(?:12719358|12720794|12721208)_1813\.html', p.path):
+            return True
+        sogo = {'神奈川縣':{'/yokohama/topics/valentine-2027'},'廣島縣':{'/hiroshima/topics/monthlysweets'},'埼玉縣':{'/omiya/topics/chiikawa-2612','/omiya/topics/flyingtiger-copenhagen-popup-2610'}}
+        if p.netloc == 'www.sogo-seibu.jp' and p.path in sogo.get(region,set()):
+            return True
     rule = SOURCE_RULES.get(p.netloc)
     return bool(rule and rule[:2] == (kind,region) and re.fullmatch(rule[2],p.path) and re.fullmatch(rule[3],p.query))
 

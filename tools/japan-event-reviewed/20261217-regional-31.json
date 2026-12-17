@@ -1,0 +1,208 @@
+[
+  {
+    "record": {
+      "id": "jp-261217-hakata-classic-camera",
+      "title": "博多阪急經典相機展售",
+      "original": "第8回クラシックカメラ博 in 博多",
+      "venue": "博多阪急 8 樓催場",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "九州",
+      "prefecture": "福岡縣",
+      "city": "福岡市",
+      "source": "博多阪急",
+      "sourceUrl": "https://www.hankyu-dept.co.jp/hakata/shopnews/detail/12719358_1813.html",
+      "start": "2027-01-13",
+      "end": "2027-01-18",
+      "months": [
+        1
+      ],
+      "description": "展售經典相機、數位相機、底片與相機配件。",
+      "detail": "末日 17:00 結束。",
+      "category": "百貨特色活動",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "第8回クラシックカメラ博in博多",
+      "8階催場",
+      "展示・販売"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-hakata-snoopy",
+      "title": "博多阪急史努比節",
+      "original": "博多スヌーピーフェスティバル",
+      "venue": "博多阪急 8 樓催場",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "九州",
+      "prefecture": "福岡縣",
+      "city": "福岡市",
+      "source": "博多阪急",
+      "sourceUrl": "https://www.hankyu-dept.co.jp/hakata/shopnews/detail/12720794_1813.html",
+      "start": "2026-12-26",
+      "end": "2027-01-11",
+      "months": [
+        12,
+        1
+      ],
+      "description": "販售史努比主題商品，部分體驗需預約。",
+      "detail": "1 月 1 日休店。",
+      "category": "百貨特色活動",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "博多スヌーピーフェスティバル",
+      "8階催場"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-hakata-space-market",
+      "title": "博多阪急星空夜市與插畫展售",
+      "original": "宙フェス夜市＆宙の絵師展 in博多",
+      "venue": "博多阪急 8 樓 Yutorie 活動室與 Art Ship",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "九州",
+      "prefecture": "福岡縣",
+      "city": "福岡市",
+      "source": "博多阪急",
+      "sourceUrl": "https://www.hankyu-dept.co.jp/hakata/shopnews/detail/12721208_1813.html",
+      "start": "2026-12-10",
+      "end": "2027-01-05",
+      "months": [
+        12,
+        1
+      ],
+      "description": "販售星空題材的創作者商品與插畫。",
+      "detail": "創作者會在展期輪換，依官網為準。",
+      "category": "百貨特色活動",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "宙フェス夜市＆宙の絵師展in博多",
+      "イベントルームAB",
+      "アートシップ"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-yokohama-chocolate",
+      "title": "橫濱崇光巧克力天堂 2027",
+      "original": "ヨコハマ チョコレートパラダイス 2027",
+      "venue": "橫濱崇光 6 樓特設會場",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "關東",
+      "prefecture": "神奈川縣",
+      "city": "橫濱市",
+      "source": "西武・崇光百貨",
+      "sourceUrl": "https://www.sogo-seibu.jp/yokohama/topics/valentine-2027",
+      "start": "2027-01-20",
+      "end": "2027-02-14",
+      "months": [
+        1,
+        2
+      ],
+      "description": "橫濱的情人節巧克力展售，集結多個品牌。",
+      "detail": "參展品牌和入場辦法依官網。",
+      "category": "百貨特色活動",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "ヨコハマチョコレートパラダイス2027",
+      "6階=特設会場"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-hiroshima-sogo-taneya",
+      "title": "廣島崇光 たねや和菓子特賣",
+      "original": "たねや 特別販売会",
+      "venue": "廣島崇光 地下 1 樓活動區 A",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "中國",
+      "prefecture": "廣島縣",
+      "city": "廣島市",
+      "source": "西武・崇光百貨",
+      "sourceUrl": "https://www.sogo-seibu.jp/hiroshima/topics/monthlysweets",
+      "start": "2026-12-01",
+      "end": "2027-01-11",
+      "months": [
+        12,
+        1
+      ],
+      "description": "期間限定和菓子特賣；以活動區 A 的這一檔為準。",
+      "detail": "最後一天 18:00 結束。",
+      "category": "百貨特色活動",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "たねや特別販売会",
+      "地下1階=イベントスペースA"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-omiya-chiikawa",
+      "title": "大宮崇光吉伊卡哇快閃店",
+      "original": "ちいかわ POP UP STORE",
+      "venue": "大宮崇光 7 樓催事場",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "關東",
+      "prefecture": "埼玉縣",
+      "city": "埼玉市",
+      "source": "西武・崇光百貨",
+      "sourceUrl": "https://www.sogo-seibu.jp/omiya/topics/chiikawa-2612",
+      "start": "2026-12-18",
+      "end": "2027-01-12",
+      "months": [
+        12,
+        1
+      ],
+      "description": "販售吉伊卡哇周邊、活動紀念商品。",
+      "detail": "1 月 1 日休館，部分日期須取入場整理券。",
+      "category": "百貨特色活動",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "ちいかわPOP UP STORE",
+      "7階=催事場"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-omiya-flying-tiger",
+      "title": "大宮崇光 Flying Tiger 北歐雜貨快閃",
+      "original": "Flying Tiger Copenhagen POP UP STORE",
+      "venue": "大宮崇光 7 樓特設會場",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "關東",
+      "prefecture": "埼玉縣",
+      "city": "埼玉市",
+      "source": "西武・崇光百貨",
+      "sourceUrl": "https://www.sogo-seibu.jp/omiya/topics/flyingtiger-copenhagen-popup-2610",
+      "start": "2026-10-16",
+      "end": "2027-01-10",
+      "months": [
+        10,
+        11,
+        12,
+        1
+      ],
+      "description": "丹麥雜貨品牌限期展售收納、廚房等小物。",
+      "detail": "年節營業時間依百貨公告。",
+      "category": "百貨特色活動",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "Flying Tiger Copenhagen POP UP STORE",
+      "7階特設会場"
+    ]
+  }
+]
