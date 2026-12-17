@@ -4168,5 +4168,86 @@
         "url": "https://tour.gwangju.go.kr/home/tour/info/history.cs?act=view&infoId=215"
       }
     ]
+  },
+  {
+    "id": "kr-festival-mapofac-new-year-concert-2027",
+    "title": "麻浦文化財團新年音樂會",
+    "original": "2027 마포문화재단 신년음악회",
+    "kind": "festival",
+    "category": "冬季藝文活動",
+    "venue": "麻浦藝術中心 Art Hall Mac",
+    "description": "19:30舉行新年音樂會，演出與購票資訊依主辦公告。",
+    "sourceUrl": "https://www.mfac.or.kr/performance/whole_view.jsp?page=1&pk_seq=2736&sc_b_category=17&sc_b_code=BOARD_1207683401",
+    "verified": "2026-12-18",
+    "evidence": "麻浦文化財團",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11440",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "麻浦區",
+    "start": "2027-01-21",
+    "end": "2027-01-21",
+    "sources": [
+      {
+        "name": "麻浦文化財團",
+        "url": "https://www.mfac.or.kr/performance/whole_view.jsp?page=1&pk_seq=2736&sc_b_category=17&sc_b_code=BOARD_1207683401"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-ntok-orchestra-new-year-2027",
+    "title": "韓國國立國樂管弦樂團新年音樂會",
+    "original": "국립국악관현악단 2027 신년 음악회",
+    "kind": "festival",
+    "category": "冬季藝文活動",
+    "venue": "韓國國立劇場日昇劇場（해오름극장）",
+    "description": "19:30由韓國國立國樂管弦樂團演出，節目與購票資訊依劇場公告。",
+    "sourceUrl": "https://www.ntok.go.kr/orchestra/pm/prfmng/performanceDetail.do?mi=21568&perfId=267215",
+    "verified": "2026-12-18",
+    "evidence": "韓國國立劇場",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11140",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "中區",
+    "start": "2027-01-08",
+    "end": "2027-01-08",
+    "sources": [
+      {
+        "name": "韓國國立劇場",
+        "url": "https://www.ntok.go.kr/orchestra/pm/prfmng/performanceDetail.do?mi=21568&perfId=267215"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-inje-year-end-trot-2026",
+    "title": "麟蹄歲末 Trot 音樂會",
+    "original": "송년 트로트 콘서트",
+    "kind": "festival",
+    "category": "冬季藝文活動",
+    "venue": "하늘내린센터 大表演廳",
+    "description": "17:00舉行以韓國 Trot 音樂為主的歲末演出。",
+    "sourceUrl": "https://www.inje.go.kr/egf/bp/board/meta/download?articleSeq=256294&metaDataID=FIELD_FILE_PDF#page=5",
+    "verified": "2026-12-18",
+    "evidence": "麟蹄郡",
+    "status": "announced",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51810",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "麟蹄郡",
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "sources": [
+      {
+        "name": "麟蹄郡",
+        "url": "https://www.inje.go.kr/egf/bp/board/meta/download?articleSeq=256294&metaDataID=FIELD_FILE_PDF#page=5"
+      }
+    ]
   }
 ]

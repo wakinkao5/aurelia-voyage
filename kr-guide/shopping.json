@@ -2256,5 +2256,32 @@
         "url": "https://itour.incheon.go.kr/thmtour/thmtour/detail.do?cotId=ITA26121609520599833"
       }
     ]
+  },
+  {
+    "id": "kr-shopping-coex-momsholicbaby-2027",
+    "title": "首爾 COEX 媽媽寶寶用品展",
+    "original": "2027 맘스홀릭베이비 페어",
+    "kind": "shopping",
+    "category": "主題展售",
+    "venue": "首爾 COEX A廳",
+    "description": "10:00至18:00，展出孕產及嬰幼兒用品。入場與活動資訊依主辦公告。",
+    "sourceUrl": "https://www.coex.co.kr/en/exhibitions/2027-momsholicbaby-fair/",
+    "verified": "2026-12-18",
+    "evidence": "COEX",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11680",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "江南區",
+    "start": "2027-01-14",
+    "end": "2027-01-17",
+    "sources": [
+      {
+        "name": "COEX",
+        "url": "https://www.coex.co.kr/en/exhibitions/2027-momsholicbaby-fair/"
+      }
+    ]
   }
 ]

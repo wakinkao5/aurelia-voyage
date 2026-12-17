@@ -5602,5 +5602,97 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270106-kyoto-okazaki-heian-market",
+    "title": "京都岡崎公園平安手作市集",
+    "original": "平安楽市（岡崎公園）",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "岡崎公園（平安神宮前）",
+    "start": "2027-01-06",
+    "end": "2027-01-06",
+    "description": "10:00至16:00，展售手工藝品與部分點心。不是另日舉辦的平安跳蚤市集。",
+    "detail": "10:00至16:00，展售手工藝品與部分點心。不是另日舉辦的平安跳蚤市集。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://ja.kyoto.travel/event/single.php?event_id=9216",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270110-nara-ekimae-naranosora-113",
+    "title": "奈良站前第113屆手作市集",
+    "original": "駅マエクラフト 奈良ノ空カラ 第113回",
+    "prefecture": "奈良縣",
+    "city": "奈良市",
+    "venue": "JR奈良站東口舊站舍前廣場",
+    "start": "2027-01-10",
+    "end": "2027-01-10",
+    "description": "10:00至18:00，在奈良站東口舉辦在地手作市集。",
+    "detail": "10:00至18:00，在奈良站東口舉辦在地手作市集。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://naranosora.jp/schedule.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270110-himeji-tegarayama-rakuichi",
+    "title": "姬路手柄山樂市樂座一月場",
+    "original": "てがらやま楽市楽座",
+    "prefecture": "兵庫縣",
+    "city": "姬路市",
+    "venue": "手柄山和平公園みんなのさくら廣場",
+    "start": "2027-01-10",
+    "end": "2027-01-10",
+    "description": "10:00至16:00，設有手作市集與親子活動。雨天取消。",
+    "detail": "10:00至16:00，設有手作市集與親子活動。雨天取消。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.himeji-kanko.jp/event/1984/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270109-himeji-calendar-market",
+    "title": "姬路新年日曆交換市集",
+    "original": "カレンダー市2027",
+    "prefecture": "兵庫縣",
+    "city": "姬路市",
+    "venue": "姬路站北側交流廣場（中央地下通道）",
+    "start": "2027-01-09",
+    "end": "2027-01-10",
+    "description": "兩天均為10:00至16:00，回收並轉送多餘的日曆。",
+    "detail": "兩天均為10:00至16:00，回收並轉送多餘的日曆。",
+    "kind": "shopping",
+    "category": "交換市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://hitonet-himeji.jp/information/page/2/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]
