@@ -5993,5 +5993,120 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270116-shiga-otsu-omi-jingu-market",
+    "title": "大津近江神宮手作市集",
+    "original": "近江神宮マルシェ“S”",
+    "prefecture": "滋賀縣",
+    "city": "大津市",
+    "venue": "近江神宮參道（神宮町1-1）",
+    "start": "2027-01-16",
+    "end": "2027-01-17",
+    "description": "兩日9:30至15:30，有手作作品與餐飲攤位；遇雨雪取消。",
+    "detail": "兩日9:30至15:30，有手作作品與餐飲攤位；遇雨雪取消。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.marches.sobile.co.jp/customer/oumi.php",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270116-shiga-otsu-wanwan-mall",
+    "title": "大津第一屆寵物主題市集",
+    "original": "第1回わんわんモールSHIGA",
+    "prefecture": "滋賀縣",
+    "city": "大津市",
+    "venue": "ABC Housing 琵琶湖大津王子飯店住宅展示場",
+    "start": "2027-01-16",
+    "end": "2027-01-17",
+    "description": "兩日10:00至16:00，為犬隻及飼主舉辦的主題市集。",
+    "detail": "兩日10:00至16:00，為犬隻及飼主舉辦的主題市集。",
+    "kind": "shopping",
+    "category": "季節限定市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://ameblo.jp/wanwan-mall/entry-12977840620.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270122-osaka-mydome-mineral-petit-market",
+    "title": "大阪天然礦石小市集",
+    "original": "ミネラルプチマルシェin大阪",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "MYDOME Osaka",
+    "start": "2027-01-22",
+    "end": "2027-01-24",
+    "description": "展售天然石、礦物、寶石及化石。22日13:00至18:00，23日10:00至17:00，24日10:00至16:00；每日閉場前30分鐘停止入場。",
+    "detail": "展售天然石、礦物、寶石及化石。22日13:00至18:00，23日10:00至17:00，24日10:00至16:00；每日閉場前30分鐘停止入場。",
+    "kind": "shopping",
+    "category": "限定展售",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.mineralshow.net/marche/%E3%83%9F%E3%83%8D%E3%83%A9%E3%83%AB%E3%83%97%E3%83%81%E3%83%9E%E3%83%AB%E3%82%B7%E3%82%A7in%E5%A4%A7%E9%98%AA-2/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270124-nara-ichigo-kingdom-craft-market",
+    "title": "奈良草莓王國手作市集",
+    "original": "いちごキングダム♡はぴたまマルシェ",
+    "prefecture": "奈良縣",
+    "city": "奈良市",
+    "venue": "奈良縣會展中心",
+    "start": "2027-01-24",
+    "end": "2027-01-24",
+    "description": "10:00至16:00，草莓主題與手作作品展售。",
+    "detail": "10:00至16:00，草莓主題與手作作品展售。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://event.nsa.pref.nara.jp/events/01M5HQ4ENPAJE5CYKAS0EVMME7",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270131-kyoto-ohigashi-hyakka-sosaku",
+    "title": "京都東本願寺前百貨創作祭",
+    "original": "百貨創作祭 京都 お東さん広場",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "東本願寺前「お東さん廣場」",
+    "start": "2027-01-31",
+    "end": "2027-01-31",
+    "description": "10:00至16:00，創作者展售自製工藝及作品，另安排手作體驗。",
+    "detail": "10:00至16:00，創作者展售自製工藝及作品，另安排手作體驗。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://100sosaku.com/regulation-ohigashisan-craftfesta/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]

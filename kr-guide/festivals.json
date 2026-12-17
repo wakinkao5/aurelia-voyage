@@ -4735,5 +4735,167 @@
         "url": "https://sema.seoul.go.kr/kr/whatson/exhibition/detail?exNo=1607616"
       }
     ]
+  },
+  {
+    "id": "kr-festival-daejeon-museum-joseon-seonbi-2627",
+    "title": "大田市立博物館《朝鮮士人的人生遊戲》",
+    "original": "조선 선비 인생게임",
+    "kind": "festival",
+    "category": "文化展演",
+    "venue": "大田市立博物館企劃展覽室",
+    "description": "展品呈現朝鮮時代士人求學、入仕及退隱等人生階段。",
+    "sourceUrl": "https://daejeon.go.kr/his/musDisplayList.do?displaySeq=159",
+    "verified": "2026-12-18",
+    "evidence": "大田市立博物館",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-25",
+    "cityId": "kr-30200",
+    "region": "忠清地區",
+    "province": "大田廣域市",
+    "city": "儒城區",
+    "start": "2026-11-05",
+    "end": "2027-03-31",
+    "sources": [
+      {
+        "name": "大田市立博物館",
+        "url": "https://daejeon.go.kr/his/musDisplayList.do?displaySeq=159"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-daegu-ayang-year-of-sheep-2627",
+    "title": "大邱阿陽藝廊丁未新年羊畫展",
+    "original": "2027 정미년 새해맞이 양 그림전",
+    "kind": "festival",
+    "category": "文化展演",
+    "venue": "阿陽藝術中心阿陽藝廊",
+    "description": "地方藝術家以羊為題創作，並規劃民畫及賀卡體驗。",
+    "sourceUrl": "https://www.ayangarts.or.kr/contents/03_exhibit/exhibit.html?mode=view&no=10369&program_id=koweb_event&sub=exhibition",
+    "verified": "2026-12-18",
+    "evidence": "阿陽藝術中心",
+    "status": "announced",
+    "regionId": "kr-r06",
+    "provinceId": "kr-22",
+    "cityId": "kr-27140",
+    "region": "大邱・慶北地區",
+    "province": "大邱廣域市",
+    "city": "東區",
+    "start": "2026-12-23",
+    "end": "2027-01-10",
+    "sources": [
+      {
+        "name": "阿陽藝術中心",
+        "url": "https://www.ayangarts.or.kr/contents/03_exhibit/exhibit.html?mode=view&no=10369&program_id=koweb_event&sub=exhibition"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-daegu-dam-modern-portraits-2627",
+    "title": "大邱美術館《從畢卡索到琪琪・史密斯：現代性的肖像》",
+    "original": "피카소에서 키키 스미스까지 - 모더니티의 초상",
+    "kind": "festival",
+    "category": "文化展演",
+    "venue": "大邱美術館第1展覽室",
+    "description": "大邱美術館與法國里爾 LaM 共同策劃的展覽。",
+    "sourceUrl": "https://www.mcst.go.kr/site/s_culture/culture/cultureView.jsp?pRo=969&pSeq=77785",
+    "verified": "2026-12-18",
+    "evidence": "韓國文化體育觀光部",
+    "status": "announced",
+    "regionId": "kr-r06",
+    "provinceId": "kr-22",
+    "cityId": "kr-27260",
+    "region": "大邱・慶北地區",
+    "province": "大邱廣域市",
+    "city": "壽城區",
+    "start": "2026-11-17",
+    "end": "2027-03-14",
+    "sources": [
+      {
+        "name": "韓國文化體育觀光部",
+        "url": "https://www.mcst.go.kr/site/s_culture/culture/cultureView.jsp?pRo=969&pSeq=77785"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-acc-gwangju-forgotten-war-vr-2627",
+    "title": "光州亞洲文化殿堂《被遺忘的戰爭》VR 特展",
+    "original": "ACC 상호작용예술랩 창제작 특별전시 〈잊어버린 전쟁〉",
+    "kind": "festival",
+    "category": "文化展演",
+    "venue": "文化創造院綜合展覽5館",
+    "description": "以虛擬實境作品呈現韓戰的歷史視角。",
+    "sourceUrl": "https://www.acc.go.kr/main/exhibition.do?PID=0201&action=Read&bnkey=EM_0000010421",
+    "verified": "2026-12-18",
+    "evidence": "亞洲文化殿堂",
+    "status": "announced",
+    "regionId": "kr-r05",
+    "provinceId": "kr-24",
+    "cityId": "kr-12210",
+    "region": "光州・全南地區",
+    "province": "光州廣域市",
+    "city": "東區",
+    "start": "2026-12-18",
+    "end": "2027-02-09",
+    "sources": [
+      {
+        "name": "亞洲文化殿堂",
+        "url": "https://www.acc.go.kr/main/exhibition.do?PID=0201&action=Read&bnkey=EM_0000010421"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-seogwipo-soam-lee-ungno-2627",
+    "title": "西歸浦素菴紀念館《李應魯：狂熱的思念》特展",
+    "original": "소암기념관 개관기념전 「이응노, 미친 그리움」",
+    "kind": "festival",
+    "category": "文化展演",
+    "venue": "素菴紀念館（素菴路15號）",
+    "description": "李應魯的書畫與雕塑作品和素菴書法同展。",
+    "sourceUrl": "https://www.visitjeju.net/kr/festival/view?contentsid=CNTS_300000000015398&menuId=DOM_000001718007000000",
+    "verified": "2026-12-18",
+    "evidence": "濟州觀光公社",
+    "status": "announced",
+    "regionId": "kr-r08",
+    "provinceId": "kr-39",
+    "cityId": "kr-50130",
+    "region": "濟州地區",
+    "province": "濟州特別自治道",
+    "city": "西歸浦市",
+    "start": "2026-10-08",
+    "end": "2027-01-10",
+    "sources": [
+      {
+        "name": "濟州觀光公社",
+        "url": "https://www.visitjeju.net/kr/festival/view?contentsid=CNTS_300000000015398&menuId=DOM_000001718007000000"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-jeju-kim-manduk-record-2627",
+    "title": "濟州《金萬德：成為歷史紀錄的人》特展",
+    "original": "2026 김만덕기념관 기획전〈김만덕, 기록이 되다 - 김만덕을 기록한 사람들〉",
+    "kind": "festival",
+    "category": "文化展演",
+    "venue": "金萬德紀念館萬德藝廊1、2樓",
+    "description": "透過歷史文獻認識朝鮮時期濟州商人金萬德及其賑災事蹟。",
+    "sourceUrl": "https://m.visitjeju.net/kr/festival/view?contentsid=CNTS_300000000015131&menuId=DOM_000001718007000000",
+    "verified": "2026-12-18",
+    "evidence": "濟州觀光公社",
+    "status": "announced",
+    "regionId": "kr-r08",
+    "provinceId": "kr-39",
+    "cityId": "kr-50110",
+    "region": "濟州地區",
+    "province": "濟州特別自治道",
+    "city": "濟州市",
+    "start": "2026-10-22",
+    "end": "2027-01-31",
+    "sources": [
+      {
+        "name": "濟州觀光公社",
+        "url": "https://m.visitjeju.net/kr/festival/view?contentsid=CNTS_300000000015131&menuId=DOM_000001718007000000"
+      }
+    ]
   }
 ]
