@@ -4018,5 +4018,120 @@
     "detail": "開放時間與入場資訊依主辦公告。",
     "verified": "2026-12-17",
     "status": "announced"
+  },
+  {
+    "id": "jp-261217-night-kyoto-toji-hatsukobo",
+    "kind": "shopping",
+    "country": "日本",
+    "title": "京都東寺新年首場弘法市",
+    "original": "初弘法",
+    "region": "關西",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "東寺境內",
+    "sourceUrl": "https://ja.kyoto.travel/event/single.php?event_id=2498",
+    "source": "京都市觀光協會",
+    "start": "2027-01-21",
+    "end": "2027-01-21",
+    "months": [
+      1
+    ],
+    "category": "手作與創作者市集",
+    "description": "東寺新年的首場弘法市，攤位販售古物、陶器及地方產品。",
+    "detail": "近鐵東寺站可步行抵達。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-night-kyoto-higashi-handmade-dec",
+    "kind": "shopping",
+    "country": "日本",
+    "title": "京都東本願寺門前手作市集（12月）",
+    "original": "お東さん・手づくり門前市",
+    "region": "關西",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "東本願寺前市民綠地",
+    "sourceUrl": "https://www.kamigamo-tedukuriichi.com/publics/index/144/",
+    "source": "門前市主辦單位",
+    "start": "2026-12-18",
+    "end": "2026-12-18",
+    "months": [
+      12
+    ],
+    "category": "手作與創作者市集",
+    "description": "在東本願寺前的市民綠地逛手作攤位。",
+    "detail": "10:00–16:00；遇天候變動請查主辦方。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-night-kyoto-higashi-handmade-jan",
+    "kind": "shopping",
+    "country": "日本",
+    "title": "京都東本願寺門前手作市集（1月）",
+    "original": "お東さん・手づくり門前市",
+    "region": "關西",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "東本願寺前市民綠地",
+    "sourceUrl": "https://ja.kyoto.travel/event/single.php?event_id=9215",
+    "source": "京都市觀光協會",
+    "start": "2027-01-16",
+    "end": "2027-01-16",
+    "months": [
+      1
+    ],
+    "category": "手作與創作者市集",
+    "description": "京都站附近的手作選物市集，一月場次。",
+    "detail": "10:00–16:00；行前留意主辦方最新消息。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-night-osaka-art-market",
+    "kind": "shopping",
+    "country": "日本",
+    "title": "大阪藝術市集 2027",
+    "original": "OSAKA ART MARKET 2027",
+    "region": "關西",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "阪神梅田本店8樓會場",
+    "sourceUrl": "https://www.city.osaka.lg.jp/hodoshiryo/keizaisenryaku/0000688329.html",
+    "source": "大阪市",
+    "start": "2027-01-13",
+    "end": "2027-01-18",
+    "months": [
+      1
+    ],
+    "category": "手作與創作者市集",
+    "description": "現代藝術作品展售，另有藝術家座談及現場創作。",
+    "detail": "部分節目有指定時間，請查大阪市公告。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-night-kobe-kiito-creators",
+    "kind": "shopping",
+    "country": "日本",
+    "title": "神戶 KIITO 藝術工藝市集",
+    "original": "ツクルヒトタチ博in神戸KIITO2026",
+    "region": "關西",
+    "prefecture": "兵庫縣",
+    "city": "神戶市",
+    "venue": "神戶設計創意中心 KIITO",
+    "sourceUrl": "https://www.feel-kobe.jp/event/39077/",
+    "source": "神戶觀光局",
+    "start": "2026-12-19",
+    "end": "2026-12-20",
+    "months": [
+      12
+    ],
+    "category": "手作與創作者市集",
+    "description": "創作者直接販售木工、陶器、飾品及插畫，另有現場創作及手作活動。",
+    "detail": "各活動及體驗場次以主辦方公告為準。",
+    "verified": "2026-12-17",
+    "status": "announced"
   }
 ]

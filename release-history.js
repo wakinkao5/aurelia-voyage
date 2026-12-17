@@ -1,6 +1,9 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.4.14',date:'2026-12-17',title:'日本夜間資料首批',material:false,sections:{
+    '日本資料':['分批更新關西已核實的景點照片、資料及節慶購物資訊。保留原有景點、來源、會員及旅遊書。韓國景點沒有在這次發布。']
+  }},
   {version:'V2.4.13',date:'2026-12-17',title:'韓國節慶購物首批上架與九大分類統一',material:false,sections:{
     '韓國旅遊指南':['由探索世界與旅遊工具箱開啟相同節慶購物資料。可依月份、地區、城市、活動分類、狀態及語言搜尋，並保留返回前的篩選。'],
     '九大分類':['景點百科、行程靈感和詳細行程偏好統一分類卡片。保留各色、單選與複選；放大空心框與深綠底白勾的選取提示。']
