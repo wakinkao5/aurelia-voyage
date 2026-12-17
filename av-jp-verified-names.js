@@ -1777,5 +1777,29 @@ export const japanNameCorrections = {
     "pref": "06",
     "source": "https://yamadera-benibana.jp/experience/zh/yamadera/%E5%B1%B1%E5%AF%BA%E5%BE%8C%E8%97%A4%E7%BE%8E%E8%A1%93%E9%A4%A8/",
     "zh": "山寺後藤美術館"
+  },
+  "Q11437550": {
+    "local": "大湯環状列石",
+    "method": "official-tourism-name",
+    "original": "大湯環状列石",
+    "pref": "05",
+    "source": "https://jomon-japan.jp/zh-tw/learn/jomon-sites/oyu",
+    "zh": "大湯環狀列石"
+  },
+  "Q11450153": {
+    "local": "安の滝",
+    "method": "official-tourism-name",
+    "original": "安の滝",
+    "pref": "05",
+    "source": "https://www.tohokukanko.jp/zh_TW/attractions/detail_1778.html",
+    "zh": "安之瀑布"
+  },
+  "Q139888353": {
+    "local": "花火伝統文化継承資料館",
+    "method": "official-tourism-name",
+    "original": "花火伝統文化継承資料館",
+    "pref": "05",
+    "source": "https://www.tohokukanko.jp/zh_TW/attractions/detail_1007628.html",
+    "zh": "煙火傳統文化繼承博物館 Hanabi-amu"
   }
 };
