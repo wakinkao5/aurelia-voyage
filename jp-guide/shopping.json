@@ -6961,5 +6961,28 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270204-kobe-hyogo-fukinuke-market-13",
+    "title": "兵庫站前第13回吹拂市集（2月首場）",
+    "original": "第13回 吹きぬけマルシェ",
+    "prefecture": "兵庫縣",
+    "city": "神戶市",
+    "venue": "JR兵庫站前キャナルタウン廣場",
+    "start": "2027-02-04",
+    "end": "2027-02-04",
+    "description": "2月首場10:00至17:00；其餘日子為分開舉辦的場次，不是連續檔期。",
+    "detail": "2月首場10:00至17:00；其餘日子為分開舉辦的場次，不是連續檔期。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      2
+    ],
+    "sourceUrl": "https://lohas-park.jp/event/kiji6357/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]
