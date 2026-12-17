@@ -7031,5 +7031,113 @@
         "url": "https://www.aci.or.kr/main/show/view.do?SHOW_IDX=14289"
       }
     ]
+  },
+  {
+    "id": "kr-festival-goyang-baek-daydream-270109",
+    "title": "高陽白智榮巡演《白日夢》",
+    "original": "백지영 전국투어 콘서트 [백일몽]-고양",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "高陽 Aram Nuri Aram 劇場",
+    "description": "場館公告 18:00 開演，為售票演出。",
+    "sourceUrl": "https://www.artgy.or.kr/PF/PF0201V.aspx?showid=0000008509",
+    "verified": "2026-12-18",
+    "evidence": "高陽文化財團",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41285",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "高陽市 · Ilsandong-gu",
+    "start": "2027-01-09",
+    "end": "2027-01-09",
+    "sources": [
+      {
+        "name": "高陽文化財團",
+        "url": "https://www.artgy.or.kr/PF/PF0201V.aspx?showid=0000008509"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-goyang-flower-secret-270123",
+    "title": "高陽舞台劇《花的祕密》",
+    "original": "연극[꽃의 비밀]",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "高陽 Oullim Nuri Byeolmorae 劇場",
+    "description": "官方公告 1 月 23 日有 14:00 與 18:00 兩場；24 日為 14:00。購票狀態依場館公告。",
+    "sourceUrl": "https://artgy.or.kr/PF/PF0201V.aspx?showid=0000008512",
+    "verified": "2026-12-18",
+    "evidence": "高陽文化財團",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41281",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "高陽市 · Deokyang-gu",
+    "start": "2027-01-23",
+    "end": "2027-01-24",
+    "sources": [
+      {
+        "name": "高陽文化財團",
+        "url": "https://artgy.or.kr/PF/PF0201V.aspx?showid=0000008512"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-goyang-voice-world-270123",
+    "title": "高陽《用聲音畫出世界：강수진》",
+    "original": "강수진 인데요？(목소리로 세상을 그리는 남자)",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "高陽 Oullim Nuri Oullim 劇場",
+    "description": "主辦公告 14:00 及 18:00 兩場。場地為 Oullim 劇場，不是園區內的 Byeolmorae 劇場。",
+    "sourceUrl": "https://www.artgy.or.kr/PF/PF0201V.aspx?showid=0000008504",
+    "verified": "2026-12-18",
+    "evidence": "高陽文化財團",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41281",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "高陽市 · Deokyang-gu",
+    "start": "2027-01-23",
+    "end": "2027-01-23",
+    "sources": [
+      {
+        "name": "高陽文化財團",
+        "url": "https://www.artgy.or.kr/PF/PF0201V.aspx?showid=0000008504"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-goyang-universe-magic-270130",
+    "title": "高陽親子《宇宙魔術秀：想像篇》",
+    "original": "우주매직쇼 - 상상편",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "高陽 Oullim Nuri Byeolmorae 劇場",
+    "description": "場館公告兩日皆有 11:00、14:00 兩場，入場年齡及票務以官方公告為準。",
+    "sourceUrl": "https://m.artgy.or.kr/Ticket/Performance/Details?performanceId=10789",
+    "verified": "2026-12-18",
+    "evidence": "高陽文化財團",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41281",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "高陽市 · Deokyang-gu",
+    "start": "2027-01-30",
+    "end": "2027-01-31",
+    "sources": [
+      {
+        "name": "高陽文化財團",
+        "url": "https://m.artgy.or.kr/Ticket/Performance/Details?performanceId=10789"
+      }
+    ]
   }
 ]

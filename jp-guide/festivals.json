@@ -10881,5 +10881,81 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-261222-kyoto-national-tea-wares",
+    "title": "京都國立博物館茶道具特展",
+    "original": "特集展示 茶の湯の道具と次第",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "京都國立博物館",
+    "start": "2026-12-22",
+    "end": "2027-03-22",
+    "description": "京都國立博物館以茶具和茶席程序為主題的特展；實際可參觀日請核對館曆。",
+    "detail": "京都國立博物館以茶具和茶席程序為主題的特展；實際可參觀日請核對館曆。",
+    "kind": "festival",
+    "category": "文化展覽",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      12,
+      1,
+      2,
+      3
+    ],
+    "sourceUrl": "https://www.kyohaku.go.jp/jp/exhibitions/feature/b/2026_tea/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261219-nara-heijo-wasai",
+    "title": "奈良平城宮古都和裁特展",
+    "original": "企画展 古都・奈良の和裁展",
+    "prefecture": "奈良縣",
+    "city": "奈良市",
+    "venue": "平城宮跡歷史公園 平城宮いざない館企劃展示室",
+    "start": "2026-12-19",
+    "end": "2027-04-04",
+    "description": "以日本傳統和服剪裁及縫製技藝為主題。12 月 29 日至 1 月 1 日休館；2 月起週一休館，遇假日另依館方公告。",
+    "detail": "以日本傳統和服剪裁及縫製技藝為主題。12 月 29 日至 1 月 1 日休館；2 月起週一休館，遇假日另依館方公告。",
+    "kind": "festival",
+    "category": "文化展覽",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
+    "sourceUrl": "https://www.heijo-park.jp/event/wasai/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270101-kyoto-kizugawa-gansenji",
+    "title": "京都木津川岩船寺秘佛特別公開",
+    "original": "秘仏特別公開（岩船寺）",
+    "prefecture": "京都府",
+    "city": "木津川市",
+    "venue": "岩船寺",
+    "start": "2027-01-01",
+    "end": "2027-01-15",
+    "description": "岩船寺位於京都府木津川市加茂町。特別公開公告 09:00 至 16:00，最終受理 15:45。",
+    "detail": "岩船寺位於京都府木津川市加茂町。特別公開公告 09:00 至 16:00，最終受理 15:45。",
+    "kind": "festival",
+    "category": "傳統文化",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://inori.nara-kankou.or.jp/inori/hihou/gansenji/event/pzbjnu0t1t/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]
