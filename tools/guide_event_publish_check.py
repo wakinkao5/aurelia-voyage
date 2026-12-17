@@ -42,6 +42,11 @@ def identity(s):
     return re.sub(r'[^\w]', '', normalize(s))
 
 SOURCE_RULES = {
+    'www.jroitacity.jp': ('shopping','大分縣',r'/newsevent/detail/(?:index261208_3|index_cd-000409)\.html',''),
+    'tsukuba.aeonmall.jp': ('shopping','茨城縣',r'/event/(?:cb9b1daa-c50a-44fd-a5c1-ed39f0d88aee|c37785ba-8d8f-4b7a-9a70-2a1dd2108243)',''),
+    'kofushowa.aeonmall.jp': ('shopping','山梨縣',r'/event/(?:c7e8cf3b-5728-4a09-838a-579faec77dc3|e26e50bb-1f07-451c-a3f9-1fafd6d215bc)',''),
+    'www.aeon.jp': ('shopping','鳥取縣',r'/sc/hiezu/event/event_e96612_as\.html',''),
+    'toin.aeonmall.jp': ('shopping','三重縣',r'/event/(?:8800a372-830a-4a95-bae5-ac9cf17908ea|fa6aad47-514d-4955-83df-f1a6b5eda2f6)',''),
     'date.aeonmall.jp': ('shopping','福島縣',r'/event/(?:b6e0906a-1905-4c26-bdee-a459f6829a1a|4de906e7-8364-4d9f-a377-17f49461d4b9)',''),
     'toki.aeonmall.jp': ('shopping','岐阜縣',r'/event/(?:fbd51eed-f027-4845-85c7-cae2347721b4|268b2144-cfe2-4914-9ad5-e660c758b799)',''),
     'www.jrkumamotocity.com': ('shopping','熊本縣',r'/newsevent/detail/index_cd-000(?:637|671|688)\.html',''),
