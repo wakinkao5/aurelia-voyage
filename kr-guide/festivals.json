@@ -3457,5 +3457,125 @@
         "url": "https://www.mcst.go.kr/site/s_culture/festival/festivalView.jsp?pRo=2&pSeq=13470"
       }
     ]
+  },
+  {
+    "id": "kr-festival-buan-byeonsan-sunset-2026",
+    "title": "扶安邊山送夕陽祭",
+    "original": "2026 변산해넘이축제",
+    "kind": "festival",
+    "category": "跨年活動",
+    "venue": "邊山海水浴場一帶",
+    "description": "扶安郡12月31日在邊山海水浴場舉辦年末送夕陽祭；此場為日落活動，不包含隔日各地迎曙光活動。",
+    "sourceUrl": "https://www.buan.go.kr/tour/board/view.buan?boardId=BBS_0000295&dataSid=372895&menuCd=DOM_000000210001005000",
+    "verified": "2026-12-18",
+    "evidence": "扶安郡觀光課公告＋扶安郡活動資訊",
+    "status": "announced",
+    "regionId": "kr-r04",
+    "provinceId": "kr-35",
+    "cityId": "kr-52800",
+    "region": "全北地區",
+    "province": "全北特別自治道",
+    "city": "扶安郡",
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "sources": [
+      {
+        "name": "扶安郡觀光課公告",
+        "url": "https://www.buan.go.kr/tour/board/view.buan?boardId=BBS_0000295&dataSid=372895&menuCd=DOM_000000210001005000"
+      },
+      {
+        "name": "扶安郡活動資訊",
+        "url": "https://www.buan.go.kr/tour/index.buan?menuCd=DOM_000000210001007000"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-seoul-magok-wish-village-2026",
+    "title": "首爾麻谷許願村冬季燈飾",
+    "original": "2026 마곡위시빌리지",
+    "kind": "festival",
+    "category": "燈光節",
+    "venue": "首爾鉢山站1號出口前廣場（麻谷文化街）",
+    "description": "鉢山站前廣場以聖誕樹與節慶燈飾布置，期間每日17:00–23:00點燈，免費參觀。",
+    "sourceUrl": "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=489",
+    "verified": "2026-12-18",
+    "evidence": "首爾市節慶入口及江西區主辦海報＋江西區文化觀光",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11500",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "江西區",
+    "start": "2026-11-27",
+    "end": "2026-12-28",
+    "sources": [
+      {
+        "name": "首爾市節慶入口及江西區主辦海報",
+        "url": "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=489"
+      },
+      {
+        "name": "江西區文化觀光",
+        "url": "https://www.gangseo.seoul.kr/munhwa/mh010211"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-seoul-yangjaecheon-snow-play-2026-27",
+    "title": "首爾良才川冬季雪上遊樂場",
+    "original": "2027 양재천 겨울눈놀이터",
+    "kind": "festival",
+    "category": "冬季活動",
+    "venue": "良才川游泳池（良才洞126-1）",
+    "description": "瑞草區冬季限定雪上遊樂場，設雪橇、雪地遊戲與冰壺等設施。通常10:00–17:00，週一休園；假日期間部分日期延長開放，請見區公所公告。",
+    "sourceUrl": "https://www.seocho.go.kr/site/seocho/ex/bbs/View.do?bcIdx=413161&cbIdx=57",
+    "verified": "2026-12-18",
+    "evidence": "瑞草區公所",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11650",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "瑞草區",
+    "start": "2026-12-12",
+    "end": "2027-02-21",
+    "sources": [
+      {
+        "name": "瑞草區公所",
+        "url": "https://www.seocho.go.kr/site/seocho/ex/bbs/View.do?bcIdx=413161&cbIdx=57"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-gyeongju-silla-new-year-bell-2026",
+    "title": "慶州新羅大鐘除夕敲鐘",
+    "original": "신라대종 제야의 종 타종식",
+    "kind": "festival",
+    "category": "跨年迎日",
+    "venue": "新羅大鐘鐘閣（慶州市太宗路767號）",
+    "description": "12月31日23:30起在新羅大鐘鐘閣舉行除夕活動，官方預告有市民與市立合唱團共同演出。",
+    "sourceUrl": "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4376",
+    "verified": "2026-12-18",
+    "evidence": "慶州市官方觀光＋慶州市12月官方活動專題",
+    "status": "announced",
+    "regionId": "kr-r06",
+    "provinceId": "kr-37",
+    "cityId": "kr-47130",
+    "region": "大邱・慶北地區",
+    "province": "慶尚北道",
+    "city": "慶州市",
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "sources": [
+      {
+        "name": "慶州市官方觀光",
+        "url": "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4376"
+      },
+      {
+        "name": "慶州市12月官方活動專題",
+        "url": "https://search.gyeongju.go.kr/tour/page.do?mnu_uid=4933"
+      }
+    ]
   }
 ]

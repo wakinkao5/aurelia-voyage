@@ -5138,5 +5138,28 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-261223-kobe-hankyu-woodcraft-popup",
+    "title": "神戶阪急手作木工雙品牌展售",
+    "original": "「S・Y工房」&「木箱館」期間限定ショップ",
+    "prefecture": "兵庫縣",
+    "city": "神戶市",
+    "venue": "神戶阪急本館5樓 Patio Stage 5",
+    "start": "2026-12-23",
+    "end": "2026-12-29",
+    "description": "兩間工房展售木雕、手繪木作、木盒與飾品，也有羊年主題作品。末日18:00結束。",
+    "detail": "兩間工房展售木雕、手繪木作、木盒與飾品，也有羊年主題作品。末日18:00結束。",
+    "kind": "shopping",
+    "category": "工藝展售",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      12
+    ],
+    "sourceUrl": "https://www.hankyu-dept.co.jp/kobe/shopnews/detail/12717643_2191.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]

@@ -1919,5 +1919,67 @@
         "url": "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=1004"
       }
     ]
+  },
+  {
+    "id": "kr-shopping-yeongju-time-travel-2026",
+    "title": "榮州老城時光旅行節",
+    "original": "영주로와 시간여행 페스타",
+    "kind": "shopping",
+    "category": "商圈活動",
+    "venue": "榮州路噴水池、紅色玩偶劇場周邊及老城商圈",
+    "description": "榮州老城商圈以過去、現在、未來為主題，安排老街探訪、復古小吃、手作與街頭表演。活動免費，部分商品另付費。",
+    "sourceUrl": "https://app.visitkorea.or.kr/kfes/detail/fstvlDetail.do?fstvlCntntsId=a311e2c1-1d8d-437b-bcc8-a88f23f3c205",
+    "verified": "2026-12-18",
+    "evidence": "韓國觀光公社＋榮州市官方行程",
+    "status": "announced",
+    "regionId": "kr-r06",
+    "provinceId": "kr-37",
+    "cityId": "kr-47210",
+    "region": "大邱・慶北地區",
+    "province": "慶尚北道",
+    "city": "榮州市",
+    "start": "2026-12-19",
+    "end": "2026-12-20",
+    "sources": [
+      {
+        "name": "韓國觀光公社",
+        "url": "https://app.visitkorea.or.kr/kfes/detail/fstvlDetail.do?fstvlCntntsId=a311e2c1-1d8d-437b-bcc8-a88f23f3c205"
+      },
+      {
+        "name": "榮州市官方行程",
+        "url": "https://www.yeongju.go.kr/open_content/mayor/page.do?mnu_uid=11901"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-cheongju-dongbu-year-end-2026",
+    "title": "清州東部倉庫年末市集",
+    "original": "2026 동부창고 함께 Day <연말정산>",
+    "kind": "shopping",
+    "category": "文創市集",
+    "venue": "清州市東部倉庫（德伐路30號）",
+    "description": "12月19、20日13:00–19:00，東部倉庫年末活動結合二手市集、書展和藝術體驗。各活動報名方式以主辦方為準。",
+    "sourceUrl": "https://dbchangko.org/sub.php?code=78&mode=view&no=352",
+    "verified": "2026-12-18",
+    "evidence": "東部倉庫主辦方公告＋清州市文化產業振興財團",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-33",
+    "cityId": "kr-43114",
+    "region": "忠清地區",
+    "province": "忠清北道",
+    "city": "清州市 · Cheongwon-gu",
+    "start": "2026-12-19",
+    "end": "2026-12-20",
+    "sources": [
+      {
+        "name": "東部倉庫主辦方公告",
+        "url": "https://dbchangko.org/sub.php?code=78&mode=view&no=352"
+      },
+      {
+        "name": "清州市文化產業振興財團",
+        "url": "https://cjculture.org/sub.php?code=13"
+      }
+    ]
   }
 ]
