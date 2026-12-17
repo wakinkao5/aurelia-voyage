@@ -118,6 +118,9 @@ def valid_url(s, kind, region):
         ids = {'13_1_20261105151315':'event-campaign','13_1_20261105152510':'event-campaign','13_1_20261105150716':'event-campaign','13_1_20261106102422':'ladies'}
         m = re.fullmatch(r'/kyoto/departmentstore/topics/(13_1_[0-9]{14})/',p.path)
         return bool(m and m[1] in ids and p.query == 'category=' + ids[m[1]])
+    if p.netloc == 'www.daimaru.co.jp' and (kind,region) == ('shopping','大阪府') and not p.query:
+        if p.path in ('/shinsaibashi/artglorieux/tenran/2026/art/dec_nobuhiro-yoshijima_yuya-matsumoto_1/index.html','/umedamise/artgallery/'):
+            return True
     rule = SOURCE_RULES.get(p.netloc)
     return bool(rule and rule[:2] == (kind,region) and re.fullmatch(rule[2],p.path) and re.fullmatch(rule[3],p.query))
 
@@ -184,6 +187,8 @@ def verify(entry, today):
     if urlsplit(u).netloc == 'www.kyohaku.go.jp':
         a, b = begin, end
         patterns.append(rf'(?<!\d){a.year}\(令和{a.year-2018}\)年{a.month}月{a.day}日' + DAY + RANGE + rf'{b.month}月{b.day}日' + DAY)
+    if u == 'https://www.daimaru.co.jp/umedamise/artgallery/' and (r['start'],r['end']) == ('2026-12-23','2027-01-12'):
+        patterns.append(r'(?<!\d)202612/23\(wed\)' + RANGE + r'20271/12\(tue\)[^。]{0,24}招福万来展')
     if not any(re.search(p,page) for p in patterns):
         return False, 'official exact date interval not matched'
     return True, 'official title, venue and interval matched'
