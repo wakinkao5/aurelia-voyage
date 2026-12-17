@@ -2847,5 +2847,117 @@
         "url": "https://furnex.kr/"
       }
     ]
+  },
+  {
+    "id": "kr-shopping-incheon-gocaf-2027-jan",
+    "title": "仁川 GOCAF 國際戶外露營暨休閒展",
+    "original": "2027 인천 고카프",
+    "kind": "shopping",
+    "category": "特色展售",
+    "venue": "仁川松島會展中心",
+    "description": "展出露營及戶外裝備、休閒車等用品。",
+    "sourceUrl": "https://gocaf.kr/exhibition-info/2027-incheon-gocaf-2/",
+    "verified": "2026-12-18",
+    "evidence": "GOCAF 主辦方＋松島會展中心",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-23",
+    "cityId": "kr-28185",
+    "region": "首都圈",
+    "province": "仁川廣域市",
+    "city": "延壽區",
+    "start": "2027-01-29",
+    "end": "2027-01-31",
+    "sources": [
+      {
+        "name": "GOCAF 主辦方",
+        "url": "https://gocaf.kr/exhibition-info/2027-incheon-gocaf-2/"
+      },
+      {
+        "name": "松島會展中心",
+        "url": "https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00016610&eventCd=E202702004"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-seoul-cat-show-at-season1-2027-feb",
+    "title": "首爾 Nyangnyang Punch 貓用品展（aT 第1季）",
+    "original": "2027 냥냥펀치 서울캣쇼 aT 시즌1",
+    "kind": "shopping",
+    "category": "特色展售",
+    "venue": "首爾 aT 中心",
+    "description": "貓用品展售及飼主講座，參展品牌與場次依主辦方公告。",
+    "sourceUrl": "https://www.cat-show.co.kr/page/page181",
+    "verified": "2026-12-18",
+    "evidence": "展覽主辦方",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11650",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "瑞草區",
+    "start": "2027-02-19",
+    "end": "2027-02-21",
+    "sources": [
+      {
+        "name": "展覽主辦方",
+        "url": "https://www.cat-show.co.kr/page/page181"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-seoul-park-golf-show-2027-jan",
+    "title": "首爾公園高爾夫展",
+    "original": "제1회 더파크골프쇼",
+    "kind": "shopping",
+    "category": "特色展售",
+    "venue": "首爾 SETEC 第1展覽室",
+    "description": "球桿、用品展示及體驗，不是同場館第2展覽室的恐龍活動。",
+    "sourceUrl": "https://setec.or.kr/front/schedule/view.do?sIdx=2335",
+    "verified": "2026-12-18",
+    "evidence": "SETEC 會展中心",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11680",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "江南區",
+    "start": "2027-01-22",
+    "end": "2027-01-24",
+    "sources": [
+      {
+        "name": "SETEC 會展中心",
+        "url": "https://setec.or.kr/front/schedule/view.do?sIdx=2335"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-seoul-landscape-garden-expo-2027-jan",
+    "title": "韓國園藝與景觀博覽會",
+    "original": "2027 대한민국 조경*정원 박람회",
+    "kind": "shopping",
+    "category": "特色展售",
+    "venue": "首爾 COEX Hall B1",
+    "description": "展出園藝與景觀用品；與同期其他展廳的建築展和藝術展分開。",
+    "sourceUrl": "https://www.coex.co.kr/exhibitions/2027-%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD-%EC%A1%B0%EA%B2%BD%EC%A0%95%EC%9B%90-%EB%B0%95%EB%9E%8C%ED%9A%8C/",
+    "verified": "2026-12-18",
+    "evidence": "COEX 官方行事曆",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11680",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "江南區",
+    "start": "2027-01-21",
+    "end": "2027-01-24",
+    "sources": [
+      {
+        "name": "COEX 官方行事曆",
+        "url": "https://www.coex.co.kr/exhibitions/2027-%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD-%EC%A1%B0%EA%B2%BD%EC%A0%95%EC%9B%90-%EB%B0%95%EB%9E%8C%ED%9A%8C/"
+      }
+    ]
   }
 ]

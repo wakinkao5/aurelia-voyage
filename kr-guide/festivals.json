@@ -5063,5 +5063,32 @@
         "url": "https://www.koreaboardgames.com/magazine/menuDetail?boardCd=news&postNo=966"
       }
     ]
+  },
+  {
+    "id": "kr-festival-seoul-dinosaur-reptile-expo-setec-2027-jan",
+    "title": "首爾恐龍與爬蟲體驗展",
+    "original": "공룡파충류박람회",
+    "kind": "festival",
+    "category": "親子體驗",
+    "venue": "首爾 SETEC 第2展覽室",
+    "description": "恐龍模型及親子互動展，參與細節依官方活動公告。",
+    "sourceUrl": "https://setec.or.kr/front/schedule/view.do?sIdx=2326",
+    "verified": "2026-12-18",
+    "evidence": "SETEC 會展中心",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11680",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "江南區",
+    "start": "2027-01-23",
+    "end": "2027-01-24",
+    "sources": [
+      {
+        "name": "SETEC 會展中心",
+        "url": "https://setec.or.kr/front/schedule/view.do?sIdx=2326"
+      }
+    ]
   }
 ]
