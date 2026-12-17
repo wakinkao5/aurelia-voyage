@@ -5615,5 +5615,36 @@
         "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156793593"
       }
     ]
+  },
+  {
+    "id": "kr-festival-seoul-national-theater-chunhyang-pansori-2027-mar",
+    "title": "韓國國立劇場盤索里《春香歌》全本演出",
+    "original": "국립창극단 완창판소리 3월 나윤영 《춘향가》 만정제",
+    "kind": "festival",
+    "category": "傳統藝文展演",
+    "venue": "首爾國立劇場月昇劇場（달오름극장）",
+    "description": "下午3時上演《春香歌》全本盤索里。票價、售票及入場規定以國立劇場公告為準。",
+    "sourceUrl": "https://www.ntok.go.kr/ntok/pm/prfmng/performanceDetail.do?mi=21014&perfId=267206&seasonType=1",
+    "verified": "2026-12-18",
+    "evidence": "韓國國立劇場演出資訊＋韓國國立劇場交通",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11140",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "中區",
+    "start": "2027-03-20",
+    "end": "2027-03-20",
+    "sources": [
+      {
+        "name": "韓國國立劇場演出資訊",
+        "url": "https://www.ntok.go.kr/ntok/pm/prfmng/performanceDetail.do?mi=21014&perfId=267206&seasonType=1"
+      },
+      {
+        "name": "韓國國立劇場交通",
+        "url": "https://www.ntok.go.kr/ntok/cm/cntnts/cntntsView.do?cntntsId=2500&mi=21041"
+      }
+    ]
   }
 ]
