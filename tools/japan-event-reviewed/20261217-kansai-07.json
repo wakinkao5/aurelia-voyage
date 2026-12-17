@@ -1,0 +1,60 @@
+[
+  {
+    "record": {
+      "id": "jp-261217-hankyu-newyear-market",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "大阪府",
+      "city": "大阪市",
+      "start": "2026-12-16",
+      "end": "2027-01-05",
+      "months": [
+        12,
+        1
+      ],
+      "category": "百貨特色活動",
+      "title": "梅田阪急新年裝飾市集",
+      "original": "お正月マーケット2027",
+      "venue": "阪急梅田本店 10 樓 SOUQ Park",
+      "sourceUrl": "https://www.hankyu-dept.co.jp/honten/shopnews/detail/12720566_2067.html",
+      "source": "阪急梅田本店官方",
+      "description": "選購新年擺飾、節慶器物及日本工藝品牌作品。",
+      "detail": "元旦及 1 月 2 日全館休館，實際販售日依官方。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "お正月マーケット2027",
+      "10F スークパーク"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-hankyu-housewares",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "大阪府",
+      "city": "大阪市",
+      "start": "2026-12-30",
+      "end": "2027-01-05",
+      "months": [
+        12,
+        1
+      ],
+      "category": "百貨特色活動",
+      "title": "梅田阪急跨年生活用品展售",
+      "original": "リビング用品のイベント情報 12月30日(水)～1月5日(火)",
+      "venue": "阪急梅田本店 7、8 樓生活用品區",
+      "sourceUrl": "https://www.hankyu-dept.co.jp/honten/shopnews/detail/12722031_2067.html",
+      "source": "阪急梅田本店官方",
+      "description": "從新年器皿、桌面用品到寢具，樓層有不同期間的展售。",
+      "detail": "元旦及 1 月 2 日全館休館，實際販售日依官方。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "リビング用品のイベント情報 12月30日(水)～1月5日(火)",
+      "7・8階 リビング用品"
+    ]
+  }
+]
