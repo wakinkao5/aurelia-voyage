@@ -1,0 +1,172 @@
+[
+  {
+    "record": {
+      "id": "jp-261217-yamaguchi-izutsuya-holiday-tea",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "中國",
+      "prefecture": "山口縣",
+      "city": "山口市",
+      "start": "2026-12-16",
+      "end": "2026-12-25",
+      "months": [
+        12
+      ],
+      "title": "山口井筒屋｜Basilur 冬季紅茶展售",
+      "original": "〈バシラーティー〉期間限定特別販売会",
+      "venue": "山口井筒屋 1 樓食品區電扶梯旁",
+      "sourceUrl": "https://www.izutsuya.co.jp/storelist/archives/43275965.html?shop=yamaguchi",
+      "source": "山口井筒屋官方",
+      "description": "以節慶送禮為主題，展售斯里蘭卡紅茶、禮盒與冬季限定茶款。",
+      "category": "百貨快閃",
+      "detail": "營業、商品與庫存資訊依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "〈バシラーティー〉期間限定特別販売会",
+      "山口店1階 食品側エスカレーター横催場"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-shimane-matsue-press-butter",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "中國",
+      "prefecture": "島根縣",
+      "city": "松江市",
+      "start": "2026-12-15",
+      "end": "2026-12-24",
+      "months": [
+        12
+      ],
+      "title": "松江站 Shamine｜Press Butter Sand 快閃",
+      "original": "PRESS BUTTER SAND",
+      "venue": "Shamine 松江 Doutor 咖啡前展售區",
+      "sourceUrl": "https://www.shamine.jp/matsue/event/detail.php?id=39496",
+      "source": "Shamine 松江官方",
+      "description": "松江站商場期間限定展售奶油夾心餅乾，最後一日提早結束。",
+      "category": "百貨快閃",
+      "detail": "營業、商品與庫存資訊依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "PRESS BUTTER SAND",
+      "シャミネ松江ドトールコーヒー前催事スペース"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-yamagata-christmas-market",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "東北",
+      "prefecture": "山形縣",
+      "city": "山形市",
+      "start": "2026-12-04",
+      "end": "2026-12-25",
+      "months": [
+        12
+      ],
+      "title": "山形站前耶誕市集",
+      "original": "山形クリスマスマーケット2026",
+      "venue": "山銀縣民會館活動廣場",
+      "sourceUrl": "https://www.visityamagata.jp/event-yamagata-christmas-market/",
+      "source": "山形官方觀光網站",
+      "description": "山形站前的耶誕市集，販售節慶甜點、熱飲與雜貨；週末依現場安排分流。",
+      "category": "節慶市集",
+      "detail": "營業、商品與庫存資訊依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "山形クリスマスマーケット2026",
+      "やまぎん県民ホール イベント広場"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-fukui-seibu-osechi",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "中部",
+      "prefecture": "福井縣",
+      "city": "福井市",
+      "start": "2026-10-21",
+      "end": "2026-12-20",
+      "months": [
+        10,
+        11,
+        12
+      ],
+      "title": "西武福井｜2027 年節料理預購",
+      "original": "西武・そごうのおせち 2027",
+      "venue": "西武福井店地下食品街特設櫃檯",
+      "sourceUrl": "https://www.sogo-seibu.jp/fukui/topics/osechi-2027",
+      "source": "西武福井店官方",
+      "description": "這筆是實體櫃檯受理日本年節料理預購的期間，取貨與配送安排另依各款公告。",
+      "category": "百貨快閃",
+      "detail": "營業、商品與庫存資訊依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "西武・そごうのおせち 2027",
+      "地階=食品街 特設カウンター"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-akita-aeon-sweets",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "東北",
+      "prefecture": "秋田縣",
+      "city": "秋田市",
+      "start": "2026-12-11",
+      "end": "2026-12-24",
+      "months": [
+        12
+      ],
+      "title": "秋田 AEON｜甜點 Rendezvous 快閃",
+      "original": "Sweets Rendezvous～スイーツランデヴー～",
+      "venue": "AEON MALL 秋田 1 樓 Oasis 前",
+      "sourceUrl": "https://akita.aeonmall.jp/event/747ea9db-ff6e-49bc-9964-eba8ba8a75ac",
+      "source": "AEON MALL 秋田官方",
+      "description": "耶誕檔期間限定甜點展售，最後一日提早結束。",
+      "category": "百貨快閃",
+      "detail": "營業、商品與庫存資訊依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "Sweets Rendezvous～スイーツランデヴー～",
+      "1F オアシス前"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-akita-aeon-xmas-market",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "東北",
+      "prefecture": "秋田縣",
+      "city": "秋田市",
+      "start": "2026-12-18",
+      "end": "2026-12-25",
+      "months": [
+        12
+      ],
+      "title": "秋田 AEON 耶誕市集",
+      "original": "クリスマスマーケット",
+      "venue": "AEON MALL 秋田 1 樓中央廣場",
+      "sourceUrl": "https://akita.aeonmall.jp/event/bd253930-9cc7-4b62-840b-310103b12968",
+      "source": "AEON MALL 秋田官方",
+      "description": "秋田商場中央廣場的耶誕攤位展售，不同日期出攤店家依官方名單。",
+      "category": "節慶市集",
+      "detail": "營業、商品與庫存資訊依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "クリスマスマーケット",
+      "1F セントラルコート"
+    ]
+  }
+]

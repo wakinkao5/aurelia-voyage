@@ -42,6 +42,11 @@ def identity(s):
     return re.sub(r'[^\w]', '', normalize(s))
 
 SOURCE_RULES = {
+    'www.izutsuya.co.jp': ('shopping','山口縣',r'/storelist/archives/43275965\.html','shop=yamaguchi'),
+    'www.shamine.jp': ('shopping','島根縣',r'/matsue/event/detail\.php','id=39496'),
+    'www.visityamagata.jp': ('shopping','山形縣',r'/event-yamagata-christmas-market/',''),
+    'www.sogo-seibu.jp': ('shopping','福井縣',r'/fukui/topics/osechi-2027',''),
+    'akita.aeonmall.jp': ('shopping','秋田縣',r'/event/(?:747ea9db-ff6e-49bc-9964-eba8ba8a75ac|bd253930-9cc7-4b62-840b-310103b12968)',''),
     'www.jroitacity.jp': ('shopping','大分縣',r'/newsevent/detail/(?:index261208_3|index_cd-000409)\.html',''),
     'tsukuba.aeonmall.jp': ('shopping','茨城縣',r'/event/(?:cb9b1daa-c50a-44fd-a5c1-ed39f0d88aee|c37785ba-8d8f-4b7a-9a70-2a1dd2108243)',''),
     'kofushowa.aeonmall.jp': ('shopping','山梨縣',r'/event/(?:c7e8cf3b-5728-4a09-838a-579faec77dc3|e26e50bb-1f07-451c-a3f9-1fafd6d215bc)',''),
