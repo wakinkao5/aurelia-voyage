@@ -5808,5 +5808,32 @@
         "url": "https://www.sangsangmadang.com/display/detail/3225"
       }
     ]
+  },
+  {
+    "id": "kr-festival-yeoncheon-austronesian-clothing-2627",
+    "title": "十三行博物館交流展：南島語族的服飾",
+    "original": "신베이시립십삼행박물관 교류전 《오스트로네시아의 의복》",
+    "kind": "festival",
+    "category": "傳統文化展覽",
+    "venue": "京畿道漣川郡全谷先史博物館地下1樓企劃展室",
+    "description": "新北市立十三行博物館與全谷先史博物館合作的免費展覽，介紹南島語族服飾、樹皮布及織造工藝。",
+    "sourceUrl": "https://jgpm.ggcf.kr/exhibitions/115",
+    "verified": "2026-12-18",
+    "evidence": "全谷先史博物館",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41800",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "漣川郡",
+    "start": "2026-12-01",
+    "end": "2027-03-31",
+    "sources": [
+      {
+        "name": "全谷先史博物館",
+        "url": "https://jgpm.ggcf.kr/exhibitions/115"
+      }
+    ]
   }
 ]
