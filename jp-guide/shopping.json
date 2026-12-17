@@ -6361,5 +6361,74 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270206-yamaguchi-ube-handmade-days",
+    "title": "宇部冬季手作市集",
+    "original": "ハンドメイドデイズ 宇部 2027 冬",
+    "prefecture": "山口縣",
+    "city": "宇部市",
+    "venue": "常盤公園 常盤湖水大廳",
+    "start": "2027-02-06",
+    "end": "2027-02-07",
+    "description": "原創手作商品市集。會場在宇部，不是門司港的春季場。",
+    "detail": "原創手作商品市集。會場在宇部，不是門司港的春季場。",
+    "kind": "shopping",
+    "category": "手作與創作者市集",
+    "country": "日本",
+    "region": "中國",
+    "months": [
+      2
+    ],
+    "sourceUrl": "https://handmadedays.jp/merchants/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270217-fukuoka-iwataya-feel-korea",
+    "title": "福岡岩田屋 FEELKOREA 韓國主題展售",
+    "original": "FEELKOREA",
+    "prefecture": "福岡縣",
+    "city": "福岡市",
+    "venue": "岩田屋本店本館7樓大催事場",
+    "start": "2027-02-17",
+    "end": "2027-02-23",
+    "description": "韓國主題展售，參展品牌以百貨後續公告為準。",
+    "detail": "韓國主題展售，參展品牌以百貨後續公告為準。",
+    "kind": "shopping",
+    "category": "限定展售",
+    "country": "日本",
+    "region": "九州",
+    "months": [
+      2
+    ],
+    "sourceUrl": "https://www.iwataya-mitsukoshi.mistore.jp/iwataya/event_calendar/feelkorea.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270228-kyoto-kamigyo-wagashi-market",
+    "title": "京都上京京菓子市集",
+    "original": "上京・京菓子マルシェ2027",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "同志社大學今出川校區良心館",
+    "start": "2027-02-28",
+    "end": "2027-02-28",
+    "description": "上京區京菓子店集中展售，預定11:00至16:00。參展名單及細節待區公所公告。",
+    "detail": "上京區京菓子店集中展售，預定11:00至16:00。參展名單及細節待區公所公告。",
+    "kind": "shopping",
+    "category": "地方物產展",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      2
+    ],
+    "sourceUrl": "https://www.city.kyoto.lg.jp/kamigyo/page/0000360254.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]

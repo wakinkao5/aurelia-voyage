@@ -9476,5 +9476,74 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270206-hokkaido-iwamizawa-dokayuki",
+    "title": "岩見澤豪雪祭",
+    "original": "第37回 IWAMIZAWA ドカ雪まつり",
+    "prefecture": "北海道",
+    "city": "岩見澤市",
+    "venue": "岩見澤站東市民廣場公園、活動大廳赤煉瓦",
+    "start": "2027-02-06",
+    "end": "2027-02-07",
+    "description": "有市民雪像及冬季攤位，觀光協會公告主會場及活動詳情。",
+    "detail": "有市民雪像及冬季攤位，觀光協會公告主會場及活動詳情。",
+    "kind": "festival",
+    "category": "冬季雪景及冰雪祭典",
+    "country": "日本",
+    "region": "北海道",
+    "months": [
+      2
+    ],
+    "sourceUrl": "https://iwamizawa-kankou.jp/news/4570/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270213-yamagata-yonezawa-uesugi-snow",
+    "title": "米澤上杉雪燈籠祭",
+    "original": "第50回上杉雪灯篭まつり",
+    "prefecture": "山形縣",
+    "city": "米澤市",
+    "venue": "上杉神社及傳國之杜一帶",
+    "start": "2027-02-13",
+    "end": "2027-02-14",
+    "description": "13日11:00至21:00，14日11:00至20:00，有雪燈籠及舞臺活動。12日試點燈非正式起日。",
+    "detail": "13日11:00至21:00，14日11:00至20:00，有雪燈籠及舞臺活動。12日試點燈非正式起日。",
+    "kind": "festival",
+    "category": "冬季雪景及冰雪祭典",
+    "country": "日本",
+    "region": "東北",
+    "months": [
+      2
+    ],
+    "sourceUrl": "https://www.city.yonezawa.yamagata.jp/event-list/R8/11993.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270220-akita-tazawako-snow",
+    "title": "田澤湖高原雪祭",
+    "original": "2027田沢湖高原雪まつり",
+    "prefecture": "秋田縣",
+    "city": "仙北市",
+    "venue": "田澤湖滑雪場特設會場（滑雪中心 Rera 停車場）",
+    "start": "2027-02-20",
+    "end": "2027-02-21",
+    "description": "雪祭舉行兩天，節目及天候影響以主辦公告為準。",
+    "detail": "雪祭舉行兩天，節目及天候影響以主辦公告為準。",
+    "kind": "festival",
+    "category": "冬季雪景及冰雪祭典",
+    "country": "日本",
+    "region": "東北",
+    "months": [
+      2
+    ],
+    "sourceUrl": "https://tazawako-kakunodate.com/events/15388/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]
