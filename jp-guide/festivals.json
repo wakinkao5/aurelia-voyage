@@ -8185,5 +8185,120 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270116-toyonaka-airport-snow-festival",
+    "title": "第9屆大阪國際機場雪祭",
+    "original": "第9回大阪国際空港雪まつり",
+    "prefecture": "大阪府",
+    "city": "豐中市",
+    "venue": "大阪國際機場南側立體停車場附近特設會場",
+    "start": "2027-01-16",
+    "end": "2027-01-17",
+    "description": "機場展出秋田橫手雪屋與男鹿生剝鬼等東北冬季文化。部分體驗有年齡或身高限制，以主辦方公告為準。",
+    "detail": "機場展出秋田橫手雪屋與男鹿生剝鬼等東北冬季文化。部分體驗有年齡或身高限制，以主辦方公告為準。",
+    "kind": "festival",
+    "category": "冬季雪景及冰雪祭典",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.city.toyonaka.osaka.jp/machi/kukou/kukou_topics/yukimaturi.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270116-nara-byakugoji-enma",
+    "title": "白毫寺閻魔參拜法會",
+    "original": "閻魔まいり法要",
+    "prefecture": "奈良縣",
+    "city": "奈良市",
+    "venue": "白毫寺（白毫寺町392）",
+    "start": "2027-01-16",
+    "end": "2027-01-16",
+    "description": "上午10時舉行新年參拜法會，與寺內奉祀的閻魔王有關。",
+    "detail": "上午10時舉行新年參拜法會，與寺內奉祀的閻魔王有關。",
+    "kind": "festival",
+    "category": "傳統文化祭典",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://narashikanko.or.jp/event/detail_10164.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270118-nara-saidaiji-kannon",
+    "title": "西大寺新年初觀音供",
+    "original": "初観音供",
+    "prefecture": "奈良縣",
+    "city": "奈良市",
+    "venue": "西大寺四王堂",
+    "start": "2027-01-18",
+    "end": "2027-01-18",
+    "description": "13:00舉行年初觀音祈禱法會，與同寺另一天的大茶盛不同。",
+    "detail": "13:00舉行年初觀音祈禱法會，與同寺另一天的大茶盛不同。",
+    "kind": "festival",
+    "category": "傳統文化祭典",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://narashikanko.or.jp/event/detail_10235.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270128-nara-jurin-in-goma",
+    "title": "十輪院新春初護摩祈禱",
+    "original": "新春初ごま大祈とう",
+    "prefecture": "奈良縣",
+    "city": "奈良市",
+    "venue": "十輪院（十輪院町27）",
+    "start": "2027-01-28",
+    "end": "2027-01-28",
+    "description": "13:00至16:00舉行新年護摩祈禱，寺方以佛教護摩儀式祈願。",
+    "detail": "13:00至16:00舉行新年護摩祈禱，寺方以佛教護摩儀式祈願。",
+    "kind": "festival",
+    "category": "傳統文化祭典",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://narashikanko.or.jp/event/detail_10296.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270123-nara-kasuga-tondo",
+    "title": "春日大社飛火野大燒納祭",
+    "original": "春日の大とんど",
+    "prefecture": "奈良縣",
+    "city": "奈良市",
+    "venue": "春日大社境內飛火野",
+    "start": "2027-01-23",
+    "end": "2027-01-23",
+    "description": "13:00至約18:00舉行小正月燒納儀式，注連繩等收件至16:30。祭火另供同晚的若草山燒山，本筆為白天的獨立儀式。",
+    "detail": "13:00至約18:00舉行小正月燒納儀式，注連繩等收件至16:30。祭火另供同晚的若草山燒山，本筆為白天的獨立儀式。",
+    "kind": "festival",
+    "category": "傳統文化祭典",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://narashikanko.or.jp/event/detail_10283.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]
