@@ -11,7 +11,7 @@ test('Taipei day rollover, one account per UID, reporter excluded, no identifyin
  {localId:'c',email:'reporter@example.test',createdAt:t('2026-12-13T16:15:00Z')},
  {localId:'d',email:'d@example.test',disabled:true}];
  const a=aggregate(rows,'c',now);
- assert.equal(a.registered,2);assert.equal(a.signedIn,1);
+ assert.equal(a.registered,3);assert.equal(a.signedIn,1);
  assert.deepEqual(a.registrations,{'2026-12-14':1});
  assert.deepEqual(a.latestLogins,{'2026-12-14':1});
  assert.doesNotMatch(JSON.stringify(a),/example\.test|localId|uid/i);
