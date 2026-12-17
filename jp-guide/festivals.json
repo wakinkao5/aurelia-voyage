@@ -3365,5 +3365,54 @@
   "description": "在灘區參與店家用餐後，可用手機掃描店內的 QR Code 集章。",
   "detail": "共 32 家參與。用 Be Kobe Fun+ 加入活動；集滿 5 枚可參加抽獎，申請截止日為 2 月 7 日，與集章截止日不同。各店營業時間以其官方公告為準。",
   "transport": "六甲道周邊為其中一個參與區域，請先核對店家名單。"
-}
+},
+  {
+    "kind": "festival",
+    "country": "日本",
+    "region": "關西",
+    "verified": "2026-12-17",
+    "id": "jp-kyoto-higashi-honganji-christmas-lantern-2026",
+    "title": "京都東本願寺聖誕天燈夜",
+    "original": "クリスマスナイト・スカイランタン in KYOTO",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "start": "2026-12-24",
+    "end": "2026-12-25",
+    "months": [
+      12
+    ],
+    "status": "announced",
+    "category": "聖誕及跨年活動",
+    "venue": "東本願寺前・お東さん廣場",
+    "source": "京都市官方觀光 Navi",
+    "sourceUrl": "https://ja.kyoto.travel/event/single.php?event_id=15957",
+    "description": "京都站附近的聖誕市集，兩天皆有攤位與餐車，天燈只在 12 月 25 日晚間施放。",
+    "detail": "兩天皆為 15:00–20:00。24 日是前夜祭，25 日 19:30 施放天燈。入場免費，天燈體驗另付費，主辦方公告預售已完售；遇惡劣天候可能取消。",
+    "transport": "自 JR 京都站步行約 5–7 分鐘，或自地下鐵五條站步行約 5 分鐘。"
+  },
+  {
+    "kind": "festival",
+    "country": "日本",
+    "region": "關西",
+    "verified": "2026-12-17",
+    "id": "jp-osaka-namba-gachagacha-exhibition-2026-27",
+    "title": "大阪難波扭蛋展",
+    "original": "ガチャガチャ展 in 大阪",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "start": "2026-12-03",
+    "end": "2027-01-12",
+    "months": [
+      12,
+      1
+    ],
+    "status": "active",
+    "category": "其他特色活動",
+    "venue": "難波 SkyO 7 樓會議展覽廳",
+    "source": "電視大阪官方活動頁",
+    "sourceUrl": "https://www.tv-osaka.co.jp/event/gacha/",
+    "description": "日本扭蛋 60 週年巡迴展的最終站，設有大阪限定展示與問答活動。",
+    "detail": "10:00–19:00（18:30 停止入場），2027 年 1 月 1 日休館。一般票 1,500 日圓，現場當日票僅收現金。",
+    "transport": "會場直通南海電鐵難波站。"
+  }
 ]
