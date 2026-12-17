@@ -2229,5 +2229,32 @@
         "url": "https://www.wonju.go.kr/media/selectBbsNttView.do?bbsNo=145&key=3450&nttNo=497477&pageIndex=1&pageUnit=50&searchCnd=all"
       }
     ]
+  },
+  {
+    "id": "kr-shopping-incheon-lotte-dream-light-garden-2026",
+    "title": "仁川樂天百貨夢想光之花園聖誕市集",
+    "original": "롯데백화점 인천점 드림 라이트 가든 크리스마스 마켓",
+    "kind": "shopping",
+    "category": "聖誕市集",
+    "venue": "樂天百貨仁川店1樓中央廣場",
+    "description": "仁川店的冬季市集與燈飾在一樓中央廣場。不是首爾蠶室店的同品牌活動；展售與體驗依仁川店公告。",
+    "sourceUrl": "https://itour.incheon.go.kr/thmtour/thmtour/detail.do?cotId=ITA26121609520599833",
+    "verified": "2026-12-18",
+    "evidence": "仁川觀光",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-23",
+    "cityId": "kr-28177",
+    "region": "首都圈",
+    "province": "仁川廣域市",
+    "city": "彌鄒忽區",
+    "start": "2026-11-06",
+    "end": "2026-12-31",
+    "sources": [
+      {
+        "name": "仁川觀光",
+        "url": "https://itour.incheon.go.kr/thmtour/thmtour/detail.do?cotId=ITA26121609520599833"
+      }
+    ]
   }
 ]

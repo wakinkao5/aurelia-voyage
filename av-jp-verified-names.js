@@ -1993,5 +1993,13 @@ export const japanNameCorrections = {
     "pref": "32",
     "source": "https://www.japan.travel/tw/spot/2310/",
     "zh": "仁摩砂之博物館"
+  },
+  "Q9047014": {
+    "local": "植田正治写真美術館",
+    "method": "official-tourism-name",
+    "original": "植田正治写真美術館",
+    "pref": "31",
+    "source": "https://www.japan.travel/tw/spot/939/",
+    "zh": "植田正治寫真美術館"
   }
 };

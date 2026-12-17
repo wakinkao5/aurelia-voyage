@@ -4110,5 +4110,63 @@
         "url": "https://classicbusan.busan.go.kr/product/ko/performance/253335"
       }
     ]
+  },
+  {
+    "id": "kr-festival-gumi-new-hope-countdown-2027",
+    "title": "龜尾新希望跨年倒數",
+    "original": "2027 구미시 새희망 카운트다운",
+    "kind": "festival",
+    "category": "跨年活動",
+    "venue": "東洛公園廣場",
+    "description": "12月31日19:00至翌日01:00，於東洛公園廣場舉辦跨年活動。",
+    "sourceUrl": "https://www.gumi.go.kr/portal/board/post/view.do?bcIdx=1&idx=845368&mid=0401020000",
+    "verified": "2026-12-18",
+    "evidence": "龜尾市",
+    "status": "announced",
+    "regionId": "kr-r06",
+    "provinceId": "kr-37",
+    "cityId": "kr-47190",
+    "region": "大邱・慶北地區",
+    "province": "慶尚北道",
+    "city": "龜尾市",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "sources": [
+      {
+        "name": "龜尾市",
+        "url": "https://www.gumi.go.kr/portal/board/post/view.do?bcIdx=1&idx=845368&mid=0401020000"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-gwangju-new-year-civic-2027",
+    "title": "光州送舊迎新市民節",
+    "original": "송신년 시민축제",
+    "kind": "festival",
+    "category": "跨年活動",
+    "venue": "5・18民主廣場",
+    "description": "光州官方活動行事曆公告在5・18民主廣場舉辦。活動時段及節目以主辦方最新公告為準。",
+    "sourceUrl": "https://tour.gwangju.go.kr/home/sub.cs?m=347",
+    "verified": "2026-12-18",
+    "evidence": "光州觀光＋光州觀光場地",
+    "status": "announced",
+    "regionId": "kr-r05",
+    "provinceId": "kr-24",
+    "cityId": "kr-12210",
+    "region": "光州・全南地區",
+    "province": "光州廣域市",
+    "city": "東區",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "sources": [
+      {
+        "name": "光州觀光",
+        "url": "https://tour.gwangju.go.kr/home/sub.cs?m=347"
+      },
+      {
+        "name": "光州觀光場地",
+        "url": "https://tour.gwangju.go.kr/home/tour/info/history.cs?act=view&infoId=215"
+      }
+    ]
   }
 ]
