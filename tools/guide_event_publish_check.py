@@ -42,6 +42,11 @@ def identity(s):
     return re.sub(r'[^\w]', '', normalize(s))
 
 SOURCE_RULES = {
+    'oyou.co.jp': ('shopping','鳥取縣',r'/event/9076/',''),
+    'expo2027yokohama.or.jp': ('festival','神奈川縣',r'/about/overview/',''),
+    'suigosai.com': ('festival','島根縣',r'/news/post-4268/',''),
+    'katakaimachi-enkakyokai.info': ('festival','新潟縣',r'/enka_info\.html',''),
+    'www.yosakoi-soran.jp': ('festival','北海道',r'/news/sankayoukou_36th\.html',''),
     'www.izutsuya.co.jp': ('shopping','山口縣',r'/storelist/archives/43275965\.html','shop=yamaguchi'),
     'www.shamine.jp': ('shopping','島根縣',r'/matsue/event/detail\.php','id=39496'),
     'www.visityamagata.jp': ('shopping','山形縣',r'/event-yamagata-christmas-market/',''),
@@ -117,6 +122,7 @@ def date_patterns(start, end, require_year):
         y = str(x.year) + '年'
         if x.year >= 2020:
             y = '(?:' + y + rf'|令和{x.year-2018}年\({x.year}年\))'
+        if year_required: y += '(?:は)?'
         if not year_required: y = '(?:' + y + ')?'
         return rf'(?<!\d){y}0?{x.month}月0?{x.day}日' + DAY
     if a == b:
@@ -163,7 +169,10 @@ def verify(entry, today):
     page = normalize(''.join(Text(blob.decode('utf-8','replace')).parts))
     if any(normalize(n) not in page for n in entry['needles']):
         return False, 'title/location evidence missing'
-    if not any(re.search(p,page) for p in date_patterns(r['start'],r['end'],r['kind']=='festival')):
+    patterns = date_patterns(r['start'],r['end'],r['kind']=='festival')
+    if u == 'https://www.yosakoi-soran.jp/news/sankayoukou_36th.html' and (r['start'],r['end']) == ('2027-06-09','2027-06-13'):
+        patterns.append(r'2027年第36回yosakoiソーラン祭り6月9日\(水\)' + RANGE + r'13日\(日\)開催')
+    if not any(re.search(p,page) for p in patterns):
         return False, 'official exact date interval not matched'
     return True, 'official title, venue and interval matched'
 

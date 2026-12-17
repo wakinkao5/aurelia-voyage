@@ -1,0 +1,149 @@
+[
+  {
+    "record": {
+      "id": "jp-261217-tottori-oyou-british-fair",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "中國",
+      "prefecture": "鳥取縣",
+      "city": "鳥取市",
+      "start": "2026-12-18",
+      "end": "2026-12-24",
+      "months": [
+        12
+      ],
+      "title": "鳥取丸由百貨英國展",
+      "original": "英国展",
+      "venue": "丸由百貨 5 樓 Tottori Place",
+      "sourceUrl": "https://oyou.co.jp/event/9076/",
+      "source": "丸由百貨官方",
+      "description": "英式司康、甜點、茶與精選雜貨期間限定展售；最後一天提早閉場。",
+      "category": "物產展",
+      "detail": "場次、票價及開放時間依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "英国展",
+      "5階 トットリプレイス"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-kanagawa-green-expo",
+      "kind": "festival",
+      "country": "日本",
+      "region": "關東",
+      "prefecture": "神奈川縣",
+      "city": "橫濱市",
+      "start": "2027-03-19",
+      "end": "2027-09-26",
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "title": "橫濱國際園藝博覽會 2027",
+      "original": "２０２７年国際園芸博覧会",
+      "venue": "橫濱舊上瀨谷通信設施",
+      "sourceUrl": "https://expo2027yokohama.or.jp/about/overview/",
+      "source": "GREEN×EXPO 2027 主辦單位",
+      "description": "橫濱主辦的國際園藝博覽會，聚焦植物、景觀與永續生活；各展區活動依官網。",
+      "category": "其他特色活動",
+      "detail": "場次、票價及開放時間依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "２０２７年国際園芸博覧会",
+      "旧上瀬谷通信施設"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-shimane-matsue-suigosai",
+      "kind": "festival",
+      "country": "日本",
+      "region": "中國",
+      "prefecture": "島根縣",
+      "city": "松江市",
+      "start": "2027-07-31",
+      "end": "2027-08-01",
+      "months": [
+        7,
+        8
+      ],
+      "title": "松江水鄉祭宍道湖煙火",
+      "original": "松江水郷祭湖上花火大会",
+      "venue": "宍道湖畔",
+      "sourceUrl": "https://suigosai.com/news/post-4268/",
+      "source": "松江水鄉祭主辦單位",
+      "description": "可在松江宍道湖畔看夏季湖上煙火，座位與交通資訊以年度公告為準。",
+      "category": "傳統祭典",
+      "detail": "場次、票價及開放時間依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "松江水郷祭湖上花火大会",
+      "宍道湖"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-niigata-katakai-tradition",
+      "kind": "festival",
+      "country": "日本",
+      "region": "中部",
+      "prefecture": "新潟縣",
+      "city": "小千谷市",
+      "start": "2027-09-10",
+      "end": "2027-09-11",
+      "months": [
+        9
+      ],
+      "title": "小千谷片貝祭",
+      "original": "片貝まつり",
+      "venue": "片貝町淺原神社周邊",
+      "sourceUrl": "https://katakaimachi-enkakyokai.info/enka_info.html",
+      "source": "片貝町煙火協會",
+      "description": "新潟片貝町的秋季祭典，活動場地與觀賞資訊請以主辦公告為準。",
+      "category": "傳統祭典",
+      "detail": "場次、票價及開放時間依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "片貝まつり",
+      "浅原神社"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-hokkaido-yosakoi-36",
+      "kind": "festival",
+      "country": "日本",
+      "region": "北海道",
+      "prefecture": "北海道",
+      "city": "札幌市",
+      "start": "2027-06-09",
+      "end": "2027-06-13",
+      "months": [
+        6
+      ],
+      "title": "札幌第 36 屆 YOSAKOI 索朗祭",
+      "original": "第36回YOSAKOIソーラン祭り",
+      "venue": "札幌市內多處會場",
+      "sourceUrl": "https://www.yosakoi-soran.jp/news/sankayoukou_36th.html",
+      "source": "YOSAKOI 索朗祭主辦單位",
+      "description": "舞隊在札幌多處演舞，2027 年各場地表演時段請以後續公告為準。",
+      "category": "傳統祭典",
+      "detail": "場次、票價及開放時間依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "第36回YOSAKOIソーラン祭り",
+      "大通会場"
+    ]
+  }
+]
