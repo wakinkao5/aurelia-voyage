@@ -4338,5 +4338,51 @@
     "detail": "開放時間及費用依主辦方公告。",
     "verified": "2026-12-17",
     "status": "announced"
+  },
+  {
+    "id": "jp-261217-fukushima-usokae",
+    "kind": "festival",
+    "country": "日本",
+    "region": "東北",
+    "prefecture": "福島縣",
+    "city": "福島市",
+    "start": "2027-01-14",
+    "end": "2027-01-17",
+    "months": [
+      1
+    ],
+    "category": "傳統祭典",
+    "title": "飯坂高畑天滿宮換鷽祭",
+    "original": "うそかえ祭",
+    "venue": "西根神社內的高畑天滿宮",
+    "sourceUrl": "https://www.nishine-takahata.jp/news.html?news=7",
+    "source": "西根神社與高畑天滿宮官方",
+    "description": "初春到飯坂溫泉附近的高畑天滿宮，體驗以木雕鷽鳥祈求轉運的新年習俗。",
+    "detail": "春季另有場次，這筆資料只記 1 月。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-kumamoto-hanabata-5",
+    "kind": "festival",
+    "country": "日本",
+    "region": "九州",
+    "prefecture": "熊本縣",
+    "city": "熊本市",
+    "start": "2027-01-22",
+    "end": "2027-01-24",
+    "months": [
+      1
+    ],
+    "category": "其他特色活動",
+    "title": "熊本花畑廣場五週年活動",
+    "original": "花畑広場5周年イベント",
+    "venue": "熊本市花畑廣場",
+    "sourceUrl": "https://www.city.kumamoto.jp/kiji00373954/index.html",
+    "source": "熊本市政府",
+    "description": "花畑廣場的週年活動，以前夜祭、座談及展覽回顧廣場與熊本的重建歷程。",
+    "detail": "每天開放時間不同，詳見市政府公告。",
+    "verified": "2026-12-17",
+    "status": "announced"
   }
 ]
