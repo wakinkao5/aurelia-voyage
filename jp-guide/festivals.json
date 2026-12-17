@@ -4654,5 +4654,79 @@
     "category": "其他特色活動",
     "detail": "時間為 10:00–11:30，細節依神戶市公告。",
     "status": "announced"
+  },
+  {
+    "id": "jp-261217-osaka-vietnam",
+    "kind": "festival",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "country": "日本",
+    "region": "關西",
+    "title": "越南與海上陶瓷展",
+    "original": "ベトナムと海のやきもの",
+    "venue": "大阪市立美術館",
+    "sourceUrl": "https://www.osaka-art-museum.jp/index.php/planned_exhibition/vietnam",
+    "source": "大阪市立美術館",
+    "start": "2027-01-09",
+    "end": "2027-04-11",
+    "months": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "description": "以青花陶瓷呈現越南與亞洲海上貿易。",
+    "category": "其他特色活動",
+    "detail": "個別場次、休館及入場規定以官方公告為準。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-osaka-okyo",
+    "kind": "festival",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "country": "日本",
+    "region": "關西",
+    "title": "圓山應舉特展",
+    "original": "円山応挙　リアルの先へ 空間革命",
+    "venue": "大阪市立美術館",
+    "sourceUrl": "https://www.osaka-art-museum.jp/special_exhibition/10344",
+    "source": "大阪市立美術館",
+    "start": "2027-02-06",
+    "end": "2027-04-04",
+    "months": [
+      2,
+      3,
+      4
+    ],
+    "description": "展出江戶畫家圓山應舉的作品，部分作品分期展示。",
+    "category": "其他特色活動",
+    "detail": "個別場次、休館及入場規定以官方公告為準。",
+    "verified": "2026-12-17",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261217-gion-ebessan",
+    "kind": "festival",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "country": "日本",
+    "region": "關西",
+    "title": "祇園惠比壽祭",
+    "original": "祇園のえべっさん",
+    "venue": "八坂神社 北向蛭子社",
+    "sourceUrl": "https://ja.kyoto.travel/event/single.php?event_id=4393",
+    "source": "京都市觀光協會",
+    "start": "2027-01-09",
+    "end": "2027-01-10",
+    "months": [
+      1
+    ],
+    "description": "八坂神社的新年祭事，首日有惠比壽船巡行。",
+    "category": "其他特色活動",
+    "detail": "個別場次、休館及入場規定以官方公告為準。",
+    "verified": "2026-12-17",
+    "status": "announced"
   }
 ]
