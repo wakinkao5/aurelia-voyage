@@ -41,28 +41,48 @@ def normalize(s):
 def identity(s):
     return re.sub(r'[^\w]', '', normalize(s))
 
-def valid_url(s):
+SOURCE_RULES = {
+    'ja.kyoto.travel': ('festival','京都府',r'/event/single\.php',r'event_id=[0-9]{4,6}'),
+    'www.hankyu-dept.co.jp': ('shopping','大阪府',r'/honten/(?:shopnews/detail|mode/topics/detail)/\d+_\d+\.html',''),
+    'www.biwako-visitors.jp': ('festival','滋賀縣',r'/event/detail/[0-9]+/',''),
+    'www.wakayama-kanko.or.jp': ('festival','和歌山縣',r'/events/detail_[0-9]+\.html',''),
+    'yamatoji.nara-kankou.or.jp': ('festival','奈良縣',r'/(?:[a-zA-Z0-9_-]+/){2,8}event/[a-z0-9]+/',''),
+    'mitsui-shopping-park.com': ('shopping','滋賀縣',r'/mop/shiga/shopnews/[0-9]+\.html',''),
+}
+
+def valid_url(s, kind, region):
     p = urlsplit(s)
     if p.scheme != 'https' or p.username or p.password or p.port or p.fragment:
         return False
-    if p.netloc == 'ja.kyoto.travel':
-        return p.path == '/event/single.php' and bool(re.fullmatch(r'event_id=[0-9]{4,6}', p.query))
-    if p.netloc == 'www.hankyu-dept.co.jp':
-        return not p.query and bool(re.fullmatch(r'/honten/(?:shopnews/detail|mode/topics/detail)/\d+_\d+\.html', p.path))
-    return False
+    rule = SOURCE_RULES.get(p.netloc)
+    return bool(rule and rule[:2] == (kind,region) and re.fullmatch(rule[2],p.path) and re.fullmatch(rule[3],p.query))
+
+RANGE = r'[〜～~ー－–—\-]'
+DAY = r'(?:\([^()0-9]{1,10}\))?'
+WEEKDAY = r'(?:mon|tue|wed|thu|fri|sat|sun)?'
 
 def date_patterns(start, end, require_year):
     a, b = date.fromisoformat(start), date.fromisoformat(end)
-    def pattern(x):
+    def pattern(x, year_required):
         y = str(x.year) + '年'
-        y = y if require_year else '(?:' + y + ')?'
-        return rf'(?<!\d){y}0?{x.month}月0?{x.day}日(?:\([^()０-９0-9]{{1,10}}\))?'
-    return pattern(a) + r'[〜～~－–—\-]' + pattern(b), rf'(?<!\d){a.month:02d}\.{a.day:02d}(?:\([^()]{{1,10}}\))?[〜～~－–—\-](?:{b.year}\.)?{b.month:02d}\.{b.day:02d}(?!\d)'
+        if not year_required: y = '(?:' + y + ')?'
+        return rf'(?<!\d){y}0?{x.month}月0?{x.day}日' + DAY
+    if a == b:
+        return [pattern(a, True)]
+    finish = pattern(b,False)
+    if a.month == b.month and a.year == b.year:
+        finish = '(?:' + finish + rf'|(?<!\d)0?{b.day}日' + DAY + ')'
+    explicit = pattern(a, require_year) + RANGE + finish
+    out = [explicit]
+    if not require_year:
+        compact = lambda x: rf'0?{x.month}[./]0?{x.day}(?!\d)' + DAY + WEEKDAY
+        out.append(r'(?<!\d)' + compact(a) + RANGE + compact(b))
+    return out
 
 def verify(entry, today):
     r = entry['record']
     u = r['sourceUrl']
-    if not valid_url(u):
+    if not valid_url(u,r['kind'],r['prefecture']):
         return False, 'outside approved official path'
     if (not re.fullmatch(r'jp-[a-z0-9\-]{4,90}', r['id'])
         or r['kind'] not in {'festival', 'shopping'}
@@ -87,10 +107,7 @@ def verify(entry, today):
     page = normalize(''.join(Text(blob.decode('utf-8','replace')).parts))
     if any(normalize(n) not in page for n in entry['needles']):
         return False, 'title/location evidence missing'
-    if (r['kind'] == 'festival' and r['prefecture'] != '京都府') or (r['kind'] == 'shopping' and r['prefecture'] != '大阪府'):
-        return False, 'source geography mismatch'
-    p, retail = date_patterns(r['start'], r['end'], r['kind'] == 'festival')
-    if not re.search(p, page) and not (r['kind'] == 'shopping' and re.search(retail, page)):
+    if not any(re.search(p,page) for p in date_patterns(r['start'],r['end'],r['kind']=='festival')):
         return False, 'official exact date interval not matched'
     return True, 'official title, venue and interval matched'
 
