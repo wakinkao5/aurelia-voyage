@@ -5042,5 +5042,28 @@
     "detail": "整體快閃檔期不等於福袋檔期；店方未保證存量。",
     "verified": "2026-12-17",
     "status": "announced"
+  },
+  {
+    "id": "jp-261218-quiet-osaka-international-art",
+    "kind": "shopping",
+    "country": "日本",
+    "title": "大阪國際藝術博覽會 2027",
+    "original": "OSAKA INTERNATIONAL ART 2027",
+    "region": "關西",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "大阪府立國際會議場（Grand Cube Osaka）",
+    "sourceUrl": "https://www.city.osaka.lg.jp/hodoshiryo/keizaisenryaku/0000691995.html",
+    "source": "大阪市",
+    "start": "2027-01-29",
+    "end": "2027-01-31",
+    "months": [
+      1
+    ],
+    "category": "工藝展售",
+    "description": "日本與海外藝廊展售當代藝術、古美術及工藝作品，與1月中在阪神梅田本店舉辦的大阪藝術市集是不同活動。",
+    "detail": "1月29、30日10:00至19:00，31日10:00至17:00；各日提前30分鐘停止入場。票價與購票方式見市府公告。",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]

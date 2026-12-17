@@ -7483,5 +7483,123 @@
     "detail": "1月2日預約名額已滿；加開場的剩餘名額以官方頁為準。",
     "verified": "2026-12-17",
     "status": "announced"
+  },
+  {
+    "id": "jp-261218-quiet-kobe-aina-newyear",
+    "kind": "festival",
+    "country": "日本",
+    "title": "神戶藍那里山公園新春遊戲",
+    "original": "あいな里山公園でお正月",
+    "region": "關西",
+    "prefecture": "兵庫縣",
+    "city": "神戶市",
+    "venue": "國營明石海峽公園神戶地區・藍那里山公園",
+    "sourceUrl": "https://event.city.kobe.lg.jp/event/ck5G6D3U5gpvXbN9Wiz3",
+    "source": "神戶市活動網站",
+    "start": "2027-01-02",
+    "end": "2027-01-05",
+    "months": [
+      1
+    ],
+    "category": "傳統祭典",
+    "description": "在里山公園體驗羽子板、福笑等日本新春遊戲，另有依場次安排的蔬菜採收體驗。",
+    "detail": "每日10:00至15:00。部分體驗現場依序受理，戶外節目可能因雨取消；費用與入園細節以活動頁為準。",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261218-quiet-kobe-aina-tondo",
+    "kind": "festival",
+    "country": "日本",
+    "title": "神戶藍那里山公園焚燒新春飾物儀式",
+    "original": "あいな里山公園 とんど焼き",
+    "region": "關西",
+    "prefecture": "兵庫縣",
+    "city": "神戶市",
+    "venue": "國營明石海峽公園神戶地區・藍那里山公園",
+    "sourceUrl": "https://event.city.kobe.lg.jp/event/8joVTHlpXtFlM9Wd2lA5",
+    "source": "神戶市活動網站",
+    "start": "2027-01-11",
+    "end": "2027-01-11",
+    "months": [
+      1
+    ],
+    "category": "傳統祭典",
+    "description": "以焚燒新春飾物與新年書法作品的方式，祈求健康及豐收，並安排和太鼓演出。",
+    "detail": "10:45至11:30為點火儀式；如攜帶飾物參加，須先拆除金屬與塑膠等不可燃材質。",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261218-quiet-kobe-yanagihara-ebisu",
+    "kind": "festival",
+    "country": "日本",
+    "title": "神戶柳原十日惠比須大祭",
+    "original": "令和9年柳原十日えびす大祭",
+    "region": "關西",
+    "prefecture": "兵庫縣",
+    "city": "神戶市",
+    "venue": "柳原蛭子神社及西柳原町周邊",
+    "sourceUrl": "https://www.city.kobe.lg.jp/a10878/bosai/shobo/bouka/shitei.html",
+    "source": "神戶市（另核對柳原蛭子神社公告）",
+    "start": "2027-01-09",
+    "end": "2027-01-11",
+    "months": [
+      1
+    ],
+    "category": "傳統祭典",
+    "description": "柳原蛭子神社的新年祭典，神社公告首日有鮪魚供奉神事。",
+    "detail": "依神戶市公告，每日10:00至22:30；神社公告及交通管制請以現場為準。",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261218-quiet-osaka-okuda-exhibition",
+    "kind": "festival",
+    "country": "日本",
+    "title": "大阪歷史博物館奧田辨次郎特展",
+    "original": "特集展示「千日前の興行師・奥田辨次郎」",
+    "region": "關西",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "大阪歷史博物館8樓特集展示室",
+    "sourceUrl": "https://www.osakamushis.jp/news/2026/okudabennjiro.html",
+    "source": "大阪歷史博物館",
+    "start": "2026-11-25",
+    "end": "2027-02-01",
+    "months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "category": "展覽與特別公開",
+    "description": "以興行人奧田辨次郎一家為主題，透過照片、帳簿等資料回顧明治時代大阪千日前的大眾娛樂。",
+    "detail": "開放時間9:30至17:00，閉館前30分鐘停止入場。週二及12月28日至1月5日休館；憑常設展示門票參觀。",
+    "verified": "2026-12-18",
+    "status": "active"
+  },
+  {
+    "id": "jp-261218-quiet-kobe-bosai",
+    "kind": "festival",
+    "country": "日本",
+    "title": "神戶防災交流活動 2027",
+    "original": "神戸防災のつどい2027",
+    "region": "關西",
+    "prefecture": "兵庫縣",
+    "city": "神戶市",
+    "venue": "三宮中心街一丁目、中央區文化中心",
+    "sourceUrl": "https://www.city.kobe.lg.jp/a46152/bosaitudoi2027.html",
+    "source": "神戶市",
+    "start": "2027-01-16",
+    "end": "2027-01-16",
+    "months": [
+      1
+    ],
+    "category": "其他特色活動",
+    "description": "透過阪神淡路大震災影像、防災工作坊及耐震實驗，介紹神戶的災後經驗與日常防災準備。",
+    "detail": "活動免費，部分講座須事先報名；不同展區的安排以神戶市公告為準。",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]
