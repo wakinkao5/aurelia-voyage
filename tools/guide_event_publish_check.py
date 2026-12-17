@@ -42,6 +42,10 @@ def identity(s):
     return re.sub(r'[^\w]', '', normalize(s))
 
 SOURCE_RULES = {
+    'www.yanagawa-net.com': ('festival','福岡縣',r'/news_event_list/6706/',''),
+    'chikugo-yoshiihina.com': ('festival','福岡縣',r'/',''),
+    'saga-hinamatsuri.jp': ('festival','佐賀縣',r'/',''),
+    'tohokumarathon.com': ('festival','宮城縣',r'/release202609007/',''),
     'nagara-hanabi.jp': ('festival','岐阜縣',r'/',''),
     'toukasan.jp': ('festival','廣島縣',r'/',''),
     'kaga-hanabi.jp': ('festival','石川縣',r'/',''),
@@ -202,6 +206,14 @@ def verify(entry, today):
         patterns.append(r'令和9年\(2027年\)大祭は、6月4・5・6日に開催')
     if u == 'https://www.city.saitama.lg.jp/006/014/008/003/015/006/p133359.html' and (r['start'],r['end']) == ('2027-10-23','2027-12-26'):
         patterns.append(r'2027年10月23日(?:\(土曜日\))?から12月26日(?:\(日曜日\))?まで')
+    exact_extra = {
+        'https://www.yanagawa-net.com/news_event_list/6706/': ('2027-02-11','2027-04-03',r'開催日:2027年2月11日' + RANGE + r'開催終了日:2027年4月3日'),
+        'https://chikugo-yoshiihina.com/': ('2027-02-11','2027-03-20',r'令和9年2月11日\(木[.・]祝\)' + RANGE + r'3月20日\(土\)'),
+        'https://saga-hinamatsuri.jp/': ('2027-02-13','2027-03-14',r'令和9年2月13日\(土\)' + RANGE + r'3月14日\(日\)'),
+    }
+    extra = exact_extra.get(u)
+    if extra and (r['start'],r['end']) == extra[:2]:
+        patterns.append(extra[2])
     if not any(re.search(p,page) for p in patterns):
         return False, 'official exact date interval not matched'
     return True, 'official title, venue and interval matched'
