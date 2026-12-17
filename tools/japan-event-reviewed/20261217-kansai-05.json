@@ -1,0 +1,88 @@
+[
+  {
+    "record": {
+      "id": "jp-261217-osaka-taka-art-newyear",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "大阪府",
+      "city": "大阪市",
+      "start": "2026-12-23",
+      "end": "2027-01-04",
+      "months": [
+        12,
+        1
+      ],
+      "category": "特色工藝",
+      "title": "大阪高島屋｜新春工藝與酒器展",
+      "original": "現代工芸家による 新春を寿ぐ作品と酒器展",
+      "venue": "大阪高島屋 6 樓美術畫廊",
+      "sourceUrl": "https://www.takashimaya.co.jp/osaka/topics/10_1_20261125131340/?category=art",
+      "source": "大阪高島屋官方",
+      "description": "展出日本工藝家的陶瓷與玻璃茶具、日用器皿和酒器。",
+      "detail": "1 月 1 日、2 日全館休館。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "現代工芸家による 新春を寿ぐ作品と酒器展",
+      "6階美術画廊"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-osaka-taka-fas",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "大阪府",
+      "city": "大阪市",
+      "start": "2026-12-23",
+      "end": "2026-12-29",
+      "months": [
+        12
+      ],
+      "category": "百貨快閃",
+      "title": "大阪高島屋｜FAS 冬季限定快閃店",
+      "original": "〈FAS〉POP UP SHOP",
+      "venue": "大阪高島屋 1 樓化妝品快閃區",
+      "sourceUrl": "https://www.takashimaya.co.jp/osaka/topics/10_1_20261125130126/?category=beauty",
+      "source": "大阪高島屋官方",
+      "description": "保養品牌 FAS 推出節日組合與活動限定購買禮，數量依現場為準。",
+      "detail": "一樓化妝品快閃區。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "〈FAS〉POP UP SHOP",
+      "1階化粧品売場 POP UP コーナー"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-osaka-taka-hakuhodo",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "大阪府",
+      "city": "大阪市",
+      "start": "2026-12-30",
+      "end": "2027-01-05",
+      "months": [
+        12,
+        1
+      ],
+      "category": "百貨快閃",
+      "title": "大阪高島屋｜白鳳堂化妝刷展售",
+      "original": "〈白鳳堂〉化粧筆フェア",
+      "venue": "大阪高島屋 1 樓化妝品快閃區",
+      "sourceUrl": "https://www.takashimaya.co.jp/osaka/topics/10_1_20261125130353/?category=beauty",
+      "source": "大阪高島屋官方",
+      "description": "品牌人員現場介紹不同刷型，可挑選化妝刷與限量組合。",
+      "detail": "1 月 1 日、2 日全館休館。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "〈白鳳堂〉化粧筆フェア",
+      "1階化粧品売場 POP UP コーナー"
+    ]
+  }
+]
