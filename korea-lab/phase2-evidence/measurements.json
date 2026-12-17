@@ -1,0 +1,228 @@
+{
+  "sourceSeconds": 39.44,
+  "pick": {
+    "candidateCategories": {
+      "休閒娛樂": 3,
+      "咖啡甜點": 47,
+      "宗教文化": 21,
+      "旅遊體驗": 7,
+      "特色商店": 16,
+      "特色美食": 41,
+      "自然景觀": 34,
+      "觀光景點": 584,
+      "購物商圈": 156
+    },
+    "candidateRegions": {
+      "강원": 42,
+      "경기": 57,
+      "경남": 111,
+      "경북": 68,
+      "광주": 14,
+      "대구": 73,
+      "대전": 3,
+      "부산": 68,
+      "서울": 169,
+      "세종": 2,
+      "울산": 10,
+      "인천": 12,
+      "전남": 125,
+      "전북": 16,
+      "제주": 81,
+      "충남": 30,
+      "충북": 28
+    },
+    "categories": {
+      "休閒娛樂": 3,
+      "咖啡甜點": 36,
+      "宗教文化": 21,
+      "旅遊體驗": 7,
+      "特色商店": 16,
+      "特色美食": 41,
+      "自然景觀": 34,
+      "觀光景點": 282,
+      "購物商圈": 60
+    },
+    "considered": 1078,
+    "duplicatesRemoved": 5,
+    "elapsed": 0.1106,
+    "invalidOrOutside": 164,
+    "regions": {
+      "강원": 17,
+      "경기": 35,
+      "경남": 57,
+      "경북": 38,
+      "광주": 9,
+      "대구": 29,
+      "대전": 3,
+      "부산": 42,
+      "서울": 124,
+      "세종": 2,
+      "울산": 9,
+      "인천": 9,
+      "전남": 58,
+      "전북": 13,
+      "제주": 16,
+      "충남": 20,
+      "충북": 19
+    },
+    "selected": 500,
+    "sourceInput": {
+      "forest": 150,
+      "market": 160,
+      "museum": 150,
+      "site": 500
+    },
+    "sourceSelected": {
+      "market": 60,
+      "museum": 70,
+      "osm": 93,
+      "site": 275,
+      "verified_anchor": 2
+    },
+    "uniqueEligible": 909
+  },
+  "spatial": {
+    "boundaryYear": "2021",
+    "geometryURL": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/KOR/ADM1/geoBoundaries-KOR-ADM1.geojson",
+    "features": 17,
+    "counts": {
+      "different region": 31,
+      "outside simplified land boundary": 25,
+      "same legacy region": 444
+    }
+  },
+  "enrichment": {
+    "commons": 6.553,
+    "total": 48.913,
+    "wiki": 36.606,
+    "wikidata": 5.741
+  },
+  "photoSeconds": 92.864,
+  "photoMetadataLookupSeconds": 4.198,
+  "imageAttempts": 13,
+  "quality": {
+    "counts": {
+      "address": 433,
+      "allRequired": 2,
+      "coordinates": 500,
+      "details": 269,
+      "ko": 500,
+      "photoBytes": 12,
+      "photoMetadata": 13,
+      "zh": 5,
+      "zhDetails": 2
+    },
+    "cursor": 500,
+    "faultInjection": {
+      "bytes": 18,
+      "codes": [
+        503,
+        200
+      ],
+      "seconds": 1.011
+    },
+    "firstSeconds": 0.00124,
+    "nightlyReady": false,
+    "resumeSeconds": 0.00224,
+    "sha256": "5847126bde1d6221dd472cebe99ae3d96ffe5a4811fe6a2a4801ec6cbdba0962",
+    "submitStatus": "no production release",
+    "uniqCount": 500
+  },
+  "full": [
+    {
+      "ko": "국립세종수목원",
+      "zh": "國立世宗樹木園",
+      "address": "세종특별자치시 수목원로 136 (세종동)",
+      "lat": 36.494757,
+      "lon": 127.282967,
+      "photo": {
+        "source": "https://commons.wikimedia.org/wiki/File:%EA%B5%AD%EB%A6%BD%EC%84%B8%EC%A2%85%EC%88%98%EB%AA%A9%EC%9B%901.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "author": "파란색 하늘",
+        "sha1": "952b084d116497847f2138d61b205285c82a1707",
+        "thumbnailHash": "b664adb9adeed4a3be4566d112b3d100b0dbc8e6aeead495b003391aa52c8ea0"
+      }
+    },
+    {
+      "ko": "범어사",
+      "zh": "梵魚寺",
+      "address": "부산광역시 금정구 범어사로 250",
+      "lat": 35.28304308,
+      "lon": 129.0676212,
+      "photo": {
+        "source": "https://commons.wikimedia.org/wiki/File:Korea-Busan-Beomeosa-01.jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "author": "by Paul_Canning",
+        "sha1": "e41510a7a81da07ddae353f15eedf303f69a07d3",
+        "thumbnailHash": "477cc0cf692bd9483d31a58cd30f06bdb9d28340ad556afee83523c2f9197711"
+      }
+    }
+  ],
+  "ci": {
+    "runId": 50025736004,
+    "sourceSeconds": 30.071,
+    "selected": 500,
+    "coverage": {
+      "address": 433,
+      "ko": 500,
+      "zh": 2,
+      "details": 269,
+      "zhDetails": 2,
+      "photoMetadata": 0,
+      "photoBytes": 0,
+      "coordinates": 500,
+      "allRequired": 0
+    },
+    "checkpoint": {
+      "stoppedAt": 200,
+      "controlledRetry": {
+        "codes": [
+          503,
+          200
+        ],
+        "seconds": 1.007,
+        "bytes": 18
+      }
+    },
+    "quality": {
+      "counts": {
+        "address": 433,
+        "allRequired": 0,
+        "coordinates": 500,
+        "details": 269,
+        "ko": 500,
+        "photoBytes": 0,
+        "photoMetadata": 0,
+        "zh": 2,
+        "zhDetails": 2
+      },
+      "cursor": 500,
+      "faultInjection": {
+        "bytes": 18,
+        "codes": [
+          503,
+          200
+        ],
+        "seconds": 1.007
+      },
+      "firstSeconds": 0.00108,
+      "sha256": "ebe7c95ac3cef98e1bf7f76d53f37147b238b423424b296fa6f67f767672528f",
+      "uniqCount": 500,
+      "resumeSeconds": 0.00176,
+      "submitStatus": "no production release",
+      "nightlyReady": false
+    },
+    "sameRegionAndCategoryCounts": true
+  },
+  "osmSmallBboxSeconds": 18.007,
+  "structure": "The machine-tested rows are candidates, not eligible entries for formal production. Full required fields and thumbnail proof passed for two cloud-assisted examples; the fully automated GitHub job validated structures but did not enrich any additional Wikimedia fields.",
+  "operationalFieldsAvailable": 81,
+  "retailCategoriesOnlySeoul": true,
+  "explicitClosedCount": 1,
+  "independentAddressChecks": {
+    "beomeosa": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=351&vcontsId=93202",
+    "sejongArboretum": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=14785"
+  }
+}
