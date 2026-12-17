@@ -6292,5 +6292,74 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270122-hokkaido-sapporo-chikaho-bussan",
+    "title": "北海道・札幌地下廣場大物產展",
+    "original": "北海道・札幌大物産展INチ・カ・ホ 2027",
+    "prefecture": "北海道",
+    "city": "札幌市",
+    "venue": "札幌站前通地下廣場 Chi-Ka-Ho",
+    "start": "2027-01-22",
+    "end": "2027-01-24",
+    "description": "展售採用北海道食材的地方食品，活動及出攤資訊以展場公告為準。",
+    "detail": "展售採用北海道食材的地方食品，活動及出攤資訊以展場公告為準。",
+    "kind": "shopping",
+    "category": "地方物產展",
+    "country": "日本",
+    "region": "北海道",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.sapporo-chikamichi.jp/event/detail.asp?id=11656",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270103-nagano-matsumoto-shinmai-market",
+    "title": "松本新春街區市集",
+    "original": "新春まちなかマルシェ2027",
+    "prefecture": "長野縣",
+    "city": "松本市",
+    "venue": "信每媒體花園1樓展廳、入口及戶外廣場",
+    "start": "2027-01-03",
+    "end": "2027-01-04",
+    "description": "新年市集，出攤名單以官方更新為準。",
+    "detail": "新年市集，出攤名單以官方更新為準。",
+    "kind": "shopping",
+    "category": "季節限定市集",
+    "country": "日本",
+    "region": "中部",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://visitmatsumoto.com/event/detail_5868.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270123-shizuoka-ito-mechakucha-ichi",
+    "title": "伊東溫泉地方物產市集",
+    "original": "伊東温泉めちゃくちゃ市",
+    "prefecture": "靜岡縣",
+    "city": "伊東市",
+    "venue": "松川藤之廣場（渚町）",
+    "start": "2027-01-23",
+    "end": "2027-01-24",
+    "description": "兩天聚集伊東與伊豆地區特產，包括海產、農產品與魚乾。",
+    "detail": "兩天聚集伊東與伊豆地區特產，包括海產、農產品與魚乾。",
+    "kind": "shopping",
+    "category": "地方物產展",
+    "country": "日本",
+    "region": "中部",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.itospa.com/event/detail_10002.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]

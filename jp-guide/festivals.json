@@ -9406,5 +9406,75 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270123-nagasaki-intercultural-chanpon",
+    "title": "長崎異文化交流節",
+    "original": "ながさき異文化ちゃんぽんフェスタ",
+    "prefecture": "長崎縣",
+    "city": "長崎市",
+    "venue": "長崎 Brick Hall 3樓",
+    "start": "2027-01-23",
+    "end": "2027-01-23",
+    "description": "12:30至16:00，由長崎市主辦、JICA 九州參展的國際交流活動。",
+    "detail": "12:30至16:00，由長崎市主辦、JICA 九州參展的國際交流活動。",
+    "kind": "festival",
+    "category": "地方文化與體驗",
+    "country": "日本",
+    "region": "九州",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.jica.go.jp/domestic/kyushu/information/event/1588164_23956.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270131-nagasaki-unzen-hanabouro",
+    "title": "雲仙霧冰燈飾「花ぼうろ」",
+    "original": "雲仙灯りの花ぼうろ2027",
+    "prefecture": "長崎縣",
+    "city": "雲仙市",
+    "venue": "雲仙溫泉街與周邊散步道",
+    "start": "2027-01-31",
+    "end": "2027-02-28",
+    "description": "以霧冰為靈感的溫泉街燈飾；煙火只在指定日期施放，不是每晚都有。",
+    "detail": "以霧冰為靈感的溫泉街燈飾；煙火只在指定日期施放，不是每晚都有。",
+    "kind": "festival",
+    "category": "冬季燈飾",
+    "country": "日本",
+    "region": "九州",
+    "months": [
+      1,
+      2
+    ],
+    "sourceUrl": "https://www.shimakanren.com/event/detail_10127.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270101-oita-saiki-bungo-futami-fireworks",
+    "title": "佐伯豐後二見元旦煙火",
+    "original": "明けまして豊後二見～ニューイヤー花火",
+    "prefecture": "大分縣",
+    "city": "佐伯市",
+    "venue": "豐後二見浦（上浦大字淺海井浦）",
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "description": "元旦早上6:30施放煙火；與同地點跨年燈飾不同。",
+    "detail": "元旦早上6:30施放煙火；與同地點跨年燈飾不同。",
+    "kind": "festival",
+    "category": "煙火大會",
+    "country": "日本",
+    "region": "九州",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.visit-oita.jp/topics/detail/97",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]
