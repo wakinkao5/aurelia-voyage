@@ -24,7 +24,7 @@ export function reconcileAuthStats(snapshot,today,observed,now=Date.now()){
   published.registrationCoverageStart<=(first<STATS_START?STATS_START:first)?
   Object.entries(published.registrations).reduce((n,[day,v])=>n+(day>=first&&day<=through&&count(v)?v:0),0):null;
  return {authReady:!!published,registered:published?.registered??null,
-  signedIn:observed.verifiedSeen||null,checkedAt:published?.checkedAt??null,
+  signedIn:published?Math.max(published.signedIn,observed.verifiedSignedIn||0):observed.verifiedSignedIn||null,checkedAt:published?.checkedAt??null,
   newToday:through===today?known(published.registrations,today):null,newThisMonth:month,
   dailyActive:trend.at(-1)?.active??null, active30Days:observed.active30Days||null, booksCreated:observed.booksCreated||null,trend};
 }
@@ -108,8 +108,7 @@ export function operationsFirestore({sdk,db,auth}){
     const activeRows=days.docs.map(d=>d.data());
     const observed=summarizeActivity(activeRows,today,members.docs.map(d=>d.data()));
     const loginRows=logins?.docs.map(d=>d.data()).filter(d=>d.uid&&d.email)??[];
-    const confirmed=new Set([...members.docs.map(d=>d.id),...loginRows.map(d=>d.uid)]);
-    observed.verifiedSeen=confirmed.size;
+    observed.verifiedSignedIn=new Set(loginRows.map(d=>d.uid)).size;
     const summaryByUid=new Map();
     for(const a of activeRows){
       const row=summaryByUid.get(a.uid)??{lastActive:null,books30:0};
