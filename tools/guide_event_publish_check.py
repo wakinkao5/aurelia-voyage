@@ -42,6 +42,10 @@ def identity(s):
     return re.sub(r'[^\w]', '', normalize(s))
 
 SOURCE_RULES = {
+    'vintagemarket.jp': ('shopping','大阪府',r'/',''),
+    'kirara-marche.info': ('shopping','兵庫縣',r'/event_schedule/(?:harborland_2027haru|tojoko_omochaoukoku_2027haru|mikiyama2027haru|fuyuno_oi-sea-festival_2027)/',''),
+    'www.aozora-craft-ichi.com': ('shopping','茨城縣',r'/',''),
+    'ashikaga-crafts.com': ('shopping','栃木縣',r'/',''),
     'hma.handmade-marche.jp': ('shopping','靜岡縣',r'/about/',''),
     'ngy.handmade-marche.jp': ('shopping','愛知縣',r'/about/',''),
     'tokyo.handmade-marche.jp': ('shopping','東京都',r'/about/',''),
@@ -267,6 +271,11 @@ def verify(entry, today):
                 finish = '(?:' + finish + rf'|0?{b.day}(?!\d)' + DAY + ')'
             sep = RANGE if (b-a).days != 1 else '(?:' + RANGE + '|・|、)'
             patterns.append(rf'(?<!\d){a.year}/0?{a.month}/0?{a.day}(?!\d)' + DAY + sep + finish)
+    if urlsplit(u).netloc in ('vintagemarket.jp','kirara-marche.info') and (end-begin).days in (1,2) and (begin.year,begin.month)==(end.year,end.month):
+        days = ''.join(rf'(?:[・、,])?0?{n}日' + DAY for n in range(begin.day+1,end.day+1))
+        patterns.append(rf'(?<!\d){begin.year}年0?{begin.month}月0?{begin.day}日' + DAY + days)
+    if u == 'https://ashikaga-crafts.com/' and (r['start'],r['end']) == ('2027-04-03','2027-04-04'):
+        patterns.append(r'2027\.4\.3\(sat\.\)・4\.4\(sun\.\)')
     if not any(re.search(p,page) for p in patterns):
         return False, 'official exact date interval not matched'
     return True, 'official title, venue and interval matched'

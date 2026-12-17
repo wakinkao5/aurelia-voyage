@@ -1,0 +1,199 @@
+[
+  {
+    "record": {
+      "id": "jp-261217-expo-vintage",
+      "kind": "shopping",
+      "country": "日本",
+      "title": "大阪萬博公園春季古物市集",
+      "original": "Vintage Market 万博蚤の市",
+      "region": "關西",
+      "prefecture": "大阪府",
+      "city": "吹田市",
+      "venue": "萬博紀念公園 東廣場",
+      "sourceUrl": "https://vintagemarket.jp/",
+      "source": "活動主辦單位",
+      "start": "2027-04-16",
+      "end": "2027-04-18",
+      "months": [
+        4
+      ],
+      "category": "手作與創作者市集",
+      "description": "展售古物、古著、古董與生活器物。",
+      "detail": "出店名單與開放時間依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "vintagemarket",
+      "万博記念公園東の広場"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-kobe-kirara-harbor",
+      "kind": "shopping",
+      "country": "日本",
+      "title": "神戶港 Kirara 春季市集",
+      "original": "きららマルシェin神戸ハーバーランド2027春",
+      "region": "關西",
+      "prefecture": "兵庫縣",
+      "city": "神戶市",
+      "venue": "神戶 Harborland 高濱岸壁",
+      "sourceUrl": "https://kirara-marche.info/event_schedule/harborland_2027haru/",
+      "source": "活動主辦單位",
+      "start": "2027-04-10",
+      "end": "2027-04-11",
+      "months": [
+        4
+      ],
+      "category": "手作與創作者市集",
+      "description": "港邊的手作、物販與餐飲市集。",
+      "detail": "出店名單與開放時間依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "きららマルシェin神戸ハーバーランド2027春",
+      "高浜岸壁"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-kato-kirara-tojoko",
+      "kind": "shopping",
+      "country": "日本",
+      "title": "東條湖 Kirara 春季市集",
+      "original": "きららマルシェin東条湖おもちゃ王国2027春",
+      "region": "關西",
+      "prefecture": "兵庫縣",
+      "city": "加東市",
+      "venue": "東條湖玩具王國",
+      "sourceUrl": "https://kirara-marche.info/event_schedule/tojoko_omochaoukoku_2027haru/",
+      "source": "活動主辦單位",
+      "start": "2027-04-17",
+      "end": "2027-04-18",
+      "months": [
+        4
+      ],
+      "category": "手作與創作者市集",
+      "description": "東條湖樂園的春季攤位展售與餐飲活動。",
+      "detail": "出店名單與開放時間依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "きららマルシェin東条湖おもちゃ王国2027春",
+      "イベント会場東条湖おもちゃ王国"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-miki-kirara",
+      "kind": "shopping",
+      "country": "日本",
+      "title": "三木山公園 Kirara 春季市集",
+      "original": "きららマルシェin三木山総合公園2027春",
+      "region": "關西",
+      "prefecture": "兵庫縣",
+      "city": "三木市",
+      "venue": "三木山綜合公園",
+      "sourceUrl": "https://kirara-marche.info/event_schedule/mikiyama2027haru/",
+      "source": "活動主辦單位",
+      "start": "2027-03-20",
+      "end": "2027-03-22",
+      "months": [
+        3
+      ],
+      "category": "手作與創作者市集",
+      "description": "三木山公園春季市集，包含手作及餐飲攤位。",
+      "detail": "出店名單與開放時間依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "きららマルシェin三木山総合公園2027春",
+      "みきっこランド・遊歩道"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-akashi-winter-food",
+      "kind": "shopping",
+      "country": "日本",
+      "title": "明石公園冬季美食節",
+      "original": "冬のおいしーフェスin明石2027",
+      "region": "關西",
+      "prefecture": "兵庫縣",
+      "city": "明石市",
+      "venue": "兵庫縣立明石公園 西草坪廣場、中央通路",
+      "sourceUrl": "https://kirara-marche.info/event_schedule/fuyuno_oi-sea-festival_2027/",
+      "source": "活動主辦單位",
+      "start": "2027-01-16",
+      "end": "2027-01-17",
+      "months": [
+        1
+      ],
+      "category": "節慶市集",
+      "description": "明石公園的冬季餐飲攤位與美食活動。",
+      "detail": "出店名單與開放時間依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "冬のおいしーフェスin明石2027",
+      "兵庫県立明石公園",
+      "西芝生広場"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-mito-aozora-craft",
+      "kind": "shopping",
+      "country": "日本",
+      "title": "水戶青空春季工藝市集",
+      "original": "あおぞらクラフトいち Spring in水戸 2027",
+      "region": "關東",
+      "prefecture": "茨城縣",
+      "city": "水戶市",
+      "venue": "水戶藝術館廣場及周邊",
+      "sourceUrl": "https://www.aozora-craft-ichi.com/",
+      "source": "活動主辦單位",
+      "start": "2027-04-24",
+      "end": "2027-04-25",
+      "months": [
+        4
+      ],
+      "category": "手作與創作者市集",
+      "description": "展售工藝品，搭配餐飲及創作體驗。",
+      "detail": "出店名單與開放時間依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "あおぞらクラフトいちspringin水戸2027",
+      "水戸芸術館広場及び周辺"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-ashikaga-kenokuni-craft",
+      "kind": "shopping",
+      "country": "日本",
+      "title": "足利毛之國工藝市集",
+      "original": "第3回 毛の国足利クラフトフェア",
+      "region": "關東",
+      "prefecture": "栃木縣",
+      "city": "足利市",
+      "venue": "栗田美術館中庭",
+      "sourceUrl": "https://ashikaga-crafts.com/",
+      "source": "活動主辦單位",
+      "start": "2027-04-03",
+      "end": "2027-04-04",
+      "months": [
+        4
+      ],
+      "category": "手作與創作者市集",
+      "description": "在栗田美術館中庭舉行的春季工藝展售。",
+      "detail": "出店名單與開放時間依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "第3回毛の国足利クラフトフェア",
+      "栗田美術館中庭"
+    ]
+  }
+]
