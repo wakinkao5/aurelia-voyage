@@ -4249,5 +4249,113 @@
         "url": "https://www.inje.go.kr/egf/bp/board/meta/download?articleSeq=256294&metaDataID=FIELD_FILE_PDF#page=5"
       }
     ]
+  },
+  {
+    "id": "kr-festival-acc-gwangju-new-year-concert-2027",
+    "title": "光州亞洲文化殿堂新年音樂會",
+    "original": "2027 ACC 신년음악회",
+    "kind": "festival",
+    "category": "音樂表演",
+    "venue": "國立亞洲文化殿堂藝術劇場1",
+    "description": "17:00開演。售票與加開座位資訊以主辦方公告為準。",
+    "sourceUrl": "https://www.accf.or.kr/main/product/detailChildren/ko/463",
+    "verified": "2026-12-18",
+    "evidence": "亞洲文化殿堂財團",
+    "status": "announced",
+    "regionId": "kr-r05",
+    "provinceId": "kr-24",
+    "cityId": "kr-12210",
+    "region": "光州・全南地區",
+    "province": "光州廣域市",
+    "city": "東區",
+    "start": "2027-01-17",
+    "end": "2027-01-17",
+    "sources": [
+      {
+        "name": "亞洲文化殿堂財團",
+        "url": "https://www.accf.or.kr/main/product/detailChildren/ko/463"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-sacheon-new-year-concert-2027",
+    "title": "泗川文化財團新年音樂會",
+    "original": "2027 사천문화재단 신년음악회",
+    "kind": "festival",
+    "category": "音樂表演",
+    "venue": "泗川文化藝術會館大劇場",
+    "description": "新年音樂會19:30開演，座位資訊請查主辦方售票頁。",
+    "sourceUrl": "https://sacheon.lodev.kr/eventView.do?group_id=2001608",
+    "verified": "2026-12-18",
+    "evidence": "泗川文化財團售票",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-38",
+    "cityId": "kr-48240",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "慶尚南道",
+    "city": "泗川市",
+    "start": "2027-01-14",
+    "end": "2027-01-14",
+    "sources": [
+      {
+        "name": "泗川文化財團售票",
+        "url": "https://sacheon.lodev.kr/eventView.do?group_id=2001608"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-jeonju-kim-sunwook-new-year-2027",
+    "title": "全州新年音樂會：金善旭貝多芬鋼琴獨奏",
+    "original": "2027 신년음악회 김선욱 베토벤 피아노 소나타 리사이틀",
+    "kind": "festival",
+    "category": "音樂表演",
+    "venue": "韓國聲音文化殿堂 Yeonji Hall（연지홀）",
+    "description": "19:00開演，金善旭演出貝多芬鋼琴奏鳴曲。",
+    "sourceUrl": "https://www.sori21.co.kr/site/1/menu/8/show/performance/24583",
+    "verified": "2026-12-18",
+    "evidence": "韓國聲音文化殿堂",
+    "status": "announced",
+    "regionId": "kr-r04",
+    "provinceId": "kr-35",
+    "cityId": "kr-52113",
+    "region": "全北地區",
+    "province": "全北特別自治道",
+    "city": "全州市 · Deokjin-gu",
+    "start": "2027-01-16",
+    "end": "2027-01-16",
+    "sources": [
+      {
+        "name": "韓國聲音文化殿堂",
+        "url": "https://www.sori21.co.kr/site/1/menu/8/show/performance/24583"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-daegu-dalseo-new-year-concert-2027",
+    "title": "大邱達西新年音樂會",
+    "original": "달서구민과 함께하는 2027 신년음악회",
+    "kind": "festival",
+    "category": "音樂表演",
+    "venue": "達西藝術中心青龍廳",
+    "description": "19:30開演，預約條件及座位請以官方售票頁為準。",
+    "sourceUrl": "https://www.dsac.or.kr/main/site/ticket/page1_1.do?proc_type=view&tidx=3558",
+    "verified": "2026-12-18",
+    "evidence": "達西藝術中心",
+    "status": "announced",
+    "regionId": "kr-r06",
+    "provinceId": "kr-22",
+    "cityId": "kr-27290",
+    "region": "大邱・慶北地區",
+    "province": "大邱廣域市",
+    "city": "達西區",
+    "start": "2027-01-08",
+    "end": "2027-01-08",
+    "sources": [
+      {
+        "name": "達西藝術中心",
+        "url": "https://www.dsac.or.kr/main/site/ticket/page1_1.do?proc_type=view&tidx=3558"
+      }
+    ]
   }
 ]
