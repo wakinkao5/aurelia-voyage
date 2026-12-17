@@ -16,8 +16,17 @@ test('Taipei day rollover, one account per UID, reporter excluded, no identifyin
  assert.deepEqual(a.latestLogins,{'2026-12-14':1});
  assert.doesNotMatch(JSON.stringify(a),/example\.test|localId|uid/i);
  const r=reconcileAuthStats(a,'2026-12-16',{trend:[{day:'2026-12-13',active:1},{day:'2026-12-14',active:2},{day:'2026-12-15',active:0},{day:'2026-12-16',active:0}],active30Days:2,booksCreated:0,verifiedSeen:2},now);
- assert.equal(r.signedIn,2);assert.equal(r.newToday,0);assert.equal(r.newThisMonth,1);
+ assert.equal(r.signedIn,1);assert.equal(r.newToday,0);assert.equal(r.newThisMonth,1);
  assert.deepEqual(r.trend.map(d=>[d.day,d.active]),[['2026-12-14',2],['2026-12-15',null],['2026-12-16',null]]);
  assert.equal(reconcileAuthStats({...a,kind:'auth-aggregate-v1'},'2026-12-16',{trend:[]},now).registered,null);
  assert.equal(reconcileAuthStats(a,'2026-12-18',{trend:[]},now+48*3600000).registered,null);
+});
+
+test('signed-in summary never substitutes a restored/member first visit for a login',()=>{
+ const now=Date.parse('2026-12-17T03:15:48.247Z'), observed={trend:[],verifiedSeen:9,verifiedSignedIn:3};
+ assert.equal(reconcileAuthStats(null,'2026-12-17',observed,now).signedIn,3);
+ assert.equal(reconcileAuthStats(null,'2026-12-17',{trend:[],verifiedSeen:9},now).signedIn,null);
+ const snapshot={kind:'auth-aggregate-v2',registered:6,signedIn:4,recentSignedIn:4,registrationCoverageStart:'2026-12-14',checkedAt:new Date(now).toISOString(),registrations:{'2026-12-17':2},latestLogins:{}};
+ assert.equal(reconcileAuthStats(snapshot,'2026-12-17',observed,now).signedIn,4);
+ assert.equal(reconcileAuthStats(snapshot,'2026-12-17',{...observed,verifiedSignedIn:5},now).signedIn,5);
 });
