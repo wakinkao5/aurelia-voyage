@@ -4556,5 +4556,103 @@
     "detail": "休館日及票價以官方展覽頁為準。",
     "verified": "2026-12-17",
     "status": "announced"
+  },
+  {
+    "country": "日本",
+    "region": "關西",
+    "verified": "2026-12-17",
+    "id": "jp-261217-higashi-honganji",
+    "kind": "festival",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "start": "2027-01-08",
+    "end": "2027-03-18",
+    "months": [
+      1,
+      2,
+      3
+    ],
+    "title": "京之冬旅｜東本願寺御影堂門",
+    "original": "京の冬の旅 東本願寺 御影堂門",
+    "venue": "東本願寺 御影堂門",
+    "sourceUrl": "https://ja.kyoto.travel/event/single.php?event_id=15861",
+    "source": "京都市觀光協會",
+    "description": "冬季特別開放平時不公開的東本願寺御影堂門。",
+    "category": "其他特色活動",
+    "detail": "個別休觀日與參觀方式依各活動頁。",
+    "status": "announced"
+  },
+  {
+    "country": "日本",
+    "region": "關西",
+    "verified": "2026-12-17",
+    "id": "jp-261217-toji",
+    "kind": "festival",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "start": "2027-01-08",
+    "end": "2027-03-18",
+    "months": [
+      1,
+      2,
+      3
+    ],
+    "title": "京之冬旅｜東寺五重塔",
+    "original": "京の冬の旅 東寺 五重塔",
+    "venue": "東寺 五重塔",
+    "sourceUrl": "https://ja.kyoto.travel/event/single.php?event_id=15862",
+    "source": "京都市觀光協會",
+    "description": "京都東寺五重塔的冬季特別公開，參觀範圍依主辦公告。",
+    "category": "其他特色活動",
+    "detail": "個別休觀日與參觀方式依各活動頁。",
+    "status": "announced"
+  },
+  {
+    "country": "日本",
+    "region": "關西",
+    "verified": "2026-12-17",
+    "id": "jp-261217-sanji",
+    "kind": "festival",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "start": "2027-01-08",
+    "end": "2027-03-18",
+    "months": [
+      1,
+      2,
+      3
+    ],
+    "title": "京之冬旅｜三時知恩寺",
+    "original": "京の冬の旅 三時知恩寺",
+    "venue": "三時知恩寺",
+    "sourceUrl": "https://ja.kyoto.travel/event/single.php?event_id=15853",
+    "source": "京都市觀光協會",
+    "description": "冬季公開三時知恩寺，亦稱舊入江御所。",
+    "category": "其他特色活動",
+    "detail": "個別休觀日與參觀方式依各活動頁。",
+    "status": "announced"
+  },
+  {
+    "country": "日本",
+    "region": "關西",
+    "verified": "2026-12-17",
+    "id": "jp-261217-kobe-fire-parade",
+    "kind": "festival",
+    "prefecture": "兵庫縣",
+    "city": "神戶市",
+    "start": "2027-01-10",
+    "end": "2027-01-10",
+    "months": [
+      1
+    ],
+    "title": "神戶消防新春出初式",
+    "original": "令和９年神戸市消防出初式",
+    "venue": "美利堅公園",
+    "sourceUrl": "https://www.city.kobe.lg.jp/a08868/655417419124.html",
+    "source": "神戶市消防局",
+    "description": "神戶市的新春消防活動，在港區美利堅公園舉行。",
+    "category": "其他特色活動",
+    "detail": "時間為 10:00–11:30，細節依神戶市公告。",
+    "status": "announced"
   }
 ]
