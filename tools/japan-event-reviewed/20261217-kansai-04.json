@@ -1,0 +1,95 @@
+[
+  {
+    "record": {
+      "id": "jp-261217-kobe-illuminage-main",
+      "kind": "festival",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "兵庫縣",
+      "city": "神戶市",
+      "start": "2026-10-23",
+      "end": "2027-02-14",
+      "months": [
+        10,
+        11,
+        12,
+        1,
+        2
+      ],
+      "category": "冬季燈飾",
+      "title": "神戶水果花卉公園冬季燈展",
+      "original": "神戸イルミナージュ2026",
+      "venue": "道之驛 神戶水果花卉公園大澤",
+      "sourceUrl": "https://event.city.kobe.lg.jp/event/IQF9HamsbvotFogaDhCp",
+      "source": "神戶市官方活動公告",
+      "description": "以 STARLIGHT DREAM 為題的季節燈飾。這筆是日常燈展，12 月 31 日跨年倒數是另外一場活動。",
+      "detail": "活動及營業時間以官方公告為準。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "神戸イルミナージュ",
+      "神戸フルーツ・フラワーパーク大沢",
+      "STARLIGHT DREAM"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-kobe-yokoo-curators",
+      "kind": "festival",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "兵庫縣",
+      "city": "神戶市",
+      "start": "2026-09-19",
+      "end": "2026-12-27",
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "category": "其他特色活動",
+      "title": "神戶橫尾忠則現代美術館特展",
+      "original": "Curators in Panic 2",
+      "venue": "橫尾忠則現代美術館",
+      "sourceUrl": "https://web.pref.hyogo.lg.jp/kk18/20260729.html",
+      "source": "兵庫縣政府",
+      "description": "延續 2021 年同系列展覽，以策展人的視角介紹橫尾忠則作品。",
+      "detail": "活動及營業時間以官方公告為準。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "Curators in Panic 2",
+      "横尾忠則現代美術館"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-wakayama-kishigawa-winter",
+      "kind": "festival",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "和歌山縣",
+      "city": "紀之川市",
+      "start": "2026-12-05",
+      "end": "2027-01-29",
+      "months": [
+        12,
+        1
+      ],
+      "category": "冬季燈飾",
+      "title": "貴志川平池冬季燈飾",
+      "original": "貴志川イルミネーション2026",
+      "venue": "平池綠地公園",
+      "sourceUrl": "https://www.wakayama-kanko.or.jp/events/detail_4066.html",
+      "source": "和歌山縣官方觀光網站",
+      "description": "冬季燈飾布置在紀之川市平池周邊，從甘露寺前站步行可抵達。",
+      "detail": "點燈時間及交通請參考官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "貴志川イルミネーション2026",
+      "平池"
+    ]
+  }
+]
