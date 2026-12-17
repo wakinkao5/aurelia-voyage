@@ -1255,25 +1255,32 @@
     "kind": "festival",
     "category": "冰雪體驗",
     "venue": "珍富面五臺川會場",
-    "description": "江原平昌的鱒魚主題冬慶，不沿用往年票價。",
-    "sourceUrl": "https://korean.visitkorea.or.kr/kfes/detail/fstvlDetail.do?cmsCntntsId=386053",
-    "verified": "2026-12-17",
-    "evidence": "主辦方、地方政府或韓國官方觀光頁公布的本屆日期。",
-    "status": "announced",
+    "description": "本屆日程待主辦方更新。籌委會已向媒體說明將延期，但主辦網站仍顯示原定日期；請勿依1月1日出發或預訂不可退行程。",
+    "sourceUrl": "https://festival700.or.kr/",
+    "verified": "2026-12-18",
+    "evidence": "主辦網站與籌委會對外說明仍不一致，暫不列確定會期。",
+    "status": "recurring",
     "regionId": "kr-r02",
     "provinceId": "kr-32",
     "cityId": "kr-51760",
     "region": "江原地區",
     "province": "江原特別自治道",
     "city": "平昌郡",
-    "start": "2027-01-01",
-    "end": "2027-01-31",
     "sources": [
       {
-        "name": "官方網站",
-        "url": "https://korean.visitkorea.or.kr/kfes/detail/fstvlDetail.do?cmsCntntsId=386053"
+        "name": "平昌鱒魚節主辦網站",
+        "url": "https://festival700.or.kr/"
+      },
+      {
+        "name": "SBS報導籌委會延期說明",
+        "url": "https://www.youtube.com/watch?v=qd6DU84saSk"
       }
-    ]
+    ],
+    "months": [
+      1
+    ],
+    "announcementPending": true,
+    "recurrenceEvidence": "主辦網站的冬季活動資料；本屆日程另候公告。"
   },
   {
     "id": "kr-festival-hongcheon-ice-2027",
@@ -3575,6 +3582,157 @@
       {
         "name": "慶州市12月官方活動專題",
         "url": "https://search.gyeongju.go.kr/tour/page.do?mnu_uid=4933"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-jecheon-winter-kingdom-2026-27",
+    "title": "堤川冬日王國節",
+    "original": "제천 겨울왕국 페스티벌 시즌2",
+    "kind": "festival",
+    "category": "冬季活動",
+    "venue": "堤川藝術殿堂廣場、舊市區與義林池一帶",
+    "description": "藝術殿堂廣場有冬日主題布置，舊市區安排街頭表演，義林池規劃冬季遊樂體驗；各場地時段及休息日請查官方節目表。",
+    "sourceUrl": "https://tour.jecheon.go.kr/tour/base/tour/contents/view?clturCntntsNo=94298&cpn=1&menuLevel=3&menuNo=797&psz=12&rcpp=12&sc1=C010102&siteId=base&so1=X.ORDER_NUMBER&trc=5",
+    "verified": "2026-12-18",
+    "evidence": "堤川市官方觀光＋堤川文化觀光財團",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-33",
+    "cityId": "kr-43150",
+    "region": "忠清地區",
+    "province": "忠清北道",
+    "city": "堤川市",
+    "start": "2026-12-23",
+    "end": "2027-01-30",
+    "sources": [
+      {
+        "name": "堤川市官方觀光",
+        "url": "https://tour.jecheon.go.kr/tour/base/tour/contents/view?clturCntntsNo=94298&cpn=1&menuLevel=3&menuNo=797&psz=12&rcpp=12&sc1=C010102&siteId=base&so1=X.ORDER_NUMBER&trc=5"
+      },
+      {
+        "name": "堤川文化觀光財團",
+        "url": "https://jccf.or.kr/bbs/board.php?bo_table=w6_1&wr_id=685"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-daejeon-expo-outdoor-rink-2026-27",
+    "title": "大田世博市民廣場冬季滑冰場",
+    "original": "엑스포시민광장 꿈돌이 야외스케이트장",
+    "kind": "festival",
+    "category": "冬季活動",
+    "venue": "大田世博市民廣場（西區屯山大路169號）",
+    "description": "冬季限定滑冰場，另有冰上雪橇等設施；週一休場，開放時段以大田觀光公社最新公告為準。",
+    "sourceUrl": "https://www.dime.or.kr/kor/board.do?bbsIdx=13534&menuIdx=609",
+    "verified": "2026-12-18",
+    "evidence": "大田觀光公社＋大田市官方月刊＋大田西區場地資訊",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-25",
+    "cityId": "kr-30170",
+    "region": "忠清地區",
+    "province": "大田廣域市",
+    "city": "西區",
+    "start": "2026-12-18",
+    "end": "2027-01-31",
+    "sources": [
+      {
+        "name": "大田觀光公社",
+        "url": "https://www.dime.or.kr/kor/board.do?bbsIdx=13534&menuIdx=609"
+      },
+      {
+        "name": "大田市官方月刊",
+        "url": "https://daejeon.go.kr/its/ItsdjNormalboardView.do?boardGubun=itsdj01&boardSeq=3999&menuSeq=5932&pageIndex=1"
+      },
+      {
+        "name": "大田西區場地資訊",
+        "url": "https://www.seogu.go.kr/prog/tursm/tour/sub02_06/03/view.do?tursmNo=15"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-ulsan-garden-christmas-craft-2026",
+    "title": "蔚山冬季庭園聖誕手作",
+    "original": "겨울 정원문화행사［정원, 크리스마스를 담다］",
+    "kind": "festival",
+    "category": "節慶體驗",
+    "venue": "蔚山庭園支援中心（中區太和路26號）",
+    "description": "12月19日舉辦聖誕花環與玻璃容器植栽等手作。主辦方自12月14日9:00開放事先報名，額滿為止。",
+    "sourceUrl": "https://tour.ulsan.go.kr/tour/korean/bbs/view.ulsan?bbsId=BBS_0000000000000014&dataId=4537&mId=001006005000000000",
+    "verified": "2026-12-18",
+    "evidence": "蔚山市觀光公告＋蔚山庭園支援中心地址",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-26",
+    "cityId": "kr-31110",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "蔚山廣域市",
+    "city": "中區",
+    "start": "2026-12-19",
+    "end": "2026-12-19",
+    "sources": [
+      {
+        "name": "蔚山市觀光公告",
+        "url": "https://tour.ulsan.go.kr/tour/korean/bbs/view.ulsan?bbsId=BBS_0000000000000014&dataId=4537&mId=001006005000000000"
+      },
+      {
+        "name": "蔚山庭園支援中心地址",
+        "url": "https://www.ulsan.go.kr/ugarden/user/page.do?mnu_code=mu0103"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-ulsan-grand-park-newyear-2026-27",
+    "title": "蔚山大公園跨年敲鐘",
+    "original": "2026 송년제야 및 신년 맞이",
+    "kind": "festival",
+    "category": "跨年迎日",
+    "venue": "蔚山大公園東門廣場",
+    "description": "12月31日20:00起安排跨年音樂會、燈光演出及市集，蔚山大鐘將在午夜敲響。此處是大公園東門，不是艮絕岬迎日會場。",
+    "sourceUrl": "https://www.ulsan.go.kr/u/rep/bbs/view.do?bbsId=BBS_0000000000000027&dataId=185469&mId=001004003001000000",
+    "verified": "2026-12-18",
+    "evidence": "蔚山市政府正式公告",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-26",
+    "cityId": "kr-31140",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "蔚山廣域市",
+    "city": "南區",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "sources": [
+      {
+        "name": "蔚山市政府正式公告",
+        "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?bbsId=BBS_0000000000000027&dataId=185469&mId=001004003001000000"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-sokcho-new-year-orchestra-2027",
+    "title": "束草新年管弦樂音樂會",
+    "original": "2027 금난새와 함께하는 새해맞이 음악회",
+    "kind": "festival",
+    "category": "音樂表演",
+    "venue": "束草文化藝術會館大劇場",
+    "description": "束草市的新年音樂會於1月22日19:30開演，由金難世指揮。限小學生以上入場，售票資訊請查場館公告。",
+    "sourceUrl": "https://sokcho.go.kr/sc/event/program?eventSeq=890",
+    "verified": "2026-12-18",
+    "evidence": "束草市活動公告",
+    "status": "announced",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51210",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "束草市",
+    "start": "2027-01-22",
+    "end": "2027-01-22",
+    "sources": [
+      {
+        "name": "束草市活動公告",
+        "url": "https://sokcho.go.kr/sc/event/program?eventSeq=890"
       }
     ]
   }

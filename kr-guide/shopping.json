@@ -1981,5 +1981,98 @@
         "url": "https://cjculture.org/sub.php?code=13"
       }
     ]
+  },
+  {
+    "id": "kr-shopping-jeju-sehwa-omong-christmas-2026",
+    "title": "濟州細花 Omong 聖誕商圈活動",
+    "original": "세화 오몽 크리스마스 마을",
+    "kind": "shopping",
+    "category": "商圈活動",
+    "venue": "濟州市舊左邑細花里一帶",
+    "description": "由細花里約30家店家共同舉辦。整體活動持續一個月，各店企劃日期和營業時間不同，可查主辦方地圖。",
+    "sourceUrl": "https://www.visitjeju.net/kr/festival/view?contentsid=CNTS_300000000015070",
+    "verified": "2026-12-18",
+    "evidence": "濟州觀光公社＋活動主辦方＋參與店家地圖",
+    "status": "announced",
+    "regionId": "kr-r08",
+    "provinceId": "kr-39",
+    "cityId": "kr-50110",
+    "region": "濟州地區",
+    "province": "濟州特別自治道",
+    "city": "濟州市",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "sources": [
+      {
+        "name": "濟州觀光公社",
+        "url": "https://www.visitjeju.net/kr/festival/view?contentsid=CNTS_300000000015070"
+      },
+      {
+        "name": "活動主辦方",
+        "url": "https://jeju-omong.imweb.me/notice"
+      },
+      {
+        "name": "參與店家地圖",
+        "url": "https://jeju-omong.imweb.me/event"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-jecheon-red-fishcake-fest-2026-27",
+    "title": "堤川辣魚板美食市集",
+    "original": "제3회 제천빨간오뎅축제",
+    "kind": "shopping",
+    "category": "美食市集",
+    "venue": "堤川藝術殿堂附設停車場（明洞68-5）",
+    "description": "與冬日王國節同期舉辦的美食市集，販售堤川代表小吃辣魚板與其他冬季餐點。每週一休市。",
+    "sourceUrl": "https://tour.jecheon.go.kr/tour/base/tour/contents/view?clturCntntsNo=94299&cpn=1&menuLevel=3&menuNo=797&psz=12&rcpp=12&sc1=C010102&siteId=base&so1=X.ORDER_NUMBER&trc=5",
+    "verified": "2026-12-18",
+    "evidence": "堤川市官方觀光",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-33",
+    "cityId": "kr-43150",
+    "region": "忠清地區",
+    "province": "忠清北道",
+    "city": "堤川市",
+    "start": "2026-12-23",
+    "end": "2027-01-30",
+    "sources": [
+      {
+        "name": "堤川市官方觀光",
+        "url": "https://tour.jecheon.go.kr/tour/base/tour/contents/view?clturCntntsNo=94299&cpn=1&menuLevel=3&menuNo=797&psz=12&rcpp=12&sc1=C010102&siteId=base&so1=X.ORDER_NUMBER&trc=5"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-sokcho-rodeo-winter-glow-2026",
+    "title": "束草雪嶽商店街冬季燈飾與集章",
+    "original": "2026 속로로 윈터글로우",
+    "kind": "shopping",
+    "category": "商圈活動",
+    "venue": "束草雪嶽 Rodeo 商店街（中央路101號一帶）",
+    "description": "聖誕三日商圈活動包含集章和憑購物發票參加的遊戲，活動13:00–19:00，街區點燈17:00–21:00。表演限12月25、26日；後續街樹燈飾不代表集章仍在舉辦。",
+    "sourceUrl": "https://sokroro.com/winter/",
+    "verified": "2026-12-18",
+    "evidence": "束草市及雪嶽商圈主辦官網＋主辦方英文活動日程",
+    "status": "announced",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51210",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "束草市",
+    "start": "2026-12-24",
+    "end": "2026-12-26",
+    "sources": [
+      {
+        "name": "束草市及雪嶽商圈主辦官網",
+        "url": "https://sokroro.com/winter/"
+      },
+      {
+        "name": "主辦方英文活動日程",
+        "url": "https://sokroro.com/winter/en/"
+      }
+    ]
   }
 ]
