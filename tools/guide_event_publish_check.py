@@ -42,6 +42,8 @@ def identity(s):
     return re.sub(r'[^\w]', '', normalize(s))
 
 SOURCE_RULES = {
+    'www.nishine-takahata.jp': ('festival','福島縣',r'/news\.html','news=7'),
+    'www.city.kumamoto.jp': ('festival','熊本縣',r'/kiji00373954/index\.html',''),
     't-doitsumura.co.jp': ('festival','千葉縣',r'/illumination/',''),
     'www.kanko-miyazaki.jp': ('festival','宮崎縣',r'/event/(?:1279|2696|2697)',''),
     'www.kagoshima-kankou.com': ('festival','鹿兒島縣',r'/event/70749',''),
@@ -81,6 +83,8 @@ def date_patterns(start, end, require_year):
     a, b = date.fromisoformat(start), date.fromisoformat(end)
     def pattern(x, year_required):
         y = str(x.year) + '年'
+        if x.year >= 2020:
+            y = '(?:' + y + rf'|令和{x.year-2018}年\({x.year}年\))'
         if not year_required: y = '(?:' + y + ')?'
         return rf'(?<!\d){y}0?{x.month}月0?{x.day}日' + DAY
     if a == b:
