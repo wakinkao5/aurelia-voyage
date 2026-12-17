@@ -6761,5 +6761,140 @@
         "url": "https://craftmuseum.seoul.go.kr/exhibit/plan/view/199"
       }
     ]
+  },
+  {
+    "id": "kr-festival-wanju-ondara-jma-2627",
+    "title": "參與的藝術：Ondara 美術館",
+    "original": "참여의 미술: 온다라 미술관",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "全北道立美術館本館第 1 至 4 展室及資料室",
+    "description": "以在全州開展的藝術團體和 1980 年代的區域美術為題。",
+    "sourceUrl": "https://www.jma.go.kr/web/page.php?exhibit_code=26101919062984&pcode=AJ",
+    "verified": "2026-12-18",
+    "evidence": "官方公告",
+    "status": "announced",
+    "regionId": "kr-r04",
+    "provinceId": "kr-35",
+    "cityId": "kr-52710",
+    "region": "全北地區",
+    "province": "全北特別自治道",
+    "city": "完州郡",
+    "start": "2026-10-23",
+    "end": "2027-02-14",
+    "sources": [
+      {
+        "name": "官方公告",
+        "url": "https://www.jma.go.kr/web/page.php?exhibit_code=26101919062984&pcode=AJ"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-wanju-saemangeum-jma-2627",
+    "title": "曾有水的地方：新萬金的景觀與記憶",
+    "original": "물이 있던 자리: 새만금의 풍경과 기억",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "全北道立美術館本館第 5 展室",
+    "description": "全北道立美術館從藝術視角呈現新萬金的景觀與記憶。展於完州本館，不是首爾分館。",
+    "sourceUrl": "https://www.jma.go.kr/web/page.php?exhibit_code=26101919100059&pcode=AC",
+    "verified": "2026-12-18",
+    "evidence": "官方公告",
+    "status": "announced",
+    "regionId": "kr-r04",
+    "provinceId": "kr-35",
+    "cityId": "kr-52710",
+    "region": "全北地區",
+    "province": "全北特別自治道",
+    "city": "完州郡",
+    "start": "2026-10-23",
+    "end": "2027-02-14",
+    "sources": [
+      {
+        "name": "官方公告",
+        "url": "https://www.jma.go.kr/web/page.php?exhibit_code=26101919100059&pcode=AC"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-wanju-donation-jma-v-2627",
+    "title": "高貴而高貴Ⅴ：許山玉與捐贈典藏",
+    "original": "고귀하고 고귀한Ⅴ: 허산옥과 기증 컬렉션",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "全北道立美術館本館一樓大廳",
+    "description": "全北道立美術館本館大廳的捐贈典藏展。",
+    "sourceUrl": "https://www.jma.go.kr/web/page.php?exhibit_code=26091516201445&pcode=AA02",
+    "verified": "2026-12-18",
+    "evidence": "官方公告",
+    "status": "announced",
+    "regionId": "kr-r04",
+    "provinceId": "kr-35",
+    "cityId": "kr-52710",
+    "region": "全北地區",
+    "province": "全北特別自治道",
+    "city": "完州郡",
+    "start": "2026-09-04",
+    "end": "2027-01-24",
+    "sources": [
+      {
+        "name": "官方公告",
+        "url": "https://www.jma.go.kr/web/page.php?exhibit_code=26091516201445&pcode=AA02"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-gwangju-acc-fruit-summit-2627",
+    "title": "水果高峰會",
+    "original": "과일 정상회담",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "國立亞洲文化殿堂天空廣場",
+    "description": "在光州國立亞洲文化殿堂戶外天空廣場舉行的免費展覽，週一休展。",
+    "sourceUrl": "https://www.acc.go.kr/main/exhibition.do?PID=0204&action=Read&bnkey=EM_0000010391",
+    "verified": "2026-12-18",
+    "evidence": "官方公告",
+    "status": "announced",
+    "regionId": "kr-r05",
+    "provinceId": "kr-24",
+    "cityId": "kr-12210",
+    "region": "光州・全南地區",
+    "province": "光州廣域市",
+    "city": "東區",
+    "start": "2026-12-15",
+    "end": "2027-01-03",
+    "sources": [
+      {
+        "name": "官方公告",
+        "url": "https://www.acc.go.kr/main/exhibition.do?PID=0204&action=Read&bnkey=EM_0000010391"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-ulsan-cho-photo12-2627",
+    "title": "第 12 屆 Cho Won-chae 攝影展",
+    "original": "제12회 조원채 사진전",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "蔚山文化藝術會館第 3 展場",
+    "description": "由蔚山文化藝術會館公告的攝影展，公告時間 10:00 至 19:00。",
+    "sourceUrl": "https://www.ulsan.go.kr/ucac/art/page.do?cmd=2&mnu_code=mnu001003&per_sn=457&res_cate=ResCateCD_002&site_code=art",
+    "verified": "2026-12-18",
+    "evidence": "官方公告",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-26",
+    "cityId": "kr-31140",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "蔚山廣域市",
+    "city": "南區",
+    "start": "2026-12-30",
+    "end": "2027-01-04",
+    "sources": [
+      {
+        "name": "官方公告",
+        "url": "https://www.ulsan.go.kr/ucac/art/page.do?cmd=2&mnu_code=mnu001003&per_sn=457&res_cate=ResCateCD_002&site_code=art"
+      }
+    ]
   }
 ]
