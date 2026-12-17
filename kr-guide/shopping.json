@@ -1640,5 +1640,191 @@
         "url": "https://www.gg.go.kr/bbs/boardView.do?bIdx=281156751&bcIdx=0&bsIdx=838&menuId=1534"
       }
     ]
+  },
+  {
+    "id": "kr-shopping-sejong-curtain-call-garden-2026",
+    "title": "世宗文化會館 Curtain Call Garden 冬季市集",
+    "original": "커튼 콜 가든 겨울시즌",
+    "kind": "shopping",
+    "category": "季節市集",
+    "venue": "世宗文化會館後方藝術庭園（鐘路區世宗大路175）",
+    "description": "在藝術庭園展售手工藝品與冬季點心；這是文化會館庭園的活動，不是光化門廣場冬季市集。",
+    "start": "2026-11-17",
+    "end": "2027-01-03",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11110",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "鐘路區",
+    "sourceUrl": "https://www.sejongpac.or.kr/portal/bbs/B0000057/view.do?bbsId=B0000057&menuNo=200502&nttId=50251",
+    "verified": "2026-12-18",
+    "evidence": "主辦方、場館或地方政府公告核對展期及場地",
+    "sources": [
+      {
+        "name": "官方活動或場館公告",
+        "url": "https://www.sejongpac.or.kr/portal/bbs/B0000057/view.do?bbsId=B0000057&menuNo=200502&nttId=50251"
+      },
+      {
+        "name": "官方活動或場館公告",
+        "url": "https://mediahub.seoul.go.kr/archives/2020086"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-goyang-starfield-wish-forest-2026",
+    "title": "高陽 Starfield 星光許願森林聖誕市集",
+    "original": "스타필드 고양 별빛 소원숲 크리스마스 마켓",
+    "kind": "shopping",
+    "category": "聖誕市集",
+    "venue": "高陽 Starfield 1樓中央中庭（高陽市德陽區高陽大路1955）",
+    "description": "高陽店的星光許願森林活動包含聖誕展售區，可看節慶裝飾、文具、蠟燭與手作小物。日期為整體活動檔期，個別攤位以門市公告為準。",
+    "start": "2026-11-13",
+    "end": "2026-12-27",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41281",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "高陽市 · Deokyang-gu",
+    "sourceUrl": "https://starfield.co.kr/goyang/eventBenefit/events/EV202610220936013038",
+    "verified": "2026-12-18",
+    "evidence": "主辦方、場館或地方政府公告核對展期及場地",
+    "sources": [
+      {
+        "name": "官方活動或場館公告",
+        "url": "https://starfield.co.kr/goyang/eventBenefit/events/EV202610220936013038"
+      },
+      {
+        "name": "官方活動或場館公告",
+        "url": "https://www.shinsegaegroupnewsroom.com/starfield-presents-wish-christmas-where-wishes-and-imagination-shine/"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-coex-seoul-art-show-2026",
+    "title": "第15屆首爾藝術展售會",
+    "original": "2026서울아트쇼",
+    "kind": "shopping",
+    "category": "藝術市集",
+    "venue": "首爾 COEX A廳（江南區永東大路513）",
+    "description": "由畫廊參與的藝術博覽會，以韓國藝術及主題展為特色，可在會場看作品與展商。",
+    "start": "2026-12-23",
+    "end": "2026-12-27",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11680",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "江南區",
+    "sourceUrl": "https://www.coex.co.kr/en/exhibitions/2026-seoul-art-show/",
+    "verified": "2026-12-18",
+    "evidence": "主辦方、場館或地方政府公告核對展期及場地",
+    "sources": [
+      {
+        "name": "官方活動或場館公告",
+        "url": "https://www.coex.co.kr/en/exhibitions/2026-seoul-art-show/"
+      },
+      {
+        "name": "官方活動或場館公告",
+        "url": "https://www.coex.co.kr/exhibitions/2026%EC%84%9C%EC%9A%B8%EC%95%84%ED%8A%B8%EC%87%BC/"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-coex-world-artfesta-2027",
+    "title": "2027 World ARTFESTA 世界藝術博覽會",
+    "original": "월드 아트페스타",
+    "kind": "shopping",
+    "category": "藝術市集",
+    "venue": "首爾 COEX C廳（江南區永東大路513）",
+    "description": "國內外畫廊與創作者集中展出，場館公告有藝術作品展覽與藝廊展位。",
+    "start": "2027-01-21",
+    "end": "2027-01-24",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11680",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "江南區",
+    "sourceUrl": "https://www.coex.co.kr/exhibitions/%EC%9B%94%EB%93%9C-%EC%95%84%ED%8A%B8%ED%8E%98%EC%8A%A4%ED%83%80/",
+    "verified": "2026-12-18",
+    "evidence": "主辦方、場館或地方政府公告核對展期及場地",
+    "sources": [
+      {
+        "name": "官方活動或場館公告",
+        "url": "https://www.coex.co.kr/exhibitions/%EC%9B%94%EB%93%9C-%EC%95%84%ED%8A%B8%ED%8E%98%EC%8A%A4%ED%83%80/"
+      },
+      {
+        "name": "官方活動或場館公告",
+        "url": "https://artfesta.co.kr/"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-coex-k-illustration-fair-seoul-2027",
+    "title": "2027 首爾 K-Illustration 原創插畫展售會",
+    "original": "K-일러스트레이션페어 서울 2027",
+    "kind": "shopping",
+    "category": "創作者購物展",
+    "venue": "首爾 COEX D廳（江南區永東大路513）",
+    "description": "匯集原創插畫、角色設計、獨立出版及藝術周邊，官方售票頁列有作品購買項目。此為首爾場，與大邱及釜山場分開。",
+    "start": "2027-01-28",
+    "end": "2027-01-31",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11680",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "江南區",
+    "sourceUrl": "https://k-illustrationfair.com/page/51",
+    "verified": "2026-12-18",
+    "evidence": "主辦方、場館或地方政府公告核對展期及場地",
+    "sources": [
+      {
+        "name": "官方活動或場館公告",
+        "url": "https://k-illustrationfair.com/page/51"
+      },
+      {
+        "name": "官方活動或場館公告",
+        "url": "https://www.coex.co.kr/exhibitions/k-%EC%9D%BC%EB%9F%AC%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B4%EC%85%98%ED%8E%98%EC%96%B4-%EC%84%9C%EC%9A%B8-2027/"
+      },
+      {
+        "name": "官方活動或場館公告",
+        "url": "https://front.maketicket.co.kr/ticket/GD2610556"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-coex-festive-gift-fair-2026",
+    "title": "首爾春節禮品展・COEX 場",
+    "original": "설맞이 명절선물전",
+    "kind": "shopping",
+    "category": "年節購物展",
+    "venue": "首爾 COEX B廳（江南區永東大路513）",
+    "description": "向一般消費者和採購者展示年末至春節禮品。本筆是12月22至24日的COEX場，不是12月27至29日的SETEC場。",
+    "start": "2026-12-22",
+    "end": "2026-12-24",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11680",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "江南區",
+    "sourceUrl": "https://www.coex.co.kr/exhibitions/%EC%84%A4%EB%A7%9E%EC%9D%B4-%EB%AA%85%EC%A0%88%EC%84%A0%EB%AC%BC%EC%A0%84-4/",
+    "verified": "2026-12-18",
+    "evidence": "主辦方、場館或地方政府公告核對展期及場地",
+    "sources": [
+      {
+        "name": "官方活動或場館公告",
+        "url": "https://www.coex.co.kr/exhibitions/%EC%84%A4%EB%A7%9E%EC%9D%B4-%EB%AA%85%EC%A0%88%EC%84%A0%EB%AC%BC%EC%A0%84-4/"
+      }
+    ]
   }
 ]
