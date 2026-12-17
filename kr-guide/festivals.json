@@ -5561,5 +5561,59 @@
         "url": "https://www.mmca.go.kr/visitingInfo/cheongjuInfo.do"
       }
     ]
+  },
+  {
+    "id": "kr-festival-uljin-snow-crab-2027",
+    "title": "蔚珍雪蟹與紅雪蟹節",
+    "original": "2027 울진대게와 붉은대게 축제",
+    "kind": "festival",
+    "category": "美食文化節",
+    "venue": "慶尚北道蔚珍郡厚浦港一帶",
+    "description": "蔚珍郡公告的產地海鮮節，主題為雪蟹與紅雪蟹。節目與價格以當屆公告為準。",
+    "sourceUrl": "https://www.uljin.go.kr/crab/index.uljin",
+    "verified": "2026-12-18",
+    "evidence": "蔚珍郡雪蟹節官網",
+    "status": "announced",
+    "regionId": "kr-r06",
+    "provinceId": "kr-37",
+    "cityId": "kr-47930",
+    "region": "大邱・慶北地區",
+    "province": "慶尚北道",
+    "city": "蔚珍郡",
+    "start": "2027-02-26",
+    "end": "2027-03-01",
+    "sources": [
+      {
+        "name": "蔚珍郡雪蟹節官網",
+        "url": "https://www.uljin.go.kr/crab/index.uljin"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-jeonju-nihc-hanji-time-space-2627",
+    "title": "承載時空的韓紙：傳統造紙特展",
+    "original": "시공(時空)을 머금은 한지",
+    "kind": "festival",
+    "category": "傳統文化展覽",
+    "venue": "全州國立無形遺產院2樓企劃展室",
+    "description": "透過傳統造紙工具與文獻介紹韓紙工藝；體驗場次以展方另行公告為準。",
+    "sourceUrl": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156793593",
+    "verified": "2026-12-18",
+    "evidence": "韓國官方政策新聞及國家遺產廳公告",
+    "status": "announced",
+    "regionId": "kr-r04",
+    "provinceId": "kr-35",
+    "cityId": "kr-52111",
+    "region": "全北地區",
+    "province": "全北特別自治道",
+    "city": "全州市 · Wansan-gu",
+    "start": "2026-12-15",
+    "end": "2027-03-28",
+    "sources": [
+      {
+        "name": "韓國官方政策新聞及國家遺產廳公告",
+        "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156793593"
+      }
+    ]
   }
 ]

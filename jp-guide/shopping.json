@@ -6685,5 +6685,143 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270210-kyoto-isetan-tsukuruhitotachi-cat",
+    "title": "京都伊勢丹創作者博：旅貓主題市集",
+    "original": "ツクルヒトタチ博inジェイアール京都伊勢丹2027",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "JR京都伊勢丹8樓 The Stage #8",
+    "start": "2027-02-10",
+    "end": "2027-02-16",
+    "description": "多位創作者在京都場展售貓主題配件、文具與插畫等原創品。",
+    "detail": "多位創作者在京都場展售貓主題配件、文具與插畫等原創品。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      2
+    ],
+    "sourceUrl": "https://www.eggnworks.jp/ja/event_detail/1413",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270220-kyoto-avanti-subculture-market",
+    "title": "京都 Avanti 次文化創作市集",
+    "original": "第2回 京都アバンティ サブカルマーケット",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "京都 Avanti 1樓中央廣場",
+    "start": "2027-02-20",
+    "end": "2027-02-23",
+    "description": "漫畫與動畫相關原創作品四日公開展售，出展名單以主辦後續公告為準。",
+    "detail": "漫畫與動畫相關原創作品四日公開展售，出展名單以主辦後續公告為準。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      2
+    ],
+    "sourceUrl": "https://avanti-subcul.jp/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270101-osaka-imperial-plaza-newyear-bazaar",
+    "title": "大阪帝國飯店廣場新春市集",
+    "original": "帝国ホテルプラザ 大阪 新春バザール 2027",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "大阪帝國飯店廣場",
+    "start": "2027-01-01",
+    "end": "2027-01-15",
+    "description": "商場多間店家參與新春展售，部分商品與福袋限量；個別店家時段依商場公告。",
+    "detail": "商場多間店家參與新春展售，部分商品與福袋限量；個別店家時段依商場公告。",
+    "kind": "shopping",
+    "category": "新春購物檔期",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.imperialhotel.co.jp/osaka/event/plaza-shinshun-bazar-2027",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270206-kyoto-potel-station150-special-market",
+    "title": "京都站150週年梅小路 Potel 紀念市集",
+    "original": "梅小路ポテル京都×京都統括駅 150周年記念マルシェ",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "梅小路 Potel 京都2樓 Blank",
+    "start": "2027-02-06",
+    "end": "2027-02-07",
+    "description": "週年特場兩日皆為11:00至17:00，含手作商品展售及車站相關體驗；例行市集不計入此檔。",
+    "detail": "週年特場兩日皆為11:00至17:00，含手作商品展售及車站相關體驗；例行市集不計入此檔。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      2
+    ],
+    "sourceUrl": "https://www.jr-odekake.net/navi/kyoto-150th-30th/assets/pdf/261125_kyoto_zutto_project.pdf#page=2",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270115-shizuoka-mineral-craft-market",
+    "title": "靜岡礦物與手作市集",
+    "original": "第4回静岡ミネラルマルシェ",
+    "prefecture": "靜岡縣",
+    "city": "靜岡市",
+    "venue": "GRANSHIP 大廳（駿河區東靜岡2-3-1）",
+    "start": "2027-01-15",
+    "end": "2027-01-17",
+    "description": "礦石、珠寶、化石與相關手作品展售；同場手作活動合併呈現。",
+    "detail": "礦石、珠寶、化石與相關手作品展售；同場手作活動合併呈現。",
+    "kind": "shopping",
+    "category": "期間限定購物",
+    "country": "日本",
+    "region": "中部",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.mineralshow.net/marche/%E9%9D%99%E5%B2%A1%E3%83%9F%E3%83%8D%E3%83%A9%E3%83%AB%E3%83%9E%E3%83%AB%E3%82%B7%E3%82%A7-2027/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270228-mie-kuwana-mitsuori-zine",
+    "title": "桑名 Mitsuori ZINE 獨立出版市集",
+    "original": "みつおりZINE ブックマルシェ in 桑名",
+    "prefecture": "三重縣",
+    "city": "桑名市",
+    "venue": "桑名 Media Live 1樓多功能廳3、4",
+    "start": "2027-02-28",
+    "end": "2027-02-28",
+    "description": "11:00至16:00免費入場，作者現場販售自製獨立刊物。",
+    "detail": "11:00至16:00免費入場，作者現場販售自製獨立刊物。",
+    "kind": "shopping",
+    "category": "手作與創作者市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      2
+    ],
+    "sourceUrl": "https://celest.noor.jp/mitsuori/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]
