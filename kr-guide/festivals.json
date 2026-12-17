@@ -4465,5 +4465,140 @@
         "url": "https://m.visitjeju.net/kr/festival/view?contentsid=CNTS_300000000015350&menuId=DOM_000001718007000000"
       }
     ]
+  },
+  {
+    "id": "kr-festival-goyang-vienna-phil-live-2027",
+    "title": "高陽維也納愛樂新年音樂會現場轉播",
+    "original": "2027 빈 필하모닉 신년음악회 라이브",
+    "kind": "festival",
+    "category": "音樂表演",
+    "venue": "高陽阿藍藝術中心阿藍劇場",
+    "description": "19:15開始。場內為維也納愛樂新年音樂會即時轉播，並非樂團到場演出。",
+    "sourceUrl": "https://www.artgy.or.kr/PF/PF0201V.aspx?showid=0000008535",
+    "verified": "2026-12-18",
+    "evidence": "高陽文化財團",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41285",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "高陽市 · Ilsandong-gu",
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "sources": [
+      {
+        "name": "高陽文化財團",
+        "url": "https://www.artgy.or.kr/PF/PF0201V.aspx?showid=0000008535"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-iksan-i-musici-75-new-year-2027",
+    "title": "益山 I Musici 創團75週年新年音樂會",
+    "original": "이 무지치(I MUSICI) 창단 75주년 기념 신년음악회",
+    "kind": "festival",
+    "category": "音樂表演",
+    "venue": "益山藝術殿堂大劇場",
+    "description": "16:00開演。義大利弦樂團 I Musici 的節目包含韋瓦第《四季》。",
+    "sourceUrl": "https://www.jbct.or.kr/portal/site/menu/MENU_000000000000376?id=4238&page=2",
+    "verified": "2026-12-18",
+    "evidence": "全北文化觀光財團",
+    "status": "announced",
+    "regionId": "kr-r04",
+    "provinceId": "kr-35",
+    "cityId": "kr-52140",
+    "region": "全北地區",
+    "province": "全北特別自治道",
+    "city": "益山市",
+    "start": "2027-01-09",
+    "end": "2027-01-09",
+    "sources": [
+      {
+        "name": "全北文化觀光財團",
+        "url": "https://www.jbct.or.kr/portal/site/menu/MENU_000000000000376?id=4238&page=2"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-goyang-aram-kbs-new-year-2027",
+    "title": "高陽阿藍新年音樂會：鄭明勳與鄭京和",
+    "original": "2027 아람누리 신년음악회 - 정명훈 & 정경화 KBS교향악단",
+    "kind": "festival",
+    "category": "音樂表演",
+    "venue": "高陽阿藍藝術中心音樂廳",
+    "description": "19:30開演，由鄭明勳、鄭京和及 KBS 交響樂團演出。",
+    "sourceUrl": "https://www.artgy.or.kr/PF/PF0201V.aspx?showid=0000008571",
+    "verified": "2026-12-18",
+    "evidence": "高陽文化財團",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41285",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "高陽市 · Ilsandong-gu",
+    "start": "2027-01-19",
+    "end": "2027-01-19",
+    "sources": [
+      {
+        "name": "高陽文化財團",
+        "url": "https://www.artgy.or.kr/PF/PF0201V.aspx?showid=0000008571"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-incheon-aci-strauss-new-year-2027",
+    "title": "仁川 ACI 新年音樂會：維也納約翰・史特勞斯管弦樂團",
+    "original": "2027 ACI 신년음악회 <빈 요한 슈트라우스 오케스트라>",
+    "kind": "festival",
+    "category": "音樂表演",
+    "venue": "仁川藝術中心音樂廳",
+    "description": "19:30開演，維也納約翰・史特勞斯管弦樂團演出。",
+    "sourceUrl": "https://www.aci.or.kr/main/show/view.do?SHOW_IDX=14290&menuNo=010000&show_type=all&subMenuNo=010100&viewType=img",
+    "verified": "2026-12-18",
+    "evidence": "仁川藝術中心",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-23",
+    "cityId": "kr-28185",
+    "region": "首都圈",
+    "province": "仁川廣域市",
+    "city": "延壽區",
+    "start": "2027-01-20",
+    "end": "2027-01-20",
+    "sources": [
+      {
+        "name": "仁川藝術中心",
+        "url": "https://www.aci.or.kr/main/show/view.do?SHOW_IDX=14290&menuNo=010000&show_type=all&subMenuNo=010100&viewType=img"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-incheon-bupyeong-kbs-new-year-2027",
+    "title": "仁川富平新年音樂會",
+    "original": "부평아트센터 안부시리즈 <2027 신년음악회>",
+    "kind": "festival",
+    "category": "音樂表演",
+    "venue": "富平藝術中心海努里劇場",
+    "description": "19:30開演。KBS 交響樂團的曲目包含貝多芬第七號交響曲。",
+    "sourceUrl": "https://www.bpcf.or.kr/bpcf/pgm/perform/perform/view.do?menuNo=200031&prfrmIdx=5537",
+    "verified": "2026-12-18",
+    "evidence": "富平區文化財團",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-23",
+    "cityId": "kr-28237",
+    "region": "首都圈",
+    "province": "仁川廣域市",
+    "city": "富平區",
+    "start": "2027-01-29",
+    "end": "2027-01-29",
+    "sources": [
+      {
+        "name": "富平區文化財團",
+        "url": "https://www.bpcf.or.kr/bpcf/pgm/perform/perform/view.do?menuNo=200031&prfrmIdx=5537"
+      }
+    ]
   }
 ]

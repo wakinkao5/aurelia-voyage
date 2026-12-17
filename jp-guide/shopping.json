@@ -5832,5 +5832,97 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270109-shiga-otsu-branch-handmade",
+    "title": "大津京 BRANCH 手作市集",
+    "original": "ブランチ手作りマルシェ",
+    "prefecture": "滋賀縣",
+    "city": "大津市",
+    "venue": "BRANCH 大津京三角廣場",
+    "start": "2027-01-09",
+    "end": "2027-01-10",
+    "description": "兩日10:00至16:00，展售布製小物、飾品及木工等。雨天安排以主辦公告為準。",
+    "detail": "兩日10:00至16:00，展售布製小物、飾品及木工等。雨天安排以主辦公告為準。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.branch-sc.com/otsukyo/shop/pop-eventnews.jsp?id=2650",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270124-shiga-kusatsu-dog-market",
+    "title": "草津洛久波公園新春寵物市集",
+    "original": "わんちゃんと楽しめるマルシェ",
+    "prefecture": "滋賀縣",
+    "city": "草津市",
+    "venue": "草津市立ロクハ公園",
+    "start": "2027-01-24",
+    "end": "2027-01-24",
+    "description": "10:00至15:00，手作寵物服飾、配件及點心。免費入場，未帶寵物也可參加；惡劣天候取消。",
+    "detail": "10:00至15:00，手作寵物服飾、配件及點心。免費入場，未帶寵物也可參加；惡劣天候取消。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://shiga-marche.com/marche_news/dogmarche-2",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270123-wakayama-gibier-sugoniku-marche",
+    "title": "和歌山野味料理及物產市集",
+    "original": "わかやまジビエフェスタ「スゴ肉」マルシェ",
+    "prefecture": "和歌山縣",
+    "city": "和歌山市",
+    "venue": "AEON MALL 和歌山",
+    "start": "2027-01-23",
+    "end": "2027-01-23",
+    "description": "10:00至16:00，和歌山縣內店家展售用當地鹿肉、野豬肉等做成的料理與商品。",
+    "detail": "10:00至16:00，和歌山縣內店家展售用當地鹿肉、野豬肉等做成的料理與商品。",
+    "kind": "shopping",
+    "category": "地方物產展",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.pref.wakayama.lg.jp/chiji/press/08/d00223224_d/fil/1116_3.pdf#page=2",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270120-kyoto-daikyoto-marche",
+    "title": "京都岡崎公園大京都市集",
+    "original": "大京都マルシェ",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "岡崎公園（左京區）",
+    "start": "2027-01-20",
+    "end": "2027-01-20",
+    "description": "10:00至16:00，由京都イノベーション振興会主辦，與岡崎公園其他日期的市集不同。",
+    "detail": "10:00至16:00，由京都イノベーション振興会主辦，與岡崎公園其他日期的市集不同。",
+    "kind": "shopping",
+    "category": "地方選物市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://global.kyoto.travel/resource/global/download/40-pdf.pdf#page=2",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]

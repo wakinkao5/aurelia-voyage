@@ -8740,5 +8740,51 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270101-kyoto-kitaoji-newyear-music",
+    "title": "京都北大路新春音樂會",
+    "original": "第65回 musicマルシェ～新春スペシャルライブ",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "AEON MALL 北大路1樓中央廣場",
+    "start": "2027-01-01",
+    "end": "2027-01-02",
+    "description": "兩日12:00至16:40，室內免費觀看現場音樂演出。",
+    "detail": "兩日12:00至16:40，室內免費觀看現場音樂演出。",
+    "kind": "festival",
+    "category": "藝文展演",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://monocro.info/marche/index.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270131-kyoto-fushimi-wakuwaku",
+    "title": "京都伏見親子體驗節",
+    "original": "伏見わくわくフェスタ2027",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "伏見區役所（鷹匠町39-2）",
+    "start": "2027-01-31",
+    "end": "2027-01-31",
+    "description": "10:00至16:00，安排商店街職業及手作體驗、舞臺表演與美食攤位。部分項目收費或預約優先，遇惡劣天候取消。",
+    "detail": "10:00至16:00，安排商店街職業及手作體驗、舞臺表演與美食攤位。部分項目收費或預約優先，遇惡劣天候取消。",
+    "kind": "festival",
+    "category": "地方文化體驗",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.city.kyoto.lg.jp/fushimi/cmsfiles/contents/0000360/360517/houdou2027.pdf",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]
