@@ -1343,5 +1343,105 @@ export const japanNameCorrections = {
     "pref": "28",
     "source": "https://www.japan.travel/tw/spot/1025/",
     "sourceJa": "https://www.feel-kobe.jp/area-guide/arima/"
+  },
+  "30-Q1203429": {
+    "zh": "金剛峰寺",
+    "local": "金剛峯寺",
+    "alias": "高野山金剛峯寺",
+    "original": "高野山金剛峯寺",
+    "method": "official-bilingual-Wakayama",
+    "pref": "30",
+    "source": "https://www.japan.travel/tw/spot/976/",
+    "sourceJa": "https://www.koyasan.or.jp/access/"
+  },
+  "30-Q1365882": {
+    "zh": "那智瀑布",
+    "local": "那智の滝",
+    "alias": "",
+    "original": "那智瀑布",
+    "method": "official-bilingual-Wakayama",
+    "pref": "30",
+    "source": "https://www.japan.travel/tw/spot/972/",
+    "sourceJa": "https://www.pref.wakayama.lg.jp/prefg/081300/d00215008.html"
+  },
+  "30-Q710359": {
+    "zh": "熊野那智大社",
+    "local": "熊野那智大社",
+    "alias": "",
+    "original": "熊野那智大社",
+    "method": "official-bilingual-Wakayama",
+    "pref": "30",
+    "source": "https://www.japan.travel/tw/spot/973/",
+    "sourceJa": "https://www.wakayama-kanko.or.jp/spots/detail_482.html"
+  },
+  "30-engetsu-island": {
+    "zh": "圓月島",
+    "local": "円月島",
+    "alias": "",
+    "original": "圓月島",
+    "method": "official-bilingual-Wakayama",
+    "pref": "30",
+    "source": "https://visitwakayama.jp/zh-TW/attractions/detail_516.html",
+    "sourceJa": "https://www.town.shirahama.wakayama.jp/soshiki/kanko/koen/gyomu/midokoro/1454401479333.html"
+  },
+  "30-koyasan-danjo-garan": {
+    "zh": "壇上伽藍",
+    "local": "壇上伽藍",
+    "alias": "高野山壇上伽藍",
+    "original": "高野山壇上伽藍",
+    "method": "official-bilingual-Wakayama",
+    "pref": "30",
+    "source": "https://visitwakayama.jp/zh-TW/attractions/detail_481.html",
+    "sourceJa": "https://www.koyasan.or.jp/meguru/"
+  },
+  "30-koyasan-okunoin": {
+    "zh": "奧之院",
+    "local": "奥之院",
+    "alias": "高野山奧之院",
+    "original": "高野山奧之院",
+    "method": "official-bilingual-Wakayama",
+    "pref": "30",
+    "source": "https://www.japan.travel/tw/spot/974/",
+    "sourceJa": "https://www.koyasan.or.jp/meguru/"
+  },
+  "30-kumano-hayatama-taisha": {
+    "zh": "熊野速玉大社",
+    "local": "熊野速玉大社",
+    "alias": "",
+    "original": "熊野速玉大社",
+    "method": "official-bilingual-Wakayama",
+    "pref": "30",
+    "source": "https://visitwakayama.jp/zh-TW/attractions/detail_472.html",
+    "sourceJa": "https://kumanohayatama.jp/access/"
+  },
+  "30-kumano-hongu-taisha": {
+    "zh": "熊野本宮大社",
+    "local": "熊野本宮大社",
+    "alias": "",
+    "original": "熊野本宮大社",
+    "method": "official-bilingual-Wakayama",
+    "pref": "30",
+    "source": "https://www.japan.travel/tw/spot/980/",
+    "sourceJa": "https://www.hongutaisha.jp/"
+  },
+  "30-senjojiki-shirahama": {
+    "zh": "千疊敷",
+    "local": "千畳敷",
+    "alias": "",
+    "original": "千疊敷",
+    "method": "official-bilingual-Wakayama",
+    "pref": "30",
+    "source": "https://www.japan.travel/tw/spot/969/",
+    "sourceJa": "https://www.town.shirahama.wakayama.jp/soshiki/kanko/koen/gyomu/midokoro/1454456648503.html"
+  },
+  "30-shirarahama": {
+    "zh": "白良濱",
+    "local": "白良浜",
+    "alias": "",
+    "original": "白良濱",
+    "method": "official-bilingual-Wakayama",
+    "pref": "30",
+    "source": "https://visitwakayama.jp/zh-TW/attractions/detail_483.html",
+    "sourceJa": "https://www.town.shirahama.wakayama.jp/soshiki/kanko/koen/gyomu/midokoro/1454401069122.html"
   }
 }

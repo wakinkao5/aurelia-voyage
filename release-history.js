@@ -1,6 +1,9 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.4.23',date:'2026-12-17',title:'和歌山景點譯名與關西照片更新',material:false,sections:{
+    '日本資料':['補上和歌山官方繁中景點名稱並保留日文原名，新增關西已通過授權查核的實景照片。']
+  }},
   {version:'V2.4.22',date:'2026-12-17',title:'日本冬季活動與兵庫景點補強',material:false,sections:{
     '日本資料':['新增已核實的冬季活動與購物情報，並補上兵庫景點實景照及逐張授權標示。']
   }},
