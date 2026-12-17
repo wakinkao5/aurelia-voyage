@@ -2739,5 +2739,113 @@
         "url": "https://furnex.kr/"
       }
     ]
+  },
+  {
+    "id": "kr-shopping-changwon-baby-kids-fair-2027-feb",
+    "title": "昌原嬰幼兒暨兒童用品展",
+    "original": "창원베이비&키즈페어",
+    "kind": "shopping",
+    "category": "特色展售",
+    "venue": "昌原會展中心第1展覽館",
+    "description": "展售嬰幼兒及兒童用品，入場及參展品牌依主辦方公告。",
+    "sourceUrl": "https://www.iokbaby.co.kr/fair2/",
+    "verified": "2026-12-18",
+    "evidence": "展覽主辦方",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-38",
+    "cityId": "kr-48123",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "慶尚南道",
+    "city": "昌原市 · Seongsan-gu",
+    "start": "2027-02-18",
+    "end": "2027-02-21",
+    "sources": [
+      {
+        "name": "展覽主辦方",
+        "url": "https://www.iokbaby.co.kr/fair2/"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-incheon-cobe-baby-fair-2027-feb",
+    "title": "仁川松島 COBE 嬰幼兒暨幼教展",
+    "original": "2027 코베 베이비페어(송도컨벤시아 2월)",
+    "kind": "shopping",
+    "category": "特色展售",
+    "venue": "松島會展中心",
+    "description": "COBE 二月仁川場，展廳與入場方式以主辦方最新公告為準。",
+    "sourceUrl": "https://cobe.co.kr/__page/songdo/summary.php",
+    "verified": "2026-12-18",
+    "evidence": "COBE 主辦方",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-23",
+    "cityId": "kr-28185",
+    "region": "首都圈",
+    "province": "仁川廣域市",
+    "city": "延壽區",
+    "start": "2027-02-18",
+    "end": "2027-02-21",
+    "sources": [
+      {
+        "name": "COBE 主辦方",
+        "url": "https://cobe.co.kr/__page/songdo/summary.php"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-suwon-furnex-home-2027-jan",
+    "title": "水原 FURNEX 家具與新居用品展",
+    "original": "수원가구박람회 × 입주페스타",
+    "kind": "shopping",
+    "category": "特色展售",
+    "venue": "水原 Messe",
+    "description": "水原場家具與新居用品展，與同會場次週的婦幼展是不同活動。",
+    "sourceUrl": "https://furnex.kr/",
+    "verified": "2026-12-18",
+    "evidence": "FURNEX 主辦方",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41113",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "水原市勸善區",
+    "start": "2027-01-21",
+    "end": "2027-01-24",
+    "sources": [
+      {
+        "name": "FURNEX 主辦方",
+        "url": "https://furnex.kr/"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-cheongju-furnex-home-2027-feb",
+    "title": "清州 FURNEX 家具與新居用品展",
+    "original": "청주가구박람회 × 입주페스타",
+    "kind": "shopping",
+    "category": "特色展售",
+    "venue": "清州 OSCO",
+    "description": "清州場家具及居家用品展，參展名單以主辦方公告為準。",
+    "sourceUrl": "https://furnex.kr/",
+    "verified": "2026-12-18",
+    "evidence": "FURNEX 主辦方",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-33",
+    "cityId": "kr-43113",
+    "region": "忠清地區",
+    "province": "忠清北道",
+    "city": "清州市 · Heungdeok-gu",
+    "start": "2027-02-26",
+    "end": "2027-03-01",
+    "sources": [
+      {
+        "name": "FURNEX 主辦方",
+        "url": "https://furnex.kr/"
+      }
+    ]
   }
 ]

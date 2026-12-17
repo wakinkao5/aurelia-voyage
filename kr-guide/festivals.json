@@ -5036,5 +5036,32 @@
         "url": "https://www.nfm.go.kr/user/planexhibition/home/20/selectPlanExhibitionNView.do?planExhibitionIdx=1640"
       }
     ]
+  },
+  {
+    "id": "kr-festival-goyang-korea-boardgames-family-park-2027",
+    "title": "高陽韓國桌遊家庭樂園",
+    "original": "코리아보드게임즈 패밀리 파크",
+    "kind": "festival",
+    "category": "親子體驗",
+    "venue": "高陽 KINTEX 10A館",
+    "description": "以家庭桌遊為主的體驗活動，各項目參與方式依主辦公告。",
+    "sourceUrl": "https://www.koreaboardgames.com/magazine/menuDetail?boardCd=news&postNo=966",
+    "verified": "2026-12-18",
+    "evidence": "Korea Boardgames 主辦方",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41287",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "高陽市 · Ilsanseo-gu",
+    "start": "2027-01-15",
+    "end": "2027-01-24",
+    "sources": [
+      {
+        "name": "Korea Boardgames 主辦方",
+        "url": "https://www.koreaboardgames.com/magazine/menuDetail?boardCd=news&postNo=966"
+      }
+    ]
   }
 ]
