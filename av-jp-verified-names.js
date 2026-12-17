@@ -2001,5 +2001,13 @@ export const japanNameCorrections = {
     "pref": "31",
     "source": "https://www.japan.travel/tw/spot/939/",
     "zh": "植田正治寫真美術館"
+  },
+  "Q3127241": {
+    "local": "原尻の滝",
+    "method": "official-tourism-name",
+    "original": "原尻の滝",
+    "pref": "44",
+    "source": "https://oita-tourism.com/zh-TW/attractions/detail_1061.html",
+    "zh": "原尻瀑布"
   }
 };

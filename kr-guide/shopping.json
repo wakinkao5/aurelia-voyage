@@ -2314,5 +2314,94 @@
         "url": "https://illustar.net/notice/9j5EGBAg"
       }
     ]
+  },
+  {
+    "id": "kr-shopping-ulsan-chaoreum-okri-christmas-market-2026",
+    "title": "蔚山玉洞 Chaoreum 聖誕跳蚤市集",
+    "original": "2026년 차오름 플리마켓 옥리단길",
+    "kind": "shopping",
+    "category": "季節市集",
+    "venue": "蔚山南區青少年 Chaoreum 中心2樓體育館",
+    "description": "13:00至17:00，有跳蚤、手作與美食攤位。",
+    "sourceUrl": "https://www.ulsannamgu.go.kr/1388/cop/bbs/anonymous/selectBoardLectureArticle.do?bbsId=ChaProgram&nttId=539472",
+    "verified": "2026-12-18",
+    "evidence": "蔚山南區青少年中心",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-26",
+    "cityId": "kr-31140",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "蔚山廣域市",
+    "city": "南區",
+    "start": "2026-12-19",
+    "end": "2026-12-19",
+    "sources": [
+      {
+        "name": "蔚山南區青少年中心",
+        "url": "https://www.ulsannamgu.go.kr/1388/cop/bbs/anonymous/selectBoardLectureArticle.do?bbsId=ChaProgram&nttId=539472"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-seoul-hyundai-chiikawa-clinic-2627",
+    "title": "汝矣島吉伊卡哇診所期間限定店",
+    "original": "치이카와 클리닉 팝업스토어",
+    "kind": "shopping",
+    "category": "角色商品快閃",
+    "venue": "The Hyundai Seoul 5樓 WAVE Seoul",
+    "description": "吉伊卡哇診所主題快閃，位置為 WAVE Seoul，與同樓層其他聖誕活動區不同。",
+    "sourceUrl": "https://www.youtube.com/watch?v=feq5I2eFTLI",
+    "verified": "2026-12-18",
+    "evidence": "大元媒體官方公告＋活動資訊",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11560",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "永登浦區",
+    "start": "2026-11-27",
+    "end": "2027-01-10",
+    "sources": [
+      {
+        "name": "大元媒體官方公告",
+        "url": "https://www.youtube.com/watch?v=feq5I2eFTLI"
+      },
+      {
+        "name": "活動資訊",
+        "url": "https://www.thewklyn.com/schedule/?bmode=view&idx=175660702"
+      }
+    ]
+  },
+  {
+    "id": "kr-shopping-seoul-yongsan-slam-dunk-origin-2627",
+    "title": "首爾龍山《灌籃高手 THE ORIGIN》期間限定店",
+    "original": "슬램덩크 디 오리진 팝업스토어",
+    "kind": "shopping",
+    "category": "角色商品快閃",
+    "venue": "龍山 I’Park Mall 6樓大元博物館",
+    "description": "書籍出版特別活動，地點為大元博物館（Popcon D Square）。預約條件以出版方最新公告為準。",
+    "sourceUrl": "https://x.com/dw_ci/status/2118603205827571994",
+    "verified": "2026-12-18",
+    "evidence": "大元出版社公告＋活動資料",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11170",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "龍山區",
+    "start": "2026-12-11",
+    "end": "2027-01-10",
+    "sources": [
+      {
+        "name": "大元出版社公告",
+        "url": "https://x.com/dw_ci/status/2118603205827571994"
+      },
+      {
+        "name": "活動資料",
+        "url": "https://miri-bom.com/popups/1049"
+      }
+    ]
   }
 ]
