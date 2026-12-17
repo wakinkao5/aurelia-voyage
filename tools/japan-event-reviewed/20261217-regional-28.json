@@ -1,0 +1,174 @@
+[
+  {
+    "record": {
+      "id": "jp-261217-gifu-nagara-fireworks",
+      "kind": "festival",
+      "country": "日本",
+      "title": "岐阜長良川花火大會",
+      "original": "第5回ぎふ長良川花火大会",
+      "region": "中部",
+      "prefecture": "岐阜縣",
+      "city": "岐阜市",
+      "venue": "長良川河畔：長良橋至金華橋間",
+      "sourceUrl": "https://nagara-hanabi.jp/",
+      "source": "花火大會執行委員會",
+      "start": "2027-08-14",
+      "end": "2027-08-14",
+      "months": [
+        8
+      ],
+      "category": "煙火大會",
+      "description": "在長良川河畔舉辦；觀眾區位於河川北側。",
+      "detail": "若風雨或漲水延期，備用日為 8 月 28 日。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "第5回ぎふ長良川花火大会",
+      "岐阜市長良川河畔"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-hiroshima-toukasan",
+      "kind": "festival",
+      "country": "日本",
+      "title": "廣島稻荷大祭",
+      "original": "とうかさん大祭",
+      "region": "中國",
+      "prefecture": "廣島縣",
+      "city": "廣島市",
+      "venue": "圓隆寺與中央通一帶",
+      "sourceUrl": "https://toukasan.jp/",
+      "source": "圓隆寺",
+      "start": "2027-06-04",
+      "end": "2027-06-06",
+      "months": [
+        6
+      ],
+      "category": "傳統祭典",
+      "description": "廣島初夏的圓隆寺大祭。",
+      "detail": "攤位與現場時段以主辦公告為準。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "とうかさん大祭",
+      "圓隆寺"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-kaga-katayamazu",
+      "kind": "festival",
+      "country": "日本",
+      "title": "片山津溫泉納涼花火",
+      "original": "加賀温泉郷 納涼花火まつり",
+      "region": "中部",
+      "prefecture": "石川縣",
+      "city": "加賀市",
+      "venue": "片山津溫泉柴山潟",
+      "sourceUrl": "https://kaga-hanabi.jp/",
+      "source": "片山津溫泉花火主辦單位",
+      "start": "2027-08-01",
+      "end": "2027-08-29",
+      "months": [
+        8
+      ],
+      "category": "煙火大會",
+      "description": "在柴山潟湖面施放煙火。",
+      "detail": "主辦方將另公布每日時間及細節。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "加賀温泉郷納涼花火まつり",
+      "柴山潟"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-niigata-gatafes",
+      "kind": "festival",
+      "country": "日本",
+      "title": "新潟動漫祭 Gatafes",
+      "original": "がたふぇすVol.17",
+      "region": "中部",
+      "prefecture": "新潟縣",
+      "city": "新潟市",
+      "venue": "古町通 5 至 7 番町商店街、古町魯弗廣場等",
+      "sourceUrl": "https://niigata-animemangafes.com/news/10343/",
+      "source": "新潟動漫祭執行委員會",
+      "start": "2027-06-05",
+      "end": "2027-06-06",
+      "months": [
+        6
+      ],
+      "category": "其他特色活動",
+      "description": "古町一帶的動漫活動，規劃展攤、舞台與角色扮演企劃。",
+      "detail": "部分節目另收費；來賓與場次待公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "がたふぇすVol.17",
+      "古町ルフル広場"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-utsunomiya-fireworks",
+      "kind": "festival",
+      "country": "日本",
+      "title": "宇都宮花火大會",
+      "original": "うつのみや花火大会2027",
+      "region": "關東",
+      "prefecture": "栃木縣",
+      "city": "宇都宮市",
+      "venue": "鬼怒川道場宿綠地公園",
+      "sourceUrl": "https://www.utsunomiya-cvb.org/event/detail_20004.html",
+      "source": "宇都宮觀光會議協會",
+      "start": "2027-08-14",
+      "end": "2027-08-14",
+      "months": [
+        8
+      ],
+      "category": "煙火大會",
+      "description": "於鬼怒川河岸舉辦的夏季煙火。",
+      "detail": "開場、交通及座位以主辦公告為準。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "うつのみや花火大会2027",
+      "道場宿",
+      "緑地公園"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-saitama-art",
+      "kind": "festival",
+      "country": "日本",
+      "title": "埼玉國際藝術祭 2027",
+      "original": "さいたま国際芸術祭2027",
+      "region": "關東",
+      "prefecture": "埼玉縣",
+      "city": "埼玉市",
+      "venue": "浦和站周邊，含 Urawa U Hall 等",
+      "sourceUrl": "https://www.city.saitama.lg.jp/006/014/008/003/015/006/p133359.html",
+      "source": "埼玉市",
+      "start": "2027-10-23",
+      "end": "2027-12-26",
+      "months": [
+        10,
+        11,
+        12
+      ],
+      "category": "其他特色活動",
+      "description": "以浦和站周邊為主場的多場館藝術祭。",
+      "detail": "個別展演、室內外場地及時間以主辦方公告為準。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "さいたま国際芸術祭2027",
+      "浦和駅周辺",
+      "Urawa U Hall"
+    ]
+  }
+]

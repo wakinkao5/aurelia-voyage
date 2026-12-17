@@ -42,6 +42,12 @@ def identity(s):
     return re.sub(r'[^\w]', '', normalize(s))
 
 SOURCE_RULES = {
+    'nagara-hanabi.jp': ('festival','岐阜縣',r'/',''),
+    'toukasan.jp': ('festival','廣島縣',r'/',''),
+    'kaga-hanabi.jp': ('festival','石川縣',r'/',''),
+    'niigata-animemangafes.com': ('festival','新潟縣',r'/news/10343/',''),
+    'www.utsunomiya-cvb.org': ('festival','栃木縣',r'/event/detail_20004\.html',''),
+    'www.city.saitama.lg.jp': ('festival','埼玉縣',r'/006/014/008/003/015/006/p133359\.html',''),
     'www.tokyo-solamachi.jp': ('shopping','東京都',r'/event/(?:20261229_umaimono|20261228_sweets|20261212_xmassweetsshop)/',''),
     'www.maruiimai.mistore.jp': ('shopping','北海道',r'/sapporo/(?:sdc/yokoku\.html|event_calendar/lisa_larson1\.html)',''),
     'osaka-info.jp': ('festival','大阪府',r'/event/(?:gachagacha-in-osaka|hosodagenten-osaka|nakanoshima-daiei-ten2026)/',''),
@@ -192,6 +198,10 @@ def verify(entry, today):
         patterns.append(rf'(?<!\d){a.year}\(令和{a.year-2018}\)年{a.month}月{a.day}日' + DAY + RANGE + rf'{b.month}月{b.day}日' + DAY)
     if u == 'https://www.daimaru.co.jp/umedamise/artgallery/' and (r['start'],r['end']) == ('2026-12-23','2027-01-12'):
         patterns.append(r'(?<!\d)202612/23\(wed\)' + RANGE + r'20271/12\(tue\)[^。]{0,24}招福万来展')
+    if u == 'https://toukasan.jp/' and (r['start'],r['end']) == ('2027-06-04','2027-06-06'):
+        patterns.append(r'令和9年\(2027年\)大祭は、6月4・5・6日に開催')
+    if u == 'https://www.city.saitama.lg.jp/006/014/008/003/015/006/p133359.html' and (r['start'],r['end']) == ('2027-10-23','2027-12-26'):
+        patterns.append(r'2027年10月23日(?:\(土曜日\))?から12月26日(?:\(日曜日\))?まで')
     if not any(re.search(p,page) for p in patterns):
         return False, 'official exact date interval not matched'
     return True, 'official title, venue and interval matched'
