@@ -42,6 +42,10 @@ def identity(s):
     return re.sub(r'[^\w]', '', normalize(s))
 
 SOURCE_RULES = {
+    'narashikanko.or.jp': ('festival','奈良縣',r'/event/detail_(?:10243|10443|10249|10242|10179)\.html',''),
+    'shizuokamatsuri.com': ('festival','靜岡縣',r'/guide/',''),
+    'fuku-iro.jp': ('festival','福井縣',r'/event/detail_10331\.html',''),
+    'www.misatosakura.com': ('festival','埼玉縣',r'/',''),
     'www.matsuzakaya.co.jp': ('shopping','愛知縣',r'/nagoya/topics/1_lux_event_ougonten_2701\.html',''),
     'www.town.kikonai.hokkaido.jp': ('festival','北海道',r'/kanko/event/kantyu\.html',''),
     'www.city.aomori.aomori.jp': ('festival','青森縣',r'/bunka_sports_kankou/kankou/1005278/1005296/1005301\.html',''),
@@ -248,6 +252,14 @@ def verify(entry, today):
         if (a.year,a.month)==(b.year,b.month):
             end_num = '(?:' + end_num + rf'|0?{b.day}(?!\d)' + day_name + ')'
         patterns.append(start_num + RANGE + end_num)
+    if urlsplit(u).netloc == 'narashikanko.or.jp':
+        a,b = begin,end
+        if b > a:
+            finish = rf'0?{b.month}/0?{b.day}(?!\d)' + DAY
+            if (a.year,a.month)==(b.year,b.month):
+                finish = '(?:' + finish + rf'|0?{b.day}(?!\d)' + DAY + ')'
+            sep = RANGE if (b-a).days != 1 else '(?:' + RANGE + '|・|、)'
+            patterns.append(rf'(?<!\d){a.year}/0?{a.month}/0?{a.day}(?!\d)' + DAY + sep + finish)
     if not any(re.search(p,page) for p in patterns):
         return False, 'official exact date interval not matched'
     return True, 'official title, venue and interval matched'
