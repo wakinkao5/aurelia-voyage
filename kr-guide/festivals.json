@@ -2792,5 +2792,65 @@
     "region": "釜山・蔚山・慶南地區",
     "province": "慶尚南道",
     "city": "統營市"
+  },
+  {
+    "id": "kr-festival-jeju-safe-mas-2026",
+    "title": "濟州安全體驗館聖誕親子活動",
+    "original": "2026년 제주안전체험관 MERRY SAFE-MAS 행사",
+    "kind": "festival",
+    "category": "親子節慶",
+    "start": "2026-12-24",
+    "end": "2026-12-25",
+    "status": "announced",
+    "venue": "濟州安全體驗館，涯月邑平和路1885號",
+    "sourceUrl": "https://www.visitjeju.net/kr/festival/view?contentsid=CNTS_300000000015380&menuId=DOM_000001718007000000",
+    "sources": [
+      {
+        "name": "濟州觀光公社 Visit Jeju",
+        "url": "https://www.visitjeju.net/kr/festival/view?contentsid=CNTS_300000000015380&menuId=DOM_000001718007000000"
+      }
+    ],
+    "description": "館內安排親子安全體驗，12/25另有手作和表演。佈置期間較長，本筆只列兩天實際活動。",
+    "verified": "2026-12-17",
+    "evidence": "官方活動詳細頁列日期、地點、時段、分項預約及裝飾日期。",
+    "time": "整體09:30–17:00；消防員安全體驗10:00–16:00。",
+    "booking": "消防員安全體驗須上體驗館官網預約；部分手作和表演不用預約。",
+    "transport": "地點在濟州市涯月邑內陸，勿導航到涯月海岸。",
+    "regionId": "kr-r08",
+    "provinceId": "kr-39",
+    "cityId": "kr-50110",
+    "region": "濟州地區",
+    "province": "濟州特別自治道",
+    "city": "濟州市"
+  },
+  {
+    "id": "kr-festival-seogwipo-penguin-swim-2027",
+    "title": "2027 西歸浦冬海國際企鵝游泳大會",
+    "original": "제28회 서귀포 겨울바다 국제 펭귄 수영대회",
+    "kind": "festival",
+    "category": "新年戶外活動",
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "status": "announced",
+    "venue": "西歸浦中文穡達海水浴場",
+    "sourceUrl": "https://www.visitjeju.net/kr/festival/view?contentsid=CNTS_300000000015302",
+    "sources": [
+      {
+        "name": "濟州觀光公社 Visit Jeju",
+        "url": "https://www.visitjeju.net/kr/festival/view?contentsid=CNTS_300000000015302"
+      }
+    ],
+    "description": "元旦在海灘舉行的冬海游泳及家庭活動；也可只在岸上觀賞。遇風浪請依主辦指示。",
+    "verified": "2026-12-17",
+    "evidence": "官方活動詳細頁與濟州日曆一致列元旦及海灘，活動附件列有報名限制。",
+    "time": "海上活動分項時程以當日主辦方為準。",
+    "booking": "下水須先報名並符合主辦年齡及健康條件；岸上節目另按公告。",
+    "transport": "地圖選中文穡達海水浴場，不要與西歸浦其他海灘混淆。",
+    "regionId": "kr-r08",
+    "provinceId": "kr-39",
+    "cityId": "kr-50130",
+    "region": "濟州地區",
+    "province": "濟州特別自治道",
+    "city": "西歸浦市"
   }
 ]

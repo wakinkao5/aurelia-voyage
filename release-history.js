@@ -1,6 +1,10 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.4.21',date:'2026-12-17',title:'關西景點與咖啡店資料補強',material:false,sections:{
+    '日本資料':['補上經查核的大阪及兵庫景點實景照、京都與大阪咖啡店官網及地址；未確認的新址與營業資料維持待核。'],
+    '韓國資料':['新增濟州的節慶與購物活動；沒有變更韓國景點資料。']
+  }},
   {version:'V2.4.20',date:'2026-12-17',title:'日韓節慶及景點照片補強',material:false,sections:{
     '日本資料':['新增已核實的歲末與冬季活動、購物活動及大阪景點實景照。'],
     '韓國資料':['新增已公告的珍島、蔚山及統營活動；未變更韓國景點資料。']

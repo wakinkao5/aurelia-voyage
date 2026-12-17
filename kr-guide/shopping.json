@@ -1403,5 +1403,65 @@
     "region": "忠清地區",
     "province": "大田廣域市",
     "city": "儒城區"
+  },
+  {
+    "id": "kr-shopping-seogwipo-oreve-winter-market-2026",
+    "title": "西歸浦 O’REVE 聖誕在地市集",
+    "original": "오레브 윈터 웰니스 페스티벌",
+    "kind": "shopping",
+    "category": "季節市集",
+    "start": "2026-12-25",
+    "end": "2026-12-25",
+    "status": "announced",
+    "venue": "西歸浦 O’REVE Hot Spring & Spa",
+    "sourceUrl": "https://m.visitjeju.net/kr/festival/view?contentsid=CNTS_300000000015334&menuId=DOM_000001718007000000",
+    "sources": [
+      {
+        "name": "濟州觀光公社 Visit Jeju",
+        "url": "https://m.visitjeju.net/kr/festival/view?contentsid=CNTS_300000000015334&menuId=DOM_000001718007000000"
+      }
+    ],
+    "description": "限定一天的濟州在地品牌市集，另有伸展、溫泉與爵士活動；不同項目的入場條件分開看。",
+    "verified": "2026-12-17",
+    "evidence": "官方日曆及活動詳情列同日、同場館，以及濟州在地市集與多種分開活動。",
+    "time": "各節目時間不同，依官方詳細頁逐項確認。",
+    "booking": "部分課程可現場登記；不得把市集視為包含溫泉門票。",
+    "transport": "導航使用西歸浦 O’REVE Hot Spring & Spa 官方設施名稱。",
+    "regionId": "kr-r08",
+    "provinceId": "kr-39",
+    "cityId": "kr-50130",
+    "region": "濟州地區",
+    "province": "濟州特別自治道",
+    "city": "西歸浦市"
+  },
+  {
+    "id": "kr-shopping-jeju-winter-travel-festa-2026",
+    "title": "濟州冬季旅遊購物節與中文免稅活動",
+    "original": "12월 겨울시즌 제주 여행 페스타",
+    "kind": "shopping",
+    "category": "期間限定優惠",
+    "start": "2026-12-04",
+    "end": "2026-12-20",
+    "status": "announced",
+    "venue": "濟州觀光公社中文免稅店及活動合作場域",
+    "sourceUrl": "https://www.ijto.or.kr/korean/Bd/view.php?bno=2905&btable=report_info&lcate=&p=2",
+    "sources": [
+      {
+        "name": "濟州觀光公社新聞公告",
+        "url": "https://www.ijto.or.kr/korean/Bd/view.php?bno=2905&btable=report_info&lcate=&p=2"
+      }
+    ],
+    "description": "濟州官方冬季旅遊活動在中文免稅店設推廣點，另有部分合作體驗優惠。此筆不重複收錄同期海灘耶誕市集。",
+    "verified": "2026-12-17",
+    "evidence": "公社12/2公告把冬季旅遊活動12/4–20與海灘耶誕節12/7–24分別列出。",
+    "time": "推廣點與合作場地依各自營業時間。",
+    "booking": "免稅資格與可用優惠查各活動；未把同期海灘滿額活動合併。",
+    "transport": "逛推廣點時前往西歸浦中文觀光園區內的濟州觀光公社免稅店。",
+    "regionId": "kr-r08",
+    "provinceId": "kr-39",
+    "cityId": "kr-50130",
+    "region": "濟州地區",
+    "province": "濟州特別自治道",
+    "city": "西歸浦市"
   }
 ]
