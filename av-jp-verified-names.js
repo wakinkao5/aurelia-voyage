@@ -1641,5 +1641,61 @@ export const japanNameCorrections = {
     "pref": "47",
     "source": "https://visitokinawajapan.com/zh-hant/travel-inspiration/journey-through-okinawan-karate/",
     "zh": "沖繩空手道會館"
+  },
+  "Q104240374": {
+    "local": "旧青山別邸",
+    "method": "official-tourism-name",
+    "original": "旧青山別邸",
+    "pref": "01",
+    "source": "https://www.visit-hokkaido.jp/tw/spot/detail_10041.html",
+    "zh": "舊青山別墅（小樽貴賓館）"
+  },
+  "Q11292366": {
+    "local": "オホーツクとっかりセンター",
+    "method": "official-tourism-name",
+    "original": "オホーツクとっかりセンター",
+    "pref": "01",
+    "source": "https://www.visit-hokkaido.jp/tw/spot/detail_10069.html",
+    "zh": "鄂霍次克海豹中心"
+  },
+  "Q11276967": {
+    "local": "ふきだし公園",
+    "method": "official-tourism-name",
+    "original": "ふきだし公園",
+    "pref": "01",
+    "source": "https://www.visit-hokkaido.jp/tw/spot/detail_10333.html",
+    "zh": "噴泉公園"
+  },
+  "Q11465797": {
+    "local": "山の水族館",
+    "method": "official-tourism-name",
+    "original": "山の水族館",
+    "pref": "01",
+    "source": "https://www.visit-hokkaido.jp/tw/spot/detail_11175.html",
+    "zh": "北方大地水族館"
+  },
+  "Q11521425": {
+    "local": "札幌市豊平川さけ科学館",
+    "method": "official-tourism-name",
+    "original": "札幌市豊平川さけ科学館",
+    "pref": "01",
+    "source": "https://salmon-museum.jp/lang/zh-tw",
+    "zh": "札幌市豐平川鮭魚科學館"
+  },
+  "Q11580696": {
+    "local": "百合が原公園",
+    "method": "official-tourism-name",
+    "original": "百合が原公園",
+    "pref": "01",
+    "source": "https://www.sapporo.travel/zh-tw/spot/facility/yurigahara_park/",
+    "zh": "百合之原公園"
+  },
+  "Q11633672": {
+    "local": "豊平公園",
+    "method": "official-tourism-name",
+    "original": "豊平公園",
+    "pref": "01",
+    "source": "https://www.sapporo.travel/zh-tw/spot/facility/toyohira_park/",
+    "zh": "豐平公園"
   }
 };
