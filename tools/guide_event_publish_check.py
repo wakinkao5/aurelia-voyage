@@ -42,6 +42,9 @@ def identity(s):
     return re.sub(r'[^\w]', '', normalize(s))
 
 SOURCE_RULES = {
+    't-doitsumura.co.jp': ('festival','千葉縣',r'/illumination/',''),
+    'www.kanko-miyazaki.jp': ('festival','宮崎縣',r'/event/(?:1279|2696|2697)',''),
+    'www.kagoshima-kankou.com': ('festival','鹿兒島縣',r'/event/70749',''),
     'okayama-kanko.net': ('festival','岡山縣',r'/sightseeing/event/13096/',''),
     'www.iyokannet.jp': ('festival','愛媛縣',r'/event/(?:5312|7010|7022)',''),
     'nagano-info.jp': ('shopping','靜岡縣',r'/popupshop/shizuoka_p/',''),

@@ -1,0 +1,152 @@
+[
+  {
+    "record": {
+      "id": "jp-261217-chiba-doitsu-winter",
+      "kind": "festival",
+      "country": "日本",
+      "region": "關東",
+      "prefecture": "千葉縣",
+      "city": "袖浦市",
+      "start": "2026-10-31",
+      "end": "2027-04-04",
+      "months": [
+        10,
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "title": "東京德國村冬季燈展",
+      "original": "ウインターイルミネーション2026-2027",
+      "venue": "東京德國村",
+      "sourceUrl": "https://t-doitsumura.co.jp/illumination/",
+      "source": "東京德國村官方",
+      "description": "在袖浦市的主題樂園，以美國城市和太空為靈感布置季節燈飾。",
+      "category": "冬季燈飾",
+      "detail": "開放時間及費用依主辦方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "ウインターイルミネーション2026-2027",
+      "東京ドイツ村"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-miyazaki-florante",
+      "kind": "festival",
+      "country": "日本",
+      "region": "九州",
+      "prefecture": "宮崎縣",
+      "city": "宮崎市",
+      "start": "2026-12-03",
+      "end": "2027-01-11",
+      "months": [
+        12,
+        1
+      ],
+      "title": "Florante 宮崎花園冬季燈飾",
+      "original": "イルミネーション・フラワーガーデン",
+      "venue": "Florante 宮崎",
+      "sourceUrl": "https://www.kanko-miyazaki.jp/event/1279",
+      "source": "宮崎縣官方觀光網站",
+      "description": "冬季燈飾點亮花園步道，12 月 31 日休園。",
+      "category": "冬季燈飾",
+      "detail": "開放時間及費用依主辦方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "イルミネーション・フラワーガーデン",
+      "フローランテ宮崎"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-miyazaki-ebino-light",
+      "kind": "festival",
+      "country": "日本",
+      "region": "九州",
+      "prefecture": "宮崎縣",
+      "city": "蝦野市",
+      "start": "2026-12-13",
+      "end": "2027-01-11",
+      "months": [
+        12,
+        1
+      ],
+      "title": "蝦野市文化之森燈展",
+      "original": "えびのヒカリテラスイルミネーションin文化の杜",
+      "venue": "蝦野市文化中心前廣場",
+      "sourceUrl": "https://www.kanko-miyazaki.jp/event/2697",
+      "source": "宮崎縣官方觀光網站",
+      "description": "文化中心前廣場在冬夜有季節燈飾。",
+      "category": "冬季燈飾",
+      "detail": "開放時間及費用依主辦方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "えびのヒカリテラスイルミネーションin文化の杜",
+      "えびの市文化センター前広場"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-miyazaki-miyakonojo-light",
+      "kind": "festival",
+      "country": "日本",
+      "region": "九州",
+      "prefecture": "宮崎縣",
+      "city": "都城市",
+      "start": "2026-11-14",
+      "end": "2027-01-11",
+      "months": [
+        11,
+        12,
+        1
+      ],
+      "title": "都城市中心冬季燈飾",
+      "original": "都城まちなかイルミネーション",
+      "venue": "Mallmall 與都城市中心街區",
+      "sourceUrl": "https://www.kanko-miyazaki.jp/event/2696",
+      "source": "宮崎縣官方觀光網站",
+      "description": "以 Mallmall 為中心漫步都城街區看燈，不把已結束的點燈式當作常態活動。",
+      "category": "冬季燈飾",
+      "detail": "開放時間及費用依主辦方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "都城まちなかイルミネーション",
+      "中心市街地中核施設Mallmall"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-kagoshima-nika-art",
+      "kind": "festival",
+      "country": "日本",
+      "region": "九州",
+      "prefecture": "鹿兒島縣",
+      "city": "鹿兒島市",
+      "start": "2027-01-10",
+      "end": "2027-01-17",
+      "months": [
+        1
+      ],
+      "title": "二科展第 110 屆紀念巡迴｜鹿兒島站",
+      "original": "第110回記念二科展巡回鹿児島展",
+      "venue": "鹿兒島縣歷史與美術中心 黎明館",
+      "sourceUrl": "https://www.kagoshima-kankou.com/event/70749",
+      "source": "鹿兒島縣官方觀光網站",
+      "description": "二科美術展的鹿兒島巡迴場，在黎明館展出。",
+      "category": "其他特色活動",
+      "detail": "開放時間及費用依主辦方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "第110回記念二科展巡回鹿児島展",
+      "鹿児島県歴史・美術センター黎明館"
+    ]
+  }
+]
