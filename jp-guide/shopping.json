@@ -7283,5 +7283,120 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-261219-kobe-porttower-christmas",
+    "title": "神戶港塔聖誕市集",
+    "original": "神戸ポートタワークリスマスマーケット2026",
+    "prefecture": "兵庫縣",
+    "city": "神戶市",
+    "venue": "港塔北側草坪 ONE HEART BIRTH",
+    "start": "2026-12-19",
+    "end": "2026-12-25",
+    "description": "港塔北側草坪的免費入場市集，以飲食攤位為主。場地公告 12 月 19、20 日為 12:00–21:00；其餘日期為 16:00–21:00。",
+    "detail": "港塔北側草坪的免費入場市集，以飲食攤位為主。場地公告 12 月 19、20 日為 12:00–21:00；其餘日期為 16:00–21:00。",
+    "kind": "shopping",
+    "category": "聖誕市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      12
+    ],
+    "sourceUrl": "https://www.kobeport-upark.jp/2026/11/21/神戸ポートタワークリスマスマーケット2026/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261216-kyoto-takashimaya-wood",
+    "title": "京都高島屋傳統木竹工藝展售",
+    "original": "日本工芸会近畿支部 伝統工芸木竹展",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "京都高島屋 6 樓美術畫廊",
+    "start": "2026-12-16",
+    "end": "2026-12-21",
+    "description": "近畿木竹工藝作家群展。各件作品的展售安排以畫廊公告與現場資訊為準。",
+    "detail": "近畿木竹工藝作家群展。各件作品的展售安排以畫廊公告與現場資訊為準。",
+    "kind": "shopping",
+    "category": "工藝展售",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      12
+    ],
+    "sourceUrl": "https://www.takashimaya.co.jp/kyoto/departmentstore/topics/13_1_20261019144551/?category=art",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261223-kyoto-takashimaya-tanimoto",
+    "title": "京都高島屋谷本貴陶藝展售",
+    "original": "谷本 貴 作陶展",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "京都高島屋 6 樓美術畫廊",
+    "start": "2026-12-23",
+    "end": "2026-12-28",
+    "description": "伊賀陶藝作家谷本貴的個展；閉場及購買資訊依百貨畫廊公告。",
+    "detail": "伊賀陶藝作家谷本貴的個展；閉場及購買資訊依百貨畫廊公告。",
+    "kind": "shopping",
+    "category": "工藝展售",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      12
+    ],
+    "sourceUrl": "https://www.takashimaya.co.jp/kyoto/departmentstore/topics/13_1_20261019145307/?category=art",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270106-osaka-hankyu-mens-daruma",
+    "title": "阪急男士大阪再製達摩快閃",
+    "original": "リメイクだるま POP-UP STORE",
+    "prefecture": "大阪府",
+    "city": "大阪市",
+    "venue": "阪急男士大阪 5 樓 GARAGE D.EDIT",
+    "start": "2027-01-06",
+    "end": "2027-01-12",
+    "description": "將舊丹寧重新製作成達摩的工藝快閃活動，場地是阪急男士大阪 5 樓。",
+    "detail": "將舊丹寧重新製作成達摩的工藝快閃活動，場地是阪急男士大阪 5 樓。",
+    "kind": "shopping",
+    "category": "期間限定活動",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.hankyu-dept.co.jp/honten/shopnews/detail/12721339_2067.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261227-kyoto-muko-terasu",
+    "title": "京都向日市 Terasu 年末在地手作市集",
+    "original": "てらすマルシェ＆まーるハローワーク",
+    "prefecture": "京都府",
+    "city": "向日市",
+    "venue": "向日市觀光交流中心 まちてらすMUKO",
+    "start": "2026-12-27",
+    "end": "2026-12-27",
+    "description": "向日市公告的年末市集場，可看地方商品及手作攤位。此筆只列 12 月 27 日場。",
+    "detail": "向日市公告的年末市集場，可看地方商品及手作攤位。此筆只列 12 月 27 日場。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      12
+    ],
+    "sourceUrl": "https://www.city.muko.kyoto.jp/soshiki/15/18271.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]
