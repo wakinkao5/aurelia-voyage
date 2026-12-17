@@ -42,6 +42,10 @@ def identity(s):
     return re.sub(r'[^\w]', '', normalize(s))
 
 SOURCE_RULES = {
+    'www.jrkumamotocity.com': ('shopping','熊本縣',r'/newsevent/detail/index_cd-000(?:637|671|688)\.html',''),
+    'sakuramachi-kumamoto.jp': ('shopping','熊本縣',r'/event/lush',''),
+    'tokushima.aeonmall.jp': ('shopping','德島縣',r'/event/b3b223e2-645f-4c6c-8d9a-76ee198dc3bc',''),
+    'kagoshimabay.aeon-kyushu.info': ('shopping','鹿兒島縣',r'/event/(?:eb0b6c4a-bfd6-44b6-8ad3-ef50517e744e|58424e2a-54a3-4c87-b51e-2e277fef9b84|1d43cde1-537d-4666-9619-b836f733c422)',''),
     'makuharishintoshin.aeonmall.jp': ('shopping','千葉縣',r'/event/(?:90498c60-8eac-4e15-ae91-86c307604aee|996a86a5-f013-481f-b562-17b9d520ba1f)',''),
     'miyazaki.aeonmall.jp': ('shopping','宮崎縣',r'/event/2ef51242-93de-42f1-ab7a-0bc03048ec2a',''),
     'sakurano-dept.jp': ('shopping','青森縣',r'/aomori/news_detail\.html',r'post=(?:5051|5064)'),
