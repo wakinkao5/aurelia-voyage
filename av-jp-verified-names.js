@@ -1801,5 +1801,13 @@ export const japanNameCorrections = {
     "pref": "05",
     "source": "https://www.tohokukanko.jp/zh_TW/attractions/detail_1007628.html",
     "zh": "煙火傳統文化繼承博物館 Hanabi-amu"
+  },
+  "Q11464050": {
+    "local": "小野川不動滝",
+    "method": "official-tourism-name",
+    "original": "小野川不動滝",
+    "pref": "07",
+    "source": "https://visitfukushima.tw/places/aizu-area/34-%E5%B0%8F%E9%87%8E%E5%B7%9D%E4%B8%8D%E5%8B%95%E7%80%91%E5%B8%83",
+    "zh": "小野川不動瀑布"
   }
 };
