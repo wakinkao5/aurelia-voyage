@@ -1,0 +1,201 @@
+[
+  {
+    "record": {
+      "id": "jp-261217-harima-daimaru-accessory",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "兵庫縣",
+      "city": "神戶市",
+      "start": "2026-11-25",
+      "end": "2026-12-31",
+      "months": [
+        11,
+        12
+      ],
+      "title": "神戶大丸冬季首飾展售",
+      "original": "Holiday's Accessory",
+      "venue": "大丸神戶店 1 樓首飾區",
+      "sourceUrl": "https://www.daimaru.co.jp/kobe/topics/20261124_holidaysaccessory.html",
+      "source": "大丸神戶店官方",
+      "description": "季節限定飾品和送禮款式在一樓展售，個別品牌及優惠期間不同。",
+      "category": "百貨快閃",
+      "detail": "營業時間、售罄及入場方式依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "Holiday's Accessory",
+      "大丸神戸店1階アクセサリー売場"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-kobe-hankyu-holiday-deli",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "兵庫縣",
+      "city": "神戶市",
+      "start": "2026-12-23",
+      "end": "2026-12-25",
+      "months": [
+        12
+      ],
+      "title": "神戶阪急耶誕熟食展售",
+      "original": "クリスマスチキン・オードブル販売会",
+      "venue": "神戶阪急本館地下樓美食活動區",
+      "sourceUrl": "https://www.hankyu-dept.co.jp/kobe/shopnews/detail/12722811_2191.html",
+      "source": "神戶阪急官方",
+      "description": "本館地下樓專區販售烤雞與派對熟食，部分商品只在平安夜和耶誕節供應。",
+      "category": "百貨快閃",
+      "detail": "營業時間、售罄及入場方式依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "クリスマスチキン・オードブル販売会",
+      "本館地階 フードイベントプラザ"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-nara-tsutaya-winter-gifts",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "奈良縣",
+      "city": "奈良市",
+      "start": "2026-12-16",
+      "end": "2027-01-06",
+      "months": [
+        12,
+        1
+      ],
+      "title": "奈良蔦屋書店冬季禮物展",
+      "original": "小さな幸せを贈る、冬のひととき",
+      "venue": "奈良蔦屋書店 1 樓快閃區",
+      "sourceUrl": "https://store.tsite.jp/nara/event/shop/58380-1230091130.html",
+      "source": "奈良蔦屋書店官方",
+      "description": "一樓快閃展售冬季送禮小物，年末年始營業另依公告。",
+      "category": "百貨快閃",
+      "detail": "營業時間、售罄及入場方式依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "小さな幸せを贈る、冬のひととき",
+      "1階 POP UPスペース"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-wakayama-aeon-kobito",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "和歌山縣",
+      "city": "和歌山市",
+      "start": "2027-01-08",
+      "end": "2027-01-31",
+      "months": [
+        1
+      ],
+      "title": "和歌山 AEON｜小小妖怪圖鑑市集",
+      "original": "こびとづかんミニマルシェ",
+      "venue": "AEON MALL 和歌山 1 樓中央廣場",
+      "sourceUrl": "https://wakayama.aeonmall.jp/event/4742b3e7-de0f-4946-8d3a-5949b35eccf9",
+      "source": "AEON MALL 和歌山官方",
+      "description": "販售圖鑑、角色商品與限定款，另有問答及手作活動。",
+      "category": "百貨快閃",
+      "detail": "營業時間、售罄及入場方式依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "こびとづかんミニマルシェ",
+      "1F センターコート"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-wakayama-aeon-thankyou",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "和歌山縣",
+      "city": "和歌山市",
+      "start": "2026-12-12",
+      "end": "2026-12-29",
+      "months": [
+        12
+      ],
+      "title": "和歌山 AEON｜Thank You Mart 快閃",
+      "original": "サンキューマート POP UP STORE",
+      "venue": "AEON MALL 和歌山 1 樓中央廣場",
+      "sourceUrl": "https://wakayama.aeonmall.jp/event/3e59e0ad-7f57-4b21-b78d-c741b9deeee4",
+      "source": "AEON MALL 和歌山官方",
+      "description": "商場中央廣場期間限定展售生活雜貨，售罄以現場為準。",
+      "category": "百貨快閃",
+      "detail": "營業時間、售罄及入場方式依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "サンキューマート POP UP STORE",
+      "1F センターコート"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-ehime-iyotetsu-japan-food",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "四國",
+      "prefecture": "愛媛縣",
+      "city": "松山市",
+      "start": "2027-01-06",
+      "end": "2027-01-12",
+      "months": [
+        1
+      ],
+      "title": "松山伊予鐵高島屋｜日本美食物產展",
+      "original": "全国うまいもの味めぐり",
+      "venue": "伊予鐵高島屋",
+      "sourceUrl": "https://www.miyagibussan.or.jp/event/20270106ehime/",
+      "source": "參展單位 宮城縣物產振興協會",
+      "description": "伊予鐵高島屋週年物產展，參展協會公告出展日期；詳細品項及樓層依商家。",
+      "category": "物產展",
+      "detail": "營業時間、售罄及入場方式依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "全国うまいもの味めぐり",
+      "いよてつ高島屋"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-shizuoka-parco-nagano",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "中部",
+      "prefecture": "靜岡縣",
+      "city": "靜岡市",
+      "start": "2026-12-04",
+      "end": "2027-01-11",
+      "months": [
+        12,
+        1
+      ],
+      "title": "靜岡 PARCO｜Nagano Market 快閃店",
+      "original": "ナガノマーケットPOP UP SHOP",
+      "venue": "靜岡 PARCO 3 樓 PARCO FACTORY",
+      "sourceUrl": "https://shizuoka.parco.jp/pnews/detail/?id=39551",
+      "source": "靜岡 PARCO 官方",
+      "description": "展售角色周邊，部分日期採入場安排，行前先查看公告。",
+      "category": "百貨快閃",
+      "detail": "營業時間、售罄及入場方式依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "ナガノマーケットPOP UP SHOP",
+      "PARCO FACTORY"
+    ]
+  }
+]

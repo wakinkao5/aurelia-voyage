@@ -42,6 +42,10 @@ def identity(s):
     return re.sub(r'[^\w]', '', normalize(s))
 
 SOURCE_RULES = {
+    'shizuoka.parco.jp': ('shopping','靜岡縣',r'/pnews/detail/','id=39551'),
+    'store.tsite.jp': ('shopping','奈良縣',r'/nara/event/shop/58380-1230091130\.html',''),
+    'wakayama.aeonmall.jp': ('shopping','和歌山縣',r'/event/(?:4742b3e7-de0f-4946-8d3a-5949b35eccf9|3e59e0ad-7f57-4b21-b78d-c741b9deeee4)',''),
+    'www.miyagibussan.or.jp': ('shopping','愛媛縣',r'/event/20270106ehime/',''),
     'www.nishine-takahata.jp': ('festival','福島縣',r'/news\.html','news=7'),
     'www.city.kumamoto.jp': ('festival','熊本縣',r'/kiji00373954/index\.html',''),
     't-doitsumura.co.jp': ('festival','千葉縣',r'/illumination/',''),
@@ -72,6 +76,9 @@ def valid_url(s, kind, region):
     p = urlsplit(s)
     if p.scheme != 'https' or p.username or p.password or p.port or p.fragment:
         return False
+    if kind == 'shopping' and region == '兵庫縣' and not p.query:
+        if (p.netloc == 'www.daimaru.co.jp' and p.path == '/kobe/topics/20261124_holidaysaccessory.html') or (p.netloc == 'www.hankyu-dept.co.jp' and p.path == '/kobe/shopnews/detail/12722811_2191.html'):
+            return True
     rule = SOURCE_RULES.get(p.netloc)
     return bool(rule and rule[:2] == (kind,region) and re.fullmatch(rule[2],p.path) and re.fullmatch(rule[3],p.query))
 
