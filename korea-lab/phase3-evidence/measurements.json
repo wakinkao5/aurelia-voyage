@@ -1,0 +1,154 @@
+{
+  "adjustmentsSeconds": 0.0831,
+  "basic": 445,
+  "coastalOfficialAddressSupplement": 4,
+  "coverage": {
+    "nameKo": 500,
+    "coordinates": 500,
+    "currentRegionVerified": 496,
+    "address": 449,
+    "nameZhHant": 20,
+    "introKo": 333,
+    "introZhHant": 73,
+    "photoLicense": 13,
+    "photoReadable": 13
+  },
+  "fullStrict": 3,
+  "holds": {
+    "file": "final.json",
+    "sha256": "0ab9f3cf74517116f74eea32c1435df181336b49ade92c7dce93638ea506dc45",
+    "bytes": 153927,
+    "records": 497
+  },
+  "knownPrior": {
+    "address": 433,
+    "coordinates": 500,
+    "currentRegionVerified": 444,
+    "introKo": 269,
+    "introZhHant": 2,
+    "nameKo": 500,
+    "nameZhHant": 5,
+    "photoLicense": 13,
+    "photoReadable": 12
+  },
+  "phase3BatchRepairSeconds": 1.7238,
+  "populationProof": {
+    "baselineKind": "same-verified-GitHub-phase2-sample",
+    "priorCloudSeparate": "5847126bde1d6221dd472cebe99ae3d96ffe5a4811fe6a2a4801ec6cbdba0962",
+    "priorRecorded": "ebe7c95ac3cef98e1bf7f76d53f37147b238b423424b296fa6f67f767672528f",
+    "sha": "ebe7c95ac3cef98e1bf7f76d53f37147b238b423424b296fa6f67f767672528f"
+  },
+  "readback": {
+    "file": "final-500.json",
+    "sha256": "10168039002de007320b0c8527cf3ac5ed98fda3b67dea9e9f53adac8f271c88",
+    "bytes": 911777,
+    "records": 500
+  },
+  "rows": 500,
+  "officialSupplement": {
+    "rowsInGlossary": 6616,
+    "rowsInJejuCsv": 4188,
+    "JejuExactVerifiedMatches": 8,
+    "glossaryNameCandidatesNotCounted": 26,
+    "items": [
+      {
+        "id": "kr-37478ae659fbc97e5155",
+        "eligible": true,
+        "join": "exact unique Korean name, official paired Chinese/Korean entry and verified Jeju province location/category",
+        "provider": "https://www.data.go.kr/data/15111744/fileData.do",
+        "descriptionZhAdded": true,
+        "descriptionKoAdded": true
+      },
+      {
+        "id": "kr-8f386cc350ed7b518d8c",
+        "eligible": true,
+        "join": "exact unique Korean name, official paired Chinese/Korean entry and verified Jeju province location/category",
+        "provider": "https://www.data.go.kr/data/15111744/fileData.do",
+        "descriptionZhAdded": true,
+        "descriptionKoAdded": true,
+        "nameAdded": true
+      },
+      {
+        "id": "kr-ace355abb87f3dafa249",
+        "eligible": true,
+        "join": "exact unique Korean name, official paired Chinese/Korean entry and verified Jeju province location/category",
+        "provider": "https://www.data.go.kr/data/15111744/fileData.do",
+        "descriptionZhAdded": true,
+        "descriptionKoAdded": true,
+        "nameAdded": true
+      },
+      {
+        "id": "kr-d24f8f722eeb7cf511e0",
+        "eligible": true,
+        "join": "exact unique Korean name, official paired Chinese/Korean entry and verified Jeju province location/category",
+        "provider": "https://www.data.go.kr/data/15111744/fileData.do",
+        "descriptionZhAdded": true,
+        "descriptionKoAdded": true,
+        "nameAdded": true
+      },
+      {
+        "id": "kr-2f8dd1a2fc865ee25a60",
+        "eligible": true,
+        "join": "exact unique Korean name, official paired Chinese/Korean entry and verified Jeju province location/category",
+        "provider": "https://www.data.go.kr/data/15111744/fileData.do",
+        "descriptionZhAdded": true,
+        "nameAdded": true
+      },
+      {
+        "id": "kr-72f2bba50147c2d13280",
+        "eligible": true,
+        "join": "exact unique Korean name, official paired Chinese/Korean entry and verified Jeju province location/category",
+        "provider": "https://www.data.go.kr/data/15111744/fileData.do",
+        "descriptionZhAdded": true
+      },
+      {
+        "id": "kr-2b1f24b1a3eb956e5552",
+        "eligible": true,
+        "join": "exact unique Korean name, official paired Chinese/Korean entry and verified Jeju province location/category",
+        "provider": "https://www.data.go.kr/data/15111744/fileData.do",
+        "descriptionZhAdded": true,
+        "nameAdded": true
+      },
+      {
+        "id": "kr-51b4067e59d65a977ed6",
+        "eligible": true,
+        "join": "exact unique Korean name, official paired Chinese/Korean entry and verified Jeju province location/category",
+        "provider": "https://www.data.go.kr/data/15111744/fileData.do",
+        "descriptionZhAdded": true
+      }
+    ],
+    "elapsedSeconds": 0.9245,
+    "sourceSha": {
+      "jeju": "f3e9b8bb2d677b4ee3a4883287b65b05cd9f4ffcb995ae8eda0568a25d83e38d",
+      "glossary": "9b89a5533a30b9313ae832f4c6dccdde7d51beeea5572663df5fb93c3b4ed674"
+    }
+  },
+  "restore": {
+    "fileName": "AV_Korea_Phase3_verified_500_2026-12-17.zip",
+    "size": 13046913,
+    "sha256": "f44d65e77e7768fbb4e1a611e8da121f4654ea65e553a96e483a21bb3ffe7bb6",
+    "entries": 75,
+    "reopenedRows": 500,
+    "privateBackup": true
+  },
+  "timing": {
+    "publicSources59_636": 59.636,
+    "osm7_932": 7.932,
+    "enrichment142_633": 142.633,
+    "targetedThumbnailRetries17_196": 17.196,
+    "officialSupplementScan": 0.9245,
+    "offline48Drafts": 10.9507
+  },
+  "translationTrial": {
+    "attempted": 48,
+    "hasTraditionalText": 48,
+    "numericGateFailed": 18,
+    "verified": 0
+  },
+  "ci": {
+    "run": 50029044617,
+    "job": 154221711852,
+    "conclusion": "success",
+    "scope": "localized name gates, stored checkpoint resume, three real polygon fixtures; live 500 executes in durable private workspace"
+  }
+}
