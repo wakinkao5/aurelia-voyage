@@ -472,6 +472,14 @@ export const japanNameCorrections = {
     "source": "https://www.akatsuka.gr.jp/group/suzuka/zh/index.html",
     "zh": "鈴鹿之森庭園"
   },
+  "Q11532219": {
+    "local": "松花堂",
+    "method": "official-venue-name",
+    "original": "松花堂",
+    "pref": "26",
+    "source": "https://www.yawata-bunka.jp/dnt2/_syokado/access/nic_img/2/files/chinese%28TC%29_mini_omote.pdf",
+    "zh": "松花堂庭園・美術館"
+  },
   "Q2584900": {
     "local": "姫路市立水族館",
     "method": "official-tourism-board",
