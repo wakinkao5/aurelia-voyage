@@ -9545,5 +9545,29 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-261231-tokyo-oji-fox-parade",
+    "title": "東京王子跨年狐狸遊行",
+    "original": "王子 狐の行列",
+    "prefecture": "東京都",
+    "city": "北區",
+    "venue": "王子裝束稻荷神社至王子稻荷神社周邊",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "description": "重現浮世繪狐火傳說的跨年遊行。一般參列名額已滿，觀賞區域及動線依主辦公告。",
+    "detail": "重現浮世繪狐火傳說的跨年遊行。一般參列名額已滿，觀賞區域及動線依主辦公告。",
+    "kind": "festival",
+    "category": "聖誕及跨年活動",
+    "country": "日本",
+    "region": "關東",
+    "months": [
+      12,
+      1
+    ],
+    "sourceUrl": "https://kitsune.tokyo-oji.jp/archives/137/",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]

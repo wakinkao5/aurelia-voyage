@@ -6569,5 +6569,121 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270123-kyoto-umekoji-neo-market",
+    "title": "京都梅小路 NEO 手作市集（一月場）",
+    "original": "梅小路NEOマルシェ",
+    "prefecture": "京都府",
+    "city": "京都市",
+    "venue": "梅小路公園",
+    "start": "2027-01-23",
+    "end": "2027-01-24",
+    "description": "京都綜合觀光案內所列出兩天皆為10:00至17:00，由地方創作者展售手作品。不是梅小路公園的另一個手作市集。",
+    "detail": "京都綜合觀光案內所列出兩天皆為10:00至17:00，由地方創作者展售手作品。不是梅小路公園的另一個手作市集。",
+    "kind": "shopping",
+    "category": "手作市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://global.kyoto.travel/resource/global/download/40-pdf.pdf#page=1",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270117-aichi-nagoya-tsuruma-vegetable-market",
+    "title": "名古屋鶴舞公園在地蔬菜市集",
+    "original": "なごやさいマルシェ in 鶴舞公園2027",
+    "prefecture": "愛知縣",
+    "city": "名古屋市",
+    "venue": "鶴舞公園（昭和區鶴舞1）",
+    "start": "2027-01-17",
+    "end": "2027-01-17",
+    "description": "10:00至14:00，名古屋農家展售蔬菜與加工品，現場也有餐車。",
+    "detail": "10:00至14:00，名古屋農家展售蔬菜與加工品，現場也有餐車。",
+    "kind": "shopping",
+    "category": "地方物產展",
+    "country": "日本",
+    "region": "中部",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.city.nagoya.jp/kurashi/nougyou/1015555/1055696.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-261224-tokyo-shinjuku-odakyu-antique",
+    "title": "新宿小田急古董市集",
+    "original": "新宿アンティークバザール",
+    "prefecture": "東京都",
+    "city": "新宿區",
+    "venue": "小田急百貨新宿店7樓活動空間",
+    "start": "2026-12-24",
+    "end": "2027-01-04",
+    "description": "展售古董物件，1月1日休息，1月3日14:00另安排公開古物拍賣。",
+    "detail": "展售古董物件，1月1日休息，1月3日14:00另安排公開古物拍賣。",
+    "kind": "shopping",
+    "category": "古物市集",
+    "country": "日本",
+    "region": "關東",
+    "months": [
+      12,
+      1
+    ],
+    "sourceUrl": "https://www.odakyu-dept.co.jp/shinjuku/event/antique.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270103-tokyo-shinjuku-isetan-disney-market",
+    "title": "新宿伊勢丹迪士尼主題市集",
+    "original": "Disney THE MARKET in 伊勢丹新宿店",
+    "prefecture": "東京都",
+    "city": "新宿區",
+    "venue": "伊勢丹新宿店本館6樓催物場",
+    "start": "2027-01-03",
+    "end": "2027-01-11",
+    "description": "迪士尼角色主題商品實體展售；入場及商品依主辦公告。",
+    "detail": "迪士尼角色主題商品實體展售；入場及商品依主辦公告。",
+    "kind": "shopping",
+    "category": "角色商品快閃",
+    "country": "日本",
+    "region": "關東",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.mistore.jp/shopping/event/shinjuku_e/disney_10",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270106-tokyo-nihombashi-scene-code",
+    "title": "日本橋三越 SCENE CODE 日本生活設計展售",
+    "original": "SCENE CODE -The shape of Japanese living-",
+    "prefecture": "東京都",
+    "city": "中央區",
+    "venue": "日本橋三越本店本館1樓中央大廳",
+    "start": "2027-01-06",
+    "end": "2027-01-19",
+    "description": "日本工藝、家居設計及現代藝術品牌分兩檔輪替；此筆僅指本館中央大廳展售。",
+    "detail": "日本工藝、家居設計及現代藝術品牌分兩檔輪替；此筆僅指本館中央大廳展售。",
+    "kind": "shopping",
+    "category": "工藝展售",
+    "country": "日本",
+    "region": "關東",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://www.mistore.jp/store/nihombashi/shops/living/living_stationery/shopnews_list/shopnews0189/shopnews0.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]

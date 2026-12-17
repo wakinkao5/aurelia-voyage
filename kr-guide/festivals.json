@@ -5337,5 +5337,229 @@
         "url": "https://www.acc.go.kr/main/exhibition.do?PID=0202&action=Read&bnkey=EM_0000009913"
       }
     ]
+  },
+  {
+    "id": "kr-festival-ulsan-lee-jung-seop-2627",
+    "title": "蔚山市立美術館特展：未完的故事，畫家李仲燮",
+    "original": "끝내지 못한 이야기-국민화가 이중섭",
+    "kind": "festival",
+    "category": "藝術展覽",
+    "venue": "蔚山市立美術館第2展室",
+    "description": "蔚山市立美術館約展出140件作品及相關資料，回顧韓國畫家李仲燮的創作。",
+    "sourceUrl": "https://ulsan.go.kr/s/uam/bbs/view.ulsan?bbsId=BBS_0000000000000174&dataId=56197&mId=001003001000000000",
+    "verified": "2026-12-18",
+    "evidence": "蔚山市立美術館",
+    "status": "announced",
+    "regionId": "kr-r07",
+    "provinceId": "kr-26",
+    "cityId": "kr-31110",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "蔚山廣域市",
+    "city": "中區",
+    "start": "2026-10-15",
+    "end": "2027-01-17",
+    "sources": [
+      {
+        "name": "蔚山市立美術館",
+        "url": "https://ulsan.go.kr/s/uam/bbs/view.ulsan?bbsId=BBS_0000000000000174&dataId=56197&mId=001003001000000000"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-acc-kang-sukhi-2627",
+    "title": "從未聽過的聲音：Kang Sukhi",
+    "original": "들어보지 못한 소리: 강석희",
+    "kind": "festival",
+    "category": "藝術展覽",
+    "venue": "光州國立亞洲文化殿堂創造院複合展覽第2館",
+    "description": "以作品和檔案呈現作曲家 Kang Sukhi 與韓國電子音樂的發展，免費參觀。",
+    "sourceUrl": "https://www.acc.go.kr/main/exhibition.do?PID=0201&action=Read&bnkey=EM_0000010334",
+    "verified": "2026-12-18",
+    "evidence": "國立亞洲文化殿堂",
+    "status": "announced",
+    "regionId": "kr-r05",
+    "provinceId": "kr-24",
+    "cityId": "kr-12210",
+    "region": "光州・全南地區",
+    "province": "光州廣域市",
+    "city": "東區",
+    "start": "2026-12-10",
+    "end": "2027-05-23",
+    "sources": [
+      {
+        "name": "國立亞洲文化殿堂",
+        "url": "https://www.acc.go.kr/main/exhibition.do?PID=0201&action=Read&bnkey=EM_0000010334"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-acc-kim-youngeun-listeners-2627",
+    "title": "致未來的聆聽者：移動的聲音",
+    "original": "미래의 청취자들에게: 이동하는 소리",
+    "kind": "festival",
+    "category": "藝術展覽",
+    "venue": "光州國立亞洲文化殿堂創造院複合展覽第1館",
+    "description": "以聲音裝置作為展覽媒介。個別展間與入場安排以國立亞洲文化殿堂公告為準。",
+    "sourceUrl": "https://www.acc.go.kr/main/allSchedule.do?PID=97",
+    "verified": "2026-12-18",
+    "evidence": "國立亞洲文化殿堂活動表＋國立亞洲文化殿堂展覽資料",
+    "status": "announced",
+    "regionId": "kr-r05",
+    "provinceId": "kr-24",
+    "cityId": "kr-12210",
+    "region": "光州・全南地區",
+    "province": "光州廣域市",
+    "city": "東區",
+    "start": "2026-09-03",
+    "end": "2027-02-14",
+    "sources": [
+      {
+        "name": "國立亞洲文化殿堂活動表",
+        "url": "https://www.acc.go.kr/main/allSchedule.do?PID=97"
+      },
+      {
+        "name": "國立亞洲文化殿堂展覽資料",
+        "url": "https://www.acc.go.kr/main/board/board.do?PID=0703&action=Read&boardID=REFERECEROOM&category=&idx=1881"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-mmca-deoksugung-paris-2627",
+    "title": "巴黎的異鄉人",
+    "original": "파리(巴里)의 이방인",
+    "kind": "festival",
+    "category": "藝術展覽",
+    "venue": "國立現代美術館德壽宮館第1至4展室",
+    "description": "透過作品呈現韓國藝術家在法國的交流與創作。德壽宮入宮及館內展覽票依官方說明。",
+    "sourceUrl": "https://www.mmca.go.kr/exhibitions/exhibitionsDetail.do?exhFlag=1&exhId=202601120002030",
+    "verified": "2026-12-18",
+    "evidence": "國立現代美術館",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11140",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "中區",
+    "start": "2026-12-17",
+    "end": "2027-05-09",
+    "sources": [
+      {
+        "name": "國立現代美術館",
+        "url": "https://www.mmca.go.kr/exhibitions/exhibitionsDetail.do?exhFlag=1&exhId=202601120002030"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-mmca-gwacheon-okeeffe-2627",
+    "title": "喬治亞・歐姬芙與美國現代主義",
+    "original": "조지아 오키프와 미국 모더니즘",
+    "kind": "festival",
+    "category": "藝術展覽",
+    "venue": "國立現代美術館果川館1樓第2展覽室",
+    "description": "果川場展出喬治亞・歐姬芙及美國現代主義藝術作品。此筆不含其他城市巡展。",
+    "sourceUrl": "https://www.mmca.go.kr/eng/exhibitions/exhibitionsDetail.do?exhFlag=2&exhId=202609220002094",
+    "verified": "2026-12-18",
+    "evidence": "國立現代美術館",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41290",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "果川市",
+    "start": "2026-11-12",
+    "end": "2027-03-21",
+    "sources": [
+      {
+        "name": "國立現代美術館",
+        "url": "https://www.mmca.go.kr/eng/exhibitions/exhibitionsDetail.do?exhFlag=2&exhId=202609220002094"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-mmca-seoul-reading-2627",
+    "title": "閱讀的技術",
+    "original": "읽기의 기술",
+    "kind": "festival",
+    "category": "藝術展覽",
+    "venue": "國立現代美術館首爾館B1第6、7展室及展覽廣場",
+    "description": "展覽透過1970年代以來的平面設計與出版物，探討閱讀形式與視覺設計。",
+    "sourceUrl": "https://www.mmca.go.kr/exhibitions/exhibitionsDetail.do?exhId=202601160002037",
+    "verified": "2026-12-18",
+    "evidence": "國立現代美術館",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11110",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "鐘路區",
+    "start": "2026-11-27",
+    "end": "2027-04-11",
+    "sources": [
+      {
+        "name": "國立現代美術館",
+        "url": "https://www.mmca.go.kr/exhibitions/exhibitionsDetail.do?exhId=202601160002037"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-mmca-seoul-do-ho-suh-2627",
+    "title": "Do Ho Suh 個展",
+    "original": "서도호",
+    "kind": "festival",
+    "category": "藝術展覽",
+    "venue": "國立現代美術館首爾館B1第3至5展室及2樓工作室",
+    "description": "回顧韓國藝術家 Do Ho Suh 的創作，包含大型裝置作品。",
+    "sourceUrl": "https://www.mmca.go.kr/exhibitions/exhibitionsDetail.do?exhFlag=2&exhId=202601200002041",
+    "verified": "2026-12-18",
+    "evidence": "國立現代美術館",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11110",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "鐘路區",
+    "start": "2026-08-27",
+    "end": "2027-02-09",
+    "sources": [
+      {
+        "name": "國立現代美術館",
+        "url": "https://www.mmca.go.kr/exhibitions/exhibitionsDetail.do?exhFlag=2&exhId=202601200002041"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-mmca-cheongju-tech-nostalgia-2627",
+    "title": "技術的鄉愁：新媒體館藏特展",
+    "original": "기술의 노스탤지어",
+    "kind": "festival",
+    "category": "藝術展覽",
+    "venue": "國立現代美術館清州館5樓企劃展覽室",
+    "description": "以館藏新媒體作品探討技術的變遷，從映像管錄像延伸至互動式人工智慧。",
+    "sourceUrl": "https://www.mmca.go.kr/exhibitions/exhibitionsDetail.do?exhFlag=1&exhId=202610220002100",
+    "verified": "2026-12-18",
+    "evidence": "國立現代美術館展覽公告＋清州館交通資訊",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-33",
+    "cityId": "kr-43114",
+    "region": "忠清地區",
+    "province": "忠清北道",
+    "city": "清州市 · Cheongwon-gu",
+    "start": "2026-11-06",
+    "end": "2027-03-14",
+    "sources": [
+      {
+        "name": "國立現代美術館展覽公告",
+        "url": "https://www.mmca.go.kr/exhibitions/exhibitionsDetail.do?exhFlag=1&exhId=202610220002100"
+      },
+      {
+        "name": "清州館交通資訊",
+        "url": "https://www.mmca.go.kr/visitingInfo/cheongjuInfo.do"
+      }
+    ]
   }
 ]
