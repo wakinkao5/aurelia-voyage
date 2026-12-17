@@ -77,7 +77,7 @@ self.addEventListener('fetch', event => {
     return
   }
   // Night data updates: revalidate only these files; retain existing offline caches.
-  const refreshedData=!url.search&&/^(?:jp222\/(?:recommendations|p28|p29)\.json|data\/kr-catalog\/verified-localizations\.json)$/.test(relative)
+  const refreshedData=!url.search&&/^(?:jp222\/(?:recommendations|p24|p25|p26|p27|p28|p29|p30)\.json|data\/kr-catalog\/verified-localizations\.json)$/.test(relative)
   if(refreshedData){
     event.respondWith((async()=>{
       const db=await caches.open(relative.startsWith('jp222/')?catalogueCache:krCache)

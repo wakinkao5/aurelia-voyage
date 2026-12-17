@@ -78,7 +78,7 @@ function match(row,model,{city,category,terms}) {
  if(category&&rowCategory(row)!==category)return false
  if(!terms.length)return true
  const cityNode=model.cities.get(row.cityId),pn=model.provinces.get(row.provinceId)
- const search=[row.name,row.ko,row.zhHant,row.address,...Object.values(row.names||{}),...values(row.aliases),...labels(cityNode),...labels(model.cities.get(cityNode?.municipalityId)),...labels(pn),
+ const search=[row.name,row.ko,row.zhHant,exactKoreanLocalization(model,row)?.zhHant,row.address,...Object.values(row.names||{}),...values(row.aliases),...labels(cityNode),...labels(model.cities.get(cityNode?.municipalityId)),...labels(pn),
  ...labels(model.regions.get(row.regionId)),guideCategories.find(x=>x.id===rowCategory(row))?.label].map(geoSearchKey)
  return terms.every(x=>search.some(s=>s.includes(x)))
 }
@@ -135,11 +135,14 @@ export async function queryCountryCatalogue(code,{region='',province='',city='',
  }
  let scope=selected
  if(words.length){
+  const localShards=new Set(Object.values(model.localizations||{}).filter(v=>v?.nameSource&&v.catalogueShard
+    &&words.some(w=>geoSearchKey(v.zhHant).includes(w))).map(v=>v.catalogueShard))
   if(!searchCache.has(code))searchCache.set(code,json(model.descriptor.catalogue+'search-bloom.json.gz').catch(()=>{searchCache.delete(code);return null}))
   const bloom=await searchCache.get(code)
   if(bloom?.version===1&&bloom.shards&&bloom.bits===32768){
     const steps=[...new Set(words.flatMap(grams))]
     scope=selected.filter(p=>{
+      if(localShards.has(p.file))return true
       const raw=bloom.shards[p.file]
       if(!raw||raw.sha256!==p.sha256)return true
       const data=atob(raw.bits)
@@ -162,21 +165,28 @@ export async function queryCountryCatalogue(code,{region='',province='',city='',
  }
  return {total,records,model}
 }
+function exactKoreanLocalization(model,row){
+ const value=model.localizations?.[row.id]
+ return value&&value.ko===(row.ko||row.name)&&value.addressKo===row.address
+  &&Array.isArray(value.sources)&&value.sources.length&&value.sources.every(x=>Boolean(secure(x)))?value:null
+}
 export function cataloguePlace(row,model) {
  const city=model.cities.get(row.cityId), p=model.provinces.get(row.provinceId), g=model.regions.get(row.regionId||p?.regionId)
  if(!city||!p||!g||!Number.isFinite(row.lat)||!Number.isFinite(row.lon))throw Error('bad-country-place')
  const label=model.descriptor.label
  const category=rowCategory(row), ko=row.ko||row.name
- const photo=row.photo; const approved=row.zhHant&&row.nameProof
+ const photo=row.photo
  const flags=row.flags||row.verified||{}
  const detail=row.details||{}
- const localized=model.localizations?.[row.id]
- const verified=localized?.ko===ko&&localized.addressKo===row.address&&localized.sources?.every(x=>Boolean(secure(x)))?localized:null
- return {key:row.id,id:row.id,name:approved?row.zhHant:ko,local:ko,nativeLocale:'ko',destination:label,
+ const verified=exactKoreanLocalization(model,row)
+ const approved=verified?.nameSource&&secure(verified.nameSource)&&verified.zhHant
+  ?{value:verified.zhHant,source:verified.nameSource}
+  :row.zhHant&&row.nameProof?{value:row.zhHant,source:row.nameProof.source||row.nameProof.upstream||row.source}:null
+ return {key:row.id,id:row.id,name:approved?approved.value:ko,local:ko,nativeLocale:'ko',destination:label,
   city:localName(city),pref:localName(p),region:localName(g),prefCode:p.id,cityId:city.id,provinceId:p.id,
   tags:[guideCategories.find(x=>x.id===category)?.label||row.category],nationalCategory:category,
   nationalRecord:true,legacyPhotoEligible:false,basic:!verified?.introductionZhHant,
-  verifiedLocalizedName:approved?{locale:'zh-Hant',source:row.nameProof.source||row.nameProof.upstream||row.source,value:row.zhHant}:null,
+  verifiedLocalizedName:approved?{locale:'zh-Hant',source:approved.source,value:approved.value}:null,
   pin:[row.lat,row.lon],address:verified?.addressZhHant?verified.addressZhHant+'（'+row.address+'）':row.address,source:secure(row.source),intro:verified?.introductionZhHant||'',detailZhHant:verified?.detailZhHant||'',
   officialSources:[...new Set([...(verified?.sources||[]),detail.source,detail.website].map(secure).filter(Boolean))],transport:verified?.transportZhHant||'',
   hours:[verified?.hoursZhHant,verified?.closureZhHant?'休館：'+verified.closureZhHant:'',verified?.feesZhHant?'費用：'+verified.feesZhHant:''].filter(Boolean).join(' '),caution:'未核實的介紹、照片或營業資訊未列為已完成。',
