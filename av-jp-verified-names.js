@@ -1953,5 +1953,13 @@ export const japanNameCorrections = {
     "pref": "22",
     "source": "https://www.visit-shizuoka.com/zh-hant/spot/detail_335.html",
     "zh": "靜岡縣立美術館"
+  },
+  "Q11497803": {
+    "local": "招き猫ミュージアム",
+    "method": "official-tourism-name",
+    "original": "招き猫ミュージアム",
+    "pref": "23",
+    "source": "https://luckycat.ne.jp/mb/?page_id=90",
+    "zh": "招財貓博物館"
   }
 };
