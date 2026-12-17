@@ -1,0 +1,114 @@
+[
+  {
+    "record": {
+      "id": "jp-261217-fukushima-date-sanrio-crepe",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "東北",
+      "prefecture": "福島縣",
+      "city": "伊達市",
+      "start": "2027-01-30",
+      "end": "2027-01-31",
+      "months": [
+        1
+      ],
+      "title": "福島伊達 AEON｜三麗鷗可麗餅車",
+      "original": "サンリオクレープ号",
+      "venue": "AEON MALL 伊達 1 樓 Ground Park 入口",
+      "sourceUrl": "https://date.aeonmall.jp/event/b6e0906a-1905-4c26-bdee-a459f6829a1a",
+      "source": "AEON MALL 伊達官方",
+      "description": "期間限定可麗餅餐車，可以選口味和三麗鷗角色圖案。",
+      "category": "百貨快閃",
+      "detail": "實際營業與售完情形依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "サンリオクレープ号",
+      "1F グラウンドパーク入口前"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-fukushima-date-aosa",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "東北",
+      "prefecture": "福島縣",
+      "city": "伊達市",
+      "start": "2027-01-16",
+      "end": "2027-01-16",
+      "months": [
+        1
+      ],
+      "title": "福島伊達 AEON｜松川浦青海苔試吃展售",
+      "original": "松川浦のあおさのり 試食販売会",
+      "venue": "AEON MALL 伊達 2 樓 Date no Wa",
+      "sourceUrl": "https://date.aeonmall.jp/event/4de906e7-8364-4d9f-a377-17f49461d4b9",
+      "source": "AEON MALL 伊達官方",
+      "description": "相馬雙葉漁協現場介紹並展售松川浦的乾燥青海苔。",
+      "category": "百貨快閃",
+      "detail": "實際營業與售完情形依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "松川浦のあおさのり 試食販売会",
+      "2F だてのわ"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-gifu-toki-ruinas",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "中部",
+      "prefecture": "岐阜縣",
+      "city": "土岐市",
+      "start": "2026-12-08",
+      "end": "2026-12-21",
+      "months": [
+        12
+      ],
+      "title": "岐阜土岐 AEON｜Ruinas 飾品快閃",
+      "original": "Ruinasアクセサリーポップアップ",
+      "venue": "AEON MALL 土岐 1 樓南廣場",
+      "sourceUrl": "https://toki.aeonmall.jp/event/fbd51eed-f027-4845-85c7-cae2347721b4",
+      "source": "AEON MALL 土岐官方",
+      "description": "期間限定展售日常飾品和部分生活雜貨，活動優惠以現場為準。",
+      "category": "百貨快閃",
+      "detail": "實際營業與售完情形依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "Ruinasアクセサリーポップアップ",
+      "1F 南コート"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-gifu-toki-christmas-market",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "中部",
+      "prefecture": "岐阜縣",
+      "city": "土岐市",
+      "start": "2026-12-18",
+      "end": "2026-12-20",
+      "months": [
+        12
+      ],
+      "title": "岐阜土岐 AEON｜TOKI MEKI 耶誕市集",
+      "original": "TOKI MEKI Christmas Market",
+      "venue": "AEON MALL 土岐 TOKINIWA",
+      "sourceUrl": "https://toki.aeonmall.jp/event/268b2144-cfe2-4914-9ad5-e660c758b799",
+      "source": "AEON MALL 土岐官方",
+      "description": "餐車與攤販聚集，提供耶誕限定熱飲與料理；每日時段不同。",
+      "category": "節慶市集",
+      "detail": "實際營業與售完情形依官方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "TOKI MEKI Christmas Market",
+      "TOKINIWA"
+    ]
+  }
+]
