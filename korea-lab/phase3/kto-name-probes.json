@@ -1,0 +1,26 @@
+[
+  {
+    "ko": "범어사",
+    "zh": "梵鱼寺",
+    "variant": "zh-Hans",
+    "url": "https://chinese.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?menuSn=216&vcontsId=111380",
+    "address": "부산광역시 금정구 범어사로 250",
+    "lat": 35.28304308,
+    "lon": 129.0676212,
+    "coordinateEvidence": "https://www.data.go.kr/data/15021141/standard.do",
+    "licenseReviewed": true,
+    "scope": "verified factual proper name only; no page text or image reproduced"
+  },
+  {
+    "ko": "대통령기록전시관",
+    "zh": "總統記錄展示館",
+    "variant": "zh-Hant",
+    "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=219510",
+    "address": "세종특별자치시 다솜로 250 (어진동)",
+    "lat": 36.501624,
+    "lon": 127.273094,
+    "coordinateEvidence": "https://www.wikidata.org/wiki/Q16096169",
+    "licenseReviewed": true,
+    "scope": "verified factual proper name only"
+  }
+]
