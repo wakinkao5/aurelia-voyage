@@ -6896,5 +6896,140 @@
         "url": "https://www.ulsan.go.kr/ucac/art/page.do?cmd=2&mnu_code=mnu001003&per_sn=457&res_cate=ResCateCD_002&site_code=art"
       }
     ]
+  },
+  {
+    "id": "kr-festival-daejeon-ghibli-270102",
+    "title": "大田《戀上吉卜力》電影配樂音樂會",
+    "original": "지브리와 사랑에 빠지다: 지브리 영화음악 콘서트 2027 - 대전",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "大田藝術殿堂 Ensemble Hall",
+    "description": "場館公告 15:00 開演，為售票音樂會。票種、年齡限制及購票資訊以場館公告為準。",
+    "sourceUrl": "https://www.daejeon.go.kr/djac/performanceView.do?code=5603&menuSeq=6709",
+    "verified": "2026-12-18",
+    "evidence": "大田藝術殿堂",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-25",
+    "cityId": "kr-30170",
+    "region": "忠清地區",
+    "province": "大田廣域市",
+    "city": "西區",
+    "start": "2027-01-02",
+    "end": "2027-01-02",
+    "sources": [
+      {
+        "name": "大田藝術殿堂",
+        "url": "https://www.daejeon.go.kr/djac/performanceView.do?code=5603&menuSeq=6709"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-daejeon-brahms-violin-270117",
+    "title": "大田布拉姆斯小提琴奏鳴曲全集音樂會",
+    "original": "Brahms The Whole / 브람스 바이올린 소나타 전곡 연주회",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "大田藝術殿堂 Ensemble Hall",
+    "description": "場館公告 17:00 開演，節目安排為布拉姆斯小提琴奏鳴曲全集，為售票場次。",
+    "sourceUrl": "https://daejeon.go.kr/djac/performanceView.do?code=5620&menuSeq=6709",
+    "verified": "2026-12-18",
+    "evidence": "大田藝術殿堂",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-25",
+    "cityId": "kr-30170",
+    "region": "忠清地區",
+    "province": "大田廣域市",
+    "city": "西區",
+    "start": "2027-01-17",
+    "end": "2027-01-17",
+    "sources": [
+      {
+        "name": "大田藝術殿堂",
+        "url": "https://daejeon.go.kr/djac/performanceView.do?code=5620&menuSeq=6709"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-daejeon-nuribom-270124",
+    "title": "大田第 12 屆 Nuribom 青年室內管弦樂團定期音樂會",
+    "original": "누리봄영챔버오케스트라 제12회 정기연주회",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "大田藝術殿堂 Art Hall",
+    "description": "場館公告 19:00 在 Art Hall 舉行。入場安排依主辦及場館公告。",
+    "sourceUrl": "https://daejeon.go.kr/djac/performanceView.do?code=5657&menuSeq=6709",
+    "verified": "2026-12-18",
+    "evidence": "大田藝術殿堂",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-25",
+    "cityId": "kr-30170",
+    "region": "忠清地區",
+    "province": "大田廣域市",
+    "city": "西區",
+    "start": "2027-01-24",
+    "end": "2027-01-24",
+    "sources": [
+      {
+        "name": "大田藝術殿堂",
+        "url": "https://daejeon.go.kr/djac/performanceView.do?code=5657&menuSeq=6709"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-incheon-the-string-charity-270110",
+    "title": "仁川 The String 管弦樂團第 11 屆新年慈善音樂會",
+    "original": "제11회 더스트링 오케스트라 자선 콘서트",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "仁川藝術中心音樂廳",
+    "description": "仁川藝術中心公告 17:00 開演，為售票慈善音樂會。",
+    "sourceUrl": "https://www.aci.or.kr/main/show/view.do?SHOW_IDX=14278",
+    "verified": "2026-12-18",
+    "evidence": "仁川藝術中心",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-23",
+    "cityId": "kr-28185",
+    "region": "首都圈",
+    "province": "仁川廣域市",
+    "city": "延壽區",
+    "start": "2027-01-10",
+    "end": "2027-01-10",
+    "sources": [
+      {
+        "name": "仁川藝術中心",
+        "url": "https://www.aci.or.kr/main/show/view.do?SHOW_IDX=14278"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-incheon-film-melodies-270117",
+    "title": "仁川《電影名場面：記憶中的旋律》",
+    "original": "영화 속 명장면을 만든 기억 속의 멜로디",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "仁川藝術中心多功能廳",
+    "description": "場館公告 18:00 舉行，以電影配樂為題。免費場次，入場方式請確認場館公告。",
+    "sourceUrl": "https://www.aci.or.kr/main/show/view.do?SHOW_IDX=14289",
+    "verified": "2026-12-18",
+    "evidence": "仁川藝術中心",
+    "status": "announced",
+    "regionId": "kr-r01",
+    "provinceId": "kr-23",
+    "cityId": "kr-28185",
+    "region": "首都圈",
+    "province": "仁川廣域市",
+    "city": "延壽區",
+    "start": "2027-01-17",
+    "end": "2027-01-17",
+    "sources": [
+      {
+        "name": "仁川藝術中心",
+        "url": "https://www.aci.or.kr/main/show/view.do?SHOW_IDX=14289"
+      }
+    ]
   }
 ]

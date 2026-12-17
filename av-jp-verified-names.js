@@ -2089,5 +2089,69 @@ export const japanNameCorrections = {
     "pref": "30",
     "source": "https://visitwakayama.jp/zh-TW/attractions/detail_680.html",
     "zh": "土耳其紀念館"
+  },
+  "Q26424152": {
+    "local": "秋水美術館",
+    "method": "official-tourism-name",
+    "original": "秋水美術館",
+    "pref": "16",
+    "source": "https://www.toyamashi-kankoukyoukai.jp/zh-TW/spot/syuusuimuseum/",
+    "zh": "秋水美術館"
+  },
+  "Q11674044": {
+    "local": "魚津水族館",
+    "method": "official-tourism-name",
+    "original": "魚津水族館",
+    "pref": "16",
+    "source": "https://visit-toyama-japan.com/zh-TW/places-to-go/51091",
+    "zh": "魚津水族館"
+  },
+  "Q11586039": {
+    "local": "石川県能登島ガラス美術館",
+    "method": "official-tourism-name",
+    "original": "石川県能登島ガラス美術館",
+    "pref": "17",
+    "source": "https://www.ishikawatravel.jp/tw/spots/notojima-glass-museum/",
+    "zh": "能登島玻璃美術館"
+  },
+  "Q11586047": {
+    "local": "石川県輪島漆芸美術館",
+    "method": "official-tourism-name",
+    "original": "石川県輪島漆芸美術館",
+    "pref": "17",
+    "source": "https://www.japan.travel/tw/tw/japan-magazine/1909_wajima/",
+    "zh": "石川縣輪島漆藝美術館"
+  },
+  "Q11625080": {
+    "local": "加賀本多博物館",
+    "method": "official-tourism-name",
+    "original": "加賀本多博物館",
+    "pref": "17",
+    "source": "https://visitkanazawa.jp/tw/spot/detail_10044.html",
+    "zh": "加賀本多博物館"
+  },
+  "Q11400239": {
+    "local": "勝山城博物館",
+    "method": "official-tourism-name",
+    "original": "勝山城博物館",
+    "pref": "18",
+    "source": "https://www.fuku-e.com/zh-TW/attractions/detail_1169.html",
+    "zh": "勝山城博物館"
+  },
+  "Q7399081": {
+    "local": "佐川美術館",
+    "method": "official-tourism-name",
+    "original": "佐川美術館",
+    "pref": "25",
+    "source": "https://www.japan.travel/tw/spot/1066/",
+    "zh": "佐川美術館"
+  },
+  "Q11568880": {
+    "local": "熊野古道なかへち美術館",
+    "method": "official-tourism-name",
+    "original": "熊野古道なかへち美術館",
+    "pref": "30",
+    "source": "https://www.tb-kumano.jp/tw/activities/art-museums/",
+    "zh": "熊野古道中邊路美術館"
   }
 };
