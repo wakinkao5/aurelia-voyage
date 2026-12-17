@@ -1,0 +1,19 @@
+{
+  "country": "KR",
+  "regions": {"서울":"seoul","부산":"busan","대구":"daegu","인천":"incheon","광주":"gwangju","대전":"daejeon","울산":"ulsan","세종":"sejong","경기":"gyeonggi","강원":"gangwon","충북":"chungbuk","충남":"chungnam","전북":"jeonbuk","전남":"jeonnam","경북":"gyeongbuk","경남":"gyeongnam","제주":"jeju"},
+  "taxonomy": {
+    "宗教文化": {"amenity":["place_of_worship"],"historic":["archaeological_site","monument","memorial","shrine"]},
+    "自然景觀": {"natural":["peak","beach","waterfall","cave_entrance","spring","volcano"],"tourism":["viewpoint"]},
+    "休閒娛樂": {"tourism":["theme_park","zoo","aquarium"],"leisure":["water_park","amusement_arcade","miniature_golf","marina"]},
+    "特色美食": {"amenity":["restaurant","food_court"]},
+    "咖啡甜點": {"amenity":["cafe","ice_cream"],"shop":["bakery","confectionery","pastry","chocolate","coffee"]},
+    "購物商圈": {"amenity":["marketplace"],"shop":["mall","department_store"]},
+    "特色商店": {"shop":["gift","craft","antiques","art","boutique","tea","pottery","spices"]},
+    "旅遊體驗": {"leisure":["escape_game","dance","horse_riding"],"tourism":["gallery"],"craft":["pottery"]},
+    "觀光景點": {"tourism":["attraction","museum"],"historic":["castle","fort","ruins"]} 
+  },
+  "osm": {"license":"ODbL-1.0","cadence":"daily","attribution":"© OpenStreetMap contributors","licenseUrl":"https://www.openstreetmap.org/copyright","url":"https://download.geofabrik.de/asia/south-korea.html"},
+  "wikidata":{"license":"CC0-1.0","url":"https://www.wikidata.org/wiki/Wikidata:Licensing","maxBatch":30},
+  "commons":{"url":"https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia","license":"per-file only","maxBatch":24},
+  "limits":{"sameHostParallel":1,"stageSample":500,"proposedStorageBatch":500,"trialMaxSources":12}
+}

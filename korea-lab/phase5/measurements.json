@@ -1,0 +1,524 @@
+{
+  "direct-translation": {
+    "autoVerified": 0,
+    "han": 47,
+    "hangul": 26,
+    "license": "MIT",
+    "mismatch": 1,
+    "modelRevision": "1511f3e03c103981beb38d3b2019f7904c33d6d6",
+    "protectedSpans": 72,
+    "rateClass": "CPU direct model",
+    "rows": 48,
+    "seconds": 17.431
+  },
+  "osm-scale": {
+    "bytes": 294323443,
+    "counts": {
+      "休閒娛樂": 702,
+      "咖啡甜點": 10583,
+      "宗教文化": 13653,
+      "旅遊體驗": 508,
+      "特色商店": 234,
+      "特色美食": 71732,
+      "自然景觀": 18874,
+      "觀光景點": 2764,
+      "購物商圈": 1115
+    },
+    "fields": {
+      "fullStreet": 53272,
+      "imageTag": 27,
+      "koIntro": 398,
+      "wikidata": 1037,
+      "zhAny": 559
+    },
+    "sampleWithNearbyCandidates": 214,
+    "scanSeconds": 29.891,
+    "scope": "aggregate only beyond same 500; counts include duplicates, not verified places",
+    "sha256": "6c22a00d43cbf9ce40e49a5f8df999dd759cdea8f8221b1d368d769bab4162ce",
+    "taggedObjects": 120165,
+    "types": {
+      "node": 106090,
+      "relation": 139,
+      "way": 13936
+    }
+  },
+  "phase5-summary": {
+    "after": {
+      "basic": 448,
+      "coverage": {
+        "address": 452,
+        "coordinates": 500,
+        "currentRegionVerified": 496,
+        "introKo": 337,
+        "introZhHant": 100,
+        "nameKo": 500,
+        "nameZhHant": 59,
+        "photoLicense": 25,
+        "photoReadable": 25
+      },
+      "strict": 7
+    },
+    "batches": 10,
+    "before": {
+      "basic": 448,
+      "coverage": {
+        "address": 452,
+        "coordinates": 500,
+        "currentRegionVerified": 496,
+        "introKo": 337,
+        "introZhHant": 84,
+        "nameKo": 500,
+        "nameZhHant": 30,
+        "photoLicense": 20,
+        "photoReadable": 20
+      },
+      "strict": 6
+    },
+    "categories": {
+      "休閒娛樂": 3,
+      "咖啡甜點": 36,
+      "宗教文化": 21,
+      "旅遊體驗": 7,
+      "特色商店": 16,
+      "特色美食": 41,
+      "自然景觀": 34,
+      "觀光景點": 282,
+      "購物商圈": 60
+    },
+    "count": 500,
+    "distribution": {
+      "강원": 17,
+      "경기": 35,
+      "경남": 57,
+      "경북": 38,
+      "광주": 9,
+      "대구": 29,
+      "대전": 3,
+      "부산": 42,
+      "서울": 124,
+      "세종": 2,
+      "울산": 9,
+      "인천": 9,
+      "전남": 58,
+      "전북": 13,
+      "제주": 16,
+      "충남": 20,
+      "충북": 19
+    },
+    "languages": {
+      "en": 48,
+      "ko": 500,
+      "zh-Hans": 54,
+      "zh-Hant": 59
+    },
+    "processingSeconds": 0.282,
+    "resumedBatches": 4,
+    "sampleSha": "e6552e4b62305a030d023bc78b54a5f2d9a7b67d8d2b09dfe9a46a198427ebcb",
+    "snapshot": {
+      "bytes": 1069558,
+      "file": "final-500.json",
+      "records": 500,
+      "sha256": "3e91a7bdf2c6f1ee638ce41e027a0120f865d4f131fc05cc462712de95d5b6fc"
+    }
+  },
+  "photos": {
+    "bytes": 0,
+    "candidates": 67,
+    "license": 2,
+    "match": 2,
+    "newPlaces": 0,
+    "officialMetadata": {
+      "gyeonggiFiles": [
+        {
+          "columns": [
+            "순번",
+            "게시글 고유번호",
+            "파일명",
+            "파일사이즈",
+            "계절"
+          ],
+          "member": "경기관광누리집 경기도명소 100선 계절별 이미지 파일 목록.csv",
+          "rows": 220
+        },
+        {
+          "columns": [
+            "순번",
+            "고유번호",
+            "작성자 아이디",
+            "작성자 이름",
+            "제목",
+            "제목2",
+            "제목3",
+            "링크",
+            "첨부파일명",
+            "설명"
+          ],
+          "member": "경기관광누리집 관광 메인 이미지 목록.csv",
+          "rows": 58
+        },
+        {
+          "columns": [
+            "고유번호",
+            "작성자 아이디",
+            "작성자 이름",
+            "다국어 코드",
+            "제목",
+            "첨부파일명",
+            "사용 여부"
+          ],
+          "member": "경기관광누리집 다국어 메인이미지.csv",
+          "rows": 21
+        },
+        {
+          "columns": [
+            "고유번호",
+            "작성자 이름",
+            "디자인명",
+            "첨부파일 저장 이름",
+            "첨부파일 원본 이름"
+          ],
+          "member": "경기관광누리집 디자인 시안 관리 목록.csv",
+          "rows": 57
+        }
+      ],
+      "matchFileHolds": 17,
+      "matchPlaceHolds": 11,
+      "wallpaperRows": 691
+    },
+    "seconds": 95.717
+  },
+  "photos-exact": {
+    "added": 5,
+    "results": {
+      "bytes": 21249,
+      "codes": [
+        200
+      ],
+      "seconds": 2.585
+    },
+    "seconds": 11.565
+  },
+  "portal": {
+    "busan-pass": {
+      "bytes": 56738,
+      "catalog": "부산관광공사_비짓부산패스_관광지_여행일정",
+      "columns": [
+        "여행일정일련번호",
+        "여행식별자",
+        "코스명",
+        "코스영어명",
+        "코스일어명",
+        "코스간체명",
+        "코스번체명",
+        "코스설명",
+        "코스영어설명",
+        "코스일어설명",
+        "코스간체설명",
+        "코스번체설명",
+        "이동방법",
+        "이동영어방법",
+        "이동일어방법",
+        "이동간체방법",
+        "이동번체방법",
+        "콘텐츠",
+        "일차",
+        "시간",
+        "상품식별자(어트렉션)",
+        "삭제여부",
+        "생성일시",
+        "수정일시",
+        "수정자",
+        "관광구분코드",
+        "맛집버튼 노출여부",
+        "위도",
+        "경도"
+      ],
+      "format": "CSV",
+      "frequency": "연간",
+      "id": "15160440",
+      "license": {
+        "@type": "CreativeWork",
+        "name": "이용허락범위 제한 없음",
+        "url": "https://www.data.go.kr/ugs/selectPortalPolicyView.do"
+      },
+      "requests": [
+        [
+          "/catalog/15160440/fileData.json",
+          200
+        ],
+        [
+          "/data/15160440/fileData.do",
+          200
+        ],
+        [
+          "/tcs/dss/selectFileDataDownload.do",
+          200
+        ],
+        [
+          "/cmm/cmm/check-limit.json",
+          200
+        ],
+        [
+          "/cmm/cmm/fileDownload.do",
+          200
+        ]
+      ],
+      "rows": 92,
+      "seconds": 17.037,
+      "sha256": "9458d06658a0623edaf70597fa8c776b074db69936e97020293491136af6f1b2",
+      "source": "https://www.data.go.kr/data/15160440/fileData.do",
+      "updated": "2026-09-14"
+    },
+    "gyeonggi-images": {
+      "bytes": 9547,
+      "catalog": "경기관광공사_경기관광누리집 관광 이미지 목록",
+      "format": "CSV",
+      "frequency": "연간",
+      "id": "15118267",
+      "license": {
+        "@type": "CreativeWork",
+        "name": "이용허락범위 제한 없음",
+        "url": "https://www.data.go.kr/ugs/selectPortalPolicyView.do"
+      },
+      "members": [
+        "경기관광누리집 경기도명소 100선 계절별 이미지 파일 목록.csv",
+        "경기관광누리집 관광 메인 이미지 목록.csv",
+        "경기관광누리집 다국어 메인이미지.csv",
+        "경기관광누리집 디자인 시안 관리 목록.csv"
+      ],
+      "requests": [
+        [
+          "/catalog/15118267/fileData.json",
+          200
+        ],
+        [
+          "/data/15118267/fileData.do",
+          200
+        ],
+        [
+          "/tcs/dss/selectFileDataDownload.do",
+          200
+        ],
+        [
+          "/cmm/cmm/check-limit.json",
+          200
+        ],
+        [
+          "/cmm/cmm/fileDownload.do",
+          200
+        ]
+      ],
+      "seconds": 16.832,
+      "sha256": "ddd197e32f1ed4df1a651a6282c448822a21f4d1b52bdb7dc5452f8c4552d7a8",
+      "source": "https://www.data.go.kr/data/15118267/fileData.do",
+      "updated": "2026-09-29",
+      "zipMemberCount": 4
+    },
+    "hanyang-zh": {
+      "catalog": "서울특별시_한양도성 관심지점정보(중문)",
+      "failure": "public download button not present",
+      "format": "CSV",
+      "frequency": "수시 (자동 갱신)",
+      "id": "15125720",
+      "license": {
+        "@type": "CreativeWork",
+        "name": "공공저작물 : 출처표시, 상업적 이용금지, 변경금지 (제 4유형)",
+        "url": "https://www.kogl.or.kr/info/licenseType4.do"
+      },
+      "requests": [
+        [
+          "/catalog/15125720/fileData.json",
+          200
+        ],
+        [
+          "/data/15125720/fileData.do",
+          200
+        ]
+      ],
+      "seconds": 5.186,
+      "source": "https://www.data.go.kr/data/15125720/fileData.do",
+      "updated": "2025-11-24"
+    },
+    "jongno-en": {
+      "catalog": "서울특별시_서울시 종로구 관광데이터 정보 (영어)",
+      "failure": "public download button not present",
+      "format": "CSV",
+      "frequency": "수시 (시스템 데이터)",
+      "id": "15136728",
+      "license": {
+        "@type": "CreativeWork",
+        "name": "이용허락범위 제한 없음",
+        "url": "https://www.data.go.kr/ugs/selectPortalPolicyView.do"
+      },
+      "requests": [
+        [
+          "/catalog/15136728/fileData.json",
+          200
+        ],
+        [
+          "/data/15136728/fileData.do",
+          200
+        ]
+      ],
+      "seconds": 6.693,
+      "source": "https://www.data.go.kr/data/15136728/fileData.do",
+      "updated": "2025-12-02"
+    },
+    "jongno-hans": {
+      "catalog": "서울특별시_서울시 종로구 관광데이터 정보 (중국어_간체)",
+      "failure": "public download button not present",
+      "format": "CSV",
+      "frequency": "수시 (시스템 데이터)",
+      "id": "15136725",
+      "license": {
+        "@type": "CreativeWork",
+        "name": "이용허락범위 제한 없음",
+        "url": "https://www.data.go.kr/ugs/selectPortalPolicyView.do"
+      },
+      "requests": [
+        [
+          "/catalog/15136725/fileData.json",
+          200
+        ],
+        [
+          "/data/15136725/fileData.do",
+          200
+        ]
+      ],
+      "seconds": 6.566,
+      "source": "https://www.data.go.kr/data/15136725/fileData.do",
+      "updated": "2025-12-02"
+    },
+    "jongno-hant": {
+      "catalog": null,
+      "failure": "not the intended district dataset",
+      "format": null,
+      "frequency": null,
+      "id": "15136726",
+      "license": null,
+      "requests": [
+        [
+          "/catalog/15136726/fileData.json",
+          200
+        ]
+      ],
+      "seconds": 2.038,
+      "source": "https://www.data.go.kr/data/15136726/fileData.do",
+      "updated": null
+    },
+    "jongno-ko": {
+      "catalog": "사립학교교직원연금공단_대표홈페이지 사학연금현황 학교급별 학교기관교직원 현황",
+      "failure": "not the intended district dataset",
+      "format": "CSV",
+      "frequency": "연간",
+      "id": "15136727",
+      "license": {
+        "@type": "CreativeWork",
+        "name": "이용허락범위 제한 없음",
+        "url": "https://www.data.go.kr/ugs/selectPortalPolicyView.do"
+      },
+      "requests": [
+        [
+          "/catalog/15136727/fileData.json",
+          200
+        ]
+      ],
+      "seconds": 2.153,
+      "source": "https://www.data.go.kr/data/15136727/fileData.do",
+      "updated": "2026-08-12"
+    },
+    "kto-wallpaper": {
+      "bytes": 470212,
+      "catalog": "한국관광공사_대한민국구석구석_월페이퍼(사진) 정보",
+      "columns": [
+        "고유 ID",
+        "제목",
+        "설명",
+        "표시여부",
+        "썸네일 URL",
+        "이미지 1 제목",
+        "이미지 1 URL",
+        "이미지 2 제목",
+        "이미지 2 URL",
+        "이미지 3 제목",
+        "이미지 3 URL",
+        "이미지 4 제목",
+        "이미지 4 URL",
+        "이미지 5 제목",
+        "이미지 5 URL"
+      ],
+      "format": "CSV",
+      "frequency": "수시 (1회성 데이터)",
+      "id": "15176166",
+      "license": {
+        "@type": "CreativeWork",
+        "name": "이용허락범위 제한 없음",
+        "url": "https://www.data.go.kr/ugs/selectPortalPolicyView.do"
+      },
+      "requests": [
+        [
+          "/catalog/15176166/fileData.json",
+          200
+        ],
+        [
+          "/data/15176166/fileData.do",
+          200
+        ],
+        [
+          "/tcs/dss/selectFileDataDownload.do",
+          200
+        ],
+        [
+          "/cmm/cmm/check-limit.json",
+          200
+        ],
+        [
+          "/cmm/cmm/fileDownload.do",
+          200
+        ]
+      ],
+      "rows": 691,
+      "seconds": 12.064,
+      "sha256": "bd70792b1ae751f0ed6cda2a68ab6a2f6bf04be75065fe5e66e8955b01ff430e",
+      "source": "https://www.data.go.kr/data/15176166/fileData.do",
+      "updated": "2026-10-27"
+    }
+  },
+  "public-names": {
+    "availableZh": 37,
+    "newZh": 28,
+    "patchRecords": 43,
+    "rates": {
+      "busanExactPoint": 2,
+      "exact-name-nearby": 43,
+      "not-found": 457
+    },
+    "regions": 17,
+    "rows": 16126,
+    "seconds": 0.2401,
+    "sourceData": {
+      "curated": 80,
+      "rail-standard": 941,
+      "seoul-nightview": 30,
+      "tourapi": 15075
+    },
+    "sourcesHans": 13711,
+    "sourcesHant": 13514
+  },
+  "wikidata": {
+    "matchedSites": 3,
+    "pending": 4,
+    "requests": [
+      {
+        "bytes": 22846,
+        "codes": [
+          200
+        ],
+        "entities": 4,
+        "requested": 4,
+        "seconds": 2.512
+      }
+    ],
+    "seconds": 2.537
+  }
+}
