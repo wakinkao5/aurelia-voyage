@@ -14,7 +14,8 @@ jobs:
         with:
           persist-credentials: false
       - name: Install open-source OpenCC in isolated runner
-        run: python3 -m pip install --quiet --disable-pip-version-check --only-binary=:all: opencc==1.3.0
+        run: |
+          python3 -m pip install --quiet --disable-pip-version-check --only-binary=:all: opencc==1.3.0
       - name: Exercise name crosswalk, missing-photo and fail-closed policies
         run: python3 -B korea-lab/phase3/tests.py -v
       - name: Get attributed Korean October 2026 administrative boundaries
