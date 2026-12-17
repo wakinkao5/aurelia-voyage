@@ -42,6 +42,12 @@ def identity(s):
     return re.sub(r'[^\w]', '', normalize(s))
 
 SOURCE_RULES = {
+    'stu.handmade-marche.jp': ('shopping','岡山縣',r'/about/',''),
+    'www.comiket.co.jp': ('shopping','東京都',r'/info-c/C110/C110Appset\.html',''),
+    'kkr.handmade-marche.jp': ('shopping','福岡縣',r'/about/',''),
+    'hkt.handmade-marche.jp': ('shopping','福岡縣',r'/about/',''),
+    'kobe.handmade-marche.jp': ('shopping','兵庫縣',r'/about/',''),
+    'knz.handmade-marche.jp': ('shopping','石川縣',r'/about/',''),
     'shizuoka.parco.jp': ('shopping','靜岡縣',r'/pnews/detail/','id=39551'),
     'store.tsite.jp': ('shopping','奈良縣',r'/nara/event/shop/58380-1230091130\.html',''),
     'wakayama.aeonmall.jp': ('shopping','和歌山縣',r'/event/(?:4742b3e7-de0f-4946-8d3a-5949b35eccf9|3e59e0ad-7f57-4b21-b78d-c741b9deeee4)',''),
@@ -103,6 +109,8 @@ def date_patterns(start, end, require_year):
     compact_day = lambda x: rf'0?{x.month}[./]0?{x.day}(?!\d)' + DAY + WEEKDAY
     compact_explicit_year = rf'(?<!\d){a.year}[年./-]' + compact_day(a) + RANGE + rf'(?:{b.year}[年./-])?' + compact_day(b)
     out = [explicit, compact_explicit_year]
+    if (b-a).days == 1:
+        out.append(pattern(a, True) + r'(?:[・、]|(?<=\)))' + finish)
     if not require_year:
         compact = lambda x: rf'0?{x.month}[./]0?{x.day}(?!\d)' + DAY + WEEKDAY
         out.append(r'(?<!\d)' + compact(a) + RANGE + compact(b))

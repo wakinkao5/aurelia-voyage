@@ -1,0 +1,143 @@
+[
+  {
+    "record": {
+      "id": "jp-261217-okayama-setouchi-handmade",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "中國",
+      "prefecture": "岡山縣",
+      "city": "岡山市",
+      "start": "2027-07-31",
+      "end": "2027-08-01",
+      "months": [
+        7,
+        8
+      ],
+      "title": "岡山瀨戶內手作市集 2027",
+      "original": "瀬戸内ハンドメイドマルシェ2027",
+      "venue": "岡山 Convex 展覽中心",
+      "sourceUrl": "https://stu.handmade-marche.jp/about/",
+      "source": "瀨戶內手作市集主辦單位",
+      "description": "手作服飾、陶藝、配件、插畫與手作食品由創作者在攤位展售。",
+      "category": "手作與創作者市集",
+      "detail": "入場方式及時間依主辦方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "瀬戸内ハンドメイドマルシェ2027",
+      "コンベックス岡山"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-fukuoka-kokura-handmade",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "九州",
+      "prefecture": "福岡縣",
+      "city": "北九州市",
+      "start": "2027-09-11",
+      "end": "2027-09-12",
+      "months": [
+        9
+      ],
+      "title": "北九州小倉手作市集 2027",
+      "original": "小倉ハンドメイドマルシェ2027",
+      "venue": "北九州 Messe",
+      "sourceUrl": "https://kkr.handmade-marche.jp/about/",
+      "source": "小倉手作市集主辦單位",
+      "description": "販售各地創作者的手工雜貨與食品，另有手作體驗。",
+      "category": "手作與創作者市集",
+      "detail": "入場方式及時間依主辦方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "小倉ハンドメイドマルシェ2027",
+      "北九州メッセ"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-ishikawa-kanazawa-handmade",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "中部",
+      "prefecture": "石川縣",
+      "city": "金澤市",
+      "start": "2027-10-02",
+      "end": "2027-10-03",
+      "months": [
+        10
+      ],
+      "title": "金澤手作市集 2027",
+      "original": "金沢ハンドメイドマルシェ2027",
+      "venue": "石川縣產業展示館 3 號館",
+      "sourceUrl": "https://knz.handmade-marche.jp/about/",
+      "source": "金澤手作市集主辦單位",
+      "description": "金澤產業展示館的兩日創作者市集，有飾品、服飾、藝術及手作食品。",
+      "category": "手作與創作者市集",
+      "detail": "入場方式及時間依主辦方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "金沢ハンドメイドマルシェ2027",
+      "石川県産業展示館 3号館"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-kobe-handmade-2027",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "關西",
+      "prefecture": "兵庫縣",
+      "city": "神戶市",
+      "start": "2027-06-12",
+      "end": "2027-06-13",
+      "months": [
+        6
+      ],
+      "title": "神戶手作市集 2027",
+      "original": "神戸ハンドメイドマルシェ2027",
+      "venue": "神戶國際展示場 3 號館",
+      "sourceUrl": "https://kobe.handmade-marche.jp/about/",
+      "source": "神戶手作市集主辦單位",
+      "description": "在神戶國際展示場直接選購創作者作品和手作食品。",
+      "category": "手作與創作者市集",
+      "detail": "入場方式及時間依主辦方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "神戸ハンドメイドマルシェ2027",
+      "神戸国際展示場 3号館"
+    ]
+  },
+  {
+    "record": {
+      "id": "jp-261217-fukuoka-hakata-handmade",
+      "kind": "shopping",
+      "country": "日本",
+      "region": "九州",
+      "prefecture": "福岡縣",
+      "city": "福岡市",
+      "start": "2027-05-15",
+      "end": "2027-05-16",
+      "months": [
+        5
+      ],
+      "title": "博多手作市集 2027",
+      "original": "博多ハンドメイドマルシェ2027",
+      "venue": "福岡國際中心",
+      "sourceUrl": "https://hkt.handmade-marche.jp/about/",
+      "source": "博多手作市集主辦單位",
+      "description": "福岡國際中心集合手作攤位，可挑選創作者的配件、插畫與食品。",
+      "category": "手作與創作者市集",
+      "detail": "入場方式及時間依主辦方公告。",
+      "verified": "2026-12-17"
+    },
+    "needles": [
+      "博多ハンドメイドマルシェ2027",
+      "福岡国際センター"
+    ]
+  }
+]
