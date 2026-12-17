@@ -1,5 +1,97 @@
 /* Branch- and place-specific evidence; no fallback transliteration. */
 export const japanNameCorrections = {
+  "26-Q1046403": {
+    "alias": "東寺（教王護國寺）",
+    "local": "教王護国寺（東寺）",
+    "method": "official-tourism-name",
+    "original": "東寺（教王護國寺）",
+    "pref": "26",
+    "source": "https://kyoto.travel/tw/destinations/toji-temple/",
+    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=262",
+    "zh": "東寺"
+  },
+  "26-Q1075034": {
+    "local": "神護寺",
+    "method": "official-tourism-name",
+    "original": "神護寺",
+    "pref": "26",
+    "source": "https://kyoto.travel/tw/destinations/jingoji-temple/",
+    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=377",
+    "zh": "神護寺"
+  },
+  "26-Q11375592": {
+    "alias": "京都博物館",
+    "local": "京都文化博物館",
+    "method": "official-tourism-alias",
+    "original": "京都文化博物館",
+    "pref": "26",
+    "source": "https://kyoto.travel/tw/destinations/the-museum-of-kyoto/",
+    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=11&tourism_id=346",
+    "zh": "京都文化博物館"
+  },
+  "26-Q1202871": {
+    "local": "仁和寺",
+    "method": "official-tourism-name",
+    "original": "仁和寺",
+    "pref": "26",
+    "source": "https://kyoto.travel/tw/areas/kinugasa-kitano/",
+    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=439",
+    "zh": "仁和寺"
+  },
+  "26-Q257473": {
+    "local": "慈照寺（銀閣寺）",
+    "method": "official-tourism-name",
+    "original": "銀閣寺",
+    "pref": "26",
+    "source": "https://kyoto.travel/tw/destinations/ginkakuji-templethe-silver-pavilion/",
+    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=308",
+    "zh": "銀閣寺"
+  },
+  "26-Q3096514": {
+    "local": "二尊院",
+    "method": "official-tourism-name",
+    "original": "二尊院",
+    "pref": "26",
+    "source": "https://www.japan.travel/tw/spot/1135/",
+    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=437",
+    "zh": "二尊院"
+  },
+  "26-Q385141": {
+    "local": "平安神宮",
+    "method": "official-tourism-name",
+    "original": "平安神宮",
+    "pref": "26",
+    "source": "https://kyoto.travel/tw/areas/okazaki/",
+    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=453",
+    "zh": "平安神宮"
+  },
+  "26-Q587371": {
+    "local": "龍安寺",
+    "method": "official-tourism-name",
+    "original": "龍安寺",
+    "pref": "26",
+    "source": "https://kyoto.travel/tw/areas/kinugasa-kitano/",
+    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=482",
+    "zh": "龍安寺"
+  },
+  "26-Q608668": {
+    "local": "鞍馬寺",
+    "method": "official-tourism-name",
+    "original": "鞍馬寺",
+    "pref": "26",
+    "source": "https://kyoto.travel/tw/destinations/kuramadera-temple/",
+    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=270",
+    "zh": "鞍馬寺"
+  },
+  "26-Q701620": {
+    "local": "賀茂御祖神社（下鴨神社）",
+    "method": "official-tourism-name",
+    "original": "下鴨神社",
+    "pref": "26",
+    "source": "https://kyoto.travel/tw/destinations/shimogamojinja-shrine/",
+    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=498",
+    "zh": "下鴨神社"
+  },
   "26-伏見稻荷大社": {
     "local": "伏見稲荷大社",
     "method": "official-tourism-board",
@@ -35,6 +127,371 @@ export const japanNameCorrections = {
     "source": "https://kyoto.travel/tw/getting-around/",
     "sourceJa": "https://ja.kyoto.travel/feature/traffic.php",
     "zh": "金閣寺"
+  },
+  "26-高台寺": {
+    "local": "高台寺",
+    "method": "official-tourism-name",
+    "original": "高台寺",
+    "pref": "26",
+    "source": "https://kyoto.travel/tw/areas/gion-kiyomizu/",
+    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=281",
+    "zh": "高台寺"
+  },
+  "28-Q3054354": {
+    "alias": "",
+    "local": "書寫山圓教寺（書写山円教寺）",
+    "method": "official-bilingual-Hyogo",
+    "original": "書寫山圓教寺",
+    "pref": "28",
+    "source": "https://www.japan.travel/tw/tw/japan-magazine/exploring-himeji-castle-in-depth/",
+    "sourceJa": "https://www.city.himeji.lg.jp/kanko/0000002085.html",
+    "zh": "書寫山圓教寺"
+  },
+  "28-akashi-kaikyo-bridge": {
+    "alias": "",
+    "local": "明石海峡大橋",
+    "method": "official-bilingual-Hyogo",
+    "original": "明石海峽大橋",
+    "pref": "28",
+    "source": "https://www.japan.travel/tw/spot/1049/",
+    "sourceJa": "https://www.feel-kobe.jp/facilities/0000000055/",
+    "zh": "明石海峽大橋"
+  },
+  "28-himeji-castle": {
+    "alias": "",
+    "local": "姫路城",
+    "method": "official-bilingual-Hyogo",
+    "original": "姬路城",
+    "pref": "28",
+    "source": "https://www.japan.travel/tw/spot/1030/",
+    "sourceJa": "https://www.himeji-kanko.jp/modelcourse/1/",
+    "zh": "姬路城"
+  },
+  "28-koko-en-himeji": {
+    "alias": "姬路好古園",
+    "local": "好古園",
+    "method": "official-bilingual-Hyogo",
+    "original": "姬路好古園",
+    "pref": "28",
+    "source": "https://www.japan.travel/tw/spot/1029/",
+    "sourceJa": "https://www.himeji-kanko.jp/modelcourse/1/",
+    "zh": "好古園"
+  },
+  "28-meriken-park": {
+    "alias": "",
+    "local": "メリケンパーク",
+    "method": "official-bilingual-Hyogo",
+    "original": "美利堅公園",
+    "pref": "28",
+    "source": "https://www.japan.travel/tw/spot/1038/",
+    "sourceJa": "https://www.feel-kobe.jp/facilities/0000000144/",
+    "zh": "美利堅公園"
+  },
+  "28-nunobiki-waterfalls": {
+    "alias": "",
+    "local": "布引の滝",
+    "method": "official-bilingual-Hyogo",
+    "original": "布引瀑布",
+    "pref": "28",
+    "source": "https://www.japan.travel/tw/spot/1035/",
+    "sourceJa": "https://www.city.kobe.lg.jp/d49614/kuyakusho/chuoku/shoukai/nunoichi/index.html",
+    "zh": "布引瀑布"
+  },
+  "28-takeda-castle-ruins": {
+    "alias": "竹田城跡",
+    "local": "竹田城跡",
+    "method": "official-bilingual-Hyogo",
+    "original": "竹田城跡",
+    "pref": "28",
+    "source": "https://www.japan.travel/tw/spot/1023/",
+    "sourceJa": "https://www.city.asago.hyogo.jp/site/takeda/index.html",
+    "zh": "竹田城舊址"
+  },
+  "28-神戶布引香草園": {
+    "alias": "",
+    "local": "神戸布引ハーブ園／ロープウェイ",
+    "method": "official-bilingual-Hyogo",
+    "original": "神戶布引香草園",
+    "pref": "28",
+    "source": "https://www.hyogo-tourism.jp/zh-TW/spot/detail_1016.html",
+    "sourceJa": "https://www.kobeherb.com/",
+    "zh": "神戶布引香草園"
+  },
+  "29-Q1070863": {
+    "alias": "",
+    "local": "興福寺",
+    "method": "JNTO-official-bilingual",
+    "original": "興福寺",
+    "pref": "29",
+    "source": "https://www.japan.travel/tw/spot/1012/",
+    "sourceJa": "https://narashikanko.or.jp/spot/detail_10029.html",
+    "zh": "興福寺"
+  },
+  "29-Q1088506": {
+    "alias": "",
+    "local": "室生寺",
+    "method": "JNTO-official-bilingual",
+    "original": "室生寺",
+    "pref": "29",
+    "source": "https://www.japan.travel/tw/spot/990/",
+    "sourceJa": "https://yamatoji.nara-kankou.or.jp/01shaji/02tera/03east_area/muroji/access/",
+    "zh": "室生寺"
+  },
+  "29-Q261932": {
+    "alias": "",
+    "local": "法隆寺",
+    "method": "JNTO-official-bilingual",
+    "original": "法隆寺",
+    "pref": "29",
+    "source": "https://www.japan.travel/tw/spot/2000/",
+    "sourceJa": "https://www.horyuji.or.jp/",
+    "zh": "法隆寺"
+  },
+  "29-Q3816159": {
+    "alias": "",
+    "local": "石舞台古墳",
+    "method": "JNTO-official-bilingual",
+    "original": "石舞台古墳",
+    "pref": "29",
+    "source": "https://www.japan.travel/tw/spot/1021/",
+    "sourceJa": "https://www.pref.nara.lg.jp/n145/42400.html",
+    "zh": "石舞台古墳"
+  },
+  "29-Q710333": {
+    "alias": "",
+    "local": "橿原神宮",
+    "method": "JNTO-official-bilingual",
+    "original": "橿原神宮",
+    "pref": "29",
+    "source": "https://www.japan.travel/tw/spot/1020/",
+    "sourceJa": "https://kashiharajingu.or.jp/",
+    "zh": "橿原神宮"
+  },
+  "29-Q714559": {
+    "alias": "",
+    "local": "春日大社",
+    "method": "JNTO-official-bilingual",
+    "original": "春日大社",
+    "pref": "29",
+    "source": "https://www.japan.travel/tw/spot/1013/",
+    "sourceJa": "https://yamatoji.nara-kankou.or.jp/008world/kasugataisha/0000000248/",
+    "zh": "春日大社"
+  },
+  "29-Q945913": {
+    "alias": "",
+    "local": "薬師寺",
+    "method": "JNTO-official-bilingual",
+    "original": "藥師寺",
+    "pref": "29",
+    "source": "https://www.japan.travel/tw/spot/996/",
+    "sourceJa": "https://narashikanko.or.jp/spot/detail_10007.html",
+    "zh": "藥師寺"
+  },
+  "29-Q973175": {
+    "alias": "",
+    "local": "唐招提寺",
+    "method": "JNTO-official-bilingual",
+    "original": "唐招提寺",
+    "pref": "29",
+    "source": "https://www.japan.travel/tw/spot/997/",
+    "sourceJa": "https://yamatoji.nara-kankou.or.jp/01shaji/02tera/01north_area/toshodaiji/",
+    "zh": "唐招提寺"
+  },
+  "29-gangoji": {
+    "alias": "",
+    "local": "元興寺",
+    "method": "JNTO-official-bilingual",
+    "original": "元興寺",
+    "pref": "29",
+    "source": "https://www.japan.travel/tw/spot/1014/",
+    "sourceJa": "https://yamatoji.nara-kankou.or.jp/01shaji/02tera/01north_area/gangoji/",
+    "zh": "元興寺"
+  },
+  "29-hasedera-sakurai": {
+    "alias": "長谷寺（櫻井）",
+    "local": "長谷寺",
+    "method": "JNTO-official-bilingual",
+    "original": "長谷寺（櫻井）",
+    "pref": "29",
+    "source": "https://www.japan.travel/tw/spot/2297/",
+    "sourceJa": "https://www.hasedera.or.jp/",
+    "zh": "長谷寺"
+  },
+  "29-mount-yoshino": {
+    "alias": "",
+    "local": "吉野山",
+    "method": "JNTO-official-bilingual",
+    "original": "吉野山",
+    "pref": "29",
+    "source": "https://www.japan.travel/tw/spot/985/",
+    "sourceJa": "https://yamatoji.nara-kankou.or.jp/page/page_28.html",
+    "zh": "吉野山"
+  },
+  "30-Q1203429": {
+    "alias": "高野山金剛峯寺",
+    "local": "金剛峯寺",
+    "method": "official-bilingual-Wakayama",
+    "original": "高野山金剛峯寺",
+    "pref": "30",
+    "source": "https://www.japan.travel/tw/spot/976/",
+    "sourceJa": "https://www.koyasan.or.jp/access/",
+    "zh": "金剛峰寺"
+  },
+  "30-Q1365882": {
+    "alias": "",
+    "local": "那智の滝",
+    "method": "official-bilingual-Wakayama",
+    "original": "那智瀑布",
+    "pref": "30",
+    "source": "https://www.japan.travel/tw/spot/972/",
+    "sourceJa": "https://www.pref.wakayama.lg.jp/prefg/081300/d00215008.html",
+    "zh": "那智瀑布"
+  },
+  "30-Q710359": {
+    "alias": "",
+    "local": "熊野那智大社",
+    "method": "official-bilingual-Wakayama",
+    "original": "熊野那智大社",
+    "pref": "30",
+    "source": "https://www.japan.travel/tw/spot/973/",
+    "sourceJa": "https://www.wakayama-kanko.or.jp/spots/detail_482.html",
+    "zh": "熊野那智大社"
+  },
+  "30-engetsu-island": {
+    "alias": "",
+    "local": "円月島",
+    "method": "official-bilingual-Wakayama",
+    "original": "圓月島",
+    "pref": "30",
+    "source": "https://visitwakayama.jp/zh-TW/attractions/detail_516.html",
+    "sourceJa": "https://www.town.shirahama.wakayama.jp/soshiki/kanko/koen/gyomu/midokoro/1454401479333.html",
+    "zh": "圓月島"
+  },
+  "30-koyasan-danjo-garan": {
+    "alias": "高野山壇上伽藍",
+    "local": "壇上伽藍",
+    "method": "official-bilingual-Wakayama",
+    "original": "高野山壇上伽藍",
+    "pref": "30",
+    "source": "https://visitwakayama.jp/zh-TW/attractions/detail_481.html",
+    "sourceJa": "https://www.koyasan.or.jp/meguru/",
+    "zh": "壇上伽藍"
+  },
+  "30-koyasan-okunoin": {
+    "alias": "高野山奧之院",
+    "local": "奥之院",
+    "method": "official-bilingual-Wakayama",
+    "original": "高野山奧之院",
+    "pref": "30",
+    "source": "https://www.japan.travel/tw/spot/974/",
+    "sourceJa": "https://www.koyasan.or.jp/meguru/",
+    "zh": "奧之院"
+  },
+  "30-kumano-hayatama-taisha": {
+    "alias": "",
+    "local": "熊野速玉大社",
+    "method": "official-bilingual-Wakayama",
+    "original": "熊野速玉大社",
+    "pref": "30",
+    "source": "https://visitwakayama.jp/zh-TW/attractions/detail_472.html",
+    "sourceJa": "https://kumanohayatama.jp/access/",
+    "zh": "熊野速玉大社"
+  },
+  "30-kumano-hongu-taisha": {
+    "alias": "",
+    "local": "熊野本宮大社",
+    "method": "official-bilingual-Wakayama",
+    "original": "熊野本宮大社",
+    "pref": "30",
+    "source": "https://www.japan.travel/tw/spot/980/",
+    "sourceJa": "https://www.hongutaisha.jp/",
+    "zh": "熊野本宮大社"
+  },
+  "30-senjojiki-shirahama": {
+    "alias": "",
+    "local": "千畳敷",
+    "method": "official-bilingual-Wakayama",
+    "original": "千疊敷",
+    "pref": "30",
+    "source": "https://www.japan.travel/tw/spot/969/",
+    "sourceJa": "https://www.town.shirahama.wakayama.jp/soshiki/kanko/koen/gyomu/midokoro/1454456648503.html",
+    "zh": "千疊敷"
+  },
+  "30-shirarahama": {
+    "alias": "",
+    "local": "白良浜",
+    "method": "official-bilingual-Wakayama",
+    "original": "白良濱",
+    "pref": "30",
+    "source": "https://visitwakayama.jp/zh-TW/attractions/detail_483.html",
+    "sourceJa": "https://www.town.shirahama.wakayama.jp/soshiki/kanko/koen/gyomu/midokoro/1454401069122.html",
+    "zh": "白良濱"
+  },
+  "Q102045484": {
+    "local": "福田美術館",
+    "method": "official-tourism-name",
+    "original": "福田美術館",
+    "pref": "26",
+    "source": "https://kyoto.travel/tw/destinations/fukuda-art-museum/",
+    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=11&tourism_id=2693",
+    "zh": "福田美術館"
+  },
+  "Q1055628": {
+    "alias": "京都國立近代藝術博物館",
+    "local": "京都国立近代美術館",
+    "method": "official-tourism-name",
+    "original": "京都国立近代美術館",
+    "pref": "26",
+    "source": "https://www.japan.travel/tw/spot/1178/",
+    "sourceJa": "https://www.momak.go.jp/",
+    "zh": "京都國立近代美術館"
+  },
+  "Q11447486": {
+    "local": "姫路市立動物園",
+    "method": "official-tourism-board",
+    "original": "姫路市立動物園",
+    "pref": "28",
+    "source": "https://visit-himeji.com/zh-hant/sightseeing/himeji-city-zoo/",
+    "sourceJa": "https://www.city.himeji.lg.jp/dobutuen/0000007495.html",
+    "zh": "姬路市立動物園"
+  },
+  "Q11447532": {
+    "local": "姫路市立美術館",
+    "method": "official-tourism-board",
+    "original": "姫路市立美術館",
+    "pref": "28",
+    "source": "https://visit-himeji.com/zh-hant/sightseeing/himeji-city-museum-of-art/",
+    "sourceJa": "https://www.city.himeji.lg.jp/art/0000007568.html",
+    "zh": "姬路市立美術館"
+  },
+  "Q2584900": {
+    "local": "姫路市立水族館",
+    "method": "official-tourism-board",
+    "original": "姫路市立水族館",
+    "pref": "28",
+    "source": "https://visit-himeji.com/zh-hant/sightseeing/himeji-city-aquarium/",
+    "sourceJa": "https://www.city.himeji.lg.jp/aqua/0000006868.html",
+    "zh": "姬路市立水族館"
+  },
+  "Q60987195": {
+    "alias": "嵯峨嵐山藝術文化博物館",
+    "local": "嵯峨嵐山文華館",
+    "method": "official-tourism-alias",
+    "original": "嵯峨嵐山文華館",
+    "pref": "26",
+    "source": "https://kyoto.travel/tw/destinations/saga-arashiyama-museum-of-arts-culture/",
+    "sourceJa": "https://www.samac.jp/",
+    "zh": "嵯峨嵐山文華館"
+  },
+  "arima-onsen": {
+    "alias": "",
+    "local": "有馬温泉",
+    "method": "official-bilingual-Hyogo",
+    "original": "有馬溫泉",
+    "pref": "28",
+    "source": "https://www.japan.travel/tw/spot/1025/",
+    "sourceJa": "https://www.feel-kobe.jp/area-guide/arima/",
+    "zh": "有馬溫泉"
   },
   "av21-07660408e361841e883ba791": {
     "alias": "AEON MALL 永旺購物中心 永旺梦乐城 高岡 イオンモール高岡",
@@ -97,6 +554,15 @@ export const japanNameCorrections = {
     "sourceJa": "https://www.aeonmall.com/facility/detail/1385/",
     "zh": "永旺夢樂城佐野新都市"
   },
+  "av21-0f84f5d6c432bfeaea577ebd": {
+    "local": "姫路文学館",
+    "method": "official-tourism-board",
+    "original": "姫路文学館",
+    "pref": "28",
+    "source": "https://visit-himeji.com/zh-hant/sightseeing/himeji-city-museum-of-literature/",
+    "sourceJa": "https://www.city.himeji.lg.jp/kanko/0000005286.html",
+    "zh": "姬路文學館"
+  },
   "av21-1137f60bcead303c0bf1e334": {
     "alias": "AEON MALL 永旺購物中心 永旺梦乐城 木曾川 イオンモール木曽川",
     "local": "イオンモール木曽川",
@@ -137,6 +603,15 @@ export const japanNameCorrections = {
     "source": "https://www.aeonmall.com/ch/sustainability/data/",
     "sourceJa": "https://www.aeonmall.com/facility/detail/1276/",
     "zh": "永旺夢樂城山形南"
+  },
+  "av21-1edbc4da3e1b7db3f7c23ee1": {
+    "local": "兵庫県立歴史博物館",
+    "method": "official-tourism-board",
+    "original": "兵庫県立歴史博物館",
+    "pref": "28",
+    "source": "https://visit-himeji.com/zh-hant/sightseeing/hyogo-prefectural-museum-of-history/",
+    "sourceJa": "https://web.pref.hyogo.lg.jp/shisetsu/bijutsu/shisetsu_002.html",
+    "zh": "兵庫縣立歷史博物館"
   },
   "av21-2431c6786819e726ca28397c": {
     "alias": "AEON MALL 永旺購物中心 永旺梦乐城 福岡 イオンモール福岡",
@@ -198,6 +673,16 @@ export const japanNameCorrections = {
     "source": "https://tw.aeonmall.global/find-a-mall",
     "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index7.html",
     "zh": "永旺夢樂城八幡東"
+  },
+  "av21-299fac55ce5a7712c1f1e1e2": {
+    "alias": "京都タワー",
+    "local": "京都タワー",
+    "method": "official-tourism-name",
+    "original": "京都タワー",
+    "pref": "26",
+    "source": "https://www.kintetsu.co.jp/foreign/chinese-han/sightseeing/kyoto/spot15.html",
+    "sourceJa": "https://www.kyoto-tower.jp/",
+    "zh": "京都塔"
   },
   "av21-2ba802920523a2a747217b27": {
     "alias": "AEON MALL 永旺購物中心 永旺梦乐城 大曲 イオンモール大曲",
@@ -722,6 +1207,16 @@ export const japanNameCorrections = {
     "sourceJa": "https://www.aeonmall.com/facility/",
     "zh": "永旺夢樂城福岡伊都"
   },
+  "av21-a4ee1c37bc0a6fe164fe65bb": {
+    "alias": "大本山 南禅寺",
+    "local": "大本山 南禅寺",
+    "method": "official-tourism-name",
+    "original": "大本山 南禅寺",
+    "pref": "26",
+    "source": "https://kyoto.travel/tw/destinations/nanzenji-temple/",
+    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=436",
+    "zh": "南禪寺"
+  },
   "av21-aa007852db5ea2d78b69fc40": {
     "alias": "AEON MALL 永旺購物中心 永旺梦乐城 天童 イオンモール天童",
     "local": "イオンモール天童",
@@ -924,6 +1419,15 @@ export const japanNameCorrections = {
     "sourceJa": "https://www.aeonmall.com/pdf/ebook/aeonmall_data/pageindices/index4.html",
     "zh": "永旺夢樂城成田"
   },
+  "av21-e9ae0813ce4de60ea34e5a22": {
+    "local": "姫路科学館",
+    "method": "official-tourism-board",
+    "original": "姫路科学館",
+    "pref": "28",
+    "source": "https://visit-himeji.com/zh-hant/sightseeing/himeji-science-museum/",
+    "sourceJa": "https://www.city.himeji.lg.jp/atom/0000033830.html",
+    "zh": "姬路科學館"
+  },
   "av21-ea8ba00c5d7463c2959124c4": {
     "alias": "AEON MALL 永旺購物中心 永旺梦乐城 船橋 イオンモール船橋",
     "local": "イオンモール船橋",
@@ -985,463 +1489,13 @@ export const japanNameCorrections = {
     "sourceJa": "https://www.aeonmall.com/facility/",
     "zh": "永旺夢樂城石卷"
   },
-  "Q1055628": {
-    "zh": "京都國立近代美術館",
-    "local": "京都国立近代美術館",
-    "pref": "26",
-    "original": "京都国立近代美術館",
-    "method": "official-tourism-name",
-    "source": "https://www.japan.travel/tw/spot/1178/",
-    "sourceJa": "https://www.momak.go.jp/",
-    "alias": "京都國立近代藝術博物館"
-  },
-  "Q60987195": {
-    "zh": "嵯峨嵐山文華館",
-    "local": "嵯峨嵐山文華館",
-    "pref": "26",
-    "original": "嵯峨嵐山文華館",
-    "method": "official-tourism-alias",
-    "source": "https://kyoto.travel/tw/destinations/saga-arashiyama-museum-of-arts-culture/",
-    "sourceJa": "https://www.samac.jp/",
-    "alias": "嵯峨嵐山藝術文化博物館"
-  },
-  "av21-a4ee1c37bc0a6fe164fe65bb": {
-    "zh": "南禪寺",
-    "local": "大本山 南禅寺",
-    "pref": "26",
-    "original": "大本山 南禅寺",
-    "method": "official-tourism-name",
-    "source": "https://kyoto.travel/tw/destinations/nanzenji-temple/",
-    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=436",
-    "alias": "大本山 南禅寺"
-  },
-  "26-Q11375592": {
-    "zh": "京都文化博物館",
-    "local": "京都文化博物館",
-    "pref": "26",
-    "original": "京都文化博物館",
-    "method": "official-tourism-alias",
-    "source": "https://kyoto.travel/tw/destinations/the-museum-of-kyoto/",
-    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=11&tourism_id=346",
-    "alias": "京都博物館"
-  },
-  "Q102045484": {
-    "zh": "福田美術館",
-    "local": "福田美術館",
-    "pref": "26",
-    "original": "福田美術館",
-    "method": "official-tourism-name",
-    "source": "https://kyoto.travel/tw/destinations/fukuda-art-museum/",
-    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=11&tourism_id=2693"
-  },
-  "26-Q257473": {
-    "zh": "銀閣寺",
-    "local": "慈照寺（銀閣寺）",
-    "pref": "26",
-    "original": "銀閣寺",
-    "method": "official-tourism-name",
-    "source": "https://kyoto.travel/tw/destinations/ginkakuji-templethe-silver-pavilion/",
-    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=308"
-  },
-  "26-Q1046403": {
-    "zh": "東寺",
-    "local": "教王護国寺（東寺）",
-    "pref": "26",
-    "original": "東寺（教王護國寺）",
-    "method": "official-tourism-name",
-    "source": "https://kyoto.travel/tw/destinations/toji-temple/",
-    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=262",
-    "alias": "東寺（教王護國寺）"
-  },
-  "26-Q1202871": {
-    "zh": "仁和寺",
-    "local": "仁和寺",
-    "pref": "26",
-    "original": "仁和寺",
-    "method": "official-tourism-name",
-    "source": "https://kyoto.travel/tw/areas/kinugasa-kitano/",
-    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=439"
-  },
-  "26-Q587371": {
-    "zh": "龍安寺",
-    "local": "龍安寺",
-    "pref": "26",
-    "original": "龍安寺",
-    "method": "official-tourism-name",
-    "source": "https://kyoto.travel/tw/areas/kinugasa-kitano/",
-    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=482"
-  },
-  "26-高台寺": {
-    "zh": "高台寺",
-    "local": "高台寺",
-    "pref": "26",
-    "original": "高台寺",
-    "method": "official-tourism-name",
-    "source": "https://kyoto.travel/tw/areas/gion-kiyomizu/",
-    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=281"
-  },
-  "26-Q385141": {
-    "zh": "平安神宮",
-    "local": "平安神宮",
-    "pref": "26",
-    "original": "平安神宮",
-    "method": "official-tourism-name",
-    "source": "https://kyoto.travel/tw/areas/okazaki/",
-    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=453"
-  },
-  "26-Q701620": {
-    "zh": "下鴨神社",
-    "local": "賀茂御祖神社（下鴨神社）",
-    "pref": "26",
-    "original": "下鴨神社",
-    "method": "official-tourism-name",
-    "source": "https://kyoto.travel/tw/destinations/shimogamojinja-shrine/",
-    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=498"
-  },
-  "26-Q608668": {
-    "zh": "鞍馬寺",
-    "local": "鞍馬寺",
-    "pref": "26",
-    "original": "鞍馬寺",
-    "method": "official-tourism-name",
-    "source": "https://kyoto.travel/tw/destinations/kuramadera-temple/",
-    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=270"
-  },
-  "26-Q1075034": {
-    "zh": "神護寺",
-    "local": "神護寺",
-    "pref": "26",
-    "original": "神護寺",
-    "method": "official-tourism-name",
-    "source": "https://kyoto.travel/tw/destinations/jingoji-temple/",
-    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=377"
-  },
-  "26-Q3096514": {
-    "zh": "二尊院",
-    "local": "二尊院",
-    "pref": "26",
-    "original": "二尊院",
-    "method": "official-tourism-name",
-    "source": "https://www.japan.travel/tw/spot/1135/",
-    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=437"
-  },
   "kyoto-aquarium": {
-    "zh": "京都水族館",
     "local": "京都水族館",
-    "pref": "26",
+    "method": "official-tourism-name",
     "original": "京都水族館",
-    "method": "official-tourism-name",
-    "source": "https://kyoto.travel/tw/destinations/kyoto-aquarium/",
-    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=11&tourism_id=843"
-  },
-  "av21-299fac55ce5a7712c1f1e1e2": {
-    "zh": "京都塔",
-    "local": "京都タワー",
     "pref": "26",
-    "original": "京都タワー",
-    "method": "official-tourism-name",
-    "source": "https://www.kintetsu.co.jp/foreign/chinese-han/sightseeing/kyoto/spot15.html",
-    "sourceJa": "https://www.kyoto-tower.jp/",
-    "alias": "京都タワー"
-  },
-  "29-Q1070863": {
-    "zh": "興福寺",
-    "local": "興福寺",
-    "alias": "",
-    "original": "興福寺",
-    "method": "JNTO-official-bilingual",
-    "pref": "29",
-    "source": "https://www.japan.travel/tw/spot/1012/",
-    "sourceJa": "https://narashikanko.or.jp/spot/detail_10029.html"
-  },
-  "29-Q714559": {
-    "zh": "春日大社",
-    "local": "春日大社",
-    "alias": "",
-    "original": "春日大社",
-    "method": "JNTO-official-bilingual",
-    "pref": "29",
-    "source": "https://www.japan.travel/tw/spot/1013/",
-    "sourceJa": "https://yamatoji.nara-kankou.or.jp/008world/kasugataisha/0000000248/"
-  },
-  "29-Q945913": {
-    "zh": "藥師寺",
-    "local": "薬師寺",
-    "alias": "",
-    "original": "藥師寺",
-    "method": "JNTO-official-bilingual",
-    "pref": "29",
-    "source": "https://www.japan.travel/tw/spot/996/",
-    "sourceJa": "https://narashikanko.or.jp/spot/detail_10007.html"
-  },
-  "29-Q973175": {
-    "zh": "唐招提寺",
-    "local": "唐招提寺",
-    "alias": "",
-    "original": "唐招提寺",
-    "method": "JNTO-official-bilingual",
-    "pref": "29",
-    "source": "https://www.japan.travel/tw/spot/997/",
-    "sourceJa": "https://yamatoji.nara-kankou.or.jp/01shaji/02tera/01north_area/toshodaiji/"
-  },
-  "29-gangoji": {
-    "zh": "元興寺",
-    "local": "元興寺",
-    "alias": "",
-    "original": "元興寺",
-    "method": "JNTO-official-bilingual",
-    "pref": "29",
-    "source": "https://www.japan.travel/tw/spot/1014/",
-    "sourceJa": "https://yamatoji.nara-kankou.or.jp/01shaji/02tera/01north_area/gangoji/"
-  },
-  "29-Q1088506": {
-    "zh": "室生寺",
-    "local": "室生寺",
-    "alias": "",
-    "original": "室生寺",
-    "method": "JNTO-official-bilingual",
-    "pref": "29",
-    "source": "https://www.japan.travel/tw/spot/990/",
-    "sourceJa": "https://yamatoji.nara-kankou.or.jp/01shaji/02tera/03east_area/muroji/access/"
-  },
-  "29-hasedera-sakurai": {
-    "zh": "長谷寺",
-    "local": "長谷寺",
-    "alias": "長谷寺（櫻井）",
-    "original": "長谷寺（櫻井）",
-    "method": "JNTO-official-bilingual",
-    "pref": "29",
-    "source": "https://www.japan.travel/tw/spot/2297/",
-    "sourceJa": "https://www.hasedera.or.jp/"
-  },
-  "29-mount-yoshino": {
-    "zh": "吉野山",
-    "local": "吉野山",
-    "alias": "",
-    "original": "吉野山",
-    "method": "JNTO-official-bilingual",
-    "pref": "29",
-    "source": "https://www.japan.travel/tw/spot/985/",
-    "sourceJa": "https://yamatoji.nara-kankou.or.jp/page/page_28.html"
-  },
-  "29-Q3816159": {
-    "zh": "石舞台古墳",
-    "local": "石舞台古墳",
-    "alias": "",
-    "original": "石舞台古墳",
-    "method": "JNTO-official-bilingual",
-    "pref": "29",
-    "source": "https://www.japan.travel/tw/spot/1021/",
-    "sourceJa": "https://www.pref.nara.lg.jp/n145/42400.html"
-  },
-  "29-Q710333": {
-    "zh": "橿原神宮",
-    "local": "橿原神宮",
-    "alias": "",
-    "original": "橿原神宮",
-    "method": "JNTO-official-bilingual",
-    "pref": "29",
-    "source": "https://www.japan.travel/tw/spot/1020/",
-    "sourceJa": "https://kashiharajingu.or.jp/"
-  },
-  "29-Q261932": {
-    "zh": "法隆寺",
-    "local": "法隆寺",
-    "alias": "",
-    "original": "法隆寺",
-    "method": "JNTO-official-bilingual",
-    "pref": "29",
-    "source": "https://www.japan.travel/tw/spot/2000/",
-    "sourceJa": "https://www.horyuji.or.jp/"
-  },
-  "28-himeji-castle": {
-    "zh": "姬路城",
-    "local": "姫路城",
-    "alias": "",
-    "original": "姬路城",
-    "method": "official-bilingual-Hyogo",
-    "pref": "28",
-    "source": "https://www.japan.travel/tw/spot/1030/",
-    "sourceJa": "https://www.himeji-kanko.jp/modelcourse/1/"
-  },
-  "28-koko-en-himeji": {
-    "zh": "好古園",
-    "local": "好古園",
-    "alias": "姬路好古園",
-    "original": "姬路好古園",
-    "method": "official-bilingual-Hyogo",
-    "pref": "28",
-    "source": "https://www.japan.travel/tw/spot/1029/",
-    "sourceJa": "https://www.himeji-kanko.jp/modelcourse/1/"
-  },
-  "28-Q3054354": {
-    "zh": "書寫山圓教寺",
-    "local": "書寫山圓教寺（書写山円教寺）",
-    "alias": "",
-    "original": "書寫山圓教寺",
-    "method": "official-bilingual-Hyogo",
-    "pref": "28",
-    "source": "https://www.japan.travel/tw/tw/japan-magazine/exploring-himeji-castle-in-depth/",
-    "sourceJa": "https://www.city.himeji.lg.jp/kanko/0000002085.html"
-  },
-  "28-akashi-kaikyo-bridge": {
-    "zh": "明石海峽大橋",
-    "local": "明石海峡大橋",
-    "alias": "",
-    "original": "明石海峽大橋",
-    "method": "official-bilingual-Hyogo",
-    "pref": "28",
-    "source": "https://www.japan.travel/tw/spot/1049/",
-    "sourceJa": "https://www.feel-kobe.jp/facilities/0000000055/"
-  },
-  "28-takeda-castle-ruins": {
-    "zh": "竹田城舊址",
-    "local": "竹田城跡",
-    "alias": "竹田城跡",
-    "original": "竹田城跡",
-    "method": "official-bilingual-Hyogo",
-    "pref": "28",
-    "source": "https://www.japan.travel/tw/spot/1023/",
-    "sourceJa": "https://www.city.asago.hyogo.jp/site/takeda/index.html"
-  },
-  "28-meriken-park": {
-    "zh": "美利堅公園",
-    "local": "メリケンパーク",
-    "alias": "",
-    "original": "美利堅公園",
-    "method": "official-bilingual-Hyogo",
-    "pref": "28",
-    "source": "https://www.japan.travel/tw/spot/1038/",
-    "sourceJa": "https://www.feel-kobe.jp/facilities/0000000144/"
-  },
-  "28-nunobiki-waterfalls": {
-    "zh": "布引瀑布",
-    "local": "布引の滝",
-    "alias": "",
-    "original": "布引瀑布",
-    "method": "official-bilingual-Hyogo",
-    "pref": "28",
-    "source": "https://www.japan.travel/tw/spot/1035/",
-    "sourceJa": "https://www.city.kobe.lg.jp/d49614/kuyakusho/chuoku/shoukai/nunoichi/index.html"
-  },
-  "28-神戶布引香草園": {
-    "zh": "神戶布引香草園",
-    "local": "神戸布引ハーブ園／ロープウェイ",
-    "alias": "",
-    "original": "神戶布引香草園",
-    "method": "official-bilingual-Hyogo",
-    "pref": "28",
-    "source": "https://www.hyogo-tourism.jp/zh-TW/spot/detail_1016.html",
-    "sourceJa": "https://www.kobeherb.com/"
-  },
-  "arima-onsen": {
-    "zh": "有馬溫泉",
-    "local": "有馬温泉",
-    "alias": "",
-    "original": "有馬溫泉",
-    "method": "official-bilingual-Hyogo",
-    "pref": "28",
-    "source": "https://www.japan.travel/tw/spot/1025/",
-    "sourceJa": "https://www.feel-kobe.jp/area-guide/arima/"
-  },
-  "30-Q1203429": {
-    "zh": "金剛峰寺",
-    "local": "金剛峯寺",
-    "alias": "高野山金剛峯寺",
-    "original": "高野山金剛峯寺",
-    "method": "official-bilingual-Wakayama",
-    "pref": "30",
-    "source": "https://www.japan.travel/tw/spot/976/",
-    "sourceJa": "https://www.koyasan.or.jp/access/"
-  },
-  "30-Q1365882": {
-    "zh": "那智瀑布",
-    "local": "那智の滝",
-    "alias": "",
-    "original": "那智瀑布",
-    "method": "official-bilingual-Wakayama",
-    "pref": "30",
-    "source": "https://www.japan.travel/tw/spot/972/",
-    "sourceJa": "https://www.pref.wakayama.lg.jp/prefg/081300/d00215008.html"
-  },
-  "30-Q710359": {
-    "zh": "熊野那智大社",
-    "local": "熊野那智大社",
-    "alias": "",
-    "original": "熊野那智大社",
-    "method": "official-bilingual-Wakayama",
-    "pref": "30",
-    "source": "https://www.japan.travel/tw/spot/973/",
-    "sourceJa": "https://www.wakayama-kanko.or.jp/spots/detail_482.html"
-  },
-  "30-engetsu-island": {
-    "zh": "圓月島",
-    "local": "円月島",
-    "alias": "",
-    "original": "圓月島",
-    "method": "official-bilingual-Wakayama",
-    "pref": "30",
-    "source": "https://visitwakayama.jp/zh-TW/attractions/detail_516.html",
-    "sourceJa": "https://www.town.shirahama.wakayama.jp/soshiki/kanko/koen/gyomu/midokoro/1454401479333.html"
-  },
-  "30-koyasan-danjo-garan": {
-    "zh": "壇上伽藍",
-    "local": "壇上伽藍",
-    "alias": "高野山壇上伽藍",
-    "original": "高野山壇上伽藍",
-    "method": "official-bilingual-Wakayama",
-    "pref": "30",
-    "source": "https://visitwakayama.jp/zh-TW/attractions/detail_481.html",
-    "sourceJa": "https://www.koyasan.or.jp/meguru/"
-  },
-  "30-koyasan-okunoin": {
-    "zh": "奧之院",
-    "local": "奥之院",
-    "alias": "高野山奧之院",
-    "original": "高野山奧之院",
-    "method": "official-bilingual-Wakayama",
-    "pref": "30",
-    "source": "https://www.japan.travel/tw/spot/974/",
-    "sourceJa": "https://www.koyasan.or.jp/meguru/"
-  },
-  "30-kumano-hayatama-taisha": {
-    "zh": "熊野速玉大社",
-    "local": "熊野速玉大社",
-    "alias": "",
-    "original": "熊野速玉大社",
-    "method": "official-bilingual-Wakayama",
-    "pref": "30",
-    "source": "https://visitwakayama.jp/zh-TW/attractions/detail_472.html",
-    "sourceJa": "https://kumanohayatama.jp/access/"
-  },
-  "30-kumano-hongu-taisha": {
-    "zh": "熊野本宮大社",
-    "local": "熊野本宮大社",
-    "alias": "",
-    "original": "熊野本宮大社",
-    "method": "official-bilingual-Wakayama",
-    "pref": "30",
-    "source": "https://www.japan.travel/tw/spot/980/",
-    "sourceJa": "https://www.hongutaisha.jp/"
-  },
-  "30-senjojiki-shirahama": {
-    "zh": "千疊敷",
-    "local": "千畳敷",
-    "alias": "",
-    "original": "千疊敷",
-    "method": "official-bilingual-Wakayama",
-    "pref": "30",
-    "source": "https://www.japan.travel/tw/spot/969/",
-    "sourceJa": "https://www.town.shirahama.wakayama.jp/soshiki/kanko/koen/gyomu/midokoro/1454456648503.html"
-  },
-  "30-shirarahama": {
-    "zh": "白良濱",
-    "local": "白良浜",
-    "alias": "",
-    "original": "白良濱",
-    "method": "official-bilingual-Wakayama",
-    "pref": "30",
-    "source": "https://visitwakayama.jp/zh-TW/attractions/detail_483.html",
-    "sourceJa": "https://www.town.shirahama.wakayama.jp/soshiki/kanko/koen/gyomu/midokoro/1454401069122.html"
+    "source": "https://kyoto.travel/tw/destinations/kyoto-aquarium/",
+    "sourceJa": "https://ja.kyoto.travel/tourism/single01.php?category_id=11&tourism_id=843",
+    "zh": "京都水族館"
   }
-}
+};
