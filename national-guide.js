@@ -82,13 +82,84 @@ export async function legacyRouteRows({cities=[],region='',codes=[]}={}){
  return (await Promise.allSettled(ids.map(shard))).flatMap(r=>r.status==='fulfilled'?r.value:[])
    .filter(row=>!requested.size||requested.has(norm(row[2]))||explicit.has(String(row[0]).slice(0,2)))
 }
-export async function queryCatalog({pref='',region='',city='',category='',terms=[],offset=0,limit=24}={}){
+function pickRecommendations(book, model, ids, category, offset, limit) {
+ // Prefer A over B, then balance available categories, regions and prefectures.
+ // Only choose up to the requested page, even if the catalogue eventually grows.
+ const buckets={A:new Map(),B:new Map()}
+ let total=0
+ for(const code of ids){
+  for(const [key,cat,grade,rank] of (book.byArea[code]||[])){
+   if((grade!=='A'&&grade!=='B')||(category&&cat!==category))continue
+   const group=code+'|'+cat
+   let b=buckets[grade].get(group)
+   if(!b){b={code,cat,region:model.areas[code].region,items:[],cursor:0};buckets[grade].set(group,b)}
+   b.items.push([code,key,cat,grade,rank]);total++
+  }
+ }
+ const out=[]
+ const categoryUse=new Map(),regionUse=new Map(),prefectureUse=new Map()
+ let i=0
+ const use=(map,key)=>map.get(key)||0,add=(map,key)=>map.set(key,use(map,key)+1)
+ const pref=(a,b)=>{
+  if(!b)return true
+  const scores=x=>[use(categoryUse,x.cat),use(regionUse,x.region),use(prefectureUse,x.code),-x.items[x.cursor][4]]
+  const aa=scores(a),bb=scores(b)
+  for(let n=0;n<aa.length;n++)if(aa[n]!==bb[n])return aa[n]<bb[n]
+  return a.code<b.code||(a.code===b.code&&a.items[a.cursor][1]<b.items[b.cursor][1])
+ }
+ for(const grade of ['A','B']){
+  const groups=buckets[grade]
+  while(groups.size&&i<offset+limit){
+   let chosenId,chosen
+   for(const [id,b] of groups)if(pref(b,chosen)){chosenId=id;chosen=b}
+   const row=chosen.items[chosen.cursor++]
+   if(i++>=offset)out.push(row)
+   if(chosen.cursor>=chosen.items.length)groups.delete(chosenId)
+   add(categoryUse,chosen.cat);add(regionUse,chosen.region);add(prefectureUse,chosen.code)
+  }
+ }
+ return {total,rows:out}
+}
+async function recommendationBook(model) {
+ const book=await file('recommendations.json')
+ if(book.schema!=='jp-recommendations/1'||book.catalogTotal!==model.total||!book.byArea||!book.gradeFlags)throw Error('recommendation-unverified')
+ return book
+}
+const trustedRow=(entry,code,book)=> {
+ const k=code+'|'+entry[0], rec=Object.hasOwn(book.gradeFlags,k)?book.gradeFlags[k]:['C',0]
+ return [...entry.slice(0,6),{...entry[6],avTrust:{grade:rec[0],flags:rec[1],photo:book.verifiedPhotos?.[k]||null}}]
+}
+export async function queryCatalog({pref='',region='',city='',category='',terms=[],offset=0,limit=24,guideQuality=false}={}){
  const model=await catalogManifest()
  const ids=Object.keys(model.areas).filter(k=>(!pref||k===pref)&&(!region||model.areas[k].region===region))
  limit=Math.min(36,Math.max(1,Math.floor(Number(limit)||24)))
  offset=Math.max(0,Math.floor(Number(offset)||0))
  const legalCity=(k,place)=>ids.includes(k)&&cityMatches(place,city)
  terms=terms.map(n).filter(Boolean).slice(0,10)
+ const recommendationMode=guideQuality&&!city&&!terms.length
+ let book=null
+ if(guideQuality){
+   try{book=await recommendationBook(model)}catch(e){if(recommendationMode)throw e}
+ }
+ if(recommendationMode){
+   const picked=pickRecommendations(book,model,ids,category,offset,limit)
+   const data=new Map()
+   const requested=[...new Set(picked.rows.map(r=>r[0]))]
+   for(let i=0;i<requested.length;i+=4)
+    await Promise.all(requested.slice(i,i+4).map(async code=>{
+      const keys=new Set(picked.rows.filter(r=>r[0]===code).map(r=>r[1]))
+      for(const entry of await shard(code))if(keys.has(entry[0])){
+        const scope=code+'|'+entry[0];if(data.has(scope))throw Error('recommendation-duplicate-id')
+        data.set(scope,trustedRow(entry,code,book))
+      }
+    }))
+   const records=picked.rows.map(([code,key])=>{
+     const row=data.get(code+'|'+key)
+     if(!row)throw Error('recommendation-out-of-date')
+     return [code,row]
+   })
+   return {total:picked.total,records,recommendation:true}
+ }
  let order=[],total=0
  if(terms.length){
    const regionIds=[...new Set(ids.map(k=>model.regions.indexOf(model.areas[k].region)+1))]
@@ -119,9 +190,9 @@ export async function queryCatalog({pref='',region='',city='',category='',terms=
    const resolved=new Map()
    for(let i=0;i<requestIds.length;i+=4){
      const batch=requestIds.slice(i,i+4)
-     await Promise.all(batch.map(async k=>{const keys=new Set(chosen.filter(v=>v[0]===k).map(v=>v[1]));for(const item of await shard(k))if(keys.has(item[0]))resolved.set(item[0],item)}))
+     await Promise.all(batch.map(async k=>{const keys=new Set(chosen.filter(v=>v[0]===k).map(v=>v[1]));for(const item of await shard(k))if(keys.has(item[0]))resolved.set(k+'|'+item[0],item)}))
    }
-   order=chosen.map(([code,key])=>[code,resolved.get(key)]).filter(x=>x[1])
+   order=chosen.map(([code,key])=>[code,resolved.get(code+'|'+key)]).filter(x=>x[1])
  }else{
    const sizes=new Map(ids.map(id=>{
      const a=model.areas[id]
@@ -150,7 +221,7 @@ export async function queryCatalog({pref='',region='',city='',category='',terms=
    }
    order=picks.map(([id,index])=>[id,resolved.get(id)?.[index]]).filter(x=>x[1])
  }
- return {total,records:order}
+ return {total,records:book?order.map(([code,row])=>[code,trustedRow(row,code,book)]):guideQuality?order.map(([code,row])=>[code,[...row.slice(0,6),{...row[6],avTrust:{grade:'C',flags:0}}]]):order}
 }
 let worker=null,seq=0,pending=new Map()
 export function runCatalogQuery(options) {

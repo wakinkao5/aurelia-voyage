@@ -2454,11 +2454,26 @@ function guideCard(s,item=placeFavorite(s),mainCategoryLabel){
   const location=[s.destination,s.pref,s.city].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' ・ ')
   const link=(href,label)=>el('a',{href,target:'_blank',rel:'noopener noreferrer'},label+' ↗')
   const extra={'26|京都|清水寺':'https://www.kiyomizudera.or.jp/','27|箕面|勝尾寺':'https://katsuo-ji-temple.or.jp/seasons/map.php','26|京都|伏見稻荷大社':'https://inari.jp/trip/map01/'}[[s.prefCode,s.city,s.name].join('|')]
-  const summary=s.basic?null:(s.intro||'').length>80?s.intro.slice(0,77).replace(/[，、。]?[^，、。]{0,18}$/,'')+'…':s.intro
+  const jpTrust=s.destination==='日本'&&s.avTrust
+  const trust=jpTrust?.flags||0
+  const intro=(!jpTrust||(trust&2))?s.intro:''
+  const transit=(!jpTrust||(trust&8))?(s.transportZhHant||s.transport):''
+  const hours=(!jpTrust||(trust&16))?(s.hoursZhHant||s.hours):''
+  const longDescription=jpTrust&&(trust&4)?s.detailZhHant:''
+  const summary=jpTrust?((intro||'').length>80?intro.slice(0,77)+'…':intro):
+    s.basic?null:(s.intro||'').length>80?s.intro.slice(0,77).replace(/[，、。]?[^，、。]{0,18}$/,'')+'…':s.intro
+  const nativeAddress=jpTrust&&s.address?s.address:''
+  const localizedAddress=jpTrust&&(trust&128)?s.addressZhHant:''
+  const notableAddressSource=jpTrust&&s.verifiedAddressSource?link(s.verifiedAddressSource,'地址來源'):null
+
   const details=el('details',{class:'av-detail'},el('summary',{},'查看詳細介紹'),
-    el('p',{},s.nationalRecord?(s.intro||'資料由公開地點索引彙整。營業、開放或地址未核得時，請以現場或官方資訊為準。'):(s.basic?location+' ・ '+s.tags.join('、')+'（Wikidata '+s.id+'）':s.intro)),
-    s.transport&&s.transport.length>46?el('p',{},s.transport):null,
-    s.local&&el('p',{},(s.destination==='日本'?'日文名稱：':'當地名稱：')+s.local),mainCategoryLabel&&s.tags.length&&el('p',{class:'meta'},'原始標籤：'+s.tags.join('、')),s.address&&el('p',{},'地址：'+s.address),s.duration&&el('p',{},'建議停留：'+s.duration),s.hours&&el('p',{},'營業與休館：'+s.hours),s.caution&&el('p',{},s.caution),
+    el('p',{},s.nationalRecord?(longDescription||intro||(jpTrust?'繁體中文介紹尚未核實。可開啟官方來源查看最新資料。':'資料由公開地點索引彙整。營業、開放或地址未核得時，請以現場或官方資訊為準。')):(s.basic?location+' ・ '+s.tags.join('、')+'（Wikidata '+s.id+'）':s.intro)),
+    transit&&transit.length>46?el('p',{},transit):null,
+    s.local&&el('p',{},(s.destination==='日本'?'日文名稱：':'當地名稱：')+s.local),mainCategoryLabel&&s.tags.length&&el('p',{class:'meta'},'原始標籤：'+s.tags.join('、')),localizedAddress&&el('p',{class:'jp-zh-address'},'繁中地址：'+localizedAddress),
+    nativeAddress&&el('p',{class:'jp-native-address',lang:'ja'},'日本語住所：'+nativeAddress),
+    notableAddressSource,
+    jpTrust&&s.closureZhHant&&el('p',{},'公休日：'+s.closureZhHant),jpTrust&&s.feeZhHant&&el('p',{},'門票：'+s.feeZhHant),
+    !jpTrust&&s.address&&el('p',{},'地址：'+s.address),s.duration&&el('p',{},'建議停留：'+s.duration),hours&&el('p',{},'營業與休館：'+hours),s.caution&&el('p',{},s.caution),
     el('div',{},s.source&&link(s.source,s.basic?'資料來源':'官方資訊'),
       s.name==='尖沙咀海濱長廊'&&link('https://www.avenueofstars.com.hk/en/','沿線星光大道'),
       s.name==='國油雙峰塔'&&link('https://www.malaysia.travel/explore/petronas-twin-tower-orig','馬來西亞觀光局'),
@@ -2466,6 +2481,9 @@ function guideCard(s,item=placeFavorite(s),mainCategoryLabel){
       s.officialSources?.map((href,index)=>link(href,'官方參考 '+(index+2))),s.map&&link(s.map,'地圖')))
   details.ontoggle=()=>{details.firstChild.textContent=details.open?'收合詳細介紹':'查看詳細介紹'}
   const label=placeTitle(s,item)
+  if(jpTrust&&(trust&1)&&!label.primaryLang)label.primaryLang='zh-Hant'
+  if(jpTrust&&!(trust&1))label.primaryLang='ja'
+  const gradeLabel=jpTrust?({A:'A 級 · 完整推薦',B:'B 級 · 基本可用',C:'C 級 · 資料待補強'})[jpTrust.grade]:null
   const body=el('div',{class:'av-spot-body'},
     el('p',{class:'guide-location'},location),el('div',{class:'av-spot-heading'},
       el('div',{class:'av-spot-title'},
@@ -2473,17 +2491,19 @@ function guideCard(s,item=placeFavorite(s),mainCategoryLabel){
         label.secondary&&el('p',{class:'av-spot-local',lang:label.secondaryLang},label.secondary)),
       navigationButton(s,undefined,label.primary)),
     el('div',{class:'guide-labels'},(mainCategoryLabel?[mainCategoryLabel]:s.tags).map(tag=>el('span',{},tag))),
+    gradeLabel&&el('p',{class:'meta jp-trust-badge','aria-label':gradeLabel},gradeLabel),
     summary&&el('p',{class:'guide-desc'},summary),
-    s.transport?el('p',{class:'guide-transit'},el('strong',{},'交通　'),s.transport.length>46?s.transport.slice(0,43)+'…':s.transport):null)
-  const card=el('article',{class:'guide-spot av-place'},el('div',{class:'guide-spot-copy'},body,
+    transit?el('p',{class:'guide-transit'},el('strong',{},'交通　'),transit.length>46?transit.slice(0,43)+'…':transit):null)
+  const card=el('article',{class:'guide-spot av-place','data-jp-grade':jpTrust?.grade||null},el('div',{class:'guide-spot-copy'},body,
     action('＋ 加入行程',()=>addGuidePlace(s,{fromFavorites:view==='favorites'}),{class:'guide-add-place-button','aria-label':'加入行程：'+label.primary}),details),favoriteButton(item))
-  if(s.photo)attachPhoto(card,s.photo)
+  if(jpTrust?.photo)attachPhoto(card,jpTrust.photo)
+  else if(!jpTrust&&s.photo)attachPhoto(card,s.photo)
   else if(s.nationalRecord){
     const placeholder=el('div',{class:'jp-catalog-placeholder','aria-hidden':'true'},guideIllustration(s.tags))
     const label=el('p',{class:'meta jp-placeholder-label'},'分類示意圖，非實景照片')
     card.prepend(placeholder)
     card.append(label)
-    if(s.legacyPhotoEligible){
+    if(!jpTrust&&s.legacyPhotoEligible){
       const load=()=>{if(card.isConnected)enrich(card,s,()=>{placeholder.remove();label.remove()})}
       if(typeof IntersectionObserver==='function'){
         const io=new IntersectionObserver(items=>{if(items.some(item=>item.isIntersecting)){io.disconnect();load()}},{rootMargin:'180px'})
@@ -2509,7 +2529,7 @@ function nationalPlace(code,entry,manifest){
   const tags=(d.tags?.length?d.tags:[guideCategories.find(x=>x.id===category)?.label]).filter(Boolean)
   const sources=[...(curated?.officialSources||[]),...(d.verification?.sources||[]),d.official].filter(Boolean)
   const place=indexGuide({...curated,key,id:curated?.id??(/^Q[1-9]\d*$/.test(key)?key:undefined),name,local:d.l||curated?.local,
-    aliases:d.aliases||[],destination:'日本',pref:a.name,prefCode:code,region:a.region,city,
+    aliases:d.aliases||[],destination:'日本',pref:a.name,prefCode:code,region:a.region,city,avTrust:d.avTrust,addressZhHant:d.addressZhHant,verifiedAddressSource:d.verifiedAddressSource,detailZhHant:d.detailZhHant,transportZhHant:d.transportZhHant,hoursZhHant:d.hoursZhHant,closureZhHant:d.localizedFieldEvidence?.closureZhHant?d.closureZhHant:'',feeZhHant:d.localizedFieldEvidence?.feeZhHant?d.feeZhHant:'',
     tags:(curated?.tags?.length?curated.tags:tags),nationalRecord:true,legacyPhotoEligible:!!curated||/^Q[1-9]\d*$/.test(key),nationalCategory:category,basic:!curated,
     pin:[lat,lon],address:d.address||curated?.address,photo:curated?.photo||d.photo,
     intro:curated?.intro||d.intro||'',source:curated?.source||d.source,officialSources:[...new Set(sources)],
@@ -2830,9 +2850,9 @@ function encyclopedia() {
         const jpOffset=Math.max(0,offset-matching.length)
         const jpLimit=pageSize-Math.min(pageSize,Math.max(0,matching.length-offset))
         if(jpLimit>0||offset===0)j=await api.runCatalogQuery({pref:pref.value||code,region:region.value,city:cityName,category,
-          terms:subCategory?[...terms,subCategory]:terms,offset:jpOffset,limit:Math.max(1,jpLimit)})
+          terms:subCategory?[...terms,subCategory]:terms,offset:jpOffset,limit:Math.max(1,jpLimit),guideQuality:true})
         else if(lastCount)j.total=lastCount-matching.length
-        else j=await api.runCatalogQuery({category,terms,offset:0,limit:1})
+        else j=await api.runCatalogQuery({category,terms,offset:0,limit:1,guideQuality:true})
       }catch{loadError=true}
     }
     if(!form.isConnected||serial!==querySerial)return
@@ -2847,7 +2867,7 @@ function encyclopedia() {
     retry.hidden=!loadError
     summary.textContent=(lastCount?'找到 '+lastCount.toLocaleString('zh-TW')+' 個景點，顯示第 '+(offset+1)+'–'+(offset+visible.length)+' 個':
       loadError?'':'找不到符合的景點，試試其他關鍵字或清除篩選。')+
-      (loadError?' 日本資料未完整載入，可重試；離線時僅顯示已快取地區。':'')
+      (loadError?' 日本資料未完整載入，可重試；離線時僅顯示已快取地區。':'') + (j.recommendation?' 日本預設推薦只顯示 A／B 級；搜尋景點仍可找到待補強的資料。':'')
     loadError=false
     results.classList.toggle('guide-results-single',visible.length===1)
     results.replaceChildren(...visible.map(place=>guideCard(place,undefined,categoryLabels.get(meta(place).primary)||'分類待確認')))

@@ -3,7 +3,7 @@ const prefix = 'aurelia-voyage-'
 const version = prefix + self.aureliaCacheVersion
 // The Japan dataset is byte-for-byte unchanged in this release. Keep V2.4.10 Japan downloads.
 // Change this data cache key only when a later release changes its Japanese catalogue.
-const catalogueCache=prefix+'2.4.24-20261217-jp-catalogue'
+const catalogueCache=prefix+'2.4.25-20261217-jp-catalogue'
 const krCache=prefix+'2.4.11-20261217-korea-geo-kr-catalogue'
 const previousShell=prefix+'2.4.17-20261217-dual-data-d'
 const scope = self.registration.scope
@@ -76,7 +76,7 @@ self.addEventListener('fetch', event => {
     })())
     return
   }
-  const catalog=/^jp222\/(?:manifest|b1|p[0-4]\d|s[1-9])\.json$/.test(relative)
+  const catalog=/^jp222\/(?:manifest|recommendations|b1|p[0-4]\d|s[1-9])\.json$/.test(relative)
   if(catalog&&!url.search){
     event.respondWith((async()=>{
       const cache=await caches.open(catalogueCache)
@@ -88,7 +88,7 @@ self.addEventListener('fetch', event => {
         catalogueWrites=catalogueWrites.then(async()=>{
           await cache.put(event.request,copy)
           const keep=relative.startsWith('jp222/s')?3:6
-          if(relative!=='jp222/manifest.json'){
+          if(relative!=='jp222/manifest.json'&&relative!=='jp222/recommendations.json'){
             const keys=(await cache.keys()).filter(k=>new URL(k.url).pathname.startsWith(new URL('./jp222/'+relative.slice(6,7),scope).pathname))
             await Promise.all(keys.slice(0,-keep).map(k=>cache.delete(k)))
           }
