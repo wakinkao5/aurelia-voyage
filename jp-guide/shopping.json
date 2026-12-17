@@ -6984,5 +6984,51 @@
     "source": "活動主辦方官方公告",
     "verified": "2026-12-18",
     "status": "announced"
+  },
+  {
+    "id": "jp-270313-kobe-book-fair-market",
+    "title": "神戶書展與獨立出版市集",
+    "original": "KOBE BOOK FAIR & MARKET 2027",
+    "prefecture": "兵庫縣",
+    "city": "神戶市",
+    "venue": "神戶 Fashion Mart 1樓 Atrium Plaza",
+    "start": "2027-03-13",
+    "end": "2027-03-14",
+    "description": "兩日皆11:00至18:00，有出版攤位、印刷體驗和飲食攤位。",
+    "detail": "兩日皆11:00至18:00，有出版攤位、印刷體驗和飲食攤位。",
+    "kind": "shopping",
+    "category": "手作與創作者市集",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      3
+    ],
+    "sourceUrl": "https://www.city.kobe.lg.jp/a09222/554346080354.html",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
+  },
+  {
+    "id": "jp-270123-hyogo-itami-local-food-selection",
+    "title": "永旺伊丹在地食品展售",
+    "original": "ITAMIフードセレクション",
+    "prefecture": "兵庫縣",
+    "city": "伊丹市",
+    "venue": "AEON MALL 伊丹1樓 Entertainment Court",
+    "start": "2027-01-23",
+    "end": "2027-01-23",
+    "description": "集中展售伊丹市在地製作的特色食品，非一般店家折扣檔期。",
+    "detail": "集中展售伊丹市在地製作的特色食品，非一般店家折扣檔期。",
+    "kind": "shopping",
+    "category": "地方物產展",
+    "country": "日本",
+    "region": "關西",
+    "months": [
+      1
+    ],
+    "sourceUrl": "https://itami.aeonmall.jp/event/75e0488c-1fb5-4043-9f17-b124dcb3a320",
+    "source": "活動主辦方官方公告",
+    "verified": "2026-12-18",
+    "status": "announced"
   }
 ]

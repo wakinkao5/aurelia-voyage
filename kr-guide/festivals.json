@@ -6032,5 +6032,248 @@
         "url": "https://www.culture.go.kr/portal/cltInfo/oneCltInfo/oneCltInfoView.do?menuNo=200010&pblprfrSn=402872"
       }
     ]
+  },
+  {
+    "id": "kr-festival-sejong-i-musici-2027",
+    "title": "世宗藝術殿堂 I Musici 新年音樂會",
+    "original": "이 무지치 신년음악회",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "世宗藝術殿堂",
+    "description": "I Musici 室內樂團的世宗場新年音樂會，與益山場日期及場地不同。",
+    "sourceUrl": "https://www.sjac.or.kr/base/nrr/performance/read?menuLevel=2&menuNo=76&performanceNo=752",
+    "verified": "2026-12-18",
+    "evidence": "主辦場館",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-29",
+    "cityId": "kr-36110",
+    "region": "忠清地區",
+    "province": "世宗特別自治市",
+    "city": "世宗市",
+    "start": "2027-01-10",
+    "end": "2027-01-10",
+    "sources": [
+      {
+        "name": "主辦場館",
+        "url": "https://www.sjac.or.kr/base/nrr/performance/read?menuLevel=2&menuNo=76&performanceNo=752"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-sejong-national-symphony-newyear-2027",
+    "title": "世宗藝術殿堂新年音樂會：國立交響樂團",
+    "original": "국립심포니오케스트라 신년음악회",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "世宗藝術殿堂",
+    "description": "由國立交響樂團演出的新年音樂會，曲目及入場資訊依館方公告。",
+    "sourceUrl": "https://www.sjac.or.kr/culture/nrr/performance/read?menuLevel=2&menuNo=176&performanceNo=754&type=",
+    "verified": "2026-12-18",
+    "evidence": "主辦場館",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-29",
+    "cityId": "kr-36110",
+    "region": "忠清地區",
+    "province": "世宗特別自治市",
+    "city": "世宗市",
+    "start": "2027-01-22",
+    "end": "2027-01-22",
+    "sources": [
+      {
+        "name": "主辦場館",
+        "url": "https://www.sjac.or.kr/culture/nrr/performance/read?menuLevel=2&menuNo=176&performanceNo=754&type="
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-sejong-jang-beomjun-garden-2027",
+    "title": "張凡俊冬季演出《我的庭園》",
+    "original": "장범준 겨울 공연 〈나의 정원〉 - 세종",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "世宗文化藝術會館",
+    "description": "歌手張凡俊的冬季演出。請依活動頁核對為世宗文化藝術會館，不是世宗藝術殿堂。",
+    "sourceUrl": "https://www.sjac.or.kr/culture/nrr/performance/read?menuLevel=&menuNo=&performanceNo=758&type=",
+    "verified": "2026-12-18",
+    "evidence": "主辦場館",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-29",
+    "cityId": "kr-36110",
+    "region": "忠清地區",
+    "province": "世宗特別自治市",
+    "city": "世宗市",
+    "start": "2027-02-20",
+    "end": "2027-02-20",
+    "sources": [
+      {
+        "name": "主辦場館",
+        "url": "https://www.sjac.or.kr/culture/nrr/performance/read?menuLevel=&menuNo=&performanceNo=758&type="
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-sejong-cats-musical-2027",
+    "title": "音樂劇《貓》世宗場",
+    "original": "뮤지컬 캐츠 - 세종",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "世宗藝術殿堂",
+    "description": "此為館方公布的演出跨度，不是每天都有演出；實際場次與票務請查館方節目表。",
+    "sourceUrl": "https://www.sjac.or.kr/culture/nrr/performance/read?menuLevel=&menuNo=&performanceNo=748&type=",
+    "verified": "2026-12-18",
+    "evidence": "主辦場館",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-29",
+    "cityId": "kr-36110",
+    "region": "忠清地區",
+    "province": "世宗特別自治市",
+    "city": "世宗市",
+    "start": "2027-02-26",
+    "end": "2027-03-21",
+    "sources": [
+      {
+        "name": "主辦場館",
+        "url": "https://www.sjac.or.kr/culture/nrr/performance/read?menuLevel=&menuNo=&performanceNo=748&type="
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-cheonan-newyear-musical-gala-2027",
+    "title": "天安藝術殿堂新年音樂會：音樂劇精選",
+    "original": "NEW YEAR’S MUSICAL GALA",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "天安藝術殿堂大劇場",
+    "description": "15:00開始，以音樂劇曲目為主的新年音樂會。",
+    "sourceUrl": "https://cnc.cacf.or.kr/main/html/sub02/0202.html?mng_no=10078&mode=V",
+    "verified": "2026-12-18",
+    "evidence": "主辦場館",
+    "status": "announced",
+    "regionId": "kr-r03",
+    "provinceId": "kr-34",
+    "cityId": "kr-44131",
+    "region": "忠清地區",
+    "province": "忠清南道",
+    "city": "天安市 · Dongnam-gu",
+    "start": "2027-01-24",
+    "end": "2027-01-24",
+    "sources": [
+      {
+        "name": "主辦場館",
+        "url": "https://cnc.cacf.or.kr/main/html/sub02/0202.html?mng_no=10078&mode=V"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-wonju-baekun-winter-3508",
+    "title": "原州冬季二重奏：김가이與백주연",
+    "original": "김가이&백주연 듀오 리사이틀 <Winter Concert>",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "原州白雲藝術廳",
+    "description": "19:30開始，兩位演奏家帶來冬季二重奏；主辦列為免費活動。",
+    "sourceUrl": "https://www.wonju.go.kr/baekunart/ctyhllCldrView.do?ctyhllCldrNo=3508&from=cal&key=627&searchLgd=7",
+    "verified": "2026-12-18",
+    "evidence": "主辦場館",
+    "status": "announced",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51130",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "原州市",
+    "start": "2026-12-23",
+    "end": "2026-12-23",
+    "sources": [
+      {
+        "name": "主辦場館",
+        "url": "https://www.wonju.go.kr/baekunart/ctyhllCldrView.do?ctyhllCldrNo=3508&from=cal&key=627&searchLgd=7"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-wonju-baekun-winter-3507",
+    "title": "原州 Richard Yongjae O’Neill《禮物：Bach Society》",
+    "original": "리처드 용재 오닐 〈선물: Bach Society〉",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "原州白雲藝術廳",
+    "description": "19:30開始，場次及入場條件依原州白雲藝術廳公告。",
+    "sourceUrl": "https://www.wonju.go.kr/baekunart/ctyhllCldrView.do?ctyhllCldrNo=3507&from=cal&key=627&searchLgd=7",
+    "verified": "2026-12-18",
+    "evidence": "主辦場館",
+    "status": "announced",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51130",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "原州市",
+    "start": "2026-12-24",
+    "end": "2026-12-24",
+    "sources": [
+      {
+        "name": "主辦場館",
+        "url": "https://www.wonju.go.kr/baekunart/ctyhllCldrView.do?ctyhllCldrNo=3507&from=cal&key=627&searchLgd=7"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-wonju-baekun-winter-3510",
+    "title": "原州親子音樂劇《木偶奇遇記》",
+    "original": "가족뮤지컬 피노키오",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "原州白雲藝術廳",
+    "description": "當日12:00及14:00有場次，座位及入場請查官方節目表。",
+    "sourceUrl": "https://www.wonju.go.kr/baekunart/ctyhllCldrView.do?ctyhllCldrNo=3510&from=cal&key=627&searchLgd=7",
+    "verified": "2026-12-18",
+    "evidence": "主辦場館",
+    "status": "announced",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51130",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "原州市",
+    "start": "2026-12-25",
+    "end": "2026-12-25",
+    "sources": [
+      {
+        "name": "主辦場館",
+        "url": "https://www.wonju.go.kr/baekunart/ctyhllCldrView.do?ctyhllCldrNo=3510&from=cal&key=627&searchLgd=7"
+      }
+    ]
+  },
+  {
+    "id": "kr-festival-wonju-baekun-winter-3509",
+    "title": "原州聖誕親子音樂劇《聖誕老人與魯道夫》",
+    "original": "산타와 루돌프",
+    "kind": "festival",
+    "category": "藝文展演",
+    "venue": "原州白雲藝術廳",
+    "description": "當日12:00及14:00有場次，票務以場館公告為準。",
+    "sourceUrl": "https://www.wonju.go.kr/baekunart/ctyhllCldrView.do?ctyhllCldrNo=3509&from=cal&key=627&searchLgd=7",
+    "verified": "2026-12-18",
+    "evidence": "主辦場館",
+    "status": "announced",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51130",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "原州市",
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "sources": [
+      {
+        "name": "主辦場館",
+        "url": "https://www.wonju.go.kr/baekunart/ctyhllCldrView.do?ctyhllCldrNo=3509&from=cal&key=627&searchLgd=7"
+      }
+    ]
   }
 ]
