@@ -3,13 +3,18 @@ on:
   schedule:
     - cron: '21 1,7,13,19 * * *'
   workflow_dispatch:
+    inputs:
+      verify_read_only:
+        description: 'Verify keyless Firebase Auth read permission without writing data'
+        type: boolean
+        default: false
 permissions: {}
 concurrency:
   group: av-firebase-auth-aggregate
   cancel-in-progress: false
 jobs:
   aggregate:
-    if: github.repository == 'wakinkao5/aurelia-voyage' && github.ref == 'refs/heads/main' && vars.AV_STATS_ENABLED == 'true'
+    if: github.repository == 'wakinkao5/aurelia-voyage' && github.ref == 'refs/heads/main' && (vars.AV_STATS_ENABLED == 'true' || (github.event_name == 'workflow_dispatch' && inputs.verify_read_only))
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
@@ -24,7 +29,25 @@ jobs:
         with:
           workload_identity_provider: ${{ vars.AV_STATS_WIF }}
           service_account: ${{ vars.AV_STATS_READER }}
+      - name: Check keyless Auth read access without exporting any member data
+        if: github.event_name == 'workflow_dispatch' && inputs.verify_read_only
+        env:
+          AV_FIREBASE_PROJECT: ${{ vars.AV_FIREBASE_PROJECT }}
+        shell: bash
+        run: |
+          set -eu
+          access="$(gcloud auth application-default print-access-token)"
+          test -n "$access"
+          printf '::add-mask::%s\n' "$access"
+          test "$AV_FIREBASE_PROJECT" = aurelia-voyage
+          status="$(curl --silent --show-error --max-time 25 --get \
+            --data-urlencode 'maxResults=1' --data-urlencode 'fields=nextPageToken' \
+            --header "Authorization: Bearer $access" --output /dev/null --write-out '%{http_code}' \
+            "https://identitytoolkit.googleapis.com/v1/projects/$AV_FIREBASE_PROJECT/accounts:batchGet")"
+          printf 'Firebase Auth read HTTP %s (no member records retrieved or logged)\n' "$status"
+          test "$status" = 200
       - name: Update admin-only aggregate without exporting accounts
+        if: github.event_name != 'workflow_dispatch' || inputs.verify_read_only != true
         env:
           AV_FIREBASE_PROJECT: ${{ vars.AV_FIREBASE_PROJECT }}
           AV_FIREBASE_WEB_API_KEY: ${{ vars.AV_FIREBASE_WEB_API_KEY }}
