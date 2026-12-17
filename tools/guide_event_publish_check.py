@@ -42,6 +42,7 @@ def identity(s):
     return re.sub(r'[^\w]', '', normalize(s))
 
 SOURCE_RULES = {
+    'www.matsuzakaya.co.jp': ('shopping','愛知縣',r'/nagoya/topics/1_lux_event_ougonten_2701\.html',''),
     'www.town.kikonai.hokkaido.jp': ('festival','北海道',r'/kanko/event/kantyu\.html',''),
     'www.city.aomori.aomori.jp': ('festival','青森縣',r'/bunka_sports_kankou/kankou/1005278/1005296/1005301\.html',''),
     'nagano-tomyo.com': ('festival','長野縣',r'/',''),
@@ -148,6 +149,15 @@ def valid_url(s, kind, region):
     if not p.query and p.netloc == 'aomori-tourism.com' and region == '青森縣' and kind == 'shopping':
         if p.path == '/event/detail_10178.html':
             return True
+    if kind == 'shopping' and p.netloc == 'www.takashimaya.co.jp' and region == '大阪府':
+        if p.query == 'category=baby-kids' and p.path in ('/osaka/topics/10_1_20261125122618/','/osaka/topics/10_1_20261118141027/'):
+            return True
+        if p.query == 'id=2601' and p.path == '/store/special/casestudy/news.html':
+            return True
+    if kind == 'festival' and region == '京都府' and p.netloc == 'www.daimaru.co.jp' and p.path == '/kyoto/topics/art_information.html' and not p.query:
+        return True
+    if kind == 'shopping' and region == '京都府' and p.netloc == 'www.daimaru.co.jp' and p.path == '/kyoto/topics/gochipara_saiji_yokoku.html' and not p.query:
+        return True
     rule = SOURCE_RULES.get(p.netloc)
     return bool(rule and rule[:2] == (kind,region) and re.fullmatch(rule[2],p.path) and re.fullmatch(rule[3],p.query))
 
