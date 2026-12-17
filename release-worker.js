@@ -1,1 +1,1 @@
-self.aureliaCacheVersion = "2.4.15-20261217-japan-data-b"
+self.aureliaCacheVersion = "2.4.16-20261217-dual-data-c"

@@ -2312,5 +2312,253 @@
         "url": "https://www.culture.go.kr/portal/cltBnf/cltSup/view.do?indRow=327&menuNo=200104&rcrtSn=256575&sWord=&selectType=&viewTp=3&weekju=&yearmonth="
       }
     ]
+  },
+  {
+    "id": "kr-festival-hoengseong-twinkle-garden-2026",
+    "title": "橫城 Twinkle 聖誕花園節",
+    "original": "횡성 트윙클 크리스마스가든 축제",
+    "kind": "festival",
+    "category": "冬季燈節",
+    "start": "2026-12-18",
+    "end": "2026-12-27",
+    "status": "announced",
+    "venue": "橫城文化體育公園一帶，部分活動在橫城三一公園",
+    "sourceUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=5bb59a3a-4659-462c-92a5-e50ac3015b55",
+    "sources": [
+      {
+        "name": "韓國觀光公社無障礙旅行",
+        "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=5bb59a3a-4659-462c-92a5-e50ac3015b55"
+      }
+    ],
+    "description": "以夜間燈景、冬季裝置與聖誕村為主；附設市集不另重複計數。",
+    "verified": "2026-12-17",
+    "evidence": "KTO官方活動期及場地；縣議會所列12/17僅為點燈儀式，不當正式開幕。",
+    "time": "夜間點燈及副會場時段依主辦公告。",
+    "booking": "戶外活動可能依天候調整。",
+    "transport": "主會場請選 횡성문화체육공원。",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51730",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "橫城郡"
+  },
+  {
+    "id": "kr-festival-yangpyeong-winter-campaign-2026",
+    "title": "冬日楊平旅遊集章活動",
+    "original": "겨울엔 양평",
+    "kind": "festival",
+    "category": "冬季地方節慶",
+    "start": "2026-12-01",
+    "end": "2027-01-31",
+    "status": "announced",
+    "venue": "楊平郡內參與景點，無單一場館",
+    "sourceUrl": "https://tour.yp21.go.kr/www/selectSchdulWebView.do?key=191&pageIndex=1&pageUnit=10&schdulNo=108&searchCnd=all&searchMonth=01&searchYear=2027&viewTy=cldr",
+    "sources": [
+      {
+        "name": "楊平官方觀光行事曆",
+        "url": "https://tour.yp21.go.kr/www/selectSchdulWebView.do?key=191&pageIndex=1&pageUnit=10&schdulNo=108&searchCnd=all&searchMonth=01&searchYear=2027&viewTy=cldr"
+      }
+    ],
+    "description": "藉分散在各處的冬季旅遊任務走訪楊平；集章換贈品視主辦庫存。已有單列的冰釣節不計入本活動。",
+    "verified": "2026-12-17",
+    "evidence": "郡政府原始活動頁明列跨年整體區間、分散地點與獨立集章機制。",
+    "time": "活動整體期間，實際集章點各自開放。",
+    "booking": "領取方式、集章規則及限量贈品依官網。",
+    "transport": "沿楊平郡官網路線選點。",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41830",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "楊平郡"
+  },
+  {
+    "id": "kr-festival-cheongju-craft-biennale-2027",
+    "title": "2027 清州工藝雙年展",
+    "original": "2027 청주공예비엔날레",
+    "kind": "festival",
+    "category": "文化藝術",
+    "start": "2027-09-02",
+    "end": "2027-10-31",
+    "status": "announced",
+    "venue": "清州文化製造廠一帶（문화제조창）",
+    "sourceUrl": "https://www.cjculture.org/sub.php?code=38&mode=view&no=2880",
+    "sources": [
+      {
+        "name": "清州市文化產業振興財團",
+        "url": "https://www.cjculture.org/sub.php?code=38&mode=view&no=2880"
+      },
+      {
+        "name": "2027 清州工藝競賽官方展覽章程",
+        "url": "https://ccbcompetition.com/sub.php?code=3"
+      }
+    ],
+    "description": "以工藝作品、國際交流與現代人如何和材料相處為題，並有國際工藝競賽展覽；參展徵件和可參觀時間不同。",
+    "verified": "2026-12-17",
+    "evidence": "清州市文化財團公告2027展期與主題，公開競賽章程另列完全相同展期。",
+    "time": "每日展覽時段等官方場館公告。",
+    "booking": "票價、展覽票券與團體導覽依主辦。",
+    "transport": "導航至清州文化製造廠，不將競賽徵件地點當唯一入口。",
+    "regionId": "kr-r03",
+    "provinceId": "kr-33",
+    "cityId": "kr-43114",
+    "region": "忠清地區",
+    "province": "忠清北道",
+    "city": "清州市 · Cheongwon-gu"
+  },
+  {
+    "id": "kr-festival-gwangju-ace-fair-2027",
+    "title": "2027 光州 ACE Fair 內容文化展",
+    "original": "2027 ACE Fair",
+    "kind": "festival",
+    "category": "文化藝術",
+    "start": "2027-09-23",
+    "end": "2027-09-26",
+    "status": "announced",
+    "venue": "金大中會展中心",
+    "sourceUrl": "https://clik.nanet.go.kr/event/detail.do?eventId=2614198",
+    "sources": [
+      {
+        "name": "韓國國會圖書館地方活動日曆",
+        "url": "https://clik.nanet.go.kr/event/detail.do?eventId=2614198"
+      }
+    ],
+    "description": "文化內容主題活動包含動畫、角色創作、網漫與遊戲；部分商務交流與一般觀眾場次可能不同。",
+    "verified": "2026-12-17",
+    "evidence": "韓國國會圖書館地方活動彙整列2027年期、場地及主辦單位，不將多主題拆成多筆。",
+    "time": "10:00–17:00，仍應查主辦單位最終時程。",
+    "booking": "公眾入場與商務通行分開查。",
+    "transport": "導航至金大中會展中心（김대중컨벤션센터）。",
+    "regionId": "kr-r05",
+    "provinceId": "kr-24",
+    "cityId": "kr-12240",
+    "region": "光州・全南地區",
+    "province": "光州廣域市",
+    "city": "西區"
+  },
+  {
+    "id": "kr-festival-seoul-book-fair-2027",
+    "title": "2027 首爾國際書展",
+    "original": "2027 서울국제도서전",
+    "kind": "festival",
+    "category": "文化藝術",
+    "start": "2027-06-16",
+    "end": "2027-06-20",
+    "status": "announced",
+    "venue": "首爾 COEX A、B 廳",
+    "sourceUrl": "https://sibf.kr/en/62_en/45",
+    "sources": [
+      {
+        "name": "首爾國際書展官方公告",
+        "url": "https://sibf.kr/en/62_en/45"
+      }
+    ],
+    "description": "韓國出版協會主辦國際書展，集合出版社與書市活動。展商與觀眾的開放期不同。",
+    "verified": "2026-12-17",
+    "evidence": "2026年12月14日主辦會期公報明列5天與展館。",
+    "time": "每日開放時段等正式票務公告。",
+    "booking": "主辦預計2027年5月公告訪客票務，不把招商日期當售票。",
+    "transport": "導航至 COEX A、B 廳。",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11680",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "江南區"
+  },
+  {
+    "id": "kr-festival-chungcheong-fisu-2027",
+    "title": "2027 忠清世界大學運動會",
+    "original": "2027 충청권 하계세계대학경기대회",
+    "kind": "festival",
+    "category": "體育盛會",
+    "start": "2027-08-01",
+    "end": "2027-08-12",
+    "status": "announced",
+    "venue": "忠清圈分布場館（大田、世宗、忠北、忠南）",
+    "sourceUrl": "https://www.chungcheong2027.com/en/main.do",
+    "sources": [
+      {
+        "name": "忠清大學運動會主辦方",
+        "url": "https://www.chungcheong2027.com/en/main.do"
+      },
+      {
+        "name": "FISU 國際大學運動總會活動頁",
+        "url": "https://www.fisu.net/events/chungcheong-2027-fisu-world-university-games/"
+      }
+    ],
+    "description": "大學運動會跨行政區舉辦，依喜愛的運動核對分賽場；不將分場館當獨立節慶增加筆數。",
+    "verified": "2026-12-17",
+    "evidence": "組委會及國際大學運動總會均列8/1–12。",
+    "time": "比賽依各項運動正式時間表。",
+    "booking": "觀賽售票與典禮入場請查主辦更新。",
+    "transport": "先定位項目確切場館，再規劃跨城車程。",
+    "regionId": "kr-r03",
+    "region": "忠清地區"
+  },
+  {
+    "id": "kr-festival-busan-yongdusan-bell-2027",
+    "title": "釜山龍頭山跨年敲鐘",
+    "original": "2027 새해맞이 시민의 종 타종행사",
+    "kind": "festival",
+    "category": "跨年迎新",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "status": "announced",
+    "venue": "龍頭山公園",
+    "sourceUrl": "https://www.busan.go.kr/eng/bsevents/1766347",
+    "sources": [
+      {
+        "name": "釜山市官方活動日曆",
+        "url": "https://www.busan.go.kr/eng/bsevents/1766347"
+      }
+    ],
+    "description": "龍頭山公園的迎新敲鐘，與廣安里海邊倒數不同場地。",
+    "verified": "2026-12-17",
+    "evidence": "官方城市日曆給獨立頁、場地、開始與結束時間。",
+    "time": "12/31 23:00–1/1 00:30。",
+    "booking": "看市府出入口與人流管制。",
+    "transport": "以龍頭山公園安排跨年回程，不假定交通會延長。",
+    "regionId": "kr-r07",
+    "provinceId": "kr-21",
+    "cityId": "kr-26110",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "釜山廣域市",
+    "city": "中區"
+  },
+  {
+    "id": "kr-festival-busan-polar-bear-haeundae-2027",
+    "title": "2027 海雲臺北極熊冬泳節",
+    "original": "제40회 해운대 북극곰축제",
+    "kind": "festival",
+    "category": "冬季地方節慶",
+    "start": "2027-01-16",
+    "end": "2027-01-17",
+    "status": "announced",
+    "venue": "海雲臺海水浴場一帶",
+    "sourceUrl": "https://bear.busan.com/html/about/intro.php",
+    "sources": [
+      {
+        "name": "海雲臺北極熊節主辦方",
+        "url": "https://bear.busan.com/html/about/intro.php"
+      },
+      {
+        "name": "釜山官方旅遊日曆",
+        "url": "https://visitbusan.net/schedule/list.do?boardId=BBS_0000009&menuCd=DOM_000000204012000000&month=0&year=2027"
+      }
+    ],
+    "description": "首日晚間活動與市集，隔日冬泳；不是海雲臺燈節。不下水也需視主辦當天開放區。",
+    "verified": "2026-12-17",
+    "evidence": "主辦方第40屆活動與釜山官方觀光日曆均列2027年1/16–17。",
+    "time": "1/16前夜及市集，1/17主活動；逐場時段見主辦節目。",
+    "booking": "下水需依主辦報名及健康安全規定；海況可能取消水上活動。",
+    "transport": "導航至海雲臺海水浴場。",
+    "regionId": "kr-r07",
+    "provinceId": "kr-21",
+    "cityId": "kr-26350",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "釜山廣域市",
+    "city": "海雲台區"
   }
 ]

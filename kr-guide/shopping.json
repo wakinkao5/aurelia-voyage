@@ -945,5 +945,373 @@
         "url": "https://www.data.go.kr/data/15012894/standard.do"
       }
     ]
+  },
+  {
+    "id": "kr-shopping-chilgok-lucky-christmas-2026",
+    "title": "漆谷 Lucky 聖誕市集",
+    "original": "2026 럭키칠곡 크리스마스 마켓",
+    "kind": "shopping",
+    "category": "季節市集",
+    "start": "2026-12-24",
+    "end": "2026-12-26",
+    "status": "announced",
+    "venue": "倭館站廣場及一號道路周邊",
+    "sourceUrl": "https://www.culture.go.kr/portal/cltInfo/oneCltInfo/oneCltInfoView.do?menuNo=200010&pageIndex=31&pblprfrSn=408458&srvcCstCdNm=02",
+    "sources": [
+      {
+        "name": "韓國文化入口網站",
+        "url": "https://www.culture.go.kr/portal/cltInfo/oneCltInfo/oneCltInfoView.do?menuNo=200010&pageIndex=31&pblprfrSn=408458&srvcCstCdNm=02"
+      },
+      {
+        "name": "地方文化新聞：主辦節目日期佐證",
+        "url": "https://m.culturegb.com/view.php?idx=2596"
+      }
+    ],
+    "description": "前往地方商街與車站前的節慶攤位；市集在指定日期營業，跨年至 1/10 的的街景布置並不等於開市。",
+    "verified": "2026-12-17",
+    "evidence": "韓國文化入口網站列跨年景觀整體區間及會場，依地方主辦公開節目資料與地方文化報核對市集只在12/5及12/24–26。",
+    "time": "聖誕週12/24–26 12:00–20:00；12/5初場已結束，1/10是街景布置截止，不是購物攤日期。",
+    "booking": "出發前核對節目與商家時段。",
+    "transport": "可搭鐵路至倭館站。",
+    "regionId": "kr-r06",
+    "provinceId": "kr-37",
+    "cityId": "kr-47850",
+    "region": "大邱・慶北地區",
+    "province": "慶尚北道",
+    "city": "漆谷郡"
+  },
+  {
+    "id": "kr-shopping-iksan-christmas-market-2026",
+    "title": "益山近代歷史館聖誕市集",
+    "original": "제3회 익산 크리스마스 마켓",
+    "kind": "shopping",
+    "category": "季節市集",
+    "start": "2026-12-18",
+    "end": "2026-12-25",
+    "status": "announced",
+    "venue": "益山近代歷史館周邊",
+    "sourceUrl": "https://www.iksan.go.kr/board/post/view.do?boardUid=ff80808199dd1d7d0199e1532f0c0a24&codeUids=&menuUid=&postUid=4028a611a15d074f01a2724a3073669c",
+    "sources": [
+      {
+        "name": "益山市公告",
+        "url": "https://www.iksan.go.kr/board/post/view.do?boardUid=ff80808199dd1d7d0199e1532f0c0a24&codeUids=&menuUid=&postUid=4028a611a15d074f01a2724a3073669c"
+      },
+      {
+        "name": "全北特別自治道文化觀光財團逐日節目",
+        "url": "https://www.jbct.or.kr/portal/site/menu/MENU_000000000000376?id=4231"
+      }
+    ],
+    "description": "地方商家與文創攤位的年末市場，適合與益山舊市區同遊。",
+    "verified": "2026-12-17",
+    "evidence": "益山市12/14公布整體會期與會場；全北文化觀光財團逐日列跳蚤市集5天與時段。",
+    "time": "跳蚤市集於12/18、19、20、24、25的14:00–20:00；不是連續每天。",
+    "booking": "個別體驗與攤位另查。",
+    "transport": "導航至益山近代歷史館（익산근대역사관）。",
+    "regionId": "kr-r04",
+    "provinceId": "kr-35",
+    "cityId": "kr-52140",
+    "region": "全北地區",
+    "province": "全北特別自治道",
+    "city": "益山市"
+  },
+  {
+    "id": "kr-shopping-gangneung-winter-local-food-2026",
+    "title": "江陵冬季在地美食快閃市集",
+    "original": "2026 강릉 로컬 푸드 팝업스토어",
+    "kind": "shopping",
+    "category": "期間限定市集",
+    "start": "2026-12-01",
+    "end": "2026-12-27",
+    "status": "announced",
+    "venue": "城南洞公營停車場，江陵市城南洞109-1",
+    "sourceUrl": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1597131",
+    "sources": [
+      {
+        "name": "韓國觀光公社",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1597131"
+      }
+    ],
+    "description": "限定市集聚集甄選在地餐飲，想試不同小吃可安排同一站；餐飲各攤付費。",
+    "verified": "2026-12-17",
+    "evidence": "KTO列江陵市等共同主辦、確定會期與地點、十組在地業者。",
+    "time": "11:00–21:00。",
+    "booking": "免費入場，餐點另付。",
+    "transport": "搜尋 성남동 공영주차장；留意活動使用停車場空間。",
+    "regionId": "kr-r02",
+    "provinceId": "kr-32",
+    "cityId": "kr-51150",
+    "region": "江原地區",
+    "province": "江原特別自治道",
+    "city": "江陵市"
+  },
+  {
+    "id": "kr-shopping-jemulpo-wave-market-december-2026",
+    "title": "濟物浦 Wave 聖誕甜點市集",
+    "original": "2026 제5차 제물포웨이브마켓",
+    "kind": "shopping",
+    "category": "季節市集",
+    "start": "2026-12-19",
+    "end": "2026-12-20",
+    "status": "announced",
+    "venue": "仁川想像平台 Wave Hall，月尾路33",
+    "sourceUrl": "https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=APD24061910001290339",
+    "sources": [
+      {
+        "name": "仁川觀光公社活動詳細",
+        "url": "https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=APD24061910001290339"
+      }
+    ],
+    "description": "仁川烘焙、甜點品牌與多種在地創作者的室內活動；不同於同期同建築的 Oh Slow 古著市集，各有主題與場區。",
+    "verified": "2026-12-17",
+    "evidence": "仁川市主辦的第5次Wave市場，明載獨立名稱、兩日會期、區別於Oh Slow的場合及招商主題。",
+    "time": "11:00–18:00。",
+    "booking": "免費入場；個別課程、購物券按主辦條件。",
+    "transport": "進入想像平台後找 Wave Hall。",
+    "regionId": "kr-r01",
+    "provinceId": "kr-23",
+    "cityId": "kr-28125",
+    "region": "首都圈",
+    "province": "仁川廣域市",
+    "city": "濟物浦區"
+  },
+  {
+    "id": "kr-shopping-kintex-moongu-fair-winter-2026",
+    "title": "高陽原創文具展・2026 冬季",
+    "original": "문구전 2026 겨울",
+    "kind": "shopping",
+    "category": "創作者購物展",
+    "start": "2026-12-19",
+    "end": "2026-12-20",
+    "status": "announced",
+    "venue": "一山 KINTEX 第二展館 6 廳",
+    "sourceUrl": "https://m.comicw.net/notice_mg/68",
+    "sources": [
+      {
+        "name": "Comic World 主辦方觀展公告",
+        "url": "https://m.comicw.net/notice_mg/68"
+      }
+    ],
+    "description": "可向創作者買原創文具、手帳貼紙與插畫作品，並看現場攤位地圖安排動線。",
+    "verified": "2026-12-17",
+    "evidence": "主辦方直接列日期、會場與可購買原創作品的安排。",
+    "time": "12:00–17:00，最終入場看主辦公告。",
+    "booking": "依主辦網站票務方式辦理。",
+    "transport": "前往一山 KINTEX 第二展館。",
+    "regionId": "kr-r01",
+    "provinceId": "kr-31",
+    "cityId": "kr-41287",
+    "region": "首都圈",
+    "province": "京畿道",
+    "city": "高陽市 · Ilsanseo-gu"
+  },
+  {
+    "id": "kr-shopping-setec-small-makers-2026",
+    "title": "首爾小型製造者展售會",
+    "original": "2026 소공인 페스타",
+    "kind": "shopping",
+    "category": "期間限定市集",
+    "start": "2026-12-22",
+    "end": "2026-12-23",
+    "status": "announced",
+    "venue": "SETEC 第三展覽室",
+    "sourceUrl": "https://www.culture.go.kr/portal/cltInfo/oneCltInfo/oneCltInfoView.do?menuNo=200010&pageIndex=14&pblprfrSn=410370&srvcCstCdNm=02",
+    "sources": [
+      {
+        "name": "韓國文化入口網站",
+        "url": "https://www.culture.go.kr/portal/cltInfo/oneCltInfo/oneCltInfoView.do?menuNo=200010&pageIndex=14&pblprfrSn=410370&srvcCstCdNm=02"
+      }
+    ],
+    "description": "聚集小型工藝、服裝與食品製作者，適合看在地設計和產品展示；不保證所有攤位現場零售。",
+    "verified": "2026-12-17",
+    "evidence": "公共文化入口與國會圖書館活動頁均列公共觀展及創作者產品，避免把其業界交流場次當零售。",
+    "time": "12/22 10:00 開始；12/23 16:00 結束，逐日時間看公告。",
+    "booking": "出發前核對現場購買及入場規定。",
+    "transport": "導航至 SETEC 第三展覽室。",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11680",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "江南區"
+  },
+  {
+    "id": "kr-shopping-daegu-donga-tea-craft-2027",
+    "title": "大邱東亞茶與工藝博覽會",
+    "original": "2027 대구 동아 차·공예 박람회",
+    "kind": "shopping",
+    "category": "工藝購物展",
+    "start": "2027-01-07",
+    "end": "2027-01-10",
+    "status": "announced",
+    "venue": "大邱 EXCO",
+    "sourceUrl": "https://www.dong-afairs.co.kr/sub_introduction/fair2.php?p_idx=316",
+    "sources": [
+      {
+        "name": "東亞展覽主辦方",
+        "url": "https://www.dong-afairs.co.kr/sub_introduction/fair2.php?p_idx=316"
+      }
+    ],
+    "description": "可集中瀏覽茶葉、茶器、手作配件及居家藝品；此筆只列主辦方已確認的大邱展，不將年度展系複製累計。",
+    "verified": "2026-12-17",
+    "evidence": "主辦方日程確認2027大邱獨立會期與實際茶及工藝參展型態。",
+    "time": "逐日場次與入場截止由主辦方公佈。",
+    "booking": "先看主辦觀眾預先登記與當日售票。",
+    "transport": "前往大邱 EXCO，勿導航到首爾或一山同系列場地。",
+    "regionId": "kr-r06",
+    "provinceId": "kr-22",
+    "cityId": "kr-27230",
+    "region": "大邱・慶北地區",
+    "province": "大邱廣域市",
+    "city": "北區"
+  },
+  {
+    "id": "kr-shopping-sl-df-2027",
+    "title": "2027 首爾生活設計博覽會",
+    "original": "2027 서울리빙디자인페어",
+    "kind": "shopping",
+    "category": "設計購物展",
+    "start": "2027-02-23",
+    "end": "2027-02-27",
+    "status": "announced",
+    "venue": "首爾 COEX 展館",
+    "sourceUrl": "https://livingdesignfair.co.kr/en/sldf",
+    "sources": [
+      {
+        "name": "首爾生活設計博覽會官方",
+        "url": "https://livingdesignfair.co.kr/en/sldf"
+      }
+    ],
+    "description": "設計品牌、家居及日常物件集中亮相，適合比較韓國設計風格；購買安排依展位。",
+    "verified": "2026-12-17",
+    "evidence": "主辦方展會總覽與COEX場館排程一致。",
+    "time": "展館開放及最後入場依主辦當年資訊。",
+    "booking": "主辦方有訪客與票務頁，請以購票當下規則為準。",
+    "transport": "導航至首爾 COEX。",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11680",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "江南區"
+  },
+  {
+    "id": "kr-shopping-daegu-illustration-korea-2027",
+    "title": "2027 大邱 Illustration Korea 原創插畫展售",
+    "original": "2027 대구 일러스트코리아",
+    "kind": "shopping",
+    "category": "創作者購物展",
+    "start": "2027-02-26",
+    "end": "2027-02-28",
+    "status": "announced",
+    "venue": "大邱 EXCO",
+    "sourceUrl": "https://illustrationkorea.co.kr/exco/exhibition/illustrationkorea2027/",
+    "sources": [
+      {
+        "name": "Illustration Korea 大邱主辦方",
+        "url": "https://illustrationkorea.co.kr/exco/exhibition/illustrationkorea2027/"
+      }
+    ],
+    "description": "面對面逛插畫、文具和設計創作者的攤位，也是此年度展系有獨立大邱訪客頁的一站。",
+    "verified": "2026-12-17",
+    "evidence": "主辦方公佈2/26–28，並提供大邱觀眾入場頁；不另重複列此系列其餘各站。",
+    "time": "以大邱站當期訪客公告為準。",
+    "booking": "預登錄不等於免票，請看大邱站規則。",
+    "transport": "導航至大邱 EXCO。",
+    "regionId": "kr-r06",
+    "provinceId": "kr-22",
+    "cityId": "kr-27230",
+    "region": "大邱・慶北地區",
+    "province": "大邱廣域市",
+    "city": "北區"
+  },
+  {
+    "id": "kr-shopping-busan-k-illustration-handmade-2027",
+    "title": "2027 釜山 K-Illustration 與手作聯展",
+    "original": "K-일러스트레이션페어 부산 2027 및 K-핸드메이드페어",
+    "kind": "shopping",
+    "category": "創作者購物展",
+    "start": "2027-07-23",
+    "end": "2027-07-25",
+    "status": "announced",
+    "venue": "釜山 BEXCO 第二展館 4 廳",
+    "sourceUrl": "https://www.k-illustrationfair.com/busan/page/51",
+    "sources": [
+      {
+        "name": "釜山 K-Illustration Fair 主辦方觀展指南",
+        "url": "https://www.k-illustrationfair.com/busan/page/51"
+      }
+    ],
+    "description": "同場可逛插畫創作者與風格手作攤位；同票可看手作展，因此合計一筆。",
+    "verified": "2026-12-17",
+    "evidence": "主辦直接列日期會場及同一票可進同檔手作展；此與另一主辦 Illustration Korea 大邱站不是同展。",
+    "time": "11:00–18:00，閉展前30分鐘停止售票入場。",
+    "booking": "官網有參觀預登記與售票說明；事前與現場票價不同。",
+    "transport": "前往 BEXCO 第二展館 4 廳。",
+    "regionId": "kr-r07",
+    "provinceId": "kr-21",
+    "cityId": "kr-26350",
+    "region": "釜山・蔚山・慶南地區",
+    "province": "釜山廣域市",
+    "city": "海雲台區"
+  },
+  {
+    "id": "kr-shopping-seoul-setec-lunar-gift-2027",
+    "title": "2027 韓國春節禮品展・SETEC 場",
+    "original": "2027 구정 명절 선물 박람회",
+    "kind": "shopping",
+    "category": "年節購物展",
+    "start": "2026-12-27",
+    "end": "2026-12-29",
+    "status": "announced",
+    "venue": "首爾 SETEC 第1、2展示室",
+    "sourceUrl": "https://setec.or.kr/front/schedule/view.do?sIdx=2296",
+    "sources": [
+      {
+        "name": "SETEC 場館官方",
+        "url": "https://setec.or.kr/front/schedule/view.do?sIdx=2296"
+      }
+    ],
+    "description": "一般消費者可比較與購買年節食品及禮盒；展名標2027，但開展是2026年12月。不是12/22–24的COEX另一場。",
+    "verified": "2026-12-17",
+    "evidence": "場館及東亞展覽官方確認一般消費者可買，日期為2026，並非節日本日。",
+    "time": "10:00–18:00，末日17:30截止。",
+    "booking": "是否免費及登記方式依主辦公告。",
+    "transport": "前往 SETEC 第1、2展示室。",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11680",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "江南區"
+  },
+  {
+    "id": "kr-shopping-seoul-setec-cafe-bakery-2027",
+    "title": "2027 首爾咖啡與烘焙展・SETEC 春季站",
+    "original": "2027 서울 카페&베이커리페어 시즌1",
+    "kind": "shopping",
+    "category": "飲食購物展",
+    "start": "2027-03-04",
+    "end": "2027-03-07",
+    "status": "announced",
+    "venue": "首爾 SETEC 全展館",
+    "sourceUrl": "https://m.cafenbakeryfair.com/page/page4",
+    "sources": [
+      {
+        "name": "主辦方一般觀眾指南",
+        "url": "https://m.cafenbakeryfair.com/page/page4"
+      }
+    ],
+    "description": "可比較咖啡豆、烘焙、甜點用具及不同品牌；一般旅客和專業買家都有參觀規則。",
+    "verified": "2026-12-17",
+    "evidence": "展場與主辦公布春季一站、日程及一般觀眾票務，其他巡迴站不重複計入。",
+    "time": "10:00–18:00，售票截止以官網為準。",
+    "booking": "一般觀眾可依公告預登記，早鳥與現場有別。",
+    "transport": "導航至首爾 SETEC，而非一山 KINTEX 或 COEX。",
+    "regionId": "kr-r01",
+    "provinceId": "kr-11",
+    "cityId": "kr-11680",
+    "region": "首都圈",
+    "province": "首爾特別市",
+    "city": "江南區"
   }
 ]
