@@ -1,6 +1,9 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.4.15',date:'2026-12-17',title:'日本夜間資料第二批',material:false,sections:{
+    '日本資料':['新增已核實的日本景點照片與介紹、精確分店來源及關西節慶購物資訊；活動場次仍以主辦公告為準。']
+  }},
   {version:'V2.4.14',date:'2026-12-17',title:'日本夜間資料首批',material:false,sections:{
     '日本資料':['分批更新關西已核實的景點照片、資料及節慶購物資訊。保留原有景點、來源、會員及旅遊書。韓國景點沒有在這次發布。']
   }},
