@@ -1,1 +1,1 @@
-self.aureliaCacheVersion = "2.4.29-20261219-jp-catalogue-sync"
+self.aureliaCacheVersion = "2.4.30-20261219-guide-details-cleanup"

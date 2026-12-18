@@ -2484,7 +2484,21 @@ function guideCard(s,item=placeFavorite(s),mainCategoryLabel){
     s.basic?null:(s.intro||'').length>80?s.intro.slice(0,77).replace(/[，、。]?[^，、。]{0,18}$/,'')+'…':s.intro
   const nativeAddress=jpTrust&&s.address?s.address:''
   const localizedAddress=jpTrust&&(trust&128)?s.addressZhHant:''
-  const notableAddressSource=jpTrust&&s.verifiedAddressSource?link(s.verifiedAddressSource,'地址來源'):null
+  // Keep evidence in catalog records, not as a standalone visitor-facing address link.
+  const validUrl=value=>{try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u:null}catch{return null}}
+  const urlKey=value=>{const u=validUrl(value);if(!u)return '';u.hash='';return u.href.replace(/\/$/,'')}
+  const isIndex=value=>{const h=validUrl(value)?.hostname||'';return /(^|\.)(openstreetmap\.org|wikidata\.org|wikipedia\.org|wikimedia\.org)$/.test(h)}
+  const officialUrl=validUrl(s.official)&&!isIndex(s.official)?s.official:null
+  const primaryUrl=officialUrl||(!s.basic&&validUrl(s.source)&&!isIndex(s.source)?s.source:null)
+  const primaryLabel=officialUrl?'官方網站':'官方資訊'
+  const used=new Set([urlKey(primaryUrl),urlKey(s.map),urlKey(s.verifiedAddressSource)].filter(Boolean))
+  const references=[]
+  const addReference=(href,label)=>{const key=urlKey(href);if(!key||used.has(key))return;used.add(key);references.push(link(href,label||validUrl(href).hostname.replace(/^www\./,'')))}
+  addReference(s.source,'資料來源')
+  for(const href of s.officialSources||[])addReference(href)
+  if(s.name==='尖沙咀海濱長廊')addReference('https://www.avenueofstars.com.hk/en/','沿線星光大道')
+  if(s.name==='國油雙峰塔')addReference('https://www.malaysia.travel/explore/petronas-twin-tower-orig','馬來西亞觀光局')
+  if(extra)addReference(extra,'官方照片')
   const pending=s.destination==='日本'&&s.sheetPending?.checked===false?s.sheetPending:null
 
   const details=el('details',{class:'av-detail'},el('summary',{},'查看詳細介紹'),
@@ -2493,16 +2507,12 @@ function guideCard(s,item=placeFavorite(s),mainCategoryLabel){
     pending?.addressZhHant&&pending.addressZhHant!==localizedAddress&&el('p',{},'地址參考（尚未核實）：'+pending.addressZhHant),
     pending?.introZhHant&&pending.introZhHant!==intro&&pending.introZhHant!==longDescription&&el('p',{},'景點介紹（僅供參考）：'+pending.introZhHant),
     transit&&transit.length>46?el('p',{},transit):null,
-    s.local&&el('p',{},(s.destination==='日本'?'日文名稱：':'當地名稱：')+s.local),mainCategoryLabel&&s.tags.length&&el('p',{class:'meta'},'原始標籤：'+s.tags.join('、')),localizedAddress&&el('p',{class:'jp-zh-address'},'繁中地址：'+localizedAddress),
+    s.local&&el('p',{},(s.destination==='日本'?'日文名稱：':'當地名稱：')+s.local),localizedAddress&&el('p',{class:'jp-zh-address'},'繁中地址：'+localizedAddress),
     nativeAddress&&!s.avoidOldDirections&&el('p',{class:'jp-native-address',lang:'ja'},'日本語住所：'+nativeAddress),
-    !s.avoidOldDirections&&notableAddressSource,
     jpTrust&&s.closureZhHant&&el('p',{},'公休日：'+s.closureZhHant),jpTrust&&s.feeZhHant&&el('p',{},'門票：'+s.feeZhHant),
     !jpTrust&&s.address&&el('p',{},'地址：'+s.address),s.duration&&el('p',{},'建議停留：'+s.duration),hours&&el('p',{},'營業與休館：'+hours),s.caution&&el('p',{},s.caution),
-    el('div',{},s.source&&link(s.source,s.basic?'資料來源':'官方資訊'),
-      s.name==='尖沙咀海濱長廊'&&link('https://www.avenueofstars.com.hk/en/','沿線星光大道'),
-      s.name==='國油雙峰塔'&&link('https://www.malaysia.travel/explore/petronas-twin-tower-orig','馬來西亞觀光局'),
-      extra&&link(extra,'看官方照片'),
-      s.officialSources?.map((href,index)=>link(href,'官方參考 '+(index+2))),!s.avoidOldDirections&&s.map&&link(s.map,'地圖')))
+    el('div',{},primaryUrl&&link(primaryUrl,primaryLabel),!s.avoidOldDirections&&s.map&&link(s.map,'地圖')),
+    references.length?el('details',{class:'av-reference-links'},el('summary',{},'其他參考資料'),el('div',{},...references)):null)
   details.ontoggle=()=>{details.firstChild.textContent=details.open?'收合詳細介紹':'查看詳細介紹'}
   const label=placeTitle(s,item)
   if(jpTrust&&(trust&1)&&!label.primaryLang)label.primaryLang='zh-Hant'
@@ -2554,7 +2564,7 @@ function nationalPlace(code,entry,manifest){
     aliases:d.aliases||[],destination:'日本',pref:a.name,prefCode:code,region:a.region,city,avTrust:d.avTrust,sheetPending:d.sheetPending,addressZhHant:d.addressZhHant,verifiedAddressSource:d.verifiedAddressSource,avoidOldDirections:d.avoidOldDirections?.source||null,detailZhHant:d.detailZhHant,transportZhHant:d.transportZhHant,hoursZhHant:d.hoursZhHant,closureZhHant:d.localizedFieldEvidence?.closureZhHant?d.closureZhHant:'',feeZhHant:d.localizedFieldEvidence?.feeZhHant?d.feeZhHant:'',
     tags:(curated?.tags?.length?curated.tags:tags),nationalRecord:true,legacyPhotoEligible:!!curated||/^Q[1-9]\d*$/.test(key),nationalCategory:category,basic:!curated,
     pin:[lat,lon],address:d.address||curated?.address,photo:curated?.photo||d.photo,
-    intro:curated?.intro||d.intro||'',source:curated?.source||d.source,officialSources:[...new Set(sources)],
+    intro:curated?.intro||d.intro||'',source:curated?.source||d.source,official:d.official||curated?.official,officialSources:[...new Set(sources)],
     transport:curated?.transport||d.transport,hours:curated?.hours||d.hours,duration:curated?.duration||d.duration,
     caution:status||curated?.caution,map:curated?.map||'https://www.google.com/maps/search/?api=1&query='+lat+','+lon})
   nationalVisuals.set(key,place)
