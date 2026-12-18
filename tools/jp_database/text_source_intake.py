@@ -15,12 +15,12 @@ def put(p,x):
 skip=set(json.loads(Path('tools/jp_database/text_prior_public_sources.json').read_text()))
 jobs={}; status=[]
 skip.update(["052094_p_9424_9424","102016_bunkazai1","143839_kankospot","202142_cultural_property","232025_cultural_property","232301_p_8040_8040","242021_00124","252026_bunkazai_list20210207","252034_cultural_property","252093_cultual_property","252123_cultural_property","262021_cultural_property","270008_shiteibunkazai","271403_sakai_bunkazai","272035_cultural_property","272078_kankospot","272086_bunkazai","272141_bunkazai","272159_cultural_property","272175_bunkazai","272183_tourism","272205_cultural_property","272272_2","272281_20210311_od_bunkazai","272299_3","272311_cultural_property","272329_12","273015_cultural_property","273619_cultural_property","282090_shiteibunkazai","282235_bunkazai","292052_cultural_property","325252_cultural_property","383864_383864000003","384020_cultural_property","402044_cultural_property","402052_04","402125_cultural_property","402184_cultural_property","402273_cultural_property","405221_kankou","412040_bunkazai","420000_nagasakitabinet","422011_cultural_property","422037_culturalproperty","422045_kankou_pic","422053_cultural_property","422096_tsushimacity_bunkazai","422118_cultural_property","422126_kankosyoko","423076_cultural_property","423084_cultural_property","432024_","432121_cultural_property","432130_cultural_property","432148_cultural_property","432156_amakusa009","433691_bunka","434281_bunkazai","434337_cultural_property","434477_cultural_property","434680_cultural_property","434825_cultural_property","434841_open7","442089_cultural_property","442135_cultural_property","452017_bunkazai","452025_bunkazai_list","452084_bunnkazai","454028_cultural_property","46201_bunkazai_r050101","462144_cultural_property_2026","462187_cultural_property-cleaned","462217_designated_cultural_property","462225_property","462233_culturalproperty","462250_cultural_property","464929_cultural_property","465020_tourist_facilities","470007_bunkazai","472115_6","472158_cultural_property","473022_cultural","473278_tourism","47327_cultural","473502_cultural_property","473570_cultural_property","473812_cultural_assets","churashisetu_okinawa-dpf_","cultural_property"])
-for q in ('観光スポット','文化財一覧','指定文化財','観光資源','観光施設一覧','文化施設','指定文化財一覧','史跡','文化財 位置情報','観光名所','観光地','観光施設リスト','文化遺産'):
+for q in ('国指定文化財','市指定文化財','観光地 一覧','観光資源一覧','景勝地','博物館'):
     try:
         for r in ckan(q):
             n=r['name']; l=(r.get('license_id') or '').lower()
             if not re.fullmatch(r'[a-zA-Z0-9_-]+',n) or n in skip or l not in ('cc-by-40-intl','cc-by-4.0','cc-zero'): continue
-            if not any(x in r.get('title','') for x in ('観光施設','観光資源','観光スポット','文化財','文化施設','観光地','観光名所','史跡','文化遺産')): continue
+            if not any(x in r.get('title','') for x in ('観光施設','観光資源','観光スポット','文化財','文化施設','観光地','観光名所','史跡','文化遺産','景勝地','博物館')): continue
             for rs in r['resources']:
                 url=rs.get('url',''); u=urllib.parse.urlparse(url); h=u.hostname or ''
                 if u.scheme!='https' or str(rs.get('format','')).lower()!='csv' or url in skip or not h.endswith(('.bodik.jp','.lg.jp','.go.jp')): continue
@@ -49,7 +49,21 @@ def worker(d):
     except Exception as e:d['error']=str(e)
     put(p,d)
     return d
-items=list(jobs.values())[:90]
+def sapporo():
+    base='https://ckan.pf-sapporo.jp'
+    try:
+        n='sapporo_kankou_spot'
+        rr=json.loads(get(base+'/api/3/action/package_show?id='+n))['result']
+        if (rr.get('license_id') or '').lower() not in ('cc-by-4.0','cc-by-40-intl'): raise ValueError('license not verified')
+        for a in rr['resources']:
+            url=a.get('url',''); u=urllib.parse.urlparse(url)
+            if (a.get('format') or '').strip().casefold()=='csv' and u.scheme=='https' and (u.hostname or '') in ('ckan.pf-sapporo.jp','www.city.sapporo.jp','data.pf-sapporo.jp'):
+                jobs[n]=dict(dataset=n,title=rr.get('title'),page=base+'/dataset/'+n,url=url,license='CC BY 4.0',publisher='札幌市',pref_hint='01')
+                break
+        if n not in jobs: raise ValueError('no official CSV')
+    except Exception as e: status.append(dict(query='sapporo_kankou_spot',error=str(e)))
+sapporo()
+items=[d for d in jobs.values() if not (P/(d['dataset']+'.json')).exists()][:90]
 for a in range(0,len(items),15):
     with ThreadPoolExecutor(max_workers=3) as pool:
         for d in pool.map(worker,items[a:a+15]):
