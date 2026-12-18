@@ -78,6 +78,12 @@ for n,page,url,pref,publisher,title in [["aomori_city_tourism","https://www.city
     if n in ('niigata_city_bijutukan','niigata_city_hakubutukan','niigata_city_kaisuiyokujo','niigata_city_greenandblue'):
         n += '_official_schema'
         jobs[n]=dict(dataset=n,title=title,page=page,url=url,license=('CC BY 2.1 JP' if pref=='15' else 'CC BY 4.0'),publisher=publisher,pref_hint=pref)
+for n,page,url,title in (
+    ('kobe_city_viewpointmap','https://www.city.kobe.lg.jp/a30028/shise/kekaku/jutakutoshikyoku/scene/12_view/10_point.html','https://www.city.kobe.lg.jp/documents/51519/viewpointmap.csv','神戸らしい眺望景観50選.10選'),
+    ('kobe_city_culture_tourism_accessible','https://catalog.city.kobe.lg.jp/dataset/barrier-free-information','https://www2.wagmap.jp/kobecity/kobecity/opendata/map_999/CSV/opendata_29.csv','こうべバリアフリー情報・文化観光施設'),
+):
+    jobs[n]=dict(dataset=n,title=title,page=page,url=url,license=('CC BY 2.1 JP' if n.endswith('viewpointmap') else 'CC BY'),publisher='神戸市',pref_hint='28')
+
 items=[d for d in jobs.values() if not (P/(d['dataset']+'.json')).exists()][:90]
 for a in range(0,len(items),15):
     with ThreadPoolExecutor(max_workers=3) as pool:
