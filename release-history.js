@@ -1,6 +1,9 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.4.29',date:'2026-12-19',title:'日本景點資料庫全量更新',material:false,sections:{
+    '日本景點百科':['分批同步49,944筆日本景點，共254,024格有效待核資料。','繁中暫譯、地址及介紹可於景點詳細介紹查閱；尚未核實的內容僅供參考，保留既有已驗證資料。','未調整韓國景點、既有會員資料及旅遊書。']
+  }},
   {version:'V2.4.28',date:'2026-12-18',title:'景點百科跨國搜尋',material:false,sections:{
     '景點百科':['全部目的地納入所有已上架景點，總數依目錄動態計算。','預設跨目的地交錯顯示，優先呈現有繁中介紹及合法實景照片的景點；保留單國篩選與按需分頁。']
   }},

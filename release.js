@@ -1,1 +1,1 @@
-export const release = {label:'V2.4.28', cache:'2.4.28-20261218-cross-country-catalogue-about'}
+export const release = {label:'V2.4.29', cache:'2.4.29-20261219-jp-catalogue-sync'}
