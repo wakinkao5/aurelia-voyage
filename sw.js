@@ -1,9 +1,8 @@
 importScripts('./release-worker.js')
 const prefix = 'aurelia-voyage-'
 const version = prefix + self.aureliaCacheVersion
-// The Japan dataset is byte-for-byte unchanged in this release. Keep V2.4.10 Japan downloads.
-// Change this data cache key only when a later release changes its Japanese catalogue.
-const catalogueCache=prefix+'2.4.26-20261217-jp-catalogue'
+// Japan catalogue data refreshed from the verified sheet delta; invalidate the old Japan cache only.
+const catalogueCache=prefix+'2.4.28-20261218-jp-sheet-sync'
 const krCache=prefix+'2.4.11-20261217-korea-geo-kr-catalogue'
 const previousShell=prefix+'2.4.28-20261218-cross-country-catalogue'
 const scope = self.registration.scope
