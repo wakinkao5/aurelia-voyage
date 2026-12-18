@@ -1,0 +1,41 @@
+name: AV Japan text-only official source intake
+on:
+  push:
+    branches: [staging/av-jp-text-source-intake]
+    paths:
+      - '.github/workflows/av-jp-text-source-intake.yml'
+      - 'tools/jp_database/text_source_intake.py'
+      - 'tools/jp_database/text_prior_public_sources.json'
+permissions:
+  contents: read
+concurrency:
+  group: av-jp-text-source-intake
+  cancel-in-progress: false
+jobs:
+  official-text-only:
+    if: github.ref == 'refs/heads/staging/av-jp-text-source-intake'
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@v4
+        with:
+          path: av-text-intake
+          key: av-jp-text-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: av-jp-text-
+      - name: Download and checkpoint official text in advancing groups
+        run: python3 -u tools/jp_database/text_source_intake.py
+      - uses: actions/cache/save@v4
+        if: always() && hashFiles('av-text-intake/manifest.json') != ''
+        with:
+          path: av-text-intake
+          key: av-jp-text-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: av-jp-text-official-intake
+          path: av-text-intake/
+          if-no-files-found: error
+          retention-days: 2
