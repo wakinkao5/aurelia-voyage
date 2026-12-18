@@ -2,7 +2,7 @@ importScripts('./release-worker.js')
 const prefix = 'aurelia-voyage-'
 const version = prefix + self.aureliaCacheVersion
 // Japan catalogue data refreshed from the verified sheet delta; invalidate the old Japan cache only.
-const catalogueCache=prefix+'2.4.28-20261219-jp-yellow-batch-25001-35000'
+const catalogueCache=prefix+'2.4.28-20261219-jp-yellow-batch-35001-45000'
 const krCache=prefix+'2.4.11-20261217-korea-geo-kr-catalogue'
 const previousShell=prefix+'2.4.28-20261218-cross-country-catalogue'
 const scope = self.registration.scope
