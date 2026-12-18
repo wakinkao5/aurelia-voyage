@@ -84,6 +84,12 @@ for n,page,url,title in (
 ):
     jobs[n]=dict(dataset=n,title=title,page=page,url=url,license=('CC BY 2.1 JP' if n.endswith('viewpointmap') else 'CC BY'),publisher='神戸市',pref_hint='28')
 
+for n,page,url,title in (
+    ('nara_city_public_facilities_20250901','https://www.city.nara.lg.jp/soshiki/6/9554.html','https://www.city.nara.lg.jp/uploaded/attachment/200211.csv','奈良市公共施設一覧'),
+    ('nara_city_designated_culture_20260326','https://www.city.nara.lg.jp/site/bunkazai/7924.html','https://www.city.nara.lg.jp/uploaded/attachment/210099.csv','奈良市指定文化財'),
+):
+    jobs[n]=dict(dataset=n,title=title,page=page,url=url,license='CC BY 2.1 JP',publisher='奈良市',pref_hint='29')
+
 items=[d for d in jobs.values() if not (P/(d['dataset']+'.json')).exists()][:90]
 for a in range(0,len(items),15):
     with ThreadPoolExecutor(max_workers=3) as pool:
