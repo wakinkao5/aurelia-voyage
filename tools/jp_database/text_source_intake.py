@@ -48,15 +48,15 @@ def worker(d):
         if n.startswith('niigata_city_') and n.endswith('_official_schema'):
             namekey,addrkey=('SAFIELD001','SAFIELD002') if 'greenandblue' in n else ('SAFIELD000','SAFIELD001')
             d['schema_note']='Name and address offsets confirmed by the linked Niigata City data dictionary; JGD2000 latitude and longitude.'
-            for v,p in zip(rows,projected):
+            for v,projected_row in zip(rows,projected):
                 v={unicodedata.normalize('NFKC',k or '').strip().upper():str(z or '')[:500] for k,z in v.items()}
-                p['名称']=v.get(namekey,''); p['住所']=v.get(addrkey,'')
+                projected_row['名称']=v.get(namekey,''); projected_row['住所']=v.get(addrkey,'')
         if n.startswith('osaka_mapnavi_'):
             for v,p in zip(rows,projected):
                 v={unicodedata.normalize('NFKC',k or '').strip().upper():str(z or '')[:500] for k,z in v.items()}
                 for k,keys1 in {'名称':('施設名称','施設名','名称','NAME','NAME_JP','TITLE'), '住所':('住所','所在地','ADDRESS','ADDR'),'経度':('X','経度'), '緯度':('Y','緯度')}.items():
                     for alt in keys1:
-                        if not p.get(k) and v.get(alt): p[k]=v[alt]; break
+                        if not projected_row.get(k) and v.get(alt): projected_row[k]=v[alt]; break
         d['projected']=len(projected); put(P/(n+'.rows.json'),projected)
     except Exception as e:d['error']=str(e)
     put(p,d)
