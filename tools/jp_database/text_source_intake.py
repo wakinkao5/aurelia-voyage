@@ -45,6 +45,12 @@ def worker(d):
         # Export only columns needed for pure-text geographical correlation. No images, contacts or miscellaneous rows.
         keys={'名称','施設名','観光施設名','施設名称','スポット名','観光地名','文化財名称','文化財名','name','所在地_連結表記','所在地_連結標記','住所','所在地','施設住所','seat_copulative_spell','住所(地番)','RESIDENCE','所在地_都道府県','都道府県名','都道府県','seat_prefecture','所在地_全国地方公共団体コード','全国地方公共団体コード','都道府県コード又は市区町村コード','緯度','latitude','lat','緯度(10進数)','経度','longitude','lon','lng','経度(10進数)','名称_中国語繁体字','名称(中国語繁体字)','名称(繁体字)','名称_繁体字','name_zh_tw'}
         projected=[{unicodedata.normalize('NFKC',k or '').strip():str(v or '')[:500] for k,v in dct.items() if unicodedata.normalize('NFKC',k or '').strip() in keys} for dct in rows]
+        if n.startswith('niigata_city_') and n.endswith('_official_schema'):
+            namekey,addrkey=('SAFIELD001','SAFIELD002') if 'greenandblue' in n else ('SAFIELD000','SAFIELD001')
+            d['schema_note']='Name and address offsets confirmed by the linked Niigata City data dictionary; JGD2000 latitude and longitude.'
+            for v,p in zip(rows,projected):
+                v={unicodedata.normalize('NFKC',k or '').strip().upper():str(z or '')[:500] for k,z in v.items()}
+                p['名称']=v.get(namekey,''); p['住所']=v.get(addrkey,'')
         if n.startswith('osaka_mapnavi_'):
             for v,p in zip(rows,projected):
                 v={unicodedata.normalize('NFKC',k or '').strip().upper():str(z or '')[:500] for k,z in v.items()}
@@ -69,7 +75,8 @@ def sapporo():
         if n not in jobs: raise ValueError('no official CSV')
     except Exception as e: status.append(dict(query='sapporo_kankou_spot',error=str(e)))
 for n,page,url,pref,publisher,title in [["aomori_city_tourism","https://www.city.aomori.aomori.jp/shisei/jouhokoukai/opendata/1006273/1006277.html","https://www.city.aomori.aomori.jp/_res/projects/default_project/_page_/001/006/277/tourist_facility.csv","02","青森市","観光施設一覧"],["niigata_city_iseki","https://www.city.niigata.lg.jp/shisei/seisaku/it/open-data/opendata-gis/od-gis_kankobunspo/od-gis_iseki.html","https://www.city.niigata.lg.jp/shisei/seisaku/it/open-data/opendata-gis/od-gis_kankobunspo/od-gis_iseki.files/od_gis_10115_iseki.csv","15","新潟市","遺跡"],["niigata_city_bijutukan","https://www.city.niigata.lg.jp/shisei/seisaku/it/open-data/opendata-gis/od-gis_kankobunspo/od-gis_bijutukan.html","https://www.city.niigata.lg.jp/shisei/seisaku/it/open-data/opendata-gis/od-gis_kankobunspo/od-gis_bijutukan.files/od_gis_10113_bijutukan.csv","15","新潟市","美術館"],["niigata_city_hakubutukan","https://www.city.niigata.lg.jp/shisei/seisaku/it/open-data/opendata-gis/od-gis_kankobunspo/od-gis_hakubutukan.html","https://www.city.niigata.lg.jp/shisei/seisaku/it/open-data/opendata-gis/od-gis_kankobunspo/od-gis_hakubutukan.files/od_gis_10112_hakubutukan.csv","15","新潟市","博物館"],["niigata_city_kaisuiyokujo","https://www.city.niigata.lg.jp/shisei/seisaku/it/open-data/opendata-gis/od-gis_kankobunspo/od-gis_kaisuiyokujo.html","https://www.city.niigata.lg.jp/shisei/seisaku/it/open-data/opendata-gis/od-gis_kankobunspo/od-gis_kaisuiyokujo.files/od_gis_10097_kaisuiyokujo.csv","15","新潟市","海水浴場"],["niigata_city_greenandblue","https://www.city.niigata.lg.jp/shisei/seisaku/it/open-data/opendata-gis/od-gis_kankobunspo/od-gis_greenandblue.html","https://www.city.niigata.lg.jp/shisei/seisaku/it/open-data/opendata-gis/od-gis_kankobunspo/od-gis_greenandblue.files/od_gis_10098_greenandbluetourism.csv","15","新潟市","グリーン＆ブルーツーリズム関連施設"]]:
-    if n not in skip and url not in skip:
+    if n in ('niigata_city_bijutukan','niigata_city_hakubutukan','niigata_city_kaisuiyokujo','niigata_city_greenandblue'):
+        n += '_official_schema'
         jobs[n]=dict(dataset=n,title=title,page=page,url=url,license=('CC BY 2.1 JP' if pref=='15' else 'CC BY 4.0'),publisher=publisher,pref_hint=pref)
 items=[d for d in jobs.values() if not (P/(d['dataset']+'.json')).exists()][:90]
 for a in range(0,len(items),15):
