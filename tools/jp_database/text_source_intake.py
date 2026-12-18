@@ -90,6 +90,7 @@ for n,page,url,title in (
 ):
     jobs[n]=dict(dataset=n,title=title,page=page,url=url,license='CC BY 2.1 JP',publisher='奈良市',pref_hint='29')
 
+jobs['hakodate_city_major_tourism']=dict(dataset='hakodate_city_major_tourism',title='函館市内の主な観光施設',page='https://www.city.hakodate.hokkaido.jp/docs/2019122600065/',url='https://www.city.hakodate.hokkaido.jp/docs/2019122600065/file_contents/2019122600065_hk_docs_2019122600065_files_kankosisetsu.csv',license='CC BY 2.1 JP',publisher='函館市',pref_hint='01')
 items=[d for d in jobs.values() if not (P/(d['dataset']+'.json')).exists()][:90]
 for a in range(0,len(items),15):
     with ThreadPoolExecutor(max_workers=3) as pool:
