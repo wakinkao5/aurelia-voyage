@@ -2485,9 +2485,13 @@ function guideCard(s,item=placeFavorite(s),mainCategoryLabel){
   const nativeAddress=jpTrust&&s.address?s.address:''
   const localizedAddress=jpTrust&&(trust&128)?s.addressZhHant:''
   const notableAddressSource=jpTrust&&s.verifiedAddressSource?link(s.verifiedAddressSource,'地址來源'):null
+  const pending=s.destination==='日本'&&s.sheetPending?.checked===false?s.sheetPending:null
 
   const details=el('details',{class:'av-detail'},el('summary',{},'查看詳細介紹'),
     el('p',{},s.nationalRecord?(longDescription||intro||(jpTrust?'繁體中文介紹尚未核實。可開啟官方來源查看最新資料。':'資料由公開地點索引彙整。營業、開放或地址未核得時，請以現場或官方資訊為準。')):(s.basic?location+' ・ '+s.tags.join('、')+'（Wikidata '+s.id+'）':s.intro)),
+    pending?.nameZhHant&&pending.nameZhHant!==s.name&&el('p',{},'繁中暫譯（僅供參考）：'+pending.nameZhHant),
+    pending?.addressZhHant&&pending.addressZhHant!==localizedAddress&&el('p',{},'地址參考（尚未核實）：'+pending.addressZhHant),
+    pending?.introZhHant&&pending.introZhHant!==intro&&pending.introZhHant!==longDescription&&el('p',{},'景點介紹（僅供參考）：'+pending.introZhHant),
     transit&&transit.length>46?el('p',{},transit):null,
     s.local&&el('p',{},(s.destination==='日本'?'日文名稱：':'當地名稱：')+s.local),mainCategoryLabel&&s.tags.length&&el('p',{class:'meta'},'原始標籤：'+s.tags.join('、')),localizedAddress&&el('p',{class:'jp-zh-address'},'繁中地址：'+localizedAddress),
     nativeAddress&&!s.avoidOldDirections&&el('p',{class:'jp-native-address',lang:'ja'},'日本語住所：'+nativeAddress),
@@ -2547,7 +2551,7 @@ function nationalPlace(code,entry,manifest){
   const tags=(d.tags?.length?d.tags:[guideCategories.find(x=>x.id===category)?.label]).filter(Boolean)
   const sources=[...(curated?.officialSources||[]),...(d.verification?.sources||[]),...Object.values(d.localizedFieldEvidence||{}),d.official].filter(v=>typeof v==='string'&&v.startsWith('https://'))
   const place=indexGuide({...curated,key,id:curated?.id??(/^Q[1-9]\d*$/.test(key)?key:undefined),name,local:d.l||curated?.local,
-    aliases:d.aliases||[],destination:'日本',pref:a.name,prefCode:code,region:a.region,city,avTrust:d.avTrust,addressZhHant:d.addressZhHant,verifiedAddressSource:d.verifiedAddressSource,avoidOldDirections:d.avoidOldDirections?.source||null,detailZhHant:d.detailZhHant,transportZhHant:d.transportZhHant,hoursZhHant:d.hoursZhHant,closureZhHant:d.localizedFieldEvidence?.closureZhHant?d.closureZhHant:'',feeZhHant:d.localizedFieldEvidence?.feeZhHant?d.feeZhHant:'',
+    aliases:d.aliases||[],destination:'日本',pref:a.name,prefCode:code,region:a.region,city,avTrust:d.avTrust,sheetPending:d.sheetPending,addressZhHant:d.addressZhHant,verifiedAddressSource:d.verifiedAddressSource,avoidOldDirections:d.avoidOldDirections?.source||null,detailZhHant:d.detailZhHant,transportZhHant:d.transportZhHant,hoursZhHant:d.hoursZhHant,closureZhHant:d.localizedFieldEvidence?.closureZhHant?d.closureZhHant:'',feeZhHant:d.localizedFieldEvidence?.feeZhHant?d.feeZhHant:'',
     tags:(curated?.tags?.length?curated.tags:tags),nationalRecord:true,legacyPhotoEligible:!!curated||/^Q[1-9]\d*$/.test(key),nationalCategory:category,basic:!curated,
     pin:[lat,lon],address:d.address||curated?.address,photo:curated?.photo||d.photo,
     intro:curated?.intro||d.intro||'',source:curated?.source||d.source,officialSources:[...new Set(sources)],
