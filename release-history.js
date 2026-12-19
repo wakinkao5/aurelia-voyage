@@ -1,6 +1,9 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.4.31',date:'2026-12-19',title:'日本景點交通與實用資訊更新',material:false,sections:{
+    '日本景點百科':['同步49,944筆日本景點的新增資料，保留既有已核實內容。','鄰近車站及距離依日本國土交通省2024年度鐵路資料計算，交通參考為直線距離，非步行或實際轉乘路線。','建議停留及門票參考含分類估算，營業資訊以官方公告為準。新增照片資料僅保留來源及授權記錄，未核實前不公開顯示。']
+  }},
   {version:'V2.4.30',date:'2026-12-19',title:'景點詳細介紹精簡',material:false,sections:{
     '景點百科':['隱藏地址來源與原始標籤的獨立欄位，原始資料仍保留。','保留官方網站及地圖，重複連結去重，其餘參考來源收合顯示；照片來源、作者及授權保持不變。']
   }},

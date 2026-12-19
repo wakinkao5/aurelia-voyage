@@ -2476,9 +2476,14 @@ function guideCard(s,item=placeFavorite(s),mainCategoryLabel){
   const extra={'26|京都|清水寺':'https://www.kiyomizudera.or.jp/','27|箕面|勝尾寺':'https://katsuo-ji-temple.or.jp/seasons/map.php','26|京都|伏見稻荷大社':'https://inari.jp/trip/map01/'}[[s.prefCode,s.city,s.name].join('|')]
   const jpTrust=s.destination==='日本'&&s.avTrust
   const trust=jpTrust?.flags||0
+  const pending=s.destination==='日本'&&s.sheetPending?.checked===false?s.sheetPending:null
   const intro=(!jpTrust||(trust&2))?s.intro:''
-  const transit=(!jpTrust||(trust&8))?(s.transportZhHant||s.transport):''
-  const hours=(!jpTrust||(trust&16))?(s.hoursZhHant||s.hours):''
+  const verifiedTransit=(!jpTrust||(trust&8))?(s.transportZhHant||s.transport):''
+  const referenceTransit=!verifiedTransit&&(pending?.transportZhHant||pending?.station)
+  const transit=verifiedTransit||referenceTransit||''
+  const verifiedHours=(!jpTrust||(trust&16))?(s.hoursZhHant||s.hours):''
+  const referenceHours=!verifiedHours&&(pending?.hoursZhHant||pending?.hours)
+  const hours=verifiedHours||referenceHours||''
   const longDescription=(jpTrust&&(trust&4))||s.destination==='韓國'?s.detailZhHant:''
   const summary=jpTrust?((intro||'').length>80?intro.slice(0,77)+'…':intro):
     s.basic?null:(s.intro||'').length>80?s.intro.slice(0,77).replace(/[，、。]?[^，、。]{0,18}$/,'')+'…':s.intro
@@ -2495,22 +2500,22 @@ function guideCard(s,item=placeFavorite(s),mainCategoryLabel){
   const references=[]
   const addReference=(href,label)=>{const key=urlKey(href);if(!key||used.has(key))return;used.add(key);references.push(link(href,label||validUrl(href).hostname.replace(/^www\./,'')))}
   addReference(s.source,'資料來源')
+  if(pending?.officialReference)addReference(pending.officialReference,'官方網站／觀光參考')
   for(const href of s.officialSources||[])addReference(href)
   if(s.name==='尖沙咀海濱長廊')addReference('https://www.avenueofstars.com.hk/en/','沿線星光大道')
   if(s.name==='國油雙峰塔')addReference('https://www.malaysia.travel/explore/petronas-twin-tower-orig','馬來西亞觀光局')
   if(extra)addReference(extra,'官方照片')
-  const pending=s.destination==='日本'&&s.sheetPending?.checked===false?s.sheetPending:null
-
   const details=el('details',{class:'av-detail'},el('summary',{},'查看詳細介紹'),
     el('p',{},s.nationalRecord?(longDescription||intro||(jpTrust?'繁體中文介紹尚未核實。可開啟官方來源查看最新資料。':'資料由公開地點索引彙整。營業、開放或地址未核得時，請以現場或官方資訊為準。')):(s.basic?location+' ・ '+s.tags.join('、')+'（Wikidata '+s.id+'）':s.intro)),
     pending?.nameZhHant&&pending.nameZhHant!==s.name&&el('p',{},'繁中暫譯（僅供參考）：'+pending.nameZhHant),
     pending?.addressZhHant&&pending.addressZhHant!==localizedAddress&&el('p',{},'地址參考（尚未核實）：'+pending.addressZhHant),
     pending?.introZhHant&&pending.introZhHant!==intro&&pending.introZhHant!==longDescription&&el('p',{},'景點介紹（僅供參考）：'+pending.introZhHant),
-    transit&&transit.length>46?el('p',{},transit):null,
+    transit&&transit.length>46?el('p',{},(referenceTransit?'交通參考：':'')+transit):null,
     s.local&&el('p',{},(s.destination==='日本'?'日文名稱：':'當地名稱：')+s.local),localizedAddress&&el('p',{class:'jp-zh-address'},'繁中地址：'+localizedAddress),
     nativeAddress&&!s.avoidOldDirections&&el('p',{class:'jp-native-address',lang:'ja'},'日本語住所：'+nativeAddress),
     jpTrust&&s.closureZhHant&&el('p',{},'公休日：'+s.closureZhHant),jpTrust&&s.feeZhHant&&el('p',{},'門票：'+s.feeZhHant),
-    !jpTrust&&s.address&&el('p',{},'地址：'+s.address),s.duration&&el('p',{},'建議停留：'+s.duration),hours&&el('p',{},'營業與休館：'+hours),s.caution&&el('p',{},s.caution),
+    pending?.fee&&!s.feeZhHant&&el('p',{},'門票參考：'+pending.fee),
+    !jpTrust&&s.address&&el('p',{},'地址：'+s.address),(s.duration||pending?.duration)&&el('p',{},'建議停留：'+(s.duration||pending.duration)),hours&&el('p',{},(referenceHours?'營業時間參考（以官方公告為準）：':'營業與休館：')+hours),s.caution&&el('p',{},s.caution),
     el('div',{},primaryUrl&&link(primaryUrl,primaryLabel),!s.avoidOldDirections&&s.map&&link(s.map,'地圖')),
     references.length?el('details',{class:'av-reference-links'},el('summary',{},'其他參考資料'),el('div',{},...references)):null)
   details.ontoggle=()=>{details.firstChild.textContent=details.open?'收合詳細介紹':'查看詳細介紹'}
@@ -2525,7 +2530,7 @@ function guideCard(s,item=placeFavorite(s),mainCategoryLabel){
       s.avoidOldDirections?el('span',{class:'meta'},'舊址不提供導航'):navigationButton(s,undefined,label.primary)),
     el('div',{class:'guide-labels'},(mainCategoryLabel?[mainCategoryLabel]:s.tags).map(tag=>el('span',{},tag))),
     summary&&el('p',{class:'guide-desc'},summary),
-    transit?el('p',{class:'guide-transit'},el('strong',{},'交通　'),transit.length>46?transit.slice(0,43)+'…':transit):null)
+    transit?el('p',{class:'guide-transit'},el('strong',{},referenceTransit?'交通參考　':'交通　'),transit.length>46?transit.slice(0,43)+'…':transit):null)
   const card=el('article',{class:'guide-spot av-place'},el('div',{class:'guide-spot-copy'},body,
     action('＋ 加入行程',()=>addGuidePlace(s,{fromFavorites:view==='favorites'}),{class:'guide-add-place-button','aria-label':'加入行程：'+label.primary}),details),favoriteButton(item))
   if(jpTrust?.photo)attachPhoto(card,jpTrust.photo)
