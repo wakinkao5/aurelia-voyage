@@ -1,6 +1,7 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.4.33',date:'2026-12-21',title:'韓國外島景點譯名修正',material:false,sections:{'韓國景點百科':['依韓國觀光公社外島Botania之資料，修正繁中名稱為外島海上植物園，保留韓文原名及其他景點資料。']}},
   {version:'V2.4.32',date:'2026-12-21',title:'日韓景點資料同步',material:false,sections:{
     '日本景點百科':['新增452筆經景點 ID 配對及授權條件核對的實景照片來源，保留原有照片及授權。'],
     '韓國景點百科':['同步正式二版34,420筆景點、繁中名稱及地址、介紹、停留參考、最新可取得的營業時間及公休日。未逐筆核實的資料僅供參考。原版資料保留供回復。'],
