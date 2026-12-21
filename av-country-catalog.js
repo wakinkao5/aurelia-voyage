@@ -61,7 +61,7 @@ function shard(model,part){
 function size(part,category,city,model) {
  if(city){
   const kids=model.cities.get(city)?.cityIds
-  if(Array.isArray(kids)){const n=kids.map(k=>size(part,category,k,model));return n.includes(null)?null:n.reduce((a,b)=>a+b,0)}
+  if(Array.isArray(kids)){const n=kids.map(k=>size(part,category,k,model));const direct=(part.byCity??part.cityCounts??{})[city];const own=direct?(category?(direct[category]??direct[guideCategories.find(x=>x.id===category)?.label]??0):(direct.count??0)):0;return n.includes(null)?null:n.reduce((a,b)=>a+b,own)}
   const c=(part.byCity??part.cityCounts??{})[city]
   if(c===undefined)return part.cityCounts||part.byCity?0:null
   if(Number.isInteger(c))return category?null:c
@@ -80,7 +80,7 @@ function match(row,model,{city,category,terms}) {
  if(category&&rowCategory(row)!==category)return false
  if(!terms.length)return true
  const cityNode=model.cities.get(row.cityId),pn=model.provinces.get(row.provinceId)
- const search=[row.name,row.ko,row.zhHant,exactKoreanLocalization(model,row)?.zhHant,row.address,...Object.values(row.names||{}),...values(row.aliases),...labels(cityNode),...labels(model.cities.get(cityNode?.municipalityId)),...labels(pn),
+ const search=[row.name,row.ko,row.zhHant,exactKoreanLocalization(model,row)?.zhHant,row.address,row.sheet?.address,...Object.values(row.names||{}),...values(row.aliases),...labels(cityNode),...labels(model.cities.get(cityNode?.municipalityId)),...labels(pn),
  ...labels(model.regions.get(row.regionId)),guideCategories.find(x=>x.id===rowCategory(row))?.label].map(geoSearchKey)
  return terms.every(x=>search.some(s=>s.includes(x)))
 }
@@ -105,7 +105,7 @@ export async function queryCountryCatalogue(code,{region='',province='',city='',
   // browse-positions exclusion counts remain unchanged across every page.
   const previewPriority=r=>{
     const photo=Boolean(r.flags?.photo&&r.photo?.thumbnailVerified&&r.photo?.author&&secure(r.photo?.url)&&secure(r.photo?.licenseUrl))
-    const intro=Boolean(exactKoreanLocalization(model,r)?.introductionZhHant)
+    const intro=Boolean(exactKoreanLocalization(model,r)?.introductionZhHant||r.sheet?.intro)
     return Number(photo&&intro)*4+Number(intro)*2+Number(photo)
   }
   const previewRows=[...await browseCache.get(code)].sort((a,b)=>previewPriority(b)-previewPriority(a))
@@ -155,7 +155,7 @@ export async function queryCountryCatalogue(code,{region='',province='',city='',
  if(words.length){
   const localShards=new Set(Object.values(model.localizations||{}).filter(v=>v?.nameSource&&v.catalogueShard
     &&words.some(w=>geoSearchKey(v.zhHant).includes(w))).map(v=>v.catalogueShard))
-  if(!searchCache.has(code))searchCache.set(code,json(model.descriptor.catalogue+'search-bloom.json.gz').catch(()=>{searchCache.delete(code);return null}))
+  if(!searchCache.has(code))searchCache.set(code,json(model.descriptor.catalogue+(model.index.searchBloom||'search-bloom.json.gz')).catch(()=>{searchCache.delete(code);return null}))
   const bloom=await searchCache.get(code)
   if(bloom?.version===1&&bloom.shards&&bloom.bits===32768){
     const steps=[...new Set(words.flatMap(grams))]
@@ -201,18 +201,19 @@ export function cataloguePlace(row,model) {
  const photo=row.photo
  const flags=row.flags||row.verified||{}
  const detail=row.details||{}
+ const sheet=row.sheet||{}
  const verified=exactKoreanLocalization(model,row)
  const approved=verified?.nameSource&&secure(verified.nameSource)&&verified.zhHant
   ?{value:verified.zhHant,source:verified.nameSource}
   :row.zhHant&&row.nameProof?{value:row.zhHant,source:row.nameProof.source||row.nameProof.upstream||row.source}:null
- return {key:row.id,id:row.id,name:approved?approved.value:ko,local:ko,nativeLocale:'ko',destination:label,
+ return {key:row.id,id:row.id,name:approved?approved.value:(row.zhHant||ko),local:ko,nativeLocale:'ko',destination:label,
   city:localName(city),pref:localName(p),region:localName(g),prefCode:p.id,cityId:city.id,provinceId:p.id,
   tags:[guideCategories.find(x=>x.id===category)?.label||row.category],nationalCategory:category,
-  nationalRecord:true,legacyPhotoEligible:false,basic:!verified?.introductionZhHant,
+  nationalRecord:true,legacyPhotoEligible:false,basic:!(verified?.introductionZhHant||sheet.intro),
   verifiedLocalizedName:approved?{locale:'zh-Hant',source:approved.source,value:approved.value}:null,
-  pin:[row.lat,row.lon],address:verified?.addressZhHant?verified.addressZhHant+'（'+row.address+'）':row.address,source:secure(row.source),intro:verified?.introductionZhHant||'',detailZhHant:verified?.detailZhHant||'',
-  officialSources:[...new Set([...(verified?.sources||[]),detail.source,detail.website].map(secure).filter(Boolean))],transport:verified?.transportZhHant||'',
-  hours:[verified?.hoursZhHant,verified?.closureZhHant?'休館：'+verified.closureZhHant:'',verified?.feesZhHant?'費用：'+verified.feesZhHant:''].filter(Boolean).join(' '),caution:'未核實的介紹、照片或營業資訊未列為已完成。',
+  pin:[row.lat,row.lon],address:(verified?.addressZhHant||sheet.address)?(verified?.addressZhHant||sheet.address)+'（'+row.address+'）':row.address,source:secure(row.source)||row.source,intro:verified?.introductionZhHant||sheet.intro||'',detailZhHant:verified?.detailZhHant||'',official:sheet.website||detail.website||'',duration:sheet.duration||'',
+  officialSources:[...new Set([...(verified?.sources||[]),detail.source,detail.website].map(secure).filter(Boolean))],transport:verified?.transportZhHant||sheet.transport||'',
+  hours:[verified?.hoursZhHant||sheet.hours,(verified?.closureZhHant||sheet.closed)?'休館：'+(verified?.closureZhHant||sheet.closed):'',(verified?.feesZhHant||sheet.fee)?'費用參考：'+(verified?.feesZhHant||sheet.fee):''].filter(Boolean).join(' '),caution:'繁中譯名、整理介紹及營業資料為旅遊參考，未逐筆核實；營業、公休日及費用以官方最新公告為準。',
   photo:flags.photo&&photo?.url&&photo?.author&&photo?.license&&photo?.licenseUrl&&photo?.thumbnailVerified
     ?{src:secure(photo.thumb||photo.url),alt:ko,credit:photo.author,creditUrl:secure(photo.source),license:photo.license,licenseUrl:secure(photo.licenseUrl)}:null}
 }

@@ -1,6 +1,11 @@
 /** Public release notes. Add a new positive, increasing notificationId only
  * for releases with member-visible changes; historical entries never pop up. */
 export const releaseHistory = [
+  {version:'V2.4.32',date:'2026-12-21',title:'日韓景點資料同步',material:false,sections:{
+    '日本景點百科':['新增452筆經景點 ID 配對及授權條件核對的實景照片來源，保留原有照片及授權。'],
+    '韓國景點百科':['同步正式二版34,420筆景點、繁中名稱及地址、介紹、停留參考、最新可取得的營業時間及公休日。未逐筆核實的資料僅供參考。原版資料保留供回復。'],
+    '資料保留':['會員、旅遊書與其他功能未變更。']
+  }},
   {version:'V2.4.31',date:'2026-12-19',title:'日本景點交通與實用資訊更新',material:false,sections:{
     '日本景點百科':['同步49,944筆日本景點的新增資料，保留既有已核實內容。','鄰近車站及距離依日本國土交通省2024年度鐵路資料計算，交通參考為直線距離，非步行或實際轉乘路線。','建議停留及門票參考含分類估算，營業資訊以官方公告為準。新增照片資料僅保留來源及授權記錄，未核實前不公開顯示。']
   }},

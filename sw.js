@@ -4,7 +4,7 @@ const version = prefix + self.aureliaCacheVersion
 // Japan catalogue refreshed from the sheet; provisional references are not verified.
 const catalogueCache=prefix+'2.4.31-20261219-jp-transport-sheet'
 const krCache=prefix+'2.4.11-20261217-korea-geo-kr-catalogue'
-const previousShell=prefix+'2.4.30-20261219-guide-details-cleanup'
+const previousShell=prefix+'2.4.31-20261219-jp-transport-sheet'
 const scope = self.registration.scope
 const shell = new URL('./',scope).href
 const assets = ['./av-cross-catalog.js','./av-category-tiles.css','./kr-event-filter.js','./country-travel-guides.js','./av-category-icons.js','./av-country-registry.js','./av-country-catalog.js','./av-country-geography.js','./av-place-names.js','./av-jp-verified-names.js','./av-place-resolution.js','./av-legacy-route-pins.js','./av-road-routing.js','./av-pdf-landmarks.js','./sync-lab/joint-binding.js','./av-trip-transit.js','./av-final-transit.css','./av-smart-route.js','./av-smart-panel.js','./av-inspiration.js','./av-guide-compact.css','./jp-event-filter.js','./av-interior.css','./jp-guide-maintenance.js','./jp-travel-guide.css','./jp-travel-guide.js','./av-exchange.js','./av-exchange.css','./av-feedback.js','./av-feedback.css','./av-updates.js','./av-updates.css','./release-history.js','./updates.html','./sync-lab/update-notices-firestore.js','./','./index.html','./style.css','./app.js','./trip-vault.js','./rain-plan.js','./short-invite.js','./today-trip.js','./day-route-cities.js','./favorite-items.js','./sync-lab/favorites.js','./av-sync-config.js','./sync-lab/browser-runtime.js','./sync-lab/operations-metrics.js','./sync-lab/operations-places.js','./sync-lab/operations-firestore.js','./sync-lab/auth-activity.js','./sync-lab/joint-session.js','./sync-lab/joint-firestore.js','./sync-lab/joint-merge.js','./sync-lab/web-sdk.bundle.js','./sync-lab/auth.js','./sync-lab/email-link.js','./sync-lab/verified-session.js','./sync-lab/access-policy.js','./sync-lab/sync-core.js','./sync-lab/firestore-adapter.js','./sync-lab/local-state.js','./sync-lab/device-sync.js','./sync-lab/migration.js','./japan-index.js','./japan-planner.js','./japan-catalog.js','./japan-schedule.js','./japan-photo-additions.js','./japan-places-1.json.gz','./japan-places-2.json.gz','./japan-places-3.json.gz','./japan-places-4.json.gz','./japan-places-5.json.gz','./japan-places-6.json.gz','./japan-places-7.json.gz','./japan-places-8.json.gz','./japan-places-9.json.gz','./itinerary-pdf.js','./text.js','./release.js','./release-worker.js','./edition.js','./install.js','./themes.js','./home-icons.js','./toolbox.js','./share-link.js','./qr.js','./db.js','./schema.js','./travel-map.js','./stop-order.js','./destinations.json','./manifest.webmanifest','./logo.jpg','./av-sakura-source.webp','./plan-japan-anpanman.webp','./spot-guide.js','./japan-guide.js','./national-guide.js','./guide-browse-quality.js','./national-guide-worker.js','./guide-categories.js','./guide-photo-index.js','./guide-day-routes.js','./guide-popular-japan.js','./guide-kansai-experiences.js','./kansai-import.js','./kansai-catalog.js','./kanto-import.js','./kanto-catalog.js','./hokkaido-import.js','./hokkaido-catalog.js','./hokkaido-season.js','./kyushu-import.js','./kyushu-catalog.js','./chubu-import.js','./chubu-catalog.js','./chubu-conditions.js','./tohoku-import.js','./tohoku-catalog.js','./tohoku-conditions.js','./west-japan-import.js','./west-japan-catalog.js','./west-japan-conditions.js','./av-world-masthead.svg','./world-earth.webp','./world-jp.webp','./world-kr.webp','./world-sg.webp','./world-th.webp','./world-hk.webp','./world-my.webp','./icon-192.png','./icon-512.png']
@@ -55,7 +55,7 @@ self.addEventListener('fetch', event => {
     return
   }
   // Refresh catalogue totals online and still serve the saved index offline.
-  const freshCatalogueIndex=!url.search&&/^(?:jp222\/manifest\.json|data\/[a-z0-9-]+-catalog\/index\.json)$/.test(relative)
+  const freshCatalogueIndex=!url.search&&/^(?:jp222\/manifest\.json|data\/[a-z0-9-]+-catalog(?:-v2)?\/index\.json)$/.test(relative)
   if(freshCatalogueIndex){
     event.respondWith((async()=>{
       const cache=await caches.open(relative.startsWith('jp222/')?catalogueCache:krCache)
@@ -71,7 +71,7 @@ self.addEventListener('fetch', event => {
     })())
     return
   }
-  const regional=/^data\/(?:kr-geography\.json|kr-catalog\/(?:index|preview|browse-positions)\.json|kr-catalog\/(?:search-bloom|kr-\d{2}-\d{3})\.json\.gz)$/.test(relative)
+  const regional=/^data\/(?:kr-geography\.json|kr-catalog(?:-v2)?\/(?:index|preview|browse-positions|search-bloom)\.json|kr-catalog(?:-v2)?\/(?:search-bloom|kr-\d{2}-\d{3})\.json(?:\.gz)?)$/.test(relative)
   if(regional&&!url.search){
     event.respondWith((async()=>{
       const cache=await caches.open(krCache)
@@ -83,7 +83,7 @@ self.addEventListener('fetch', event => {
         const copy=res.clone()
         krWrites=krWrites.then(async()=>{
           await cache.put(event.request,copy)
-          const keys=(await cache.keys()).filter(k=>/\/kr-\d{2}-\d{3}\.json\.gz$/.test(new URL(k.url).pathname))
+          const keys=(await cache.keys()).filter(k=>/\/kr-\d{2}-\d{3}\.json(?:\.gz)?$/.test(new URL(k.url).pathname))
           await Promise.all(keys.slice(0,-8).map(k=>cache.delete(k)))
         }).catch(()=>{})
         event.waitUntil(krWrites)
@@ -93,7 +93,7 @@ self.addEventListener('fetch', event => {
     return
   }
   // Night data updates: revalidate only these files; retain existing offline caches.
-  const refreshedData=!url.search&&/^(?:jp222\/(?:recommendations|p24|p25|p26|p27|p28|p29|p30)\.json|data\/kr-catalog\/verified-localizations\.json)$/.test(relative)
+  const refreshedData=!url.search&&/^(?:jp222\/(?:recommendations|p24|p25|p26|p27|p28|p29|p30)\.json|data\/kr-catalog(?:-v2)?\/verified-localizations\.json)$/.test(relative)
   if(refreshedData){
     event.respondWith((async()=>{
       const db=await caches.open(relative.startsWith('jp222/')?catalogueCache:krCache)
